@@ -1,0 +1,11 @@
+*.md text eol=lf
+*.html text eol=lf
+*.sh text eol=lf
+*.pdf binary
+# Ensure CJK filenames work on all platforms
+* -text
+*.md text
+*.html text
+*.css text
+*.js text
+*.sh text eol=lf
