@@ -18,6 +18,13 @@ node_modules/
 dist/
 build/
 
+# 部署产物：scripts/build-site.sh 生成的发布目录，不进 Git
+# （注意：只 ignore site/。DEPLOY.md 里「/docs 方案」生成的 docs/ 是要提交的，不能 ignore）
+site/
+
+# netlify CLI 的本地 link 状态
+.netlify/
+
 # Personal / local
 .local/
 uploads/
