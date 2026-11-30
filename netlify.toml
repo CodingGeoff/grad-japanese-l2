@@ -1,0 +1,27 @@
+# Netlify 配置 —— 见 DEPLOY.md「方案 B / C」
+#
+# 三种用法都吃这一份配置：
+#   1) 拖拽上传：Netlify 会忽略 build 段，直接用你本地已经生成好的 site/ 目录
+#   2) netlify deploy：同上，CLI 先在本地跑 build.command 再上传 site/
+#   3) Git 集成：Netlify 在云端 checkout 仓库后跑 build.command，发布 publish 目录
+
+[build]
+  command = "bash scripts/build-site.sh site"
+  publish = "site"
+
+[build.environment]
+  # 构建只需要 bash + coreutils，无需 Node；固定版本避免 Netlify 默认镜像变动
+  NODE_VERSION = "20"
+
+# ------------------------------------------------------------------
+# 可选：密码门（Netlify 免费版可用 Edge Functions 实现）
+# 想启用时：
+#   1. 取消下面 [[edge_functions]] 的注释
+#   2. 在 Netlify 后台 Site configuration → Environment variables
+#      加一个 SITE_PASSWORD，值就是你想设的访问密码
+#   3. 重新部署
+# 不启用时这段完全是死的，不影响正常访问。
+# ------------------------------------------------------------------
+# [[edge_functions]]
+#   function = "gate"
+#   path    = "/*"

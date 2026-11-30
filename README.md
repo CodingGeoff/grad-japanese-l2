@@ -12,7 +12,16 @@
 ```
 .
 ├── README.md
+├── DEPLOY.md                          # 部署指南（Netlify / GitHub Pages）
 ├── .gitignore
+├── netlify.toml                       # Netlify 构建配置
+├── deploy/pages-workflow.yml          # GitHub Pages 流水线（需复制进 .github/workflows/）
+├── scripts/
+│   ├── build-site.sh                  # 组装可发布的静态站点
+│   ├── deploy-netlify.sh              # Netlify CLI 一键部署
+│   └── install-pages-workflow.sh      # 把上面的流水线复制到 .github/workflows/
+├── site-static/                       # 发布附加文件（robots.txt / _headers / .nojekyll）
+├── netlify/edge-functions/gate.js     # 可选：访问密码门
 └── textbooks/                         # 教材内容
     └── 日语泛读教程1/                 # 《日语泛读教程 1》（第一册）完整整理
         ├── 00_総目次.md               # 全册目录
@@ -54,6 +63,30 @@
 - 📶 顶部阅读进度条
 - 🖨️ 右上角「PDF で印刷」按钮直接生成 A4 打印稿
 - 📱 移动端自动收起为抽屉式目录
+
+## 🚀 部署成网址
+
+想用手机/平板打开一个网址而不是本地文件？仓库里已经备好全套脚手架：
+
+```bash
+bash scripts/build-site.sh site     # 生成发布目录 site/index.html
+bash scripts/deploy-netlify.sh      # 一条命令发到 Netlify（免费版即可）
+```
+
+| 文件 | 作用 |
+| :-- | :-- |
+| `scripts/build-site.sh` | 组装静态站点（Netlify / GitHub Pages 共用，源 HTML 不复制进 Git） |
+| `scripts/deploy-netlify.sh` | Netlify CLI 一键部署 |
+| `netlify.toml` | Netlify 构建配置 |
+| `deploy/pages-workflow.yml` | GitHub Pages 流水线（用 `scripts/install-pages-workflow.sh` 复制到位） |
+| `site-static/` | `robots.txt` / `_headers`，默认禁止搜索引擎收录 |
+| `netlify/edge-functions/gate.js` | 可选的访问密码门（免费版可用） |
+
+四种方案（Netlify 拖拽 / CLI / Git 集成 / GitHub Pages）的完整步骤、隐私与版权注意事项、
+加密码做法、常见问题，全部写在 **[DEPLOY.md](DEPLOY.md)**。
+
+> ⚠️ 本仓库为 private，且教材原文有版权。部署到公网得到的是「不被搜索引擎收录的链接」，
+> 而非加密的私有空间 —— 详见 DEPLOY.md 开头的隐私说明。
 
 ## 📝 计划 / 待补
 

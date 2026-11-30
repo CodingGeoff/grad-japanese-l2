@@ -1,0 +1,59 @@
+# ⚠️ 这个文件需要放到 .github/workflows/pages.yml 才会生效！
+#
+#   为什么放在 deploy/ 而不是直接在 .github/workflows/？
+#   Arena 的 GitHub App 没有 `workflows` 权限，GitHub 会拒绝对
+#   .github/workflows/** 的推送。所以先存在这里，由你在本机复制过去：
+#
+#     bash scripts/install-pages-workflow.sh
+#
+#   （等价于：mkdir -p .github/workflows && cp deploy/pages-workflow.yml .github/workflows/pages.yml）
+#
+#   详见 DEPLOY.md「方案 D」。
+
+name: Deploy 読書ビューア to GitHub Pages
+
+# 触发：push 到 main 自动部署；也可在 Actions 页面手动点 Run workflow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# GitHub Pages 部署必需的两个权限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只跑一个部署，新 push 会取消还在排队/跑的旧任务
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build site (site/index.html)
+        run: bash scripts/build-site.sh site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
