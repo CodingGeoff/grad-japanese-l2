@@ -21,8 +21,14 @@ def check_text(tid):
     errs = []
     data = json.load(io.open(f"{data_dir}/{tid}.json", encoding="utf-8"))
     segs = data["segments"]
-    # 源课文
-    fn = [f for f in os.listdir(SRC) if f.startswith(tid)][0]
+    # 源课文（无教材源的自作文档如 KAOSHI：跳过逐字/段名校验，只做PDF级检查）
+    srcs = [f for f in os.listdir(SRC) if f.startswith(tid)]
+    if not srcs:
+        for s in segs:
+            if not s.get("notes"):
+                errs.append(f"{s.get('seg')} 无批注")
+        return data, segs, errs
+    fn = srcs[0]
     txt = io.open(os.path.join(SRC, fn), encoding="utf-8").read()
     m = re.search(r"## 课文原文\n\n(.*?)\n\n---", txt, re.S)
     paras = [p.strip() for p in m.group(1).split("\n\n") if p.strip()]
@@ -74,9 +80,9 @@ def check_pdf(tid, title):
         if w in flat:
             errs.append(f"PDF含禁词 {w}")
     # 段名
-    for s in data["segments"]:
-        if s.get("section") and s["section"] not in flat:
-            errs.append(f"PDF缺段名 {s['section']}")
+        for s in data["segments"]:
+            if s.get("section") and norm(s["section"]) not in flat:
+                errs.append(f"PDF缺段名 {s['section']}")
     # 颜色
     from collections import Counter
     cnt = Counter()

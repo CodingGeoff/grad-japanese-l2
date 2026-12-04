@@ -36,6 +36,7 @@ handwriting_3-2/
 │   └── LXGWWenKai-Regular.ttf     (25.9 MB, OFL)
 ├── data/
 │   ├── L01-R1.json … L03-R2.json  ← 8篇课文数据：meta + segments[{seg,section,jp,cn,notes[]}]
+│   ├── KAOSHI.json                ← 考前《必記必背》速记：8分区86条（无教材源，QA跳过逐字校验）
 ├── work/
 │   └── *_raw.md                 ← 7篇原材料（撰写批注时的参考）
 └── output/
@@ -49,10 +50,11 @@ handwriting_3-2/
 
 ```bash
 pip install -r requirements.txt   # reportlab / pymupdf / python-docx / Pillow
-python3 build.py                  # 构建全部8篇
+python3 build.py                  # 构建全部（8篇课文+必記必背）
 python3 build.py data/L01-R1.json # 只构建指定一篇
-python3 qa.py                     # 全量QA（8篇）
+python3 qa.py                     # 全量QA（9个文档）
 python3 qa.py L01-R1              # 只QA一篇
+python3 qa.py KAOSHI              # 只QA必記必背
 ```
 
 改内容：编辑 `data/{课次}.json` 后重新 `build.py`；
@@ -73,6 +75,7 @@ python3 qa.py L01-R1              # 只QA一篇
 - **全量QA**（`qa.py`）：189/189 句日文、569 条批注在 PDF 中；三色 span 计数达标；字体子集嵌入；禁词（手抄/答案/練N/□/▍…）零命中；HTML 批注 div 数=DOCX 红段落数=569 ✅
 - **版式巡检**：8篇 p1 标题齐全、无段头孤行、每页页眉+页码 ✅
 - **合计**：8篇 · 189句 · 569条批注 · A4 51页
+- **考前《必記必背》**（`data/KAOSHI.json`）：86句/86批注/9页，8分区（题型模板·读音TOP25·形近字·易混20组·中译日15句·活用速查·翻译踩点·惯用文体）；无教材源，QA 按文档模式校验（禁词/三色/字体/段头防孤行）✅；jp 行经 KleeOne cmap 全字符校验零缺字 ✅
 
 ## 六、字体许可
 
