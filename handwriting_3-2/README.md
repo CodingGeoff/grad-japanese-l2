@@ -37,6 +37,8 @@ handwriting_3-2/
 ├── data/
 │   ├── L01-R1.json … L03-R2.json  ← 8篇课文数据：meta + segments[{seg,section,jp,cn,notes[]}]
 │   ├── KAOSHI.json                ← 考前《必記必背》速记：8分区86条（无教材源，QA跳过逐字校验）
+│   ├── KAOSHI_ZEN.json            ← 《必記必背・全量》：12分区569条（gen_zen.py 从考点解读MD抽取）
+├── gen_zen.py                 ← 全量数据生成器：解析期末考试全考点深度解读.md → KAOSHI_ZEN.json
 ├── work/
 │   └── *_raw.md                 ← 7篇原材料（撰写批注时的参考）
 └── output/
@@ -55,6 +57,8 @@ python3 build.py data/L01-R1.json # 只构建指定一篇
 python3 qa.py                     # 全量QA（9个文档）
 python3 qa.py L01-R1              # 只QA一篇
 python3 qa.py KAOSHI              # 只QA必記必背
+python3 qa.py KAOSHI_ZEN          # 只QA全量版
+python3 gen_zen.py                # 从考点解读MD重新抽取全量数据
 ```
 
 改内容：编辑 `data/{课次}.json` 后重新 `build.py`；
@@ -76,6 +80,7 @@ python3 qa.py KAOSHI              # 只QA必記必背
 - **版式巡检**：8篇 p1 标题齐全、无段头孤行、每页页眉+页码 ✅
 - **合计**：8篇 · 189句 · 569条批注 · A4 51页
 - **考前《必記必背》**（`data/KAOSHI.json`）：86句/86批注/9页，8分区（题型模板·读音TOP25·形近字·易混20组·中译日15句·活用速查·翻译踩点·惯用文体）；无教材源，QA 按文档模式校验（禁词/三色/字体/段头防孤行）✅；jp 行经 KleeOne cmap 全字符校验零缺字 ✅
+- **《必記必背・全量》**（`data/KAOSHI_ZEN.json`，由 `gen_zen.py` 从《期末考试全考点深度解读.md》程序化抽取）：569句/569批注/A4 54页，12分区（押题层86条＋Q1/Q2单词全量128＋Q3句型168＋助词副词活用93＋Q5陷阱65＋26词用法26＋活用14…）；覆盖审计见 `考试/必記必背_覆盖审计报告.md`；KleeOne 零缺字＋禁词零命中＋12分区防孤行 ✅
 
 ## 六、字体许可
 
