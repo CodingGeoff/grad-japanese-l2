@@ -40,8 +40,8 @@ STYLE = {
 PAGE_W, PAGE_H = 595.27, 841.89   # A4 pt
 
 # ───────────────────────── 工具 ─────────────────────────
-def load_data():
-    return json.load(io.open("data/segments.json", encoding="utf-8"))
+def load_data(path):
+    return json.load(io.open(path, encoding="utf-8"))
 
 def strip_md(t):
     """去掉 markdown 粗体标记（PDF/DOCX 用）"""
@@ -85,7 +85,7 @@ def build_pdf(data):
     C = {k: HexColor(v) for k, v in
          [("jp", STYLE["jp_color"]), ("cn", STYLE["cn_color"]), ("note", STYLE["note_color"])]}
 
-    out = "output/透明な殻_手写体.pdf"
+    out = f"output/{data['meta']['title_jp']}_手写体.pdf"
     os.makedirs("output", exist_ok=True)
     cnv = rl_canvas.Canvas(out, pagesize=(PAGE_W, PAGE_H))
     cnv.setTitle(data["meta"]["title_jp"])
@@ -136,33 +136,34 @@ def build_pdf(data):
     # ── 封面头部（第1页） ──
     new_page()
     y -= 6
-    # 标题行：黑色日文 + 蓝色中文（仿扫描件位置）
+    # 标题行：黑色日文 + 蓝色中文（仿扫描件位置；中文起点按日文实测宽度顺排，避免重叠）
     ty = y - STYLE["size_title_jp"]
-    draw_jitter(data["meta"]["title_jp"], PAGE_W * 0.34, ty,
+    tx = PAGE_W * 0.34
+    draw_jitter(data["meta"]["title_jp"], tx, ty,
                 "KleeOne", STYLE["size_title_jp"], C["jp"])
-    draw_jitter(data["meta"]["title_cn"], PAGE_W * 0.34 + 96, ty - 2,
+    jp_tw = sw(data["meta"]["title_jp"], "KleeOne", STYLE["size_title_jp"])
+    draw_jitter(data["meta"]["title_cn"], tx + jp_tw + 14, ty - 2,
                 "WenKai", STYLE["size_title_cn"], C["cn"])
     y = ty - 26   # 无副标题，标题下直接留白
 
     cur_sec = None
     for seg in data["segments"]:
-        # 分段标题
-        if seg.get("section") and seg["section"] != cur_sec:
-            cur_sec = seg["section"]
-            h = STYLE["size_sec"] * 2.2
-            ensure(h)
-            y -= STYLE["size_sec"] * 0.9
-            draw_jitter(cur_sec, STYLE["margin_lm"], y, "WenKai",
-                        STYLE["size_sec"], C["jp"])
-            y -= STYLE["size_sec"] * 1.35
-
         jp = wrap_text(strip_md(seg["jp"]), "KleeOne", STYLE["size_jp"], maxw_jp, sw)
         cn = wrap_text(strip_md(seg["cn"]), "WenKai", STYLE["size_cn"], maxw_sub, sw)
         nts = [wrap_text(strip_md(t), "WenKai", STYLE["size_note"], maxw_sub, sw)
                for t in seg.get("notes", [])]
         h = len(jp) * STYLE["size_jp"] * 1.55 + len(cn) * STYLE["size_cn"] * 1.50 + 8
         h += sum(len(nl) * STYLE["size_note"] * 1.60 + 4 for nl in nts)
-        ensure(h)
+        # 分段标题（与首句一起保证，防止段头孤行在页尾）
+        if seg.get("section") and seg["section"] != cur_sec:
+            cur_sec = seg["section"]
+            ensure(STYLE["size_sec"] * 2.2 + h)
+            y -= STYLE["size_sec"] * 0.9
+            draw_jitter(cur_sec, STYLE["margin_lm"], y, "WenKai",
+                        STYLE["size_sec"], C["jp"])
+            y -= STYLE["size_sec"] * 1.35
+        else:
+            ensure(h)
 
         for i, l in enumerate(jp):                     # 黑：日文
             y -= STYLE["size_jp"] * (1.55 if i else 1.35)
@@ -232,7 +233,7 @@ body{{font-family:'WenKai',serif;max-width:19cm;margin:14px auto;padding:0 18px;
     doc = ("<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'>"
            f"<title>{H.escape(m['title_jp'])}</title><style>{css}</style></head><body>"
            + "\n".join(parts) + "</body></html>")
-    out = "output/透明な殻_手写体.html"
+    out = f"output/{m['title_jp']}_手写体.html"
     io.open(out, "w", encoding="utf-8").write(doc)
     return out
 
@@ -288,7 +289,7 @@ def build_docx(data):
             p.paragraph_format.left_indent = Pt(14); p.paragraph_format.space_after = Pt(2)
             setfont(p.add_run(strip_md(nt)), FCN, 11, RGB["note"])
 
-    out = "output/透明な殻_手写体.docx"
+    out = f"output/{m['title_jp']}_手写体.docx"
     doc.save(out)
     return out
 
@@ -296,26 +297,34 @@ def build_docx(data):
 def build_png(pdf_path):
     import pymupdf
     doc = pymupdf.open(pdf_path)
+    stem = os.path.splitext(os.path.basename(pdf_path))[0]
     outs = []
     for i in range(len(doc)):
         pix = doc[i].get_pixmap(dpi=110)
-        f = f"output/preview_p{i+1}.png"
+        f = f"output/{stem}_p{i+1}.png"
         pix.save(f); outs.append(f)
     doc.close()
     return outs
 
 # ═════════════════════════ main ═════════════════════════
 def main():
-    data = load_data()
-    assert len(data["segments"]) == 33, "句节数量异常"
-    pdf = build_pdf(data)
-    htm = build_html(data)
-    doc = build_docx(data)
-    pngs = build_png(pdf)
-    print("✔ PDF :", pdf, f"({os.path.getsize(pdf)//1024} KB)")
-    print("✔ HTML:", htm, f"({os.path.getsize(htm)//1024} KB)")
-    print("✔ DOCX:", doc, f"({os.path.getsize(doc)//1024} KB)")
-    print(f"✔ PNG : {len(pngs)} 页预览 →", ", ".join(pngs))
+    # 参数指定 data 文件；缺省=构建 data/ 下全部 *.json
+    files = sys.argv[1:] or sorted(
+        os.path.join("data", f) for f in os.listdir("data") if f.endswith(".json"))
+    assert files, "data/ 下没有 *.json"
+    for fp in files:
+        data = load_data(fp)
+        n = len(data["segments"])
+        assert n >= 1, f"{fp} 句节数量异常"
+        print(f"\n=== {fp} 《{data['meta']['title_jp']}》 {n}句 ===")
+        pdf = build_pdf(data)
+        htm = build_html(data)
+        doc = build_docx(data)
+        pngs = build_png(pdf)
+        print("✔ PDF :", pdf, f"({os.path.getsize(pdf)//1024} KB)")
+        print("✔ HTML:", htm, f"({os.path.getsize(htm)//1024} KB)")
+        print("✔ DOCX:", doc, f"({os.path.getsize(doc)//1024} KB)")
+        print(f"✔ PNG : {len(pngs)} 页预览")
 
 if __name__ == "__main__":
     main()
