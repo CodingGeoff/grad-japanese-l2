@@ -318,10 +318,12 @@ def write_day(day):
         L.append('')
         for i, sg in enumerate(text['segs'], 1):
             notes = '；'.join(sg.get('notes') or [])
-            L.append(f'{i}. **{sg["jp"]}**')
-            L.append(f'   - 译：{sg["cn"]}')
+            L.append(f'**{i}. {sg["jp"]}**')
+            L.append('')
+            L.append(f'- **译**：{sg["cn"]}')
             if notes:
-                L.append(f'   - 点：{notes}')
+                L.append(f'- **点**：{notes}')
+            L.append('')
 
     # 练习
     sec_no = 4 if text else 3
