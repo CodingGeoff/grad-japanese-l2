@@ -37,6 +37,7 @@ STYLE = {
     "margin_tm": 50.0, "margin_bm": 50.0,
     "indent": 10.0,            # 中文/批注缩进
 }
+JITTER_BASE = {k: STYLE[k] for k in ("jitter_dy", "jitter_dx", "jitter_ang")}
 PAGE_W, PAGE_H = 595.27, 841.89   # A4 pt
 
 # ───────────────────────── 工具 ─────────────────────────
@@ -79,13 +80,17 @@ def build_pdf(data):
     from reportlab.pdfgen import canvas as rl_canvas
     from reportlab.lib.colors import HexColor
 
-    pdfmetrics.registerFont(TTFont("KleeOne", "fonts/KleeOne-Regular.ttf"))
-    pdfmetrics.registerFont(TTFont("WenKai", "fonts/LXGWWenKai-Regular.ttf"))
+    if data["meta"].get("style") == "clean":   # 干净排版：统一文泉驿微米黑（无手写抖动）
+        pdfmetrics.registerFont(TTFont("KleeOne", "fonts/wqy-microhei.ttf"))
+        pdfmetrics.registerFont(TTFont("WenKai", "fonts/wqy-microhei.ttf"))
+    else:
+        pdfmetrics.registerFont(TTFont("KleeOne", "fonts/KleeOne-Regular.ttf"))
+        pdfmetrics.registerFont(TTFont("WenKai", "fonts/LXGWWenKai-Regular.ttf"))
     sw = pdfmetrics.stringWidth
     C = {k: HexColor(v) for k, v in
          [("jp", STYLE["jp_color"]), ("cn", STYLE["cn_color"]), ("note", STYLE["note_color"])]}
 
-    out = f"output/{data['meta']['title_jp']}_手写体.pdf"
+    out = f"output/{data['meta']['title_jp']}{data['meta'].get('suffix', '_手写体')}.pdf"
     os.makedirs("output", exist_ok=True)
     cnv = rl_canvas.Canvas(out, pagesize=(PAGE_W, PAGE_H))
     cnv.setTitle(data["meta"]["title_jp"])
@@ -213,9 +218,12 @@ def build_html(data):
         for nt in s.get("notes", []):
             parts.append(line("note", nt))
 
+    _clean = m.get("style") == "clean"
+    _klee_src = "fonts/wqy-microhei.ttf" if _clean else "fonts/KleeOne-Regular.ttf"
+    _wk_src = "fonts/wqy-microhei.ttf" if _clean else "fonts/LXGWWenKai-Regular.ttf"
     css = f"""
-@font-face{{font-family:'Klee';src:url('fonts/KleeOne-Regular.ttf');font-display:swap}}
-@font-face{{font-family:'WenKai';src:url('fonts/LXGWWenKai-Regular.ttf');font-display:swap}}
+@font-face{{font-family:'Klee';src:url('{_klee_src}');font-display:swap}}
+@font-face{{font-family:'WenKai';src:url('{_wk_src}');font-display:swap}}
 *{{box-sizing:border-box}}
 body{{font-family:'WenKai',serif;max-width:19cm;margin:14px auto;padding:0 18px;
      color:{STYLE['jp_color']};background:#fdfdfb}}
@@ -233,7 +241,7 @@ body{{font-family:'WenKai',serif;max-width:19cm;margin:14px auto;padding:0 18px;
     doc = ("<!DOCTYPE html><html lang='zh'><head><meta charset='utf-8'>"
            f"<title>{H.escape(m['title_jp'])}</title><style>{css}</style></head><body>"
            + "\n".join(parts) + "</body></html>")
-    out = f"output/{m['title_jp']}_手写体.html"
+    out = f"output/{m['title_jp']}{m.get('suffix', '_手写体')}.html"
     io.open(out, "w", encoding="utf-8").write(doc)
     return out
 
@@ -244,7 +252,10 @@ def build_docx(data):
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.oxml.ns import qn
 
-    FJP, FCN = "Klee One", "LXGW WenKai"
+    if data["meta"].get("style") == "clean":
+        FJP = FCN = "WenQuanYi Micro Hei"
+    else:
+        FJP, FCN = "Klee One", "LXGW WenKai"
     RGB = {"jp": RGBColor(0x11, 0x11, 0x11),
            "cn": RGBColor(0x1c, 0x3f, 0xaa),
            "note": RGBColor(0xc8, 0x1e, 0x1e)}
@@ -289,7 +300,7 @@ def build_docx(data):
             p.paragraph_format.left_indent = Pt(14); p.paragraph_format.space_after = Pt(2)
             setfont(p.add_run(strip_md(nt)), FCN, 11, RGB["note"])
 
-    out = f"output/{m['title_jp']}_手写体.docx"
+    out = f"output/{m['title_jp']}{m.get('suffix', '_手写体')}.docx"
     doc.save(out)
     return out
 
@@ -314,6 +325,9 @@ def main():
     assert files, "data/ 下没有 *.json"
     for fp in files:
         data = load_data(fp)
+        _clean = data["meta"].get("style") == "clean"
+        for _k, _v in JITTER_BASE.items():     # 逐文件恢复/归零抖动（避免串味）
+            STYLE[_k] = 0.0 if _clean else _v
         n = len(data["segments"])
         assert n >= 1, f"{fp} 句节数量异常"
         print(f"\n=== {fp} 《{data['meta']['title_jp']}》 {n}句 ===")

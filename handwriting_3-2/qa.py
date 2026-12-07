@@ -63,11 +63,11 @@ def check_text(tid):
 
 def check_pdf(tid, title):
     errs = []
-    pdf = pymupdf.open(f"{BASE}/output/{title}_手写体.pdf")
+    data = json.load(io.open(f"{data_dir}/{tid}.json", encoding="utf-8"))
+    sfx = data["meta"].get("suffix", "_手写体")
+    pdf = pymupdf.open(f"{BASE}/output/{title}{sfx}.pdf")
     pages = [p.get_text() for p in pdf]
     flat = norm("".join(pages))
-    # 句/批注在文
-    data = json.load(io.open(f"{data_dir}/{tid}.json", encoding="utf-8"))
     for s in data["segments"]:
         if norm(s["jp"]) not in flat:
             errs.append(f"PDF缺句 {s['seg']}")
@@ -101,19 +101,23 @@ def check_pdf(tid, title):
         errs.append(f"红色span不足 {cnt.get('0xc81e1e',0)} < 批注数 {nnote}")
     # 字体
     fonts = set(f[3] for p in pdf for f in p.get_fonts())
-    if not any("Klee" in f for f in fonts):
-        errs.append("缺KleeOne字体")
-    if not any("LXGW" in f for f in fonts):
-        errs.append("缺LXGW字体")
+    if data["meta"].get("style") == "clean":
+        if not any(("WenQuanYi" in f) or ("Micro" in f) or ("wqy" in f.lower()) for f in fonts):
+            errs.append(f"缺文泉驿字体 {fonts}")
+    else:
+        if not any("Klee" in f for f in fonts):
+            errs.append("缺KleeOne字体")
+        if not any("LXGW" in f for f in fonts):
+            errs.append("缺LXGW字体")
     # HTML/DOCX
-    h = io.open(f"{BASE}/output/{title}_手写体.html", encoding="utf-8").read()
+    h = io.open(f"{BASE}/output/{title}{sfx}.html", encoding="utf-8").read()
     if h.count('class="note"') != nnote:
         errs.append(f"HTML批注div数 {h.count('class=\"note\"')} != {nnote}")
     for w in FORBIDDEN + ["subtitle", "cktitle"]:
         if w in h:
             errs.append(f"HTML含 {w}")
     from docx import Document
-    d = Document(f"{BASE}/output/{title}_手写体.docx")
+    d = Document(f"{BASE}/output/{title}{sfx}.docx")
     nred = sum(1 for p in d.paragraphs
                if p.runs and p.runs[0].font.color and p.runs[0].font.color.rgb
                and str(p.runs[0].font.color.rgb) == "C81E1E")
