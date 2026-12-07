@@ -164,8 +164,8 @@ def split_reading(jp):
 def practice_pairs(day, day_items, rng):
     """按单元类型出题：Q=提示, A=答案"""
     by_u = {}
-    for uid, it in day_items:
-        by_u.setdefault(uid, []).append(it)
+    for uid, its_list in day_items:
+        by_u.setdefault(uid, []).extend(its_list)
     pairs = []
     order = [u for u in ('U7', 'U0', 'U1', 'U8', 'U5', 'U6', 'U3', 'U2',
                          'U4', 'U9', 'U10', 'U11', 'GAP') if u in by_u]
