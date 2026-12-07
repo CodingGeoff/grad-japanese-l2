@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
 <title>24天艾宾浩斯复习计划 · 每日学习</title>
 <style>
 :root{
+  color-scheme: only light;
   --bg:#f4f5f9; --card:#ffffff; --ink:#202634; --muted:#6b7280; --line:#e6e8ef;
   --navy:#141a2e; --navy2:#1c2440; --accent:#4f7cff; --accent-soft:#eef3ff;
   --red:#e5484d; --amber:#f59e0b; --green:#10b981;
@@ -134,7 +136,14 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
   .mask.show{display:block}
   .main{margin-left:0}
   .hamb{display:block}
-  .topbar{padding:11px 14px}
+  .topbar{padding:11px 14px;transition:transform .26s ease}
+  .topbar.hide{transform:translateY(-110%)}
+  .fab{display:none;position:fixed;top:14px;left:14px;width:46px;height:46px;border-radius:50%;
+    background:var(--accent);color:#fff;border:none;font-size:20px;cursor:pointer;z-index:45;
+    box-shadow:0 6px 20px rgba(79,124,255,.45);align-items:center;justify-content:center;
+    animation:fabIn .2s ease}
+  .fab.show{display:flex}
+  @keyframes fabIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
   .chips{order:5;width:100%;margin-left:0}
   .wrap{padding:16px 12px 60px}
   .article{padding:22px 16px 32px;border-radius:14px}
@@ -151,6 +160,7 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
 </head>
 <body>
 <div class="mask" id="mask"></div>
+<button class="fab" id="fab" aria-label="显示顶部菜单">☰</button>
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -313,12 +323,21 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
   document.getElementById('hamb').onclick=()=>{side.classList.toggle('open');mask.classList.toggle('show');};
   mask.onclick=closeSide;
 
-  // 滚动进度条
+  // 滚动进度条 ＋ 移动端顶栏随下滑隐藏、左上角小按钮唤回
+  const tbEl = document.querySelector('.topbar'), fabEl = document.getElementById('fab');
+  let lastY = window.scrollY;
   window.addEventListener('scroll',()=>{
     const h=document.documentElement;
     const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
     document.getElementById('scrollBar').style.width=p+'%';
+    // 顶栏显隐（仅移动端）
+    if(window.innerWidth > 980){ tbEl.classList.remove('hide'); fabEl.classList.remove('show'); lastY = window.scrollY; return; }
+    const y = window.scrollY;
+    if(y > lastY + 6 && y > 150){ tbEl.classList.add('hide'); fabEl.classList.add('show'); }
+    else if(y < lastY - 6 || y <= 150){ tbEl.classList.remove('hide'); fabEl.classList.remove('show'); }
+    lastY = y;
   },{passive:true});
+  fabEl.onclick = ()=>{ tbEl.classList.remove('hide'); fabEl.classList.remove('show'); };
 
   // 启动：hash 优先，否则今天
   const m=(location.hash||'').match(/^#d(\d\d)$/);

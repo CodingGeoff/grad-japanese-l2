@@ -13,6 +13,8 @@ os.makedirs(DOCS, exist_ok=True)
 MD_EXT = ['tables', 'sane_lists']
 
 def md2html(text):
+    # 防御：段落/加粗行后直接跟列表项时补空行（否则整段被吞成一行）
+    text = re.sub(r'([^\n])\n(?=(- |\d+\. ))', r'\1\n\n', text)
     html = markdown.markdown(text, extensions=MD_EXT)
     return html
 
