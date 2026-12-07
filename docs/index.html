@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24天艾宾浩斯复习计划 · 每日学习</title>
+<style>
+:root{
+  --bg:#f4f5f9; --card:#ffffff; --ink:#202634; --muted:#6b7280; --line:#e6e8ef;
+  --navy:#141a2e; --navy2:#1c2440; --accent:#4f7cff; --accent-soft:#eef3ff;
+  --red:#e5484d; --amber:#f59e0b; --green:#10b981;
+  --p0:#e5484d; --p0bg:#fdecec; --p1:#3b64e0; --p1bg:#eaf0ff; --p2:#6b7280; --p2bg:#f0f1f4;
+  --side-w:292px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.app{display:flex;min-height:100vh}
+
+/* ============ 侧栏 ============ */
+.sidebar{width:var(--side-w);background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+  color:#cdd3e6;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:40}
+.brand{padding:22px 20px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand h1{font-size:17px;color:#fff;font-weight:700;letter-spacing:.5px}
+.brand .sub{font-size:12px;color:#8b93b2;margin-top:3px}
+.prog{margin-top:14px}
+.prog .row{display:flex;justify-content:space-between;font-size:12px;color:#8b93b2;margin-bottom:6px}
+.prog .row b{color:#fff;font-weight:600}
+.bar{height:7px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4f7cff,#7aa2ff);transition:width .5s ease}
+.nav-scroll{flex:1;overflow-y:auto;padding:12px 12px 20px;scrollbar-width:thin}
+.nav-scroll::-webkit-scrollbar{width:6px}.nav-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:99px}
+.ov-btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;margin-bottom:10px;
+  background:rgba(79,124,255,.18);border:1px solid rgba(79,124,255,.45);color:#dbe4ff;border-radius:12px;
+  font-size:14px;font-weight:600;cursor:pointer;transition:.18s;text-align:left}
+.ov-btn:hover,.ov-btn.on{background:rgba(79,124,255,.35);color:#fff}
+.day{display:flex;align-items:center;gap:11px;padding:9px 12px;margin-bottom:4px;border-radius:11px;
+  cursor:pointer;transition:.15s;border:1px solid transparent}
+.day:hover{background:rgba(255,255,255,.07)}
+.day.on{background:linear-gradient(90deg,rgba(79,124,255,.32),rgba(79,124,255,.14));
+  border-color:rgba(79,124,255,.55);color:#fff}
+.day .no{font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.13);
+  min-width:40px;text-align:center;padding:2.5px 0;border-radius:7px;letter-spacing:.5px}
+.day.on .no{background:var(--accent)}
+.day .meta{flex:1;min-width:0}
+.day .d1{font-size:13.5px;color:#e8ebf6;font-weight:600;display:flex;align-items:center;gap:6px}
+.day .d2{font-size:11.5px;color:#8b93b2;display:flex;gap:7px;margin-top:1px}
+.dot{width:7px;height:7px;border-radius:99px;display:inline-block}
+.dot.study{background:var(--accent)} .dot.org{background:var(--amber)} .dot.sprint{background:var(--red)}
+.today-tag{font-size:10px;background:var(--green);color:#fff;padding:1px 6px;border-radius:99px;font-weight:700}
+.day .cnt{font-size:11px;color:#7f88ab;text-align:right;white-space:nowrap}
+.day.on .cnt{color:#c9d5ff}
+
+/* ============ 主区 ============ */
+.main{flex:1;margin-left:var(--side-w);min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(244,245,249,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:13px 30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hamb{display:none;background:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;
+  font-size:17px;cursor:pointer;color:var(--ink)}
+.tb-title{font-size:17.5px;font-weight:700}
+.tb-date{font-size:13px;color:var(--muted);margin-left:-4px}
+.chips{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.chip{font-size:12.5px;padding:4.5px 11px;border-radius:99px;background:var(--card);
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:700}
+.chip.new b{color:var(--accent)} .chip.rev b{color:var(--amber)} .chip.txt b{color:var(--green)}
+.nav-btns{display:flex;gap:7px}
+.nb{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 13px;
+  font-size:13.5px;cursor:pointer;color:var(--ink);transition:.15s;font-weight:600}
+.nb:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.nb:disabled{opacity:.35;cursor:default}
+.nb.today{background:var(--accent);border-color:var(--accent);color:#fff}
+.nb.today:hover{background:#3f6af0;color:#fff}
+.scroll-prog{position:sticky;top:0;height:3px;background:transparent;z-index:31}
+.scroll-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7aa2ff)}
+
+.wrap{padding:26px 30px 70px;max-width:920px;width:100%;margin:0 auto;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.article{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:34px 40px 44px;box-shadow:0 8px 30px rgba(20,26,46,.05)}
+
+/* ---- 正文排版 ---- */
+.article h1{font-size:23px;line-height:1.4;margin-bottom:6px;letter-spacing:.3px}
+.article h1+blockquote{margin-top:10px}
+.article h2{font-size:18.5px;margin:34px 0 14px;padding:8px 0 8px 14px;
+  border-left:5px solid var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent);
+  border-radius:0 8px 8px 0}
+.article h3{font-size:16px;margin:24px 0 10px;color:#2b3550}
+.article h3::before{content:"◆ ";color:var(--accent);font-size:12px;vertical-align:2px}
+.article p{margin:9px 0}
+.article strong{font-weight:700;color:#171d2e}
+.article blockquote{background:linear-gradient(90deg,#eef3ff,#f6f9ff);border:1px solid #d9e4ff;
+  border-radius:12px;padding:12px 16px;margin:14px 0;color:#33406b;font-size:14.5px}
+.article blockquote p{margin:4px 0}
+.article ul,.article ol{padding-left:24px;margin:9px 0}
+.article li{margin:5px 0}
+.article hr{border:none;border-top:1px dashed var(--line);margin:26px 0}
+.article a{color:var(--accent)}
+.article code{background:#f0f2f8;padding:1.5px 6px;border-radius:6px;font-size:13.5px}
+.article table{width:100%;border-collapse:collapse;margin:13px 0;font-size:13.5px;line-height:1.6}
+.article th{background:#f7f8fc;color:#3b4463;font-weight:700;text-align:left;
+  padding:9px 11px;border:1px solid var(--line);font-size:13px}
+.article td{padding:8px 11px;border:1px solid var(--line);vertical-align:top}
+.article tr:nth-child(even) td{background:#fafbfe}
+.article td:first-child{white-space:nowrap}
+.pill{display:inline-block;font-weight:700;font-size:12px;padding:1.5px 9px;border-radius:99px;text-align:center}
+.pill-P0{background:var(--p0bg);color:var(--p0);border:1px solid #f6c8c8}
+.pill-P1{background:var(--p1bg);color:var(--p1);border:1px solid #cfdaff}
+.pill-P2{background:var(--p2bg);color:var(--p2);border:1px solid #dfe1e8}
+
+/* 阶段横幅 */
+.phase-banner{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+  padding:5px 14px;border-radius:99px;margin-bottom:14px}
+.phase-study{background:#eaf0ff;color:#3b64e0} .phase-org{background:#fef3e2;color:#b45309}
+.phase-sprint{background:#fdecec;color:#c81e1e}
+
+/* 页脚翻页 */
+.pager{display:flex;gap:14px;margin-top:22px}
+.pg{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;
+  cursor:pointer;transition:.18s}
+.pg:hover{border-color:var(--accent);box-shadow:0 6px 18px rgba(79,124,255,.12);transform:translateY(-2px)}
+.pg .k{font-size:12px;color:var(--muted)} .pg .v{font-size:15px;font-weight:700;margin-top:2px}
+.pg.next{text-align:right}
+.pg.disabled{opacity:.35;pointer-events:none}
+.hint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:18px}
+
+/* 遮罩(移动端) */
+.mask{display:none;position:fixed;inset:0;background:rgba(10,14,26,.5);z-index:35}
+
+@media (max-width:980px){
+  .sidebar{transform:translateX(-100%);transition:.25s;width:300px}
+  .sidebar.open{transform:none}
+  .mask.show{display:block}
+  .main{margin-left:0}
+  .hamb{display:block}
+  .topbar{padding:11px 14px}
+  .chips{order:5;width:100%;margin-left:0}
+  .wrap{padding:16px 12px 60px}
+  .article{padding:22px 16px 32px;border-radius:14px}
+  .article table{font-size:12.5px;display:block;overflow-x:auto}
+  .tb-title{font-size:15.5px}
+}
+@media print{
+  .sidebar,.topbar,.pager,.hint,.scroll-prog{display:none!important}
+  .main{margin:0}.wrap{padding:0;max-width:none}
+  .article{border:none;box-shadow:none;padding:0}
+  body{background:#fff;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="mask" id="mask"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h1>📖 24天艾宾浩斯复习</h1>
+      <div class="sub">2026.12.07 → 12.30 · 期末冲刺</div>
+      <div class="prog">
+        <div class="row"><span id="progLabel">进度</span><b id="progNum">— / 24</b></div>
+        <div class="bar"><i id="progBar" style="width:0%"></i></div>
+      </div>
+    </div>
+    <div class="nav-scroll">
+      <button class="ov-btn" id="ovBtn">🗂 总览 · 日程表与科学性说明</button>
+      <div id="dayList"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="scroll-prog"><i id="scrollBar"></i></div>
+    <header class="topbar">
+      <button class="hamb" id="hamb">☰</button>
+      <div>
+        <span class="tb-title" id="tbTitle">—</span>
+        <span class="tb-date" id="tbDate"></span>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="nav-btns">
+        <button class="nb" id="prevBtn">‹ 前一天</button>
+        <button class="nb today" id="todayBtn">今天</button>
+        <button class="nb" id="nextBtn">后一天 ›</button>
+      </div>
+    </header>
+    <div class="wrap">
+      <article class="article" id="content"></article>
+      <div class="pager">
+        <div class="pg prev" id="pgPrev"><div class="k">← 上一天</div><div class="v" id="pgPrevV">—</div></div>
+        <div class="pg next" id="pgNext"><div class="k">下一天 →</div><div class="v" id="pgNextV">—</div></div>
+      </div>
+      <div class="hint">快捷键 ← → 切换日期 · 打印本页可用浏览器 Ctrl+P · 打开自动定位到今天</div>
+    </div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const P = window.PLAN;
+  if(!P || !P.days || !P.days.length){ document.getElementById('content').innerHTML =
+    '<h1>数据未加载</h1><p>请先运行 build_site.py 生成 docs/data.js。</p>'; return; }
+  const PHASE_CLS = s => s.indexOf('整理')>=0 ? 'org' : (s.indexOf('模考')>=0||s.indexOf('冲刺')>=0 ? 'sprint' : 'study');
+  const PHASE_TXT = s => s.indexOf('整理')>=0 ? '整理期' : (s.indexOf('模考')>=0||s.indexOf('冲刺')>=0 ? '冲刺模考期' : '新学+复习期');
+
+  // 今天（本地时区），钳制在计划范围内
+  function todayId(){
+    const now = new Date();
+    const ds = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+    if(ds < P.planStart) return {id:1, before:true, after:false};
+    if(ds > P.planEnd)   return {id:24, before:false, after:true};
+    const d0 = new Date(P.planStart+'T00:00:00'), dn = new Date(ds+'T00:00:00');
+    return {id: Math.round((dn-d0)/86400000)+1, before:false, after:false};
+  }
+  const T = todayId();
+
+  // 侧栏
+  const list = document.getElementById('dayList');
+  P.days.forEach(d=>{
+    const el = document.createElement('div');
+    el.className='day'; el.dataset.id=d.id;
+    const isToday = d.id===T.id;
+    el.innerHTML = `<span class="no">D${String(d.id).padStart(2,'0')}</span>
+      <div class="meta">
+        <div class="d1">${d.md} 周${d.wd} ${isToday?'<span class="today-tag">今天</span>':''}</div>
+        <div class="d2"><span class="dot ${PHASE_CLS(d.phase)}"></span>${PHASE_TXT(d.phase)}<span>·</span><span>新${d.new}${d.late?'·扫'+d.late:''}</span><span>复${d.rev}</span></div>
+      </div>
+      <div class="cnt">${d.text? '📖'+d.text.slice(0,4) : (d.pairs&&d.pairs!=='0题'? d.pairs : '')}</div>`;
+    el.onclick = ()=>go(d.id);
+    list.appendChild(el);
+  });
+
+  function esc(s){return s}
+  function render(id, opts){
+    const d = P.days[id-1];
+    // 顶栏
+    document.getElementById('tbTitle').textContent = `D${String(id).padStart(2,'0')} · ${d.title.replace(/^D\d+\s*·\s*/,'')}`;
+    document.getElementById('tbDate').textContent = '';
+    const phaseCls = PHASE_CLS(d.phase);
+    document.getElementById('chips').innerHTML =
+      `<span class="chip">📅 ${d.date.slice(5).replace('-','/')} 周${d.wd}</span>
+       <span class="chip">🧭 <b>${PHASE_TXT(d.phase)}</b></span>
+       <span class="chip new">新学 <b>${d.new}</b>条</span>
+       <span class="chip rev">复习 <b>${d.rev}</b>${d.late?'＋扫'+d.late:''}条</span>
+       ${d.text?`<span class="chip txt">📖 <b>${d.text}</b></span>`:''}
+       ${d.mins?`<span class="chip">⏱ 约<b>${d.mins}</b>分</span>`:''}`;
+    // 正文
+    const c = document.getElementById('content');
+    c.innerHTML = `<div class="phase-banner phase-${phaseCls}">${PHASE_TXT(d.phase)} · 第 ${id} / 24 天</div>` + d.html;
+    // 优先级药丸
+    c.querySelectorAll('table').forEach(t=>{
+      t.querySelectorAll('tr').forEach(tr=>{
+        const cell = tr.cells[0];
+        if(cell && /^(P0|P1|P2)$/.test(cell.textContent.trim()))
+          cell.innerHTML = `<span class="pill pill-${cell.textContent.trim()}">${cell.textContent.trim()}</span>`;
+      });
+    });
+    // 侧栏高亮
+    document.querySelectorAll('.day').forEach(e=>e.classList.toggle('on', +e.dataset.id===id));
+    document.getElementById('ovBtn').classList.remove('on');
+    // 进度
+    document.getElementById('progNum').textContent = `${id} / 24`;
+    document.getElementById('progBar').style.width = (id/24*100)+'%';
+    document.getElementById('progLabel').textContent = T.after ? '已全部完成 ✅' :
+      (T.before ? '计划未开始' : (id===T.id ? '今天 · 冲刺中' : `距今天 ${id-T.id>0?'+':''}${id-T.id} 天`));
+    // 按钮
+    document.getElementById('prevBtn').disabled = id<=1;
+    document.getElementById('nextBtn').disabled = id>=24;
+    const pv=document.getElementById('pgPrev'), nx=document.getElementById('pgNext');
+    if(id>1){pv.classList.remove('disabled'); document.getElementById('pgPrevV').textContent=`D${String(id-1).padStart(2,'0')} · ${P.days[id-2].md} 周${P.days[id-2].wd}`;pv.onclick=()=>go(id-1);}
+    else pv.classList.add('disabled');
+    if(id<24){nx.classList.remove('disabled'); document.getElementById('pgNextV').textContent=`D${String(id+1).padStart(2,'0')} · ${P.days[id].md} 周${P.days[id].wd}`;nx.onclick=()=>go(id+1);}
+    else nx.classList.add('disabled');
+    // hash + 滚动
+    if(!opts||!opts.silent) history.replaceState(null,'','#d'+String(id).padStart(2,'0'));
+    if(!opts||!opts.keepScroll) window.scrollTo({top:0,behavior: opts&&opts.instant?'auto':'smooth'});
+    closeSide();
+    current = id;
+  }
+
+  function renderOverview(){
+    document.getElementById('tbTitle').textContent = '🗂 总览';
+    document.getElementById('tbDate').textContent = '日程表 · 科学性 · 覆盖核验';
+    document.getElementById('chips').innerHTML =
+      `<span class="chip">597 <b>记忆单元</b></span><span class="chip">242 <b>练习题</b></span><span class="chip">2733 <b>复习条次</b></span>`;
+    const c = document.getElementById('content');
+    c.innerHTML = `<div class="phase-banner phase-study">计划总览</div>` + P.overview.html;
+    c.querySelectorAll('table').forEach(t=>{});
+    document.querySelectorAll('.day').forEach(e=>e.classList.remove('on'));
+    document.getElementById('ovBtn').classList.add('on');
+    document.getElementById('prevBtn').disabled = false;
+    document.getElementById('nextBtn').disabled = false;
+    history.replaceState(null,'','#overview');
+    window.scrollTo({top:0,behavior:'smooth'});
+    closeSide();
+    current = 0;
+  }
+
+  let current = 1;
+  function go(id){ if(id<1||id>24) return; render(id); }
+
+  document.getElementById('ovBtn').onclick = renderOverview;
+  document.getElementById('prevBtn').onclick = ()=>go(current-1);
+  document.getElementById('nextBtn').onclick = ()=>go(current+1);
+  document.getElementById('todayBtn').onclick = ()=>go(T.id);
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowLeft') go(current-1);
+    if(e.key==='ArrowRight') go(current+1);
+  });
+
+  // 移动端侧栏
+  const side=document.getElementById('sidebar'), mask=document.getElementById('mask');
+  function closeSide(){side.classList.remove('open');mask.classList.remove('show');}
+  document.getElementById('hamb').onclick=()=>{side.classList.toggle('open');mask.classList.toggle('show');};
+  mask.onclick=closeSide;
+
+  // 滚动进度条
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+    document.getElementById('scrollBar').style.width=p+'%';
+  },{passive:true});
+
+  // 启动：hash 优先，否则今天
+  const m=(location.hash||'').match(/^#d(\d\d)$/);
+  if(m) render(+m[1],{instant:true});
+  else if(location.hash==='#overview') renderOverview();
+  else render(T.id,{instant:true});
+})();
+</script>
+</body>
+</html>
