@@ -74,6 +74,49 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
 .nb:disabled{opacity:.35;cursor:default}
 .nb.today{background:var(--accent);border-color:var(--accent);color:#fff}
 .nb.today:hover{background:#3f6af0;color:#fff}
+.nb.icon{padding:7px 10px;font-size:15.5px;line-height:1}
+.side-tools{display:flex;gap:8px}
+.side-tools .ov-btn{margin-bottom:10px;padding:9px 11px;font-size:13px;justify-content:center;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cdd3e6}
+.side-tools .ov-btn:hover{background:rgba(79,124,255,.3);color:#fff}
+
+/* ============ 弹层（日历/搜索） ============ */
+.mmask{position:fixed;inset:0;background:rgba(12,16,30,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.mmask.show{display:flex}
+.modal{background:var(--card);border-radius:18px;width:min(580px,100%);max-height:86vh;display:flex;flex-direction:column;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);animation:fadeUp .2s ease;overflow:hidden}
+.mhead{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);flex-shrink:0}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 15px;font-size:14px;cursor:pointer;font-weight:600;color:var(--muted);transition:.15s}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mx{margin-left:auto;border:none;background:none;font-size:21px;cursor:pointer;color:var(--muted);padding:2px 6px}
+.mx:hover{color:var(--ink)}
+.mbody{padding:16px 18px 20px;overflow-y:auto}
+#calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cw{text-align:center;font-size:12px;color:var(--muted);padding:4px 0;font-weight:600}
+.cd{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;
+  font-size:14.5px;font-weight:600;background:#f2f4fa;position:relative;cursor:default;color:var(--ink);user-select:none}
+.cd[data-id]{cursor:pointer}
+.cd[data-id]:hover{background:var(--accent-soft);transform:translateY(-1px)}
+.cd.out{opacity:.25;background:transparent}
+.cd.today{outline:2.5px solid var(--amber);outline-offset:-2.5px}
+.cd.sel{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(79,124,255,.4)}
+.cd i.dot{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:99px}
+.cal-note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+.cal-legend{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.cal-legend span{display:flex;align-items:center;gap:5px}
+#qInput{width:100%;padding:12px 15px;border:1.5px solid var(--line);border-radius:12px;font-size:15.5px;outline:none;background:var(--card);color:var(--ink)}
+#qInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,124,255,.15)}
+.qhint{font-size:12.5px;color:var(--muted);margin-top:9px}
+.qhint b{color:var(--accent);font-weight:600}
+.qcount{font-size:13px;color:var(--muted);margin-top:12px}
+.qres{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.qrow{border:1px solid var(--line);border-radius:12px;padding:10px 13px;cursor:pointer;transition:.15s;font-size:13.5px;line-height:1.7;background:var(--card)}
+.qrow:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+.qrow .qd{font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:3px;display:flex;gap:7px;align-items:center}
+.qrow .qt{color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qrow mark{background:#ffe08a;color:inherit;padding:0 2px;border-radius:3px;font-weight:700}
+.flash{animation:flashA 2.2s ease}
+@keyframes flashA{0%,55%{background:#ffe08a;box-shadow:0 0 0 4px #ffe08a}100%{background:transparent;box-shadow:none}}
+tr.flash td{background:#ffe08a!important;transition:background .4s}
 .scroll-prog{position:sticky;top:0;height:3px;background:transparent;z-index:31}
 .scroll-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7aa2ff)}
 
@@ -161,6 +204,32 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
 <body>
 <div class="mask" id="mask"></div>
 <button class="fab" id="fab" aria-label="显示顶部菜单">☰</button>
+
+<!-- 弹层：日历 / 搜索 -->
+<div class="mmask" id="mmask">
+  <div class="modal" role="dialog">
+    <div class="mhead">
+      <button class="tab on" data-tab="cal">🗓 选日期</button>
+      <button class="tab" data-tab="search">🔍 搜知识点</button>
+      <button class="mx" id="mClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="mbody" id="tabCal">
+      <div id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="dot study"></i>新学+复习</span><span><i class="dot org"></i>整理</span>
+        <span><i class="dot sprint"></i>模考冲刺</span><span style="outline:2px solid var(--amber);outline-offset:-2px;border-radius:4px;padding:0 6px">今天</span>
+      </div>
+      <div class="cal-note">12月7日 → 12月30日 · 点任意一天进入学习</div>
+    </div>
+    <div class="mbody" id="tabSearch" style="display:none">
+      <input id="qInput" placeholder="模糊搜索：使役、てから、業種、中译日、陷阱…" autocomplete="off">
+      <div class="qhint">支持模糊匹配：输入 <b>使役</b> / <b>て形</b> / <b>ぎょうしゅ</b> / <b>中译日</b> 等语法点或知识点 · 按 <b>/</b> 键快速打开</div>
+      <div class="qcount" id="qCount"></div>
+      <div class="qres" id="qRes"></div>
+    </div>
+  </div>
+</div>
+
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -173,6 +242,10 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
     </div>
     <div class="nav-scroll">
       <button class="ov-btn" id="ovBtn">🗂 总览 · 日程表与科学性说明</button>
+      <div class="side-tools">
+        <button class="ov-btn" id="calBtn2">🗓 任意日期</button>
+        <button class="ov-btn" id="searchBtn2">🔍 知识搜索</button>
+      </div>
       <div id="dayList"></div>
     </div>
   </aside>
@@ -187,6 +260,8 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
       </div>
       <div class="chips" id="chips"></div>
       <div class="nav-btns">
+        <button class="nb icon" id="calBtn" title="日历选日">🗓</button>
+        <button class="nb icon" id="searchBtn" title="搜索知识点">🔍</button>
         <button class="nb" id="prevBtn">‹ 前一天</button>
         <button class="nb today" id="todayBtn">今天</button>
         <button class="nb" id="nextBtn">后一天 ›</button>
@@ -339,6 +414,144 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
     lastY = y;
   },{passive:true});
   fabEl.onclick = ()=>{ tbEl.classList.remove('hide'); fabEl.classList.remove('show'); };
+
+  // ============ 弹层：日历选日 / 知识点模糊搜索 ============
+  const mmask=document.getElementById('mmask');
+  const tabCal=document.getElementById('tabCal'), tabSearch=document.getElementById('tabSearch');
+  function openModal(tab){
+    mmask.classList.add('show');
+    document.body.style.overflow='hidden';
+    switchTab(tab||'cal');
+  }
+  function closeModal(){ mmask.classList.remove('show'); document.body.style.overflow=''; }
+  function switchTab(tab){
+    mmask.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
+    tabCal.style.display = tab==='cal'?'':'none';
+    tabSearch.style.display = tab==='search'?'':'none';
+    if(tab==='cal') renderCal();
+    if(tab==='search'){ buildIndex(); setTimeout(()=>document.getElementById('qInput').focus(),50); }
+  }
+  mmask.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  document.getElementById('mClose').onclick=closeModal;
+  mmask.addEventListener('click',e=>{ if(e.target===mmask) closeModal(); });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') closeModal();
+    if(e.key==='/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+      e.preventDefault(); openModal('search');
+    }
+  });
+  document.getElementById('calBtn').onclick=()=>openModal('cal');
+  document.getElementById('searchBtn').onclick=()=>openModal('search');
+  document.getElementById('calBtn2').onclick=()=>openModal('cal');
+  document.getElementById('searchBtn2').onclick=()=>openModal('search');
+
+  // ---- 日历（2026年12月，周一起始） ----
+  function renderCal(){
+    const box=document.getElementById('calGrid');
+    const startOffset=(new Date(2026,11,1).getDay()+6)%7; // 12/1=周二 → 偏移1
+    let html='';
+    ['一','二','三','四','五','六','日'].forEach(w=>html+=`<div class="cw">${w}</div>`);
+    for(let i=0;i<startOffset;i++) html+='<div class="cd out"></div>';
+    for(let d=1;d<=31;d++){
+      const id=(d>=7&&d<=30)?(d-6):0;
+      const day=id?P.days[id-1]:null;
+      const cls=['cd'];
+      if(!id) cls.push('out');
+      if(id===T.id) cls.push('today');
+      if(id===current) cls.push('sel');
+      html+=`<div class="${cls.join(' ')}"${id?` data-id="${id}"`:''}>${d}${day?`<i class="dot ${PHASE_CLS(day.phase)}"></i>`:''}</div>`;
+    }
+    box.innerHTML=html;
+    box.querySelectorAll('.cd[data-id]').forEach(el=>{
+      el.onclick=()=>{ closeModal(); go(+el.dataset.id); };
+    });
+  }
+
+  // ---- 知识点模糊搜索（按元素级切块建索引，首次打开时构建） ----
+  let INDEX=null;
+  function buildIndex(){
+    if(INDEX) return INDEX;
+    INDEX=[];
+    const probe=document.createElement('div');
+    P.days.forEach(d=>{
+      probe.innerHTML=d.html;
+      probe.querySelectorAll('h2,h3,p,li,tr,blockquote').forEach(el=>{
+        const t=(el.textContent||'').replace(/\s+/g,' ').trim();
+        if(t.length>=2 && t.length<2000) INDEX.push({day:d.id, text:t});
+      });
+    });
+    return INDEX;
+  }
+  function norm(s){ return s.toLowerCase().replace(/\s+/g,''); }
+  function score(text,q){
+    const lt=text.toLowerCase(), nq=norm(q), ntext=norm(text);
+    if(!nq) return 0;
+    if(lt.indexOf(q.toLowerCase())>=0) return 100;
+    if(ntext.indexOf(nq)>=0) return 90;
+    const toks=q.toLowerCase().split(/\s+/).filter(Boolean);
+    if(toks.length>1 && toks.every(t=>lt.indexOf(t)>=0)) return 60;
+    // 模糊：查询字符按顺序出现（子序列）
+    if(nq.length>=2){
+      let i=0;
+      for(const ch of ntext){ if(ch===nq[i]) i++; if(i===nq.length) break; }
+      if(i===nq.length) return 25;
+    }
+    return 0;
+  }
+  function snippet(text,q){
+    const i=text.toLowerCase().indexOf(q.toLowerCase());
+    if(i>=0){
+      const a=Math.max(0,i-26), b=Math.min(text.length,i+q.length+40);
+      return (a>0?'…':'')+esc0(text.slice(a,i))+'<mark>'+esc0(text.slice(i,i+q.length))+'</mark>'+esc0(text.slice(i+q.length,b))+(b<text.length?'…':'');
+    }
+    return esc0(text.slice(0,80))+(text.length>80?'…':'');
+  }
+  function esc0(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  let qTimer=null;
+  document.getElementById('qInput').addEventListener('input',()=>{
+    clearTimeout(qTimer); qTimer=setTimeout(runSearch,160);
+  });
+  function runSearch(){
+    const q=document.getElementById('qInput').value.trim();
+    const resBox=document.getElementById('qRes'), cnt=document.getElementById('qCount');
+    if(!q){ resBox.innerHTML=''; cnt.textContent=''; return; }
+    const idx=buildIndex();
+    const out=[];
+    for(const e of idx){ const s=score(e.text,q); if(s>0) out.push({e,s}); }
+    out.sort((a,b)=>b.s-a.s || a.e.day-b.e.day);
+    const top=out.slice(0,50);
+    cnt.textContent = out.length? `找到 ${out.length} 条${out.length>50?'，显示前50条（换个更精确的词可缩小范围）':''}` : '没有命中——换个说法试试（如：使役/被动/て形/读音/中译日）';
+    resBox.innerHTML = top.map(({e})=>
+      `<div class="qrow" data-day="${e.day}"><div class="qd">D${String(e.day).padStart(2,'0')} · ${P.days[e.day-1].md} 周${P.days[e.day-1].wd}</div><div class="qt">${snippet(e.text,q)}</div></div>`
+    ).join('');
+    resBox.querySelectorAll('.qrow').forEach((el,k)=>{
+      el.onclick=()=>{
+        const full=top[k].e.text;   // 原始完整文本，用于页内落点定位
+        closeModal();
+        jumpTo(+el.dataset.day, full);
+      };
+    });
+  }
+  function jumpTo(dayId, text){
+    go(dayId);
+    setTimeout(()=>{
+      const c=document.getElementById('content');
+      const els=c.querySelectorAll('h2,h3,p,li,tr,blockquote');
+      const key=text.replace(/\s+/g,' ').trim();
+      const keyHead=key.slice(0,50);
+      let target=null;
+      for(const el of els){
+        const t=(el.textContent||'').replace(/\s+/g,' ').trim();
+        if(t===key || (t.includes(keyHead)&&key.includes(t.slice(0,30))) || t.startsWith(keyHead.slice(0,30))){ target=el; break; }
+      }
+      if(!target){ for(const el of els){ if((el.textContent||'').includes(keyHead.slice(0,24))){ target=el; break; } } }
+      if(target){
+        target.scrollIntoView({block:'center',behavior:'smooth'});
+        target.classList.add('flash');
+        setTimeout(()=>target.classList.remove('flash'),2400);
+      }
+    },80);
+  }
 
   // 启动：hash 优先，否则今天
   const m=(location.hash||'').match(/^#d(\d\d)$/);
