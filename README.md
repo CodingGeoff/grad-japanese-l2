@@ -88,6 +88,18 @@ bash scripts/deploy-netlify.sh      # 一条命令发到 Netlify（免费版即�
 > ⚠️ 本仓库为 private，且教材原文有版权。部署到公网得到的是「不被搜索引擎收录的链接」，
 > 而非加密的私有空间 —— 详见 DEPLOY.md 开头的隐私说明。
 
+## 🌐 在线复习站（GitHub Pages）
+
+**https://codinggeoff.github.io/grad-japanese-l2/** — 2026 期末冲刺「24天艾宾浩斯复习计划」每日学习页（侧栏 / 日历 / 知识搜索 / 打印）。
+
+**2026-11-24 新增「课文全文 · 8篇注音」栏目**：侧栏总览按钮下方，与总览同级。
+- 8 篇课文全文 + 汉字假名标注（ruby），共 191 行，逐篇可单独查看
+- 每篇内置 🎧 朗读音频（`docs/audio/`，与复习计划播放的是同源材料）
+- 「👁 隐藏注音」可切换自测模式；支持键盘 ← → 切换篇目、打印友好
+- 深链：`#lesson/L01-R1` … `#lesson/L03-R2`，或 `#lessons` 一览
+- 注音规范参考 [kanji-tool](https://kanji-tool.onrender.com/)（双引擎校验注音），人工核校了 582 组读音
+- 数据文件 `docs/lessons.js`（手工维护，会被 `build_site.py` 重新生成 `data.js` 时覆盖**不到**）
+
 ## 📝 计划 / 待补
 
 - [ ] 《日语泛读教程 2》

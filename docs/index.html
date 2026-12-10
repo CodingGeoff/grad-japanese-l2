@@ -200,6 +200,36 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
   body{background:#fff;font-size:12.5px}
 }
 </style>
+<style>
+/* ============ 课文全文 ============ */
+.lessons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:13px}
+.lesson-card{border:1px solid var(--line);border-radius:15px;padding:15px 16px;background:var(--card);cursor:pointer;transition:.16s;text-align:left;font-family:inherit}
+.lesson-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,26,46,.09)}
+.lesson-card .no{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.6px}
+.lesson-card h3{font-size:16.5px;margin:5px 0 2px;line-height:1.7}
+.lesson-card h3 rt,.ruby-title rt{font-size:.55em;color:#3b64e0;font-weight:600}
+.lesson-card .cn{font-size:12.5px;color:var(--muted)}
+.lesson-card .meta{display:flex;gap:12px;margin-top:11px;font-size:11.5px;color:var(--muted)}
+.lesson-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.lesson-unit{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.4px;margin-bottom:2px}
+.lesson-src{font-size:12.5px;color:var(--muted);margin-top:6px}
+.lesson-back{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:4px 0;font-family:inherit}
+.lesson-back:hover{color:var(--accent)}
+.lesson-audio{display:flex;align-items:center;gap:10px;background:#f3f6ff;border:1px solid #dde7ff;border-radius:12px;padding:10px 12px;margin:12px 0}
+.lesson-audio audio{width:100%;height:40px}
+.lesson-tools{display:flex;gap:8px;align-items:center;margin:2px 0 12px;flex-wrap:wrap}
+.lbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-size:12.5px;cursor:pointer;color:var(--ink);font-weight:600;font-family:inherit;text-decoration:none}
+.lbtn:hover{border-color:var(--accent);color:var(--accent)}
+.sent{display:flex;gap:10px;padding:6px 10px;border-radius:9px;line-height:2.1;font-size:16.5px}
+.sent:nth-child(even){background:#f7f8fe}
+.sent .si{flex:0 0 2em;color:#b9bfd6;font-size:12.5px;text-align:right;padding-top:.34em;user-select:none}
+.sent rt{font-size:.56em;color:#3b64e0;font-weight:600;letter-spacing:.4px}
+#sentRows.hide-rt .sent rt,#sentRows.hide-rt rt{visibility:hidden}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.ruby-title{font-size:24px;line-height:1.5}
+@media print{.sent rt{visibility:visible!important}.lesson-audio,.lesson-tools,.lesson-nav,.lesson-back{display:none}}
+</style>
+
 </head>
 <body>
 <div class="mask" id="mask"></div>
@@ -242,6 +272,7 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
     </div>
     <div class="nav-scroll">
       <button class="ov-btn" id="ovBtn">🗂 总览 · 日程表与科学性说明</button>
+      <button class="ov-btn" id="lessonsBtn">📖 课文全文 · 8篇注音</button>
       <div class="side-tools">
         <button class="ov-btn" id="calBtn2">🗓 任意日期</button>
         <button class="ov-btn" id="searchBtn2">🔍 知识搜索</button>
@@ -279,6 +310,7 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
 </div>
 
 <script src="data.js"></script>
+<script src="lessons.js"></script>
 <script>
 (function(){
   const P = window.PLAN;
@@ -316,6 +348,8 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
 
   function esc(s){return s}
   function render(id, opts){
+    mode='day'; showPager(true);
+    { const lb=document.getElementById('lessonsBtn'); if(lb) lb.classList.remove('on'); }
     const d = P.days[id-1];
     // 顶栏
     document.getElementById('tbTitle').textContent = `D${String(id).padStart(2,'0')} · ${d.title.replace(/^D\d+\s*·\s*/,'')}`;
@@ -365,6 +399,8 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
   }
 
   function renderOverview(){
+    mode='overview'; showPager(true);
+    { const lb=document.getElementById('lessonsBtn'); if(lb) lb.classList.remove('on'); }
     document.getElementById('tbTitle').textContent = '🗂 总览';
     document.getElementById('tbDate').textContent = '日程表 · 科学性 · 覆盖核验';
     document.getElementById('chips').innerHTML =
@@ -383,6 +419,7 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
   }
 
   let current = 1;
+  let mode = 'day';
   function go(id){ if(id<1||id>24) return; render(id); }
 
   document.getElementById('ovBtn').onclick = renderOverview;
@@ -390,6 +427,13 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
   document.getElementById('nextBtn').onclick = ()=>go(current+1);
   document.getElementById('todayBtn').onclick = ()=>go(T.id);
   document.addEventListener('keydown', e=>{
+    if(mode==='lesson'){
+      if(e.key==='ArrowLeft' && lessonIdx > 0) renderLesson(LESSONS[lessonIdx-1].id);
+      else if(e.key==='ArrowRight' && lessonIdx < LESSONS.length-1) renderLesson(LESSONS[lessonIdx+1].id);
+      else if(e.key==='Escape') renderLessons();
+      return;
+    }
+    if(mode==='lessons'){ if(e.key==='Escape') renderOverview(); return; }
     if(e.key==='ArrowLeft') go(current-1);
     if(e.key==='ArrowRight') go(current+1);
   });
@@ -553,10 +597,94 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
     },80);
   }
 
+
+  // ============ 课文全文（8篇 · 全文注音 · 可单独收听） ============
+  const LESSONS = P.lessons || [];
+  const escHtml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  let lessonIdx = -1;
+  function showPager(v){ const p=document.querySelector('.pager'); if(p) p.style.display = v ? '' : 'none'; }
+  function setNavOn(id){
+    document.querySelectorAll('.day').forEach(e=>e.classList.remove('on'));
+    const ov=document.getElementById('ovBtn'); if(ov) ov.classList.toggle('on', id==='overview');
+    const lb=document.getElementById('lessonsBtn'); if(lb) lb.classList.toggle('on', id==='lessons');
+  }
+  function renderLessons(){
+    mode='lessons'; showPager(false);
+    const c=document.getElementById('content');
+    document.getElementById('tbTitle').textContent = '📖 课文全文';
+    document.getElementById('tbDate').textContent = '8篇 · 汉字注音 · 单篇收听';
+    document.getElementById('chips').innerHTML =
+      '<span class="chip txt"><b>8</b> 课文</span><span class="chip new"><b>191</b> 行 · 全注音</span>';
+    if(!LESSONS.length){ c.innerHTML = '<h1>课文全文</h1><p>数据未加载（data.js 中缺少 lessons）。</p>'; return; }
+    c.innerHTML = `<div class="phase-banner phase-study">课文全文 · 注音版</div>
+      <h1>课文全文（${LESSONS.length} 篇 · 注音阅读版）</h1>
+      <p class="lesson-src">每行标注汉字读音，点击篇卡可单独查看与收听；「隐藏注音」可用于自测。注音规范参考 <a href="https://kanji-tool.onrender.com/" target="_blank" rel="noopener">kanji-tool（双引擎校验注音）</a>。</p>
+      <div class="lessons-grid">` +
+      LESSONS.map(l => `<button class="lesson-card" data-id="${escHtml(l.id)}">
+          <div class="no">${escHtml(l.unit)} · ${escHtml(l.no)}</div>
+          <h3>${l.titleHtml}</h3>
+          <div class="cn">${escHtml(l.cn)}</div>
+          <div class="meta"><span>📄 ${l.count} 行</span><span>🎧 朗读 ${escHtml(l.id)}.mp3</span></div>
+        </button>`).join('') + `</div>`;
+    c.querySelectorAll('.lesson-card').forEach(b => { b.onclick = () => renderLesson(b.dataset.id); });
+    setNavOn('lessons');
+    document.getElementById('prevBtn').disabled = true;
+    document.getElementById('nextBtn').disabled = true;
+    history.replaceState(null,'','#lessons');
+    window.scrollTo({top:0,behavior:'smooth'});
+    closeSide(); current = 0;
+  }
+  function renderLesson(id){
+    const idx = LESSONS.findIndex(l=>l.id===id);
+    if(idx < 0){ renderLessons(); return; }
+    const l = LESSONS[idx]; lessonIdx = idx; mode='lesson'; showPager(false);
+    const c=document.getElementById('content');
+    document.getElementById('tbTitle').textContent = '📖 ' + l.title;
+    document.getElementById('tbDate').textContent = `${l.unit} · ${l.no} · ${l.count}行`;
+    document.getElementById('chips').innerHTML =
+      `<span class="chip txt">${escHtml(l.unit)}</span><span class="chip new">${escHtml(l.cn)}</span>`;
+    const rows = l.sents.map((s,i) => `<div class="sent"><span class="si">${String(i+1).padStart(2,'0')}</span><span>${s}</span></div>`).join('');
+    c.innerHTML = `<div class="phase-banner phase-study">${escHtml(l.unit)} · ${escHtml(l.no)}</div>
+      <button class="lesson-back" id="lessonBack">← 返回 8 篇课文一览</button>
+      <div class="lesson-unit">${escHtml(l.unit)} · ${escHtml(l.no)}</div>
+      <h1 class="ruby-title">${l.titleHtml}</h1>
+      <div class="cn" style="font-size:15px;color:var(--muted)">${escHtml(l.cn)}</div>
+      <div class="lesson-src">出处：${escHtml(l.src)}</div>
+      <div class="lesson-audio"><span style="font-size:13px;color:var(--muted);white-space:nowrap">🎧 朗读</span><audio controls preload="none" src="${escHtml(l.audio)}"></audio></div>
+      <div class="lesson-tools">
+        <button class="lbtn" id="rtToggle">👁 隐藏注音（自测）</button>
+        <a class="lbtn" href="${escHtml(l.audio)}" download>⬇ 下载音频</a>
+        <span style="font-size:12px;color:var(--muted)">注音参考：<a href="https://kanji-tool.onrender.com/" target="_blank" rel="noopener">kanji-tool</a></span>
+      </div>
+      <div id="sentRows">${rows}</div>
+      <div class="lesson-nav">
+        ${idx > 0 ? `<button class="lbtn" id="lPrev">‹ ${escHtml(LESSONS[idx-1].title)}</button>` : '<span></span>'}
+        ${idx < LESSONS.length-1 ? `<button class="lbtn" id="lNext">${escHtml(LESSONS[idx+1].title)} ›</button>` : '<span></span>'}
+      </div>`;
+    document.getElementById('lessonBack').onclick = renderLessons;
+    document.getElementById('rtToggle').onclick = function(){
+      const box=document.getElementById('sentRows');
+      box.classList.toggle('hide-rt');
+      this.textContent = box.classList.contains('hide-rt') ? '👁 显示注音' : '👁 隐藏注音（自测）';
+    };
+    const pv=document.getElementById('lPrev'), nx=document.getElementById('lNext');
+    if(pv) pv.onclick = () => renderLesson(LESSONS[idx-1].id);
+    if(nx) nx.onclick = () => renderLesson(LESSONS[idx+1].id);
+    setNavOn('lessons');
+    document.getElementById('prevBtn').disabled = true;
+    document.getElementById('nextBtn').disabled = true;
+    history.replaceState(null,'','#lesson/' + l.id);
+    window.scrollTo({top:0,behavior:'smooth'});
+    closeSide(); current = 0;
+  }
+  document.getElementById('lessonsBtn').onclick = renderLessons;
+
   // 启动：hash 优先，否则今天
   const m=(location.hash||'').match(/^#d(\d\d)$/);
   if(m) render(+m[1],{instant:true});
   else if(location.hash==='#overview') renderOverview();
+  else if(location.hash==='#lessons') renderLessons();
+  else if(location.hash.startsWith('#lesson/')) renderLesson(location.hash.slice(8));
   else render(T.id,{instant:true});
 })();
 </script>
