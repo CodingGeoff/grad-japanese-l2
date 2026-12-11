@@ -230,6 +230,52 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
 @media print{.sent rt{visibility:visible!important}.lesson-audio,.lesson-tools,.lesson-nav,.lesson-back{display:none}}
 </style>
 
+<style>
+/* ============ 注音汇总：栏目 tabs ============ */
+.ltab-bar{display:flex;gap:8px;margin:2px 0 16px;flex-wrap:wrap}
+.ltab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 17px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--muted);transition:.15s;font-family:inherit}
+.ltab:hover{border-color:var(--accent);color:var(--accent)}
+.ltab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ---- 必背句 ---- */
+.memo-tip{background:#fff8ea;border:1px solid #f3e2b3;border-radius:12px;padding:12px 15px;font-size:13px;color:#8a6d1b;margin:0 0 12px;line-height:1.9}
+.memo-item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-bottom:9px;box-shadow:0 2px 6px rgba(20,26,46,.03)}
+.memo-no{flex:0 0 2.1em;font-size:13px;font-weight:800;color:var(--accent);padding-top:.3em;font-variant-numeric:tabular-nums}
+.memo-body{flex:1;min-width:0}
+.memo-pattern{display:inline-block;font-size:11.5px;background:#eef3ff;color:#3b64e0;border-radius:6px;padding:2px 9px;margin-bottom:6px;font-weight:700}
+.memo-ja{font-size:16.5px;line-height:2.2}
+.memo-cn{font-size:13.5px;color:var(--muted);margin-top:5px}
+.memo-ja rt{font-size:.56em;color:#3b64e0;font-weight:600}
+.hide-ja .memo-ja{filter:blur(6px);cursor:pointer;user-select:none;opacity:.8;transition:.2s}
+.hide-ja .memo-ja:hover{opacity:1}
+.hide-ja .memo-item.revealed .memo-ja{filter:none;user-select:auto;opacity:1}
+.hide-rt .memo-ja rt{visibility:hidden}
+/* ---- 会考汉字 ---- */
+.exam-tip{background:#f0fbf4;border:1px solid #c9e9d4;border-radius:12px;padding:12px 15px;font-size:13px;color:#1d6b3a;margin:0 0 12px;line-height:1.9}
+.exam-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.exam-search{flex:1;min-width:230px;padding:10px 13px;border:1.5px solid var(--line);border-radius:11px;font-size:14px;outline:none;background:var(--card);color:var(--ink)}
+.exam-search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,124,255,.14)}
+.efil{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-weight:700;color:var(--muted);font-family:inherit}
+.efil.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.exam-group{margin:14px 0 14px}
+.exam-group h3{font-size:15px;color:#2b3550;margin:10px 0 8px;padding:6px 12px;background:#f3f4f9;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.exam-group h3 small{font-size:11px;color:var(--muted);font-weight:600}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:8px}
+.exam-item{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;transition:.15s}
+.exam-item:hover{border-color:var(--accent)}
+.exam-lvl{flex:0 0 auto;font-size:13px;font-weight:800;margin-top:2px;width:1.4em;text-align:center}
+.exam-lvl.lv3{color:#c81e1e}.exam-lvl.lv2{color:#b45309}.exam-lvl.lv1{color:var(--muted)}
+.exam-word{font-size:19px;line-height:1.9;min-width:3.4em}
+.exam-word rt{font-size:.5em;color:#3b64e0;font-weight:600}
+.exam-reading{font-size:12px;color:var(--muted);margin-top:2px}
+.exam-src{display:inline-block;font-size:10px;background:#eef0f6;color:#6b7280;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.exam-trap{font-size:11px;color:#8a6d1b;margin-top:4px;line-height:1.6}
+.exam-empty{color:var(--muted);text-align:center;padding:28px 0;font-size:14px}
+.hide-reading .exam-reading,.hide-reading .exam-word rt{visibility:hidden}
+.pane{display:none}
+.pane.on{display:block}
+@media print{.ltab-bar,.exam-filters,.lesson-tools,.memo-tip,.exam-tip{display:none!important}.pane{display:block!important}.hide-ja .memo-ja{filter:none;opacity:1}.hide-rt .memo-ja rt,.hide-reading .exam-reading,.hide-reading .exam-word rt{visibility:visible!important}}
+</style>
+
 </head>
 <body>
 <div class="mask" id="mask"></div>
@@ -272,7 +318,7 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
     </div>
     <div class="nav-scroll">
       <button class="ov-btn" id="ovBtn">🗂 总览 · 日程表与科学性说明</button>
-      <button class="ov-btn" id="lessonsBtn">📖 课文全文 · 8篇注音</button>
+      <button class="ov-btn" id="lessonsBtn">📖 课文全文 · 注音汇总</button>
       <div class="side-tools">
         <button class="ov-btn" id="calBtn2">🗓 任意日期</button>
         <button class="ov-btn" id="searchBtn2">🔍 知识搜索</button>
@@ -598,8 +644,15 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
   }
 
 
-  // ============ 课文全文（8篇 · 全文注音 · 可单独收听） ============
+  // ============ 课文全文 · 注音汇总（8篇课文 / 必背15句 / 会考汉字 174词） ============
   const LESSONS = P.lessons || [];
+  const MEMO = P.memorize || [];
+  const EXAM = P.examHanzi || [];
+  const EXAM_ORDER = ['1-1','1-2','1-3','2-1','2-2','2-3','3-1','3-2'];
+  const EXAM_NAMES = {'1-1':'1-1 賢明な選択','1-2':'1-2 高校の恩師への手紙','1-3':'1-3 日本からのメール','2-1':'2-1 衣服と色','2-2':'2-2 部屋と色','2-3':'2-3 信号と色','3-1':'3-1 習慣とマナー','3-2':'3-2 透明な殻'};
+  const EXAM_UNITS = {'1-1':'第1课 · 人生与选择','1-2':'第1课 · 人生与选择','1-3':'第1课 · 人生与选择','2-1':'第2课 · 色彩文化','2-2':'第2课 · 色彩文化','2-3':'第2课 · 色彩文化','3-1':'第3课 · 习惯与礼仪','3-2':'第3课 · 习惯与礼仪'};
+  const EXAM_STAR = EXAM.filter(e=>e.level==='★').length, EXAM_MID = EXAM.filter(e=>e.level==='◎').length, EXAM_LOW = EXAM.filter(e=>e.level==='△').length;
+  const MEMO_GROUPS = [['1-1','第1课 1-1 · 賢明な選択（表現と文型 5项）'],['2-1','第2课 2-1 · 衣服と色（表現と文型 5项）'],['3-1','第3课 3-1 · 習慣とマナー（表現と文型 5项）']];
   const escHtml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   let lessonIdx = -1;
   function showPager(v){ const p=document.querySelector('.pager'); if(p) p.style.display = v ? '' : 'none'; }
@@ -608,15 +661,29 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
     const ov=document.getElementById('ovBtn'); if(ov) ov.classList.toggle('on', id==='overview');
     const lb=document.getElementById('lessonsBtn'); if(lb) lb.classList.toggle('on', id==='lessons');
   }
-  function renderLessons(){
+
+  function renderLessons(tab){
+    tab = tab || 'texts';
     mode='lessons'; showPager(false);
     const c=document.getElementById('content');
-    document.getElementById('tbTitle').textContent = '📖 课文全文';
-    document.getElementById('tbDate').textContent = '8篇 · 汉字注音 · 单篇收听';
-    document.getElementById('chips').innerHTML =
-      '<span class="chip txt"><b>8</b> 课文</span><span class="chip new"><b>191</b> 行 · 全注音</span>';
-    if(!LESSONS.length){ c.innerHTML = '<h1>课文全文</h1><p>数据未加载（data.js 中缺少 lessons）。</p>'; return; }
-    c.innerHTML = `<div class="phase-banner phase-study">课文全文 · 注音版</div>
+    document.getElementById('tbTitle').textContent = '📖 课文全文 · 注音汇总';
+    const chips = {
+      texts:   `<span class="chip txt"><b>8</b> 课文全文</span><span class="chip new"><b>191</b> 行 · 全注音</span>`,
+      memorize:`<span class="chip txt"><b>15</b> 背诵母本</span><span class="chip rev">第四题 30 分题源</span>`,
+      kanji:   `<span class="chip txt"><b>174</b> 会考词</span><span class="chip new">★ ${EXAM_STAR} / ◎ ${EXAM_MID} / △ ${EXAM_LOW}</span>`
+    };
+    document.getElementById('tbDate').textContent = {texts:'8篇 · 汉字注音 · 单篇收听', memorize:'第四题 · 中译日 · 表現と文型第一句', kanji:'第1题 汉字选读音 + 第2题 读音写汉字'}[tab];
+    document.getElementById('chips').innerHTML = chips[tab];
+
+    const tabBar = `<div class="ltab-bar">
+      <button class="ltab" data-tab="texts">📚 课文全文 <span style="opacity:.7">8篇</span></button>
+      <button class="ltab" data-tab="memorize">✍ 必背句 <span style="opacity:.7">15句</span></button>
+      <button class="ltab" data-tab="kanji">🀄 会考汉字 <span style="opacity:.7">174词</span></button>
+    </div>`;
+
+    if(!LESSONS.length){ c.innerHTML = '<h1>课文全文</h1><p>数据未加载（lessons.js 缺少 window.PLAN.lessons）。</p>'; return; }
+
+    const textsPane = `<div class="pane" id="pane-texts">
       <h1>课文全文（${LESSONS.length} 篇 · 注音阅读版）</h1>
       <p class="lesson-src">每行标注汉字读音，点击篇卡可单独查看与收听；「隐藏注音」可用于自测。注音规范参考 <a href="https://kanji-tool.onrender.com/" target="_blank" rel="noopener">kanji-tool（双引擎校验注音）</a>。</p>
       <div class="lessons-grid">` +
@@ -625,12 +692,147 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
           <h3>${l.titleHtml}</h3>
           <div class="cn">${escHtml(l.cn)}</div>
           <div class="meta"><span>📄 ${l.count} 行</span><span>🎧 朗读 ${escHtml(l.id)}.mp3</span></div>
-        </button>`).join('') + `</div>`;
+        </button>`).join('') + `</div></div>`;
+
+    const memoPane = `<div class="pane" id="pane-memorize">
+      <h1>✍️ 必背句（15 句 · 第四题中译日母本）</h1>
+      <div class="memo-tip"><b>官方题源</b>：3篇リーディング1 的「<b>表現と文型</b>」板块 × 每项 <b>第一句</b>（5项×3课 = 15 句）。6 题大概率从这 15 句中抽，每课抽 2 句最均衡。<br>
+      <b>得分踩点</b>：句型骨架 2 分 ＋ 单词正确 1 分 ＋ 活用/助词无误 2 分。写完自查：<b>活用形 · 时态 · 助词 · 汉字</b>。<br>
+      <b>自测方法</b>：点下面「隐藏日文」只看中文，把句子完整译回日语，再点卡片对答案。「隐藏注音」可进阶默背。</div>
+      <div class="lesson-tools">
+        <button class="lbtn" id="memoHideJa">🙈 隐藏日文（先自己译）</button>
+        <button class="lbtn" id="memoHideRt">👁 隐藏注音（背汉字）</button>
+      </div>
+      <div id="memoWrap">` +
+      MEMO_GROUPS.map(([lid, gtitle]) => `<div class="memo-group">
+        <h2>${escHtml(gtitle)}</h2>` +
+        MEMO.filter(x=>x.lesson===lid).map(x => `<div class="memo-item" data-no="${x.no}">
+          <div class="memo-no">${String(x.no).padStart(2,'0')}</div>
+          <div class="memo-body">
+            <span class="memo-pattern">${escHtml(x.pattern)}</span>
+            <div class="memo-ja">${x.ruby}</div>
+            <div class="memo-cn">中：${escHtml(x.cn)}</div>
+          </div>
+        </div>`).join('') + `</div>`).join('') + `</div></div>`;
+
+    const kanjiPane = `<div class="pane" id="pane-kanji">
+      <h1>🀄 会考汉字 · 假名汇总（${EXAM.length} 词）</h1>
+      <div class="exam-tip"><b>出题宇宙</b>（同一批词，两道大题互为表里）：① <b>第一题 漢字の発音</b>（5分）—— 给汉字选读音；② <b>第二题 漢字を書く</b>（5分）—— 给读音写汉字。<br>
+      <b>内容</b>：《期末考试全考点深度解读》§1.2 八篇总表 ＋ §2.2 反向表去重合并（共 ${EXAM.length} 词）。<b>★ 高频易考 ${EXAM_STAR} 词</b> ／ <b>◎ 次高频 ${EXAM_MID} 词</b> ／ △ ${EXAM_LOW} 词。<br>
+      <b>陷阱方向</b>为押题原文提示，覆盖连浊／熟字训／汉字形近／促音长音等典型陷阱。「隐藏读音」可反向自测。</div>
+      <div class="exam-filters">
+        <input class="exam-search" id="examQ" placeholder="搜索：汉字 / 读音 / 陷阱 关键词…（如 けんめい、连浊、人目）" autocomplete="off">
+        <button class="efil on" data-lvl="">全部 ${EXAM.length}</button>
+        <button class="efil" data-lvl="★">★ ${EXAM_STAR}</button>
+        <button class="efil" data-lvl="◎">◎ ${EXAM_MID}</button>
+        <button class="efil" data-lvl="△">△ ${EXAM_LOW}</button>
+      </div>
+      <div class="exam-filters" id="examLessons">
+        <button class="efil on" data-ls="">全部课文</button>` +
+        EXAM_ORDER.map(l => `<button class="efil" data-ls="${l}">${EXAM_NAMES[l]}</button>`).join('') +
+      `</div>
+      <div class="lesson-tools">
+        <button class="lbtn" id="examHideRt">👁 隐藏读音（反向自测）</button>
+        <span id="examCount" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div id="examList"></div>
+    </div>`;
+
+    c.innerHTML = `<div class="phase-banner phase-study">注音汇总 · 第四题 30 分母本 + 两题共通字宙</div>` + tabBar + textsPane + memoPane + kanjiPane;
+
+    // tab 切换
+    const switchTab = (t) => {
+      c.querySelectorAll('.ltab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+      ['texts','memorize','kanji'].forEach(x => {
+        const pane = document.getElementById('pane-' + x);
+        if (pane) pane.classList.toggle('on', x === t);
+      });
+      const chips2 = {
+        texts:   `<span class="chip txt"><b>8</b> 课文全文</span><span class="chip new"><b>191</b> 行 · 全注音</span>`,
+        memorize:`<span class="chip txt"><b>15</b> 背诵母本</span><span class="chip rev">第四题 30 分题源</span>`,
+        kanji:   `<span class="chip txt"><b>174</b> 会考词</span><span class="chip new">★ ${EXAM_STAR} / ◎ ${EXAM_MID} / △ ${EXAM_LOW}</span>`
+      };
+      document.getElementById('chips').innerHTML = chips2[t];
+      document.getElementById('tbDate').textContent = {texts:'8篇 · 汉字注音 · 单篇收听', memorize:'第四题 · 中译日 · 表現と文型第一句', kanji:'第1题 汉字选读音 + 第2题 读音写汉字'}[t];
+      history.replaceState(null,'', t === 'texts' ? '#lessons' : '#' + t);
+    };
+    c.querySelectorAll('.ltab').forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
     c.querySelectorAll('.lesson-card').forEach(b => { b.onclick = () => renderLesson(b.dataset.id); });
+
+    // 必背句
+    const memoWrap = document.getElementById('memoWrap');
+    const memoJa = document.getElementById('memoHideJa');
+    const memoRt = document.getElementById('memoHideRt');
+    memoJa.onclick = function(){
+      const on = memoWrap.classList.toggle('hide-ja');
+      this.textContent = on ? '🙈 显示日文（对答案）' : '🙈 隐藏日文（先自己译）';
+    };
+    memoWrap.addEventListener('click', e => {
+      const item = e.target.closest('.memo-item');
+      if (memoWrap.classList.contains('hide-ja') && item) item.classList.toggle('revealed');
+    });
+    memoRt.onclick = function(){
+      const on = memoWrap.classList.toggle('hide-rt');
+      this.textContent = on ? '👁 显示注音' : '👁 隐藏注音（背汉字）';
+    };
+
+    // 会考汉字
+    const examList = document.getElementById('examList');
+    const examQ = document.getElementById('examQ');
+    const examCount = document.getElementById('examCount');
+    let curLvl = '', curLs = '';
+    const renderExamList = () => {
+      const q = (examQ.value || '').trim().toLowerCase();
+      let html = '', shown = 0;
+      const seen = new Set();
+      EXAM_ORDER.forEach(lid => {
+        const items = EXAM.filter(e => e.lessons.includes(lid))
+          .filter(e => !curLvl || e.level === curLvl)
+          .filter(e => !curLs || lid === curLs)
+          .filter(e => !q || (e.kanji + ' ' + e.reading + ' ' + (e.trap || '')).toLowerCase().includes(q))
+          .filter(e => { if (curLs) return true; if (seen.has(e.kanji)) return false; seen.add(e.kanji); return true; });
+        if (!items.length) return;
+        shown += items.length;
+        html += `<div class="exam-group"><h3>${escHtml(EXAM_NAMES[lid])}<small>${escHtml(EXAM_UNITS[lid])} · ${items.length} 词</small></h3>
+          <div class="exam-grid">` +
+          items.map(e => {
+            const lvlCls = e.level === '★' ? 'lv3' : (e.level === '◎' ? 'lv2' : 'lv1');
+            const word = e.ruby ? e.ruby : escHtml(e.kanji);
+            const src = 'Q' + (e.src.length === 2 ? '1+Q2' : (e.src[0] === 'Q1' ? '1' : '2'));
+            const multi = e.lessons.length > 1 ? `<span class="exam-src" style="background:#fff1d6;color:#9a6b00">亦见 ${e.lessons.filter(x=>x!==lid).join('·')}</span>` : '';
+            return `<div class="exam-item"><div class="exam-lvl ${lvlCls}">${e.level || '—'}</div>
+              <div><div class="exam-word">${word}</div>
+                <div class="exam-reading">${escHtml(e.reading)}<span class="exam-src">${src}</span>${multi}</div>
+                ${e.trap ? `<div class="exam-trap">⚠ ${escHtml(e.trap)}</div>` : ''}
+              </div></div>`;
+          }).join('') + `</div></div>`;
+      });
+      examList.innerHTML = html || '<div class="exam-empty">没有匹配的词条。换个关键词试试。</div>';
+      examCount.textContent = `显示 ${shown} / ${EXAM.length} 词`;
+    };
+    examQ.addEventListener('input', renderExamList);
+    c.querySelectorAll('.exam-filters .efil[data-lvl]').forEach(b => b.onclick = () => {
+      curLvl = b.dataset.lvl;
+      c.querySelectorAll('.exam-filters .efil[data-lvl]').forEach(x => x.classList.toggle('on', x === b));
+      renderExamList();
+    });
+    c.querySelectorAll('#examLessons .efil[data-ls]').forEach(b => b.onclick = () => {
+      curLs = b.dataset.ls;
+      c.querySelectorAll('#examLessons .efil[data-ls]').forEach(x => x.classList.toggle('on', x === b));
+      renderExamList();
+    });
+    document.getElementById('examHideRt').onclick = function(){
+      const pane = document.getElementById('pane-kanji');
+      const on = pane.classList.toggle('hide-reading');
+      this.textContent = on ? '👁 显示读音' : '👁 隐藏读音（反向自测）';
+    };
+    renderExamList();
+
+    switchTab(tab);
     setNavOn('lessons');
     document.getElementById('prevBtn').disabled = true;
     document.getElementById('nextBtn').disabled = true;
-    history.replaceState(null,'','#lessons');
+    history.replaceState(null,'', tab === 'texts' ? '#lessons' : '#' + tab);
     window.scrollTo({top:0,behavior:'smooth'});
     closeSide(); current = 0;
   }
@@ -677,13 +879,14 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
     window.scrollTo({top:0,behavior:'smooth'});
     closeSide(); current = 0;
   }
-  document.getElementById('lessonsBtn').onclick = renderLessons;
+  document.getElementById('lessonsBtn').onclick = () => renderLessons('texts');
 
   // 启动：hash 优先，否则今天
   const m=(location.hash||'').match(/^#d(\d\d)$/);
   if(m) render(+m[1],{instant:true});
   else if(location.hash==='#overview') renderOverview();
-  else if(location.hash==='#lessons') renderLessons();
+  else if(location.hash==='#lessons') renderLessons('texts');
+  else if(location.hash==='#memorize' || location.hash==='#kanji') renderLessons(location.hash.slice(1));
   else if(location.hash.startsWith('#lesson/')) renderLesson(location.hash.slice(8));
   else render(T.id,{instant:true});
 })();
