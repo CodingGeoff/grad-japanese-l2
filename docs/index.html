@@ -196,6 +196,20 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
 /* 日/总览文档内的注音：与课文全文一致的样式 */
 rt{font-size:.55em;color:#3b64e0;font-weight:600}
 .day-hide-rt rt{visibility:hidden}
+/* 日/总览页的大纲侧边栏 */
+@media (min-width:1380px){.day-toc{top:88px;right:max(14px, calc((100vw - 920px) / 2 - 262px))}}
+.day-toc{position:fixed;top:84px;right:14px;width:250px;max-height:64vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,26,46,.14);padding:12px 10px 10px;z-index:25;font-size:12.5px;display:none}
+.day-toc.on{display:block}
+.day-toc-title{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:11px;color:var(--muted);letter-spacing:.8px;margin:2px 4px 7px}
+.day-toc-title button{border:none;background:none;cursor:pointer;font-size:13px;color:var(--muted);padding:0 2px}
+.day-toc a{display:block;padding:3px 8px;border-radius:7px;color:var(--ink);text-decoration:none;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-toc a:hover{background:#eef1fb;color:var(--accent)}
+.day-toc a.l0{font-weight:600}
+.day-toc a.l2{padding-left:16px;color:var(--muted);font-size:11.5px}
+.day-toc a.on{background:#e6ebf9;color:var(--accent);font-weight:600}
+.day-doc h1,.day-doc h2,.day-doc h3{scroll-margin-top:76px}
+@media (max-width:1100px){.day-toc{width:min(74vw,250px);top:72px;right:8px}}
+@media print{.day-toc,.day-toc-toggle{display:none!important}}
 
 @media print{
   .day-hide-rt rt{visibility:visible!important}
@@ -284,6 +298,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
 </head>
 <body>
 <div class="mask" id="mask"></div>
+<aside class="day-toc" id="dayToc" aria-label="大纲"></aside>
 <button class="fab" id="fab" aria-label="显示顶部菜单">☰</button>
 
 <!-- 弹层：日历 / 搜索 -->
@@ -417,6 +432,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
     const c = document.getElementById('content');
     c.innerHTML = `<div class="phase-banner phase-${phaseCls}">${PHASE_TXT(d.phase)} · 第 ${id} / 24 天</div>` + dayTools() + `<div class="day-doc${dayHideRt ? ' day-hide-rt' : ''}">` + d.html + `</div>`;
     wireDayRtToggle();
+    wireDayToc();
     // 优先级药丸
     c.querySelectorAll('table').forEach(t=>{
       t.querySelectorAll('tr').forEach(tr=>{
@@ -460,6 +476,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
     const c = document.getElementById('content');
     c.innerHTML = `<div class="phase-banner phase-study">计划总览</div>` + dayTools() + `<div class="day-doc${dayHideRt ? ' day-hide-rt' : ''}">` + P.overview.html + `</div>`;
     wireDayRtToggle();
+    wireDayToc();
     c.querySelectorAll('table').forEach(t=>{});
     document.querySelectorAll('.day').forEach(e=>e.classList.remove('on'));
     document.getElementById('ovBtn').classList.add('on');
@@ -474,7 +491,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
   let current = 1;
   let mode = 'day';
   let dayHideRt = false;
-  const dayTools = () => `<div class="lesson-tools day-tools"><button class="lbtn" id="dayRtToggle">${dayHideRt ? '👁 显示注音' : '👁 隐藏注音（自测）'}</button></div>`;
+  const dayTools = () => `<div class="lesson-tools day-tools"><button class="lbtn" id="dayRtToggle">${dayHideRt ? '👁 显示注音' : '👁 隐藏注音（自测）'}</button><button class="lbtn day-toc-toggle" id="dayTocToggle">☰ 大纲</button></div>`;
   const wireDayRtToggle = () => {
     const b = document.getElementById('dayRtToggle');
     if (b) b.onclick = () => {
@@ -484,6 +501,58 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
       if (doc) doc.classList.toggle('day-hide-rt', dayHideRt);
     };
   };
+
+  /* 大纲侧边栏：从当前日/总览文档提取 h1-h3，可隐藏可调出，点击平滑跳转 */
+  let dayTocOpen = false;
+  let tocHeads = [];
+  let spyPending = 0;
+  const setTocOn = (idx) => {
+    const aside = document.getElementById('dayToc');
+    if (!aside) return;
+    aside.querySelectorAll('a').forEach(a => a.classList.toggle('on', +a.dataset.i === idx));
+  };
+  const wireDayToc = () => {
+    const aside = document.getElementById('dayToc');
+    tocHeads = [...document.querySelectorAll('#content .day-doc h1, #content .day-doc h2, #content .day-doc h3')];
+    if (!tocHeads.length) { aside.classList.remove('on'); aside.innerHTML = ''; return; }
+    tocHeads.forEach((h, i) => { if (!h.id) h.id = 'sec-' + i; });
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    aside.innerHTML = '<div class="day-toc-title"><span>☰ 大纲</span><button id="dayTocClose" aria-label="隐藏大纲">✕</button></div>'
+      + tocHeads.map((h, i) => {
+          const tag = h.tagName;
+          const cls = tag === 'H1' ? 'l0' : (tag === 'H2' ? 'l1' : 'l2');
+          return `<a href="javascript:void(0)" class="${cls}" data-i="${i}">${esc(h.textContent.trim())}</a>`;
+        }).join('');
+    aside.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const h = tocHeads[+a.dataset.i];
+      if (h) { try { h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* jsdom 等无 scrollIntoView 的环境 */ } }
+      setTocOn(+a.dataset.i);
+    }));
+    aside.querySelector('#dayTocClose').onclick = () => {
+      dayTocOpen = false;
+      aside.classList.remove('on');
+    };
+    aside.classList.toggle('on', dayTocOpen);
+    setTocOn(0);
+    const b = document.getElementById('dayTocToggle');
+    if (b) b.onclick = () => {
+      dayTocOpen = !dayTocOpen;
+      aside.classList.toggle('on', dayTocOpen);
+    };
+  };
+  const spyToc = () => {
+    if (spyPending) return;
+    spyPending = requestAnimationFrame(() => {
+      spyPending = 0;
+      const aside = document.getElementById('dayToc');
+      if (!aside || !aside.classList.contains('on') || !tocHeads.length) return;
+      let cur = 0;
+      tocHeads.forEach((h, i) => { if (h.getBoundingClientRect().top <= 96) cur = i; });
+      setTocOn(cur);
+    });
+  };
+  window.addEventListener('scroll', spyToc, { passive: true });
   function go(id){ if(id<1||id>24) return; render(id); }
 
   document.getElementById('ovBtn').onclick = renderOverview;
@@ -680,6 +749,10 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
     const lb=document.getElementById('lessonsBtn'); if(lb) lb.classList.toggle('on', id==='lessons');
   }
 
+  function hideDayToc(){
+    const aside = document.getElementById('dayToc');
+    if (aside) aside.classList.remove('on');
+  }
   function renderLessons(tab){
     tab = tab || 'texts';
     mode='lessons'; showPager(false);
@@ -855,6 +928,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
     closeSide(); current = 0;
   }
   function renderLesson(id){
+    hideDayToc();
     const idx = LESSONS.findIndex(l=>l.id===id);
     if(idx < 0){ renderLessons(); return; }
     const l = LESSONS[idx]; lessonIdx = idx; mode='lesson'; showPager(false);

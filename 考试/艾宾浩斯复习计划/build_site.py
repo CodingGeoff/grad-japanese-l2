@@ -24,6 +24,118 @@ JP_PARTICLE = re.compile(r'[がをにでとへはのもやか]')
 def _looks_japanese(t):
     return bool(JP_KANA.search(t)) and bool(JP_PARTICLE.search(t))
 
+def _load_zen_index():
+    """从 KAOSHI_ZEN.json（＋generate_plan.py 中的 GAP/SUPP 字典）建立 jp→条目 索引。"""
+    import ast
+    zen_path = os.path.join(BASE, '..', '..', 'handwriting_3-2', 'data', 'KAOSHI_ZEN.json')
+    index = {}
+    try:
+        zen = json.load(open(zen_path, encoding='utf-8'))
+        for s2 in zen['segments']:
+            index.setdefault(s2['jp'].strip(), s2)
+    except Exception as e:
+        print('warn: KAOSHI_ZEN.json unavailable:', e)
+    try:
+        gp = io.open(os.path.join(BASE, 'generate_plan.py'), encoding='utf-8').read()
+
+        def _tok_str(text, i):
+            m = re.match(r"'((?:[^'\\]|\\.)*)'", text[i:])
+            return (m.group(1), i + m.end()) if m else (None, i)
+
+        def _parse_dicts(body):
+            items = []
+            for dm in re.finditer(r'dict\((.*?)\)', body, re.S):
+                d = dict(jp=None, cn=None, notes=[])
+                blk = dm.group(1)
+                for mm in re.finditer(r"(jp|cn)=", blk):
+                    val, _ = _tok_str(blk, mm.end())
+                    if val is not None:
+                        d[mm.group(1)] = val
+                nm = re.search(r"notes=\[(.*?)\]", blk, re.S)
+                if nm:
+                    d['notes'] = [m_.group(1) for m_ in re.finditer(r"'((?:[^'\\]|\\.)*)'", nm.group(1))]
+                if d['jp']:
+                    items.append(d)
+            return items
+
+        for var in ('GAP', 'SUPP'):
+            m = re.search(r'^' + var + r'\s*=\s*\[(.*?)\n\]\n', gp, re.S | re.M)
+            if m:
+                for it in _parse_dicts(m.group(1)):
+                    index.setdefault(it['jp'].strip(), it)
+    except Exception as e:
+        print('warn: GAP/SUPP extract failed:', e)
+    for k in list(index):  # ＝ 反向登记，兼容「读音＝汉字」与「汉字＝读音」两种书写方向
+        sep = '＝' if '＝' in k else ('=' if '=' in k else None)
+        if sep:
+            parts = k.split(sep)
+            if len(parts) == 2:
+                index.setdefault(parts[1].strip() + sep + parts[0].strip(), index[k])
+    return index
+
+_ZEN_INDEX = None
+JP_RUN = re.compile(r'[ぁ-んァ-ヶ一-龯々][ぁ-んァ-ヶ一-龯々ー〜-]{3,}')
+
+def _lesson_pairs_plain_ruby():
+    global _LESSON_PAIRS
+    if _LESSON_PAIRS is None:
+        here = os.path.dirname(os.path.abspath(__file__))
+        lessons_js = os.path.normpath(os.path.join(here, '..', '..', 'docs', 'lessons.js'))
+        try:
+            _LESSON_PAIRS = _load_lesson_ruby(lessons_js)
+        except Exception as e:
+            print('warn: lessons.js ruby map unavailable:', e)
+            _LESSON_PAIRS = []
+    return _LESSON_PAIRS
+
+def find_lesson_ruby_for(fragment, lek):
+    """在课文原文中找到包含 fragment（或其日文片段）的课文句，返回带注音的完整句。"""
+    pairs = _lesson_pairs_plain_ruby()
+    frag = re.sub(r'\?.*$', '', fragment.split('＝')[0]).strip()
+    if frag:
+        for plain, ruby in pairs:
+            if frag in plain:
+                return ruby
+    runs = JP_RUN.findall(fragment)
+    for r in sorted(set(runs), key=len, reverse=True):
+        if len(r) < 5:
+            continue
+        for plain, ruby in pairs:
+            if r in plain:
+                return ruby
+    return None
+
+REVIEW_LINE = re.compile(r'^([ \t]*[-*][ \t]*\[P[0-9]\][ \t]+)(.+?)([ \t]+→[ \t]+)(.*)$')
+
+def expand_review_lines(md_text):
+    """把「- [P1] 条目 → 释义」形式的精简进度行，展开为带完整考法／课文原句的嵌套列表。"""
+    out = []
+    stats = [0, 0]  # hit, miss
+    global _ZEN_INDEX
+    if _ZEN_INDEX is None:
+        _ZEN_INDEX = _load_zen_index()
+    for line in md_text.splitlines():
+        # 结构归一：紧跟在非空行后的块级标记（**…**／##…）前插入空行，避免被并入上一个列表项
+        if line and re.match(r'^(?:#{1,6}\s|\*\*)', line) and out and out[-1].strip():
+            out.append('')
+        m = REVIEW_LINE.match(line)
+        if not m:
+            out.append(line)
+            continue
+        prefix, jp, _arrow, cn = m.groups()
+        entry = _ZEN_INDEX.get(jp.strip())
+        if not entry:
+            stats[1] += 1
+            out.append(line)
+            continue
+        stats[0] += 1
+        notes = entry.get('notes') or []
+        notes_txt = '；'.join(notes)
+        out.append(line)
+        out.append(f'    - **答案・考法**：{notes_txt}')
+    print(f'expand_review_lines: hit={stats[0]} miss={stats[1]}')
+    return '\n'.join(out)
+
 def _load_lesson_ruby(lessons_js):
     """从 docs/lessons.js 提取 8 篇课文的 sentence plain->ruby 映射（人工核校版）。"""
     s = open(lessons_js, encoding='utf-8').read()
@@ -141,6 +253,7 @@ for i in range(1, 25):
     fn = f'D{i:02d}_{dt.strftime("%Y%m%d")}.md'
     path = os.path.join(BASE, fn)
     text = io.open(path, encoding='utf-8').read()
+    text = expand_review_lines(text)
     html = add_ruby(md2html(text))
     head = text.splitlines()[0]  # # D01 · 12月7日（周一）艾宾浩斯复习
     title = re.sub(r'^#\s*', '', head).strip()
