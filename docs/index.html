@@ -195,8 +195,10 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
 }
 /* 日/总览文档内的注音：与课文全文一致的样式 */
 rt{font-size:.55em;color:#3b64e0;font-weight:600}
+.day-hide-rt rt{visibility:hidden}
 
 @media print{
+  .day-hide-rt rt{visibility:visible!important}
   .sidebar,.topbar,.pager,.hint,.scroll-prog{display:none!important}
   .main{margin:0}.wrap{padding:0;max-width:none}
   .article{border:none;box-shadow:none;padding:0}
@@ -413,7 +415,8 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
        ${d.mins?`<span class="chip">⏱ 约<b>${d.mins}</b>分</span>`:''}`;
     // 正文
     const c = document.getElementById('content');
-    c.innerHTML = `<div class="phase-banner phase-${phaseCls}">${PHASE_TXT(d.phase)} · 第 ${id} / 24 天</div>` + d.html;
+    c.innerHTML = `<div class="phase-banner phase-${phaseCls}">${PHASE_TXT(d.phase)} · 第 ${id} / 24 天</div>` + dayTools() + `<div class="day-doc${dayHideRt ? ' day-hide-rt' : ''}">` + d.html + `</div>`;
+    wireDayRtToggle();
     // 优先级药丸
     c.querySelectorAll('table').forEach(t=>{
       t.querySelectorAll('tr').forEach(tr=>{
@@ -455,7 +458,8 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
     document.getElementById('chips').innerHTML =
       `<span class="chip">597 <b>记忆单元</b></span><span class="chip">242 <b>练习题</b></span><span class="chip">2733 <b>复习条次</b></span>`;
     const c = document.getElementById('content');
-    c.innerHTML = `<div class="phase-banner phase-study">计划总览</div>` + P.overview.html;
+    c.innerHTML = `<div class="phase-banner phase-study">计划总览</div>` + dayTools() + `<div class="day-doc${dayHideRt ? ' day-hide-rt' : ''}">` + P.overview.html + `</div>`;
+    wireDayRtToggle();
     c.querySelectorAll('table').forEach(t=>{});
     document.querySelectorAll('.day').forEach(e=>e.classList.remove('on'));
     document.getElementById('ovBtn').classList.add('on');
@@ -469,6 +473,17 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
 
   let current = 1;
   let mode = 'day';
+  let dayHideRt = false;
+  const dayTools = () => `<div class="lesson-tools day-tools"><button class="lbtn" id="dayRtToggle">${dayHideRt ? '👁 显示注音' : '👁 隐藏注音（自测）'}</button></div>`;
+  const wireDayRtToggle = () => {
+    const b = document.getElementById('dayRtToggle');
+    if (b) b.onclick = () => {
+      dayHideRt = !dayHideRt;
+      b.textContent = dayHideRt ? '👁 显示注音' : '👁 隐藏注音（自测）';
+      const doc = document.querySelector('#content .day-doc');
+      if (doc) doc.classList.toggle('day-hide-rt', dayHideRt);
+    };
+  };
   function go(id){ if(id<1||id>24) return; render(id); }
 
   document.getElementById('ovBtn').onclick = renderOverview;
