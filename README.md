@@ -99,6 +99,8 @@ bash scripts/deploy-netlify.sh      # 一条命令发到 Netlify（免费版即�
 - 注音规范参考 [kanji-tool](https://kanji-tool.onrender.com/)（双引擎校验注音），必背句读音由 pykakasi 生成并人工复核；会考词按权威读音整词标注
 - 数据文件 `docs/lessons.js`（`window.PLAN.lessons` / `.memorize` / `.examHanzi`，手工维护，`build_site.py` 重新生成 `data.js` 不会覆盖它）
 
+**2026-12-11 更新：艾宾浩斯各日文档内的课文也全部标注假名**——《24 天艾宾浩斯复习计划》每日页（侧栏日期）中的课文原句（「课文精读」编号句）、今日练习里的课文口译题、参考答案中的回译答案，一律以 ruby 标注；课文《贤明な選択》《高校の恩師への手紙》《日本からのメール》《衣服と色》《部屋と色》《信号と色》《習慣とマナー》《透明な殻》的注音与「课文全文」栏目同源（`docs/lessons.js` 人工核校版），日视图 `rt` 样式与栏目一致。表格中的读音释义、中文解析标签（译／点）保持原样不注音。重新生成方式：`cd 考试/艾宾浩斯复习计划 && python3 build_site.py`（依赖 `markdown` 与 `pykakasi`；注音代码在 `rubyize.py`，随仓库提供）
+
 ## 📝 计划 / 待补
 
 - [ ] 《日语泛读教程 2》
