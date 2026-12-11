@@ -199,6 +199,24 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
 /* 日/总览文档内的注音：与课文全文一致的样式 */
 rt{font-size:.55em;color:#3b64e0;font-weight:600}
 .day-hide-rt rt{visibility:hidden}
+/* 动词变位标注：三档开关（关 / 开-小徽章 / 全-完整常显），默认 vf-mode-chip（开） */
+.vf{position:relative;border-bottom:1px dashed rgba(91,124,255,.62);border-radius:2px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.vf:focus-visible{outline:2px solid #5b7cff;outline-offset:1px}
+.vf-chip{display:none;font-style:normal;font-size:.56em;line-height:1;font-weight:800;letter-spacing:.3px;color:#fff;background:#5b7cff;border-radius:5px;padding:2px 4px;margin-left:2px;vertical-align:.34em;box-shadow:0 1px 2px rgba(40,60,160,.30);user-select:none}
+.vf-full{display:none;font-size:.62em;line-height:1.7;color:#3b64e0;background:#eef2ff;border:1px solid #ccd8ff;border-radius:6px;padding:0 5px;margin-left:3px;white-space:nowrap;vertical-align:.08em;user-select:none}
+body.vf-mode-chip .vf-chip{display:inline-block}
+body.vf-mode-full .vf-chip{display:inline-block;background:#3b64e0}
+body.vf-mode-full .vf-full{display:inline-block}
+body.vf-mode-off .vf{border-bottom:none;cursor:default}
+.vf::after{content:attr(data-vtip);position:absolute;left:0;top:calc(100% + 7px);z-index:80;display:none;white-space:pre-line;background:#1f2430;color:#eef1ff;font-size:11.5px;line-height:1.8;letter-spacing:.2px;font-weight:400;text-align:left;padding:9px 12px;border-radius:10px;box-shadow:0 14px 34px rgba(10,15,30,.42);max-width:min(300px,80vw);width:max-content;pointer-events:none}
+@media (hover:hover){
+  body.vf-mode-chip .vf:hover::after,body.vf-mode-full .vf:hover::after,
+  body.vf-mode-chip .vf:focus::after,body.vf-mode-full .vf:focus::after{display:block}
+}
+body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:block}
+.nav-btns .nb.vf-btn.on{color:var(--accent);border-color:var(--accent);font-weight:800}
+@media (max-width:640px){.nav-btns .nb{padding:7px 9px;font-size:12.5px}.nav-btns .nb.icon{font-size:14px}}
+@media print{.vf{border-bottom:none}.vf::after{display:none!important}.vf-chip,.vf-full{display:none!important}}
 /* 日/总览页的大纲侧边栏 */
 @media (min-width:1380px){.day-toc{top:88px;right:max(14px, calc((100vw - 920px) / 2 - 262px))}}
 .day-toc{position:fixed;top:84px;right:14px;width:250px;max-height:64vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,26,46,.14);padding:12px 10px 10px;z-index:25;font-size:12.5px;display:none}
@@ -299,7 +317,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
 </style>
 
 </head>
-<body>
+<body class="vf-mode-chip">
 <div class="mask" id="mask"></div>
 <aside class="day-toc" id="dayToc" aria-label="大纲"></aside>
 <button class="to-top" id="toTopBtn" aria-label="回到顶部" title="回到顶部">⬆ 顶部</button>
@@ -363,6 +381,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
       <div class="nav-btns">
         <button class="nb icon" id="calBtn" title="日历选日">🗓</button>
         <button class="nb icon" id="searchBtn" title="搜索知识点">🔍</button>
+        <button class="nb vf-btn on" id="vfBtn" title="动词变位标注（默认开）：点击循环切换 → 开（小徽章，悬停看详情）→ 全（完整变形常显）→ 关" aria-pressed="true">变位 开</button>
         <button class="nb" id="prevBtn">‹ 前一天</button>
         <button class="nb today" id="todayBtn">今天</button>
         <button class="nb" id="nextBtn">后一天 ›</button>
@@ -988,6 +1007,35 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
   else if(location.hash==='#memorize' || location.hash==='#kanji') renderLessons(location.hash.slice(1));
   else if(location.hash.startsWith('#lesson/')) renderLesson(location.hash.slice(8));
   else render(T.id,{instant:true});
+})();
+</script>
+<script>
+/* 动词变位标注开关：vf-mode-chip（默认开）→ vf-mode-full（全显）→ vf-mode-off（关） */
+(function(){
+  var VF_SEQ=['chip','full','off'];
+  var VF_TXT={chip:'变位 开',full:'变位 全',off:'变位 关'};
+  var mode='chip';
+  try{ mode = localStorage.getItem('vfMode') || 'chip'; if(VF_SEQ.indexOf(mode)<0) mode='chip'; }catch(e){}
+  var btn = document.getElementById('vfBtn');
+  function apply(m){
+    mode = m;
+    try{ localStorage.setItem('vfMode', m); }catch(e){}
+    document.body.classList.remove('vf-mode-chip','vf-mode-full','vf-mode-off');
+    document.body.classList.add('vf-mode-'+m);
+    if(btn){ btn.textContent = VF_TXT[m]; btn.classList.toggle('on', m!=='off'); btn.setAttribute('aria-pressed', String(m!=='off')); }
+  }
+  if(btn) btn.addEventListener('click', function(){ apply(VF_SEQ[(VF_SEQ.indexOf(mode)+1)%3]); });
+  apply(mode);
+  // 点按动词：切换/关闭详情气泡（触屏可用；点其它处或按 Esc 关闭）
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('.vf') : null;
+    var opened = document.querySelectorAll('.vf.tip-on');
+    for(var i=0;i<opened.length;i++){ if(opened[i]!==t) opened[i].classList.remove('tip-on'); }
+    if(t && !document.body.classList.contains('vf-mode-off')) t.classList.toggle('tip-on');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){ var opened=document.querySelectorAll('.vf.tip-on'); for(var i=0;i<opened.length;i++) opened[i].classList.remove('tip-on'); }
+  });
 })();
 </script>
 </body>

@@ -18,6 +18,15 @@ except Exception as _e:  # pykakasi 未安装时退化为不注音
     HAVE_RUBY = False
     print('warn: rubyize unavailable:', _e)
 
+try:
+    from conjize import annotate as _conj_annotate
+    HAVE_CONJ = True
+except Exception as _e:  # fugashi/unidic-lite 未安装时退化为不注入变位标注
+    HAVE_CONJ = False
+    def _conj_annotate(h):
+        return h
+    print('warn: conjize unavailable:', _e)
+
 JP_KANA = re.compile(r'[ぁ-んァ-ヶ]')
 JP_PARTICLE = re.compile(r'[がをにでとへはのもやか]')
 
@@ -236,7 +245,8 @@ def md2html(text):
 
 # ---------- 总览 ----------
 readme = io.open(os.path.join(BASE, 'README_总览.md'), encoding='utf-8').read()
-overview_html = md2html(readme)
+overview_html = _conj_annotate(md2html(readme))
+print('动词变位标注（overview）：', overview_html.count('class="vf"'), '处')
 
 # ---------- README 日程表（练习题数等） ----------
 sched = {}
@@ -254,7 +264,7 @@ for i in range(1, 25):
     path = os.path.join(BASE, fn)
     text = io.open(path, encoding='utf-8').read()
     text = expand_review_lines(text)
-    html = add_ruby(md2html(text))
+    html = _conj_annotate(add_ruby(md2html(text)))
     head = text.splitlines()[0]  # # D01 · 12月7日（周一）艾宾浩斯复习
     title = re.sub(r'^#\s*', '', head).strip()
     hdr = '\n'.join(l[2:] for l in text.splitlines() if l.startswith('> '))
@@ -266,6 +276,7 @@ for i in range(1, 25):
     mins = int(m.group(1)) if (m := re.search(r'约(\d+)分钟', hdr)) else 0
     txt = m.group(1) if (m := re.search(r'课文《([^》]+)》', hdr)) else ''
     sc = sched.get(i, {})
+    print('D%02d 动词变位标注：%d 处' % (i, html.count('class="vf"')))
     days.append(dict(
         id=i, date=dt.isoformat(), md=dt.strftime('%m/%d'),
         wd='一二三四五六日'[dt.weekday()],
