@@ -199,7 +199,7 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
 /* 日/总览文档内的注音：与课文全文一致的样式 */
 rt{font-size:.55em;color:#3b64e0;font-weight:600}
 .day-hide-rt rt{visibility:hidden}
-/* 动词变位标注：三档开关（关 / 开-小徽章 / 全-完整常显），默认 vf-mode-chip（开） */
+/* 动词变位标注：三档开关（关 / 开-小徽章 / 全-完整常显），默认 vf-mode-off（关）。N5 简单形不注入（て/ます/た/連体/連用/辞書/ない） */
 .vf{position:relative;border-bottom:1px dashed rgba(91,124,255,.62);border-radius:2px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .vf:focus-visible{outline:2px solid #5b7cff;outline-offset:1px}
 .vf-chip{display:none;font-style:normal;font-size:.56em;line-height:1;font-weight:800;letter-spacing:.3px;color:#fff;background:#5b7cff;border-radius:5px;padding:2px 4px;margin-left:2px;vertical-align:.34em;box-shadow:0 1px 2px rgba(40,60,160,.30);user-select:none}
@@ -317,7 +317,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
 </style>
 
 </head>
-<body class="vf-mode-chip">
+<body class="vf-mode-off">
 <div class="mask" id="mask"></div>
 <aside class="day-toc" id="dayToc" aria-label="大纲"></aside>
 <button class="to-top" id="toTopBtn" aria-label="回到顶部" title="回到顶部">⬆ 顶部</button>
@@ -381,7 +381,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
       <div class="nav-btns">
         <button class="nb icon" id="calBtn" title="日历选日">🗓</button>
         <button class="nb icon" id="searchBtn" title="搜索知识点">🔍</button>
-        <button class="nb vf-btn on" id="vfBtn" title="动词变位标注（默认开）：点击循环切换 → 开（小徽章，悬停看详情）→ 全（完整变形常显）→ 关" aria-pressed="true">变位 开</button>
+        <button class="nb vf-btn" id="vfBtn" title="动词变位标注（默认关）：点击循环切换 → 开（仅进阶变位的小徽章）→ 全（完整变形常显）→ 关" aria-pressed="false">变位 关</button>
         <button class="nb" id="prevBtn">‹ 前一天</button>
         <button class="nb today" id="todayBtn">今天</button>
         <button class="nb" id="nextBtn">后一天 ›</button>
@@ -1010,12 +1010,12 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
 })();
 </script>
 <script>
-/* 动词变位标注开关：vf-mode-chip（默认开）→ vf-mode-full（全显）→ vf-mode-off（关） */
+/* 动词变位标注开关：vf-mode-off（默认关）→ vf-mode-chip（仅进阶小徽章）→ vf-mode-full（全显） */
 (function(){
-  var VF_SEQ=['chip','full','off'];
+  var VF_SEQ=['off','chip','full'];
   var VF_TXT={chip:'变位 开',full:'变位 全',off:'变位 关'};
-  var mode='chip';
-  try{ mode = localStorage.getItem('vfMode') || 'chip'; if(VF_SEQ.indexOf(mode)<0) mode='chip'; }catch(e){}
+  var mode='off';
+  try{ mode = localStorage.getItem('vfMode') || 'off'; if(VF_SEQ.indexOf(mode)<0) mode='off'; }catch(e){}
   var btn = document.getElementById('vfBtn');
   function apply(m){
     mode = m;

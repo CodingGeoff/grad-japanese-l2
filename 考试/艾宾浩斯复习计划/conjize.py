@@ -141,7 +141,7 @@ def _form_label(cform, n1, n2):
         if n1 == 'たい':
             return 'たい形', base + '＋たい', '希望（想～）'
         if n1 == 'ながら':
-            return '连用形', base + '＋ながら', '同时进行（边～边～）'
+            return 'ながら形', base + '＋ながら', '连用形＋ながら（边～边～，同时进行）'
         if n1 in ('て', 'で'):
             return 'て形', base + ('＋て' if n1 == 'て' else '＋で'), '连接·请求·中顿·补助动词（て形）'
         if n1 in ('た', 'だ'):
@@ -162,9 +162,9 @@ def _form_label(cform, n1, n2):
 
     if cform in ('終止形-一般', '終止形'):
         if n1 in ('でしょう', 'だろう'):
-            return '辞书形', '辞书形＋でしょう／だろう', '推量（……吧·我想应该）'
+            return '推量形', '辞書形＋でしょう／だろう', '推量（……吧·我想应该）'
         if n1 == 'まい':
-            return '辞书形', '辞书形＋まい', '否定推量（不会吧）'
+            return 'まい形', '辞書形＋まい', '否定推量（不会吧）'
         return '辞书形', '辞书形（終止形）', '普通体终止（句末·辞书形）'
 
     if cform == '未然形-一般':
@@ -273,6 +273,10 @@ def _tip(dict_form, maj_sub, surface, n1, n2, chip, full_name, meaning, rule):
     lines.append(f'规则　{rule}')
     return '\n'.join(lines)
 
+# N5 级别“过于简单”的变位：整个标注不注入（按用户 2026-12-11 确认）
+# て形（含 で）/ ます形 • ました形 • ましょう形 / た形 / 連体形 / 連用形（中顿）/ 辞書形（終止・連体）/ ない形
+SUPPRESS_CHIPS = {'て形', 'ます形', 'ました形', 'ましょう形', 'た形', 'ない形', '连用形', '连体形', '辞书形'}
+
 # ---------------------------------------------------------------- 主入口
 def annotate(html: str) -> str:
     html = strip_markers(html)
@@ -306,6 +310,8 @@ def annotate(html: str) -> str:
             maj, sub = _major(w.feature.cType or '')
             maj_sub = f'{maj}·{sub}' if sub and sub != maj else maj
             chip, full_name, meaning = _form_label(w.feature.cForm or '', n1, n2)
+            if chip in SUPPRESS_CHIPS:
+                continue  # N5 简单形：不注入任何标记
             rule = _change_rule(w.feature.cType or '', w.feature.cForm or '', surf, dict_form)
             vtip = _tip(dict_form, maj_sub, surf, n1, n2, chip, full_name, meaning, rule)
             full_txt = f'{dict_form}→{surf}｜{full_name}'

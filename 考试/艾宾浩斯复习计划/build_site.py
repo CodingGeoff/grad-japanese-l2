@@ -19,12 +19,14 @@ except Exception as _e:  # pykakasi 未安装时退化为不注音
     print('warn: rubyize unavailable:', _e)
 
 try:
-    from conjize import annotate as _conj_annotate
+    from conjize import annotate as _conj_annotate, strip_markers as _vf_strip
     HAVE_CONJ = True
 except Exception as _e:  # fugashi/unidic-lite 未安装时退化为不注入变位标注
     HAVE_CONJ = False
     def _conj_annotate(h):
         return h
+    def _vf_strip(h):
+        return None  # 无 conjize 时无法安全移除变位标记：调用方应跳过 memorize 注入
     print('warn: conjize unavailable:', _e)
 
 JP_KANA = re.compile(r'[ぁ-んァ-ヶ]')
@@ -179,6 +181,51 @@ def _load_lesson_ruby(lessons_js):
             plain = re.sub(r'<rt>.*?</rt>', '', sent, flags=re.S)
             plain = plain.replace('<ruby>', '').replace('</ruby>', '')
             pairs.append((plain, sent))
+    # memorize 句 = 中译日题目母本：日文同样需要注音
+    i = s.find('window.PLAN.memorize')
+    if i != -1:
+        if _vf_strip('x') is None:
+            print('warn: conjize 不可用，memorize（中译日母本）跳过注音注入')
+        else:
+            j = s.find('[', i)
+            depth, in_str, esc, k = 0, False, False, j
+            while k < len(s):
+                c = s[k]
+                if in_str:
+                    if esc:
+                        esc = False
+                    elif c == '\\':
+                        esc = True
+                    elif c == '"':
+                        in_str = False
+                else:
+                    if c == '"':
+                        in_str = True
+                    elif c == '[':
+                        depth += 1
+                    elif c == ']':
+                        depth -= 1
+                        if depth == 0:
+                            break
+                k += 1
+            n_memo = 0
+            try:
+                memo = json.loads(s[j:k + 1])
+            except json.JSONDecodeError as e:
+                memo = []
+                print('warn: memorize JSON 解析失败:', e)
+            for item in memo:
+                ruby = item.get('ruby') or ''
+                if not ruby:
+                    continue
+                clean = _vf_strip(ruby)  # 去掉已注入的变位标记，恢复纯 ruby 句
+                if clean is None:
+                    clean = ruby
+                plain = re.sub(r'<rt>.*?</rt>', '', clean, flags=re.S)
+                plain = plain.replace('<ruby>', '').replace('</ruby>', '')
+                pairs.append((plain, clean))
+                n_memo += 1
+            print(f'lesson ruby pairs: {len(pairs) - n_memo}（课文）+ {n_memo}（memorize/中译日）')
     pairs.sort(key=lambda x: len(x[0]), reverse=True)
     return pairs
 
