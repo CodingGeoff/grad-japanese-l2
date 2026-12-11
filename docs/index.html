@@ -186,6 +186,9 @@ tr.flash td{background:#ffe08a!important;transition:background .4s}
     box-shadow:0 6px 20px rgba(79,124,255,.45);align-items:center;justify-content:center;
     animation:fabIn .2s ease}
   .fab.show{display:flex}
+.to-top{display:none;position:fixed;right:18px;bottom:26px;z-index:45;height:46px;min-width:46px;padding:0 16px 0 12px;border:none;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;letter-spacing:.5px;cursor:pointer;align-items:center;gap:6px;box-shadow:0 8px 22px rgba(79,124,255,.45);animation:fabIn .2s ease}
+.to-top.show{display:flex}
+@media print{.to-top{display:none!important}}
   @keyframes fabIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
   .chips{order:5;width:100%;margin-left:0}
   .wrap{padding:16px 12px 60px}
@@ -209,7 +212,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
 .day-toc a.on{background:#e6ebf9;color:var(--accent);font-weight:600}
 .day-doc h1,.day-doc h2,.day-doc h3{scroll-margin-top:76px}
 @media (max-width:1100px){.day-toc{width:min(74vw,250px);top:72px;right:8px}}
-@media print{.day-toc,.day-toc-toggle{display:none!important}}
+@media print{.day-toc,.day-toc-toggle,.to-top{display:none!important}}
 
 @media print{
   .day-hide-rt rt{visibility:visible!important}
@@ -299,6 +302,7 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
 <body>
 <div class="mask" id="mask"></div>
 <aside class="day-toc" id="dayToc" aria-label="大纲"></aside>
+<button class="to-top" id="toTopBtn" aria-label="回到顶部" title="回到顶部">⬆ 顶部</button>
 <button class="fab" id="fab" aria-label="显示顶部菜单">☰</button>
 
 <!-- 弹层：日历 / 搜索 -->
@@ -580,10 +584,13 @@ rt{font-size:.55em;color:#3b64e0;font-weight:600}
   // 滚动进度条 ＋ 移动端顶栏随下滑隐藏、左上角小按钮唤回
   const tbEl = document.querySelector('.topbar'), fabEl = document.getElementById('fab');
   let lastY = window.scrollY;
+  const toTopEl = document.getElementById('toTopBtn');
+  toTopEl.onclick = () => { try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch (e) {} };
   window.addEventListener('scroll',()=>{
     const h=document.documentElement;
     const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
     document.getElementById('scrollBar').style.width=p+'%';
+    toTopEl.classList.toggle('show', (h.scrollTop || window.scrollY || 0) > 260);
     // 顶栏显隐（仅移动端）：下滑隐藏；上滑不恢复——只有左上角小按钮能唤回
     if(window.innerWidth > 980){ tbEl.classList.remove('hide'); fabEl.classList.remove('show'); lastY = window.scrollY; return; }
     const y = window.scrollY;
