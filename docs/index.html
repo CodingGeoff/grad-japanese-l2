@@ -257,6 +257,15 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
 .lesson-back:hover{color:var(--accent)}
 .lesson-audio{display:flex;align-items:center;gap:10px;background:#f3f6ff;border:1px solid #dde7ff;border-radius:12px;padding:10px 12px;margin:12px 0}
 .lesson-audio audio{width:100%;height:40px}
+.la-main{flex:1;min-width:0}
+.voice-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.voice-sel{flex:1 1 170px;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--ink);font-family:inherit;font-weight:600;max-width:280px}
+.speed-group{display:inline-flex;gap:4px;flex-wrap:wrap}
+.speed-btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer;font-weight:700;color:var(--ink);font-family:inherit;min-width:42px}
+.speed-btn.on{border-color:var(--accent);color:var(--accent);background:#eef3ff}
+.sys-note{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.7}
+.day-audio{margin:0 0 12px}
+@media (max-width:640px){.speed-btn{padding:10px 11px;font-size:13px;min-width:47px}.voice-sel{font-size:15px;padding:11px 12px}.lesson-audio audio{height:48px}.day-audio .lbtn{padding:10px 14px}}
 .lesson-tools{display:flex;gap:8px;align-items:center;margin:2px 0 12px;flex-wrap:wrap}
 .lbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-size:12.5px;cursor:pointer;color:var(--ink);font-weight:600;font-family:inherit;text-decoration:none}
 .lbtn:hover{border-color:var(--accent);color:var(--accent)}
@@ -453,9 +462,11 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
        ${d.mins?`<span class="chip">⏱ 约<b>${d.mins}</b>分</span>`:''}`;
     // 正文
     const c = document.getElementById('content');
-    c.innerHTML = `<div class="phase-banner phase-${phaseCls}">${PHASE_TXT(d.phase)} · 第 ${id} / 24 天</div>` + dayTools() + `<div class="day-doc${dayHideRt ? ' day-hide-rt' : ''}">` + d.html + `</div>`;
+    stopSpeak();
+    c.innerHTML = `<div class="phase-banner phase-${phaseCls}">${PHASE_TXT(d.phase)} · 第 ${id} / 24 天</div>` + dayTools() + daySpeakBlock(id) + `<div class="day-doc${dayHideRt ? ' day-hide-rt' : ''}">` + d.html + `</div>`;
     wireDayRtToggle();
     wireDayToc();
+    wireDaySpeak();
     // 优先级药丸
     c.querySelectorAll('table').forEach(t=>{
       t.querySelectorAll('tr').forEach(tr=>{
@@ -490,6 +501,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
   }
 
   function renderOverview(){
+    stopSpeak();
     mode='overview'; showPager(true);
     { const lb=document.getElementById('lessonsBtn'); if(lb) lb.classList.remove('on'); }
     document.getElementById('tbTitle').textContent = '🗂 总览';
@@ -767,6 +779,114 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
   const EXAM_STAR = EXAM.filter(e=>e.level==='★').length, EXAM_MID = EXAM.filter(e=>e.level==='◎').length, EXAM_LOW = EXAM.filter(e=>e.level==='△').length;
   const MEMO_GROUPS = [['1-1','第1课 1-1 · 賢明な選択（表現と文型 5项）'],['2-1','第2课 2-1 · 衣服と色（表現と文型 5项）'],['3-1','第3课 3-1 · 習慣とマナー（表現と文型 5项）']];
   const escHtml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  // ===== 课文音频：多音色 + 倍速 + 系统朗读兜底（手机端可用） =====
+  const VOICE_KEY='gj_voice', RATE_KEY='gj_rate';
+  const SPEED_STEPS=[0.5,0.75,1,1.25,1.5,1.75,2];
+  function getRate(){ try{ const r=parseFloat(localStorage.getItem(RATE_KEY)); return SPEED_STEPS.includes(r)?r:1; }catch(e){ return 1; } }
+  function setRate(r){ try{ localStorage.setItem(RATE_KEY, String(r)); }catch(e){} }
+  function getSavedVoice(){ try{ return localStorage.getItem(VOICE_KEY)||'voicevox'; }catch(e){ return 'voicevox'; } }
+  function saveVoice(v){ try{ localStorage.setItem(VOICE_KEY, v); }catch(e){} }
+  function stopSpeak(){ try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} }
+  function voiceFile(voiceId, lessonId){ return voiceId==='voicevox' ? `audio/${lessonId}.mp3` : `audio/voices/${voiceId}/${lessonId}.mp3`; }
+  function voiceAvailable(v){
+    if(v.kind==='system') return true;
+    const man = (window.PLAN.voiceManifest||{})[v.id];
+    const lessons = window.PLAN.lessons || [];
+    return Array.isArray(man) && lessons.length>0 && lessons.every(l=>man.includes(l.id));
+  }
+  function renderSpeedButtons(box, current){
+    box.innerHTML = SPEED_STEPS.map(s=>`<button type="button" class="speed-btn${s===current?' on':''}" data-rate="${s}">${s===1?'1.0':s}×</button>`).join('');
+  }
+  function wireSpeedGroup(box, onPick){
+    if(!box) return;
+    box.onclick = (e)=>{
+      const b = e.target.closest('.speed-btn'); if(!b) return;
+      const r = parseFloat(b.dataset.rate); setRate(r);
+      box.querySelectorAll('.speed-btn').forEach(x=>x.classList.toggle('on', x===b));
+      onPick(r);
+    };
+  }
+  function speakSystem(text, rate){
+    try{
+      const synth = window.speechSynthesis; if(!synth || !text) return false;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP'; u.rate = rate; u.pitch = 1;
+      const pick = () => {
+        const vs = synth.getVoices() || [];
+        const jv = vs.find(v=>/^ja([-_]|$)/i.test(v.lang)) || vs.find(v=>/日本|Kyoko|Otoya|Google 日本語|Hattori|O-Ren/i.test(v.name||''));
+        if(jv) u.voice = jv;
+        synth.speak(u);
+      };
+      if(synth.getVoices().length) pick(); else { synth.onvoiceschanged = pick; }
+      return true;
+    }catch(e){ return false; }
+  }
+  function wireLessonAudio(lessonId){
+    const audio=document.getElementById('lessonAudio'), sel=document.getElementById('voiceSel'),
+          speed=document.getElementById('lessonSpeed'), dl=document.getElementById('dlLink'),
+          note=document.getElementById('sysNote'), sysPlay=document.getElementById('sysPlay'),
+          sysStop=document.getElementById('sysStop');
+    if(!audio || !sel) return;
+    const voices=window.PLAN.voices||[];
+    sel.innerHTML = voices.map(v=>{
+      const ok=voiceAvailable(v);
+      return `<option value="${escHtml(v.id)}"${ok?'':' disabled'}>${escHtml(v.label)}${ok?'':' · 生成中'}</option>`;
+    }).join('');
+    let saved = getSavedVoice();
+    if(!voices.some(v=>v.id===saved && voiceAvailable(v))) saved = 'voicevox';
+    if(!voices.some(v=>v.id===saved && voiceAvailable(v))){ const f=voices.find(voiceAvailable); saved = f ? f.id : 'voicevox'; }
+    sel.value = saved;
+    renderSpeedButtons(speed, getRate());
+    const plain = (window.PLAN.lessonText||{})[lessonId] || '';
+    const isSystem = () => (voices.find(v=>v.id===sel.value)||{}).kind === 'system';
+    function applyVoice(){
+      stopSpeak();
+      const vid = sel.value, sys = isSystem();
+      audio.hidden = sys; note.hidden = !sys;
+      sysPlay.hidden = !sys; sysStop.hidden = !sys;
+      if(sys){
+        audio.removeAttribute('src'); try{ audio.load(); }catch(e){}
+        dl.style.visibility='hidden'; dl.removeAttribute('href');
+      }else{
+        const f = voiceFile(vid, lessonId);
+        if(audio.getAttribute('src')!==f) audio.setAttribute('src', f);
+        dl.style.visibility='visible'; dl.setAttribute('href', f); dl.setAttribute('download', `${lessonId}_${vid}.mp3`);
+      }
+      saveVoice(vid);
+    }
+    sel.onchange = applyVoice;
+    sysPlay.onclick = () => { if(!speakSystem(plain, getRate())) alert('当前设备不支持系统朗读，请切换到 VOICEVOX 或 Arena TTS 音色。'); };
+    sysStop.onclick = stopSpeak;
+    wireSpeedGroup(speed, (r)=>{ if(!audio.hidden){ try{ audio.playbackRate = r; }catch(e){} } });
+    audio.addEventListener('loadedmetadata', ()=>{ try{ audio.playbackRate = getRate(); }catch(e){} });
+    applyVoice();
+  }
+  const daySpeakBlock = (id) => {
+    if(!id || id<1 || id>24) return '';
+    const f = 'D'+String(id).padStart(2,'0');
+    if(id<=16){
+      const src = `audio/examples/${f}_新学.mp3`;
+      return `<div class="lesson-audio day-audio"><span style="font-size:13px;color:var(--muted);white-space:nowrap;line-height:1.5">🔊 今日<br>单词例句</span>
+        <div class="la-main">
+          <div class="voice-row">
+            <div class="speed-group" data-ex-speed></div>
+            <a class="lbtn" href="${src}" download="${f}_新学.mp3">⬇ 下载</a>
+          </div>
+          <audio controls preload="none" src="${src}" data-ex-audio></audio>
+        </div></div>`;
+    }
+    return `<div class="sys-note" style="margin:0 0 10px">ℹ 今日无单词例句音频（D17–D24 未录制；D01–D16 可播放/下载）</div>`;
+  };
+  const wireDaySpeak = () => {
+    const audio = document.querySelector('#content [data-ex-audio]');
+    const box = document.querySelector('#content [data-ex-speed]');
+    if(!audio || !box) return;
+    renderSpeedButtons(box, getRate());
+    wireSpeedGroup(box, (r)=>{ try{ audio.playbackRate = r; }catch(e){} });
+    audio.addEventListener('loadedmetadata', ()=>{ try{ audio.playbackRate = getRate(); }catch(e){} });
+  };
   let lessonIdx = -1;
   function showPager(v){ const p=document.querySelector('.pager'); if(p) p.style.display = v ? '' : 'none'; }
   function setNavOn(id){
@@ -780,6 +900,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
     if (aside) aside.classList.remove('on');
   }
   function renderLessons(tab){
+    stopSpeak();
     tab = tab || 'texts';
     mode='lessons'; showPager(false);
     const c=document.getElementById('content');
@@ -808,7 +929,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
           <div class="no">${escHtml(l.unit)} · ${escHtml(l.no)}</div>
           <h3>${l.titleHtml}</h3>
           <div class="cn">${escHtml(l.cn)}</div>
-          <div class="meta"><span>📄 ${l.count} 行</span><span>🎧 朗读 ${escHtml(l.id)}.mp3</span></div>
+          <div class="meta"><span>📄 ${l.count} 行</span><span>🎧 多音色可选 · 倍速播放</span></div>
         </button>`).join('') + `</div></div>`;
 
     const memoPane = `<div class="pane" id="pane-memorize">
@@ -954,6 +1075,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
     closeSide(); current = 0;
   }
   function renderLesson(id){
+    stopSpeak();
     hideDayToc();
     const idx = LESSONS.findIndex(l=>l.id===id);
     if(idx < 0){ renderLessons(); return; }
@@ -970,10 +1092,21 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
       <h1 class="ruby-title">${l.titleHtml}</h1>
       <div class="cn" style="font-size:15px;color:var(--muted)">${escHtml(l.cn)}</div>
       <div class="lesson-src">出处：${escHtml(l.src)}</div>
-      <div class="lesson-audio"><span style="font-size:13px;color:var(--muted);white-space:nowrap">🎧 朗读</span><audio controls preload="none" src="${escHtml(l.audio)}"></audio></div>
+      <div class="lesson-audio"><span style="font-size:13px;color:var(--muted);white-space:nowrap">🎧 朗读</span>
+        <div class="la-main">
+          <div class="voice-row">
+            <select class="voice-sel" id="voiceSel" aria-label="选择音色"></select>
+            <div class="speed-group" id="lessonSpeed" role="group" aria-label="播放速度"></div>
+            <button class="lbtn" id="sysPlay" hidden>▶︎ 朗读</button>
+            <button class="lbtn" id="sysStop" hidden>⏹ 停止</button>
+            <a class="lbtn" id="dlLink" href="${escHtml(l.audio)}" download>⬇ 下载</a>
+          </div>
+          <audio id="lessonAudio" controls preload="none" src="${escHtml(l.audio)}"></audio>
+          <div class="sys-note" id="sysNote" hidden>ℹ 系统朗读用本机自带日语音色（iPhone／iPad：Kyōko・Otoya；Android：Google 日本語），随系统设置，不能下载文件。</div>
+        </div>
+      </div>
       <div class="lesson-tools">
         <button class="lbtn" id="rtToggle">👁 隐藏注音（自测）</button>
-        <a class="lbtn" href="${escHtml(l.audio)}" download>⬇ 下载音频</a>
         <span style="font-size:12px;color:var(--muted)">注音参考：<a href="https://kanji-tool.onrender.com/" target="_blank" rel="noopener">kanji-tool</a></span>
       </div>
       <div id="sentRows">${rows}</div>
@@ -982,6 +1115,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
         ${idx < LESSONS.length-1 ? `<button class="lbtn" id="lNext">${escHtml(LESSONS[idx+1].title)} ›</button>` : '<span></span>'}
       </div>`;
     document.getElementById('lessonBack').onclick = renderLessons;
+    wireLessonAudio(l.id);
     document.getElementById('rtToggle').onclick = function(){
       const box=document.getElementById('sentRows');
       box.classList.toggle('hide-rt');
