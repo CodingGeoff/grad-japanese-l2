@@ -272,6 +272,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
 .sent{display:flex;gap:10px;padding:6px 10px;border-radius:9px;line-height:2.1;font-size:16.5px}
 .sent:nth-child(even){background:#f7f8fe}
 .sent .si{flex:0 0 2em;color:#b9bfd6;font-size:12.5px;text-align:right;padding-top:.34em;user-select:none}
+.sent-body{min-width:0;flex:1}.sent-cn{font-size:14px;line-height:1.75;color:var(--muted);padding:0 0 3px}.sent-cn[hidden]{display:none}.exam-point{font-weight:800;color:#ad3b27}.hide-points .exam-point{font-weight:inherit;color:inherit}
 .sent rt{font-size:.56em;color:#3b64e0;font-weight:600;letter-spacing:.4px}
 #sentRows.hide-rt .sent rt,#sentRows.hide-rt rt{visibility:hidden}
 .lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
@@ -409,6 +410,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
 
 <script src="data.js"></script>
 <script src="lessons.js"></script>
+<script src="lesson-translations.js"></script>
 <script>
 (function(){
   const P = window.PLAN;
@@ -1074,6 +1076,35 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
     window.scrollTo({top:0,behavior:'smooth'});
     closeSide(); current = 0;
   }
+  // Mark exact exam vocabulary and starred grammar fragments without disturbing ruby or verb annotations.
+  function highlightLessonPoints(container, points){
+    const walker=document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+      acceptNode(node){ return node.parentElement.closest('rt, .vf-chip, .vf-full') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    });
+    const nodes=[]; let text='', node;
+    while((node=walker.nextNode())){ nodes.push({node, start:text.length, end:text.length+node.data.length}); text+=node.data; }
+    const ranges=[];
+    [...new Set(points)].filter(p=>p && p.length>=2).sort((a,b)=>b.length-a.length).forEach(point=>{
+      let pos=0, at;
+      while((at=text.indexOf(point,pos))!==-1){
+        const end=at+point.length;
+        if(!ranges.some(r=>at<r.end && end>r.start)) ranges.push({start:at,end});
+        pos=end;
+      }
+    });
+    nodes.forEach(({node,start,end})=>{
+      const parts=ranges.filter(r=>r.start<end && r.end>start).sort((a,b)=>a.start-b.start);
+      if(!parts.length) return;
+      const frag=document.createDocumentFragment(); let cursor=0;
+      parts.forEach(r=>{
+        const from=Math.max(r.start,start)-start, to=Math.min(r.end,end)-start;
+        frag.append(node.data.slice(cursor,from));
+        const strong=document.createElement('strong'); strong.className='exam-point'; strong.textContent=node.data.slice(from,to); frag.append(strong); cursor=to;
+      });
+      frag.append(node.data.slice(cursor)); node.replaceWith(frag);
+    });
+  }
+
   function renderLesson(id){
     stopSpeak();
     hideDayToc();
@@ -1085,7 +1116,8 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
     document.getElementById('tbDate').textContent = `${l.unit} · ${l.no} · ${l.count}行`;
     document.getElementById('chips').innerHTML =
       `<span class="chip txt">${escHtml(l.unit)}</span><span class="chip new">${escHtml(l.cn)}</span>`;
-    const rows = l.sents.map((s,i) => `<div class="sent"><span class="si">${String(i+1).padStart(2,'0')}</span><span>${s}</span></div>`).join('');
+    const translations=(P.lessonTranslations || {})[id] || [];
+    const rows = l.sents.map((s,i) => `<div class="sent"><span class="si">${String(i+1).padStart(2,'0')}</span><div class="sent-body"><div class="sent-jp">${s}</div><div class="sent-cn" hidden>${escHtml(translations[i]?.cn || '暂无译文')}</div></div></div>`).join('');
     c.innerHTML = `<div class="phase-banner phase-study">${escHtml(l.unit)} · ${escHtml(l.no)}</div>
       <button class="lesson-back" id="lessonBack">← 返回 8 篇课文一览</button>
       <div class="lesson-unit">${escHtml(l.unit)} · ${escHtml(l.no)}</div>
@@ -1107,6 +1139,9 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
       </div>
       <div class="lesson-tools">
         <button class="lbtn" id="rtToggle">👁 隐藏注音（自测）</button>
+        <button class="lbtn" id="cnToggle" aria-pressed="false" aria-controls="sentRows">显示中文译文</button>
+        <button class="lbtn" id="pointToggle" aria-pressed="true" aria-controls="sentRows">关闭考点加粗</button>
+        <span style="font-size:12px;color:var(--muted)">考点加粗：词汇表及课文重点句型</span>
         <span style="font-size:12px;color:var(--muted)">注音参考：<a href="https://kanji-tool.onrender.com/" target="_blank" rel="noopener">kanji-tool</a></span>
       </div>
       <div id="sentRows">${rows}</div>
@@ -1116,6 +1151,21 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
       </div>`;
     document.getElementById('lessonBack').onclick = renderLessons;
     wireLessonAudio(l.id);
+    const lessonKey=id.replace(/^L0(\d)-R/, '$1-');
+    const vocab=EXAM.filter(e=>e.lessons.includes(lessonKey)).map(e=>e.kanji);
+    c.querySelectorAll('.sent-jp').forEach((row,i)=>highlightLessonPoints(row, vocab.concat(translations[i]?.points || [])));
+    document.getElementById('cnToggle').onclick = function(){
+      const show=this.getAttribute('aria-pressed') !== 'true';
+      c.querySelectorAll('.sent-cn').forEach(row=>row.hidden=!show);
+      this.setAttribute('aria-pressed', String(show));
+      this.textContent=show ? '隐藏中文译文' : '显示中文译文';
+    };
+    document.getElementById('pointToggle').onclick = function(){
+      const box=document.getElementById('sentRows');
+      const hidden=box.classList.toggle('hide-points');
+      this.setAttribute('aria-pressed', String(!hidden));
+      this.textContent=hidden ? '开启考点加粗' : '关闭考点加粗';
+    };
     document.getElementById('rtToggle').onclick = function(){
       const box=document.getElementById('sentRows');
       box.classList.toggle('hide-rt');
