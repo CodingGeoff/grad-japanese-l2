@@ -15,10 +15,12 @@ body {
   -webkit-font-feature-settings: "palt"; text-align: justify;
 }
 h1 {
-  font-size: 21pt; text-align: center; margin: 0 0 6mm; padding-bottom: 4mm;
-  border-bottom: 2.4pt solid #1b3a5c; color: #12283d; letter-spacing: .04em;
-  page-break-after: avoid;
+  font-size: 21pt; text-align: center; margin: 0 0 6mm; padding: 6mm 3mm;
+  border-top: 2.4pt solid #1b3a5c; border-bottom: 2.4pt solid #1b3a5c;
+  background: #f4f7fa; color: #12283d; letter-spacing: .04em;
+  page-break-after: avoid; page-break-before: always;
 }
+h1:first-of-type { page-break-before: avoid; }
 h2 {
   font-size: 15pt; color: #fff; background: #1b3a5c; padding: 2.4mm 3mm;
   margin: 9mm 0 4mm; border-radius: 1.2mm; page-break-before: always;
@@ -58,7 +60,7 @@ a { color: #1b3a5c; text-decoration: none; }
 """
 
 
-def build(md_path: pathlib.Path, pdf_path: pathlib.Path):
+def build(md_path: pathlib.Path, pdf_path: pathlib.Path, header: str = "老师圈画语法 · 两万字深度精讲"):
     text = md_path.read_text(encoding="utf-8")
     html_body = markdown.markdown(
         text,
@@ -71,6 +73,8 @@ def build(md_path: pathlib.Path, pdf_path: pathlib.Path):
     tmp = pdf_path.with_suffix(".print.html")
     tmp.write_text(html, encoding="utf-8")
 
+    header_html = ('<div style="font-size:7pt;color:#98a4b0;width:100%;text-align:center;'
+                   'font-family:serif;">' + header + '</div>')
     with sync_playwright() as p:
         b = p.chromium.launch()
         page = b.new_page()
@@ -82,7 +86,7 @@ def build(md_path: pathlib.Path, pdf_path: pathlib.Path):
             print_background=True,
             margin={"top": "15mm", "bottom": "16mm", "left": "14mm", "right": "14mm"},
             display_header_footer=True,
-            header_template='<div style="font-size:7pt;color:#98a4b0;width:100%;text-align:center;font-family:serif;">老师圈画语法 · 两万字深度精讲</div>',
+            header_template=header_html,
             footer_template='<div style="font-size:7.5pt;color:#6b7784;width:100%;text-align:center;font-family:serif;">— <span class="pageNumber"></span> / <span class="totalPages"></span> —</div>',
         )
         b.close()
@@ -91,4 +95,5 @@ def build(md_path: pathlib.Path, pdf_path: pathlib.Path):
 
 
 if __name__ == "__main__":
-    build(pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]))
+    argv = sys.argv[1:]
+    build(pathlib.Path(argv[0]), pathlib.Path(argv[1]), argv[2] if len(argv) > 2 else "期末日语满分全书 · 语法 ＋ 日译中")
