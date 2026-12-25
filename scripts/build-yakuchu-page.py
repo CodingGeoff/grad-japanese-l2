@@ -219,10 +219,21 @@ if m71 and m72:
     for i, c in enumerate(CARDS):
         c["k"] = "S%d" % (i + 1)
 
+# ---- 题库 v2：优先读 docs/quizbank.json（手工 77 + 自动 55，带难度先验）----
+QB = ROOT / "docs" / "quizbank.json"
+if QB.exists():
+    _qb = json.loads(QB.read_text(encoding="utf-8"))
+    QUIZ = _qb["items"]
+    QUIZ_KINDS = list(_qb["meta"]["kinds"].keys())
+
 TAGS = sorted({q["tag"] for q in QUIZ})
 
 # 段 → 章节锚点
 def chap_anchor(tag):
+    if tag.startswith("词："):
+        for c in chapters:
+            if "第 8 章" in c["t"]:
+                return c["id"]
     for c in chapters:
         if tag and tag in c["t"]:
             return c["id"]
@@ -240,6 +251,7 @@ for c in chapters:
 
 DATA = {
     "idx": IDX, "cards": CARDS, "quiz": QUIZ, "tags": TAGS,
+    "qkinds": QUIZ_KINDS if "QUIZ_KINDS" in globals() else ["错译排雷"],
     "anchors": {t: chap_anchor(t) for t in TAGS},
     "chapters": [{"id": c["id"], "t": c["t"]} for c in chapters],
     "exam": EXAM,
@@ -427,6 +439,14 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 .plan .t{flex:1;font-size:13.6px;line-height:1.65}
 .plan .t small{display:block;color:#7b8798;font-size:11.8px}
 .plan .go{border:1px solid #ccd6e3;background:#fff;border-radius:8px;font-size:12px;padding:5px 10px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.qm{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12.6px;color:#4a5666;margin:6px 0 12px}
+.qm select{font-family:inherit;font-size:12.6px;padding:5px 8px;border-radius:8px;border:1px solid #ccd6e3;background:#fff}
+#quizBody h2 select{font-family:inherit;font-size:13px;padding:4px 6px;border-radius:8px;border:1px solid #ccd6e3}
+.abil{display:flex;gap:10px;align-items:center;font-size:12.4px;color:#4a5666;background:#f6f8fb;border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin:0 0 12px}
+.abil b{color:#16294a;font-size:14px}
+.abil .g{flex:1;height:7px;background:#e6ecf4;border-radius:99px;overflow:hidden}
+.abil .g i{display:block;height:100%;background:linear-gradient(90deg,#7aa2ff,#2f6fed)}
+.dif{font-size:11.4px;color:#8a97a8}
 .bar{transition:transform .24s ease,opacity .24s ease}
 .bar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
 .hamb{display:none;position:fixed;left:12px;top:12px;z-index:60;width:42px;height:42px;border-radius:12px;border:0;background:#141b2b;color:#fff;font-size:19px;cursor:pointer;box-shadow:0 8px 20px rgba(20,30,50,.3)}
@@ -672,104 +692,203 @@ $('#flashBtn').onclick = ()=> openFlash();
 $('#flashBtn2').onclick = ()=> openFlash();
 $('#flashBtnM').onclick = ()=> openFlash();
 
-/* ---------- 5. 智能测验 ---------- */
-let ses = [], si = 0, ok = 0, bad = [];
-function tagWeak(){
-  const w = {};
-  Object.keys(ST.tags).forEach(t=>{
-    const s = ST.tags[t]; if(s.n>=2) w[t] = 1 - s.ok/s.n;
-  });
-  return w;
+/* ---------- 5. 智能测验 v2：Elo 能力追踪 + 最近发展区选题 ---------- */
+const QZB = D.quiz.filter(q => q && q.opts && q.opts.length >= 3);
+const KINDS = D.qkinds || [...new Set(QZB.map(q => q.kind))];
+let ses = [], si = 0, ok = 0, bad = [], answered = 0, lastKind = '', recentTags = [];
+
+/* —— 5.1 能力模型 —— */
+const R0 = 1000, K0 = 400;
+function dEff(q){            // 题目难度先验 + 逐题抖动（让题库有梯度，强的人也能碰到硬骨头）
+  let h = 0; for(const ch of q.k) h = (h * 31 + ch.charCodeAt(0)) % 1000;
+  const jitter = (h / 1000 - 0.5) * 0.26;
+  const d = Math.min(0.88, Math.max(0.06, (q.d0 || 0.35) + jitter));
+  return d;
 }
-function pickQuiz(n, forceKey){
-  if(forceKey){
-    const q = QUIZ.find(x=>x.k===forceKey);
-    return q? [q] : [];
-  }
-  const weak = tagWeak();
-  const pool = QUIZ.map(q=>{
-    const st = QZ[q.k] || {box:0};
-    let w = boxW(st.box);
-    w *= 1 + 1.4*(weak[q.tag]||0);
-    w *= 0.9 + Math.random()*0.6;
-    return {q, w};
-  }).sort((a,b)=>b.w-a.w).map(x=>x.q);
-  const out = []; let lastTag = '';
-  const left = pool.slice();
-  while(out.length < Math.min(n, left.length)){
-    let idx = left.findIndex(q=>q.tag!==lastTag);
+function priorR(q){
+  const d = dEff(q);
+  return R0 + K0 * Math.log10(d / (1 - d));
+}
+function itemR(q){
+  const st = QZ[q.k] || {};
+  if(typeof st.r === 'number') return st.r;
+  return priorR(q);
+}
+function myR(){ return (typeof ST.R === 'number') ? ST.R : R0; }
+function pSucc(q){ return 1 / (1 + Math.pow(10, (itemR(q) - myR()) / 400)); }
+function eloUpdate(q, right){
+  const p = pSucc(q);
+  const n = ST.n || 0;
+  const K = n < 6 ? 56 : n < 12 ? 34 : n < 30 ? 22 : 14;   // 冷启动快、之后稳
+  ST.R = myR() + K * ((right ? 1 : 0) - p);
+  const st = QZ[q.k] || {box:0};
+  const pr = priorR(q);
+  const rNew = itemR(q) - 7 * ((right ? 1 : 0) - p);      // 题目难度微调（幅度很小，防止整库被"刷简单"）
+  st.r = Math.min(pr + 150, Math.max(pr - 150, rNew));
+  st.c = (st.c||0) + (right?1:0); st.w = (st.w||0) + (right?0:1);
+  st.box = right ? Math.min(3, (st.box||0)+1) : 0;
+  QZ[q.k] = st;
+  ST.n = n + 1;
+  if(right) ST.ok = (ST.ok||0)+1;
+  const d = new Date().toISOString().slice(0,10);
+  ST.days[d] = (ST.days[d]||0)+1;
+  const t = ST.tags[q.tag] || {n:0, ok:0};
+  t.n++; if(right) t.ok++; ST.tags[q.tag] = t;
+  const kd = ST.kinds = ST.kinds || {};
+  const kt = kd[q.kind] || {n:0, ok:0}; kt.n++; if(right) kt.ok++; kd[q.kind] = kt;
+  S.set('qz', QZ); S.set('st', ST);
+}
+/* 把能力值折成「第五题预计得分（30 分制）」 */
+function estScore(){
+  const ps = QZB.map(pSucc);
+  const avg = ps.reduce((a,b)=>a+b,0) / Math.max(1, ps.length);
+  return Math.round(30 * (0.15 + 0.85 * avg));
+}
+
+/* —— 5.2 选题：最近发展区（目标命中率 0.72）＋ 记忆盒 ＋ 去重 —— */
+function pickSession(n, kindFilter, onlyWrong){
+  const weak = {};
+  Object.keys(ST.tags||{}).forEach(t=>{ const v = ST.tags[t]; if(v.n >= 2) weak[t] = 1 - v.ok/v.n; });
+  let pool = QZB.filter(q => (!kindFilter || q.kind === kindFilter));
+  if(onlyWrong) pool = pool.filter(q => (QZ[q.k]||{}).w > 0);
+  if(!pool.length) pool = QZB.slice();
+  const cand = pool.map(q=>{
+    const st = QZ[q.k] || {};
+    const p = pSucc(q);
+    const zone = Math.exp(-Math.pow(p - 0.72, 2) / (2 * 0.17 * 0.17));   // 越接近 0.72 越高
+    const box = boxW(st.box || 0) / 4;                                    // 没做过/做错过的优先
+    const weakBoost = 1 + 1.2 * (weak[q.tag] || 0);
+    const fresh = st.n ? 1 : 1.25;
+    return {q, s: (0.45 + 0.55*zone) * (0.5 + 0.5*box) * weakBoost * fresh * (0.85 + Math.random()*0.3)};
+  }).sort((a,b)=>b.s-a.s);
+  const out = [], used = new Set(), tags = [];
+  const left = cand.slice();
+  const target = Math.min(n, cand.length);
+  while(out.length < target && left.length){
+    let idx = left.findIndex(({q}) =>
+      q.kind !== lastKind && !tags.slice(-4).includes(q.tag) && !used.has(q.k));
     if(idx < 0) idx = 0;
-    const q = left.splice(idx,1)[0];
-    out.push(q); lastTag = q.tag;
+    const {q} = left.splice(idx,1)[0];
+    out.push(q); used.add(q.k); tags.push(q.tag);
   }
   return out;
 }
+
+/* —— 5.3 一场测验 —— */
+function shuffleOptsFor(q, target){
+  // 把正确答案转到指定位置：让整场 A/B/C/D 近似均匀
+  const cur = q.opts[q.a];
+  const rest = q.opts.filter((_,i)=>i!==q.a);
+  const opts = rest.slice(0, target).concat([cur], rest.slice(target));
+  return {opts, a: target};
+}
 function openQuiz(startKey){
-  const n = parseInt($('#quizN') && $('#quizN').value || '12', 10);
-  ses = startKey ? pickQuiz(0, startKey) : pickQuiz(n);
-  si = 0; ok = 0; bad = []; window.__answered = 0;
-  $('#quizPanel').classList.add('on'); renderQuiz();
+  const kindFilter = ($('#quizKind') && $('#quizKind').value) || '';
+  const nRaw = parseInt(($('#quizN') && $('#quizN').value) || '12', 10);
+  if(startKey){
+    const q = QZB.find(x=>x.k===startKey);
+    ses = q ? [q] : pickSession(Math.min(nRaw,12), kindFilter, false);
+  } else {
+    const onlyWrong = false;
+    ses = pickSession(Math.min(nRaw, QZB.length), kindFilter, onlyWrong);
+  }
+  si = 0; ok = 0; bad = []; answered = 0; lastKind = ''; recentTags = [];
+  $('#quizPanel').classList.add('on');
+  renderQuiz();
 }
 function renderQuiz(){
-  if(si >= ses.length){ return renderReport(); }
-  const q = ses[si], st = QZ[q.k] || {box:0};
+  if(si >= ses.length) return renderReport();
+  const q = ses[si];
+  const remap = shuffleOptsFor(q, si % q.opts.length);
+  const st = QZ[q.k] || {};
+  const p = Math.round(pSucc(q) * 100);
+  const showHint = $('#quizHint') && $('#quizHint').checked;
+  const head = showHint
+    ? q.kind + ' · ' + q.tag + (q.sec ? ' · 第 ' + q.sec.split('.')[0] + ' 章' : '')
+    : '第 ' + (si+1) + ' 题（题型与出处已隐藏，答完显示）';
   $('#quizBody').innerHTML =
-    '<div class="meta">第 '+(si+1)+' / '+ses.length+' 题　·　'+q.kind+'　·　标签 '+q.tag+'　·　当前盒 '+st.box+'</div>'+
-    '<div class="pbar"><i style="width:'+Math.round(si*100/ses.length)+'%"></i></div>'+
-    '<div class="card"><div class="jp">'+ (q.kind==='错译排雷'? q.stem : '<b>'+q.stem+'</b>') +'</div></div>'+
-    '<div id="opts">'+ q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+ String.fromCharCode(65+i) +'. '+o+'</button>').join('') +'</div>'+
-    '<div class="exp" id="exp">'+ q.exp +'</div>'+
-    '<div class="row"><button class="p" id="qNext" style="display:none">下一题 →</button>'+
+    '<div class="abil">能力值 <b>' + Math.round(myR()) + '</b>' +
+      '<span class="g"><i style="width:' + Math.min(100, Math.max(4, (myR()-700)/6)) + '%"></i></span>' +
+      '<span>本题命中率约 <b>' + p + '%</b></span>' +
+      '<span class="dif">' + (st.n ? '做过 ' + st.n + ' 次' : '首次') + (st.box ? ' · 盒 ' + st.box : '') + '</span></div>' +
+    '<div class="meta">' + head + '</div>' +
+    '<div class="pbar"><i style="width:' + Math.round(si*100/ses.length) + '%"></i></div>' +
+    '<div class="card"><div class="jp">' + (q.kind === '错译排雷' || q.kind === '主干识别' ? q.stem : '<b>' + q.stem + '</b>') + '</div></div>' +
+    '<div id="opts">' + remap.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">' + String.fromCharCode(65+i) + '. ' + o + '</button>').join('') + '</div>' +
+    '<div class="exp" id="exp"></div>' +
+    '<div class="row"><button class="p" id="qNext" style="display:none">下一题 →</button>' +
     '<button id="qStop">结束并看诊断</button></div>';
   $$('#opts .opt').forEach(b=>{
     b.onclick = () => {
-      const i = +b.dataset.i, right = i === q.a;
+      const i = +b.dataset.i, right = i === remap.a;
       $$('#opts .opt').forEach(x=>x.classList.add('dis'));
-      b.classList.add(right? 'ok':'no');
-      if(!right) $$('#opts .opt')[q.a].classList.add('ok');
+      b.classList.add(right ? 'ok' : 'no');
+      if(!right) $$('#opts .opt')[remap.a].classList.add('ok');
+      const pNow = pSucc(q);
+      eloUpdate(q, right);
+      $('#exp').innerHTML = '<b>' + (right ? '✅ 对' : '❌ 错') + '</b>　命中率预测 ' + Math.round(pNow*100) +
+        '%　→　能力值 ' + Math.round(myR()) + '<br>' + q.exp +
+        '<div style="margin-top:6px;color:#7b8798">题型：' + q.kind + '　·　标签：' + q.tag + '</div>';
       $('#exp').classList.add('on');
       $('#qNext').style.display = 'inline-block';
-      const cur = QZ[q.k] || {box:0, c:0, w:0};
-      if(right){ ok++; cur.c=(cur.c||0)+1; cur.box = Math.min(3,(cur.box||0)+1); }
-      else { bad.push(q); cur.w=(cur.w||0)+1; cur.box = 0; }
-      QZ[q.k] = cur; S.set('qz', QZ);
-      ST.ans++; if(right) ST.ok++; window.__answered = (window.__answered||0)+1;
-      const d = new Date().toISOString().slice(0,10);
-      ST.days[d] = (ST.days[d]||0)+1;
-      const t = ST.tags[q.tag] || {n:0, ok:0};
-      t.n++; if(right) t.ok++; ST.tags[q.tag] = t;
-      S.set('st', ST);
+      if(right) ok++; else bad.push(q);
+      answered++;
+      lastKind = q.kind; recentTags.push(q.tag);
     };
   });
   $('#qNext').onclick = ()=>{ si++; renderQuiz(); };
   $('#qStop').onclick = ()=> renderReport();
 }
 function renderReport(){
-  const ansN = (window.__answered||0);
-  const acc = ansN? Math.round(ok*100/ansN) : 0;
-  const weak = {};
-  ses.forEach(q=>{ const t = ST.tags[q.tag]||{n:0,ok:0}; if(t.n) weak[q.tag] = {p: Math.round(t.ok*100/t.n), n:t.n}; });
-  const ranked = Object.entries(weak).sort((a,b)=>a[1].p-b[1].p);
-  const recs = ranked.filter(([t,v])=>v.p<80).slice(0,4).map(([t])=>{
-    const a = D.anchors[t] || '';
-    return '<div class="tkb"><span class="n">'+t+'</span><span class="b"><i style="width:'+(100-ranked.find(r=>r[0]===t)[1].p)+'%"></i></span><a style="font-size:12px" href="#'+a+'">去补 →</a></div>';
-  }).join('');
+  const acc = answered ? Math.round(ok*100/answered) : 0;
+  const kinds = ST.kinds || {};
+  const krows = Object.keys(kinds).sort((a,b)=> (kinds[a].ok/kinds[a].n) - (kinds[b].ok/kinds[b].n))
+    .map(k=>{ const v = kinds[k], pct = Math.round(v.ok*100/v.n);
+      return '<div class="tkb"><span class="n">'+k+'</span><span class="b"><i style="width:'+pct+'%"></i></span>' +
+             '<span style="width:52px;text-align:right">'+pct+'% ('+v.ok+'/'+v.n+')</span></div>'; }).join('');
+  const tags = ST.tags || {};
+  const trows = Object.keys(tags).filter(t=>tags[t].n>=2).sort((a,b)=> (tags[a].ok/tags[a].n)-(tags[b].ok/tags[b].n)).slice(0,6)
+    .map(t=>{ const v = tags[t], pct = Math.round(v.ok*100/v.n);
+      const a = D.anchors[t] || '';
+      return '<div class="tkb"><span class="n">'+t+'</span><span class="b"><i style="width:'+pct+'%"></i></span>' +
+             '<span style="width:52px;text-align:right">'+pct+'%</span>' +
+             (a? ' <a href="#'+a+'" style="font-size:11.5px">去补</a>' : '') + '</div>'; }).join('');
+  const est = estScore();
   $('#quizBody').innerHTML =
-    '<h2 style="font-size:17px;margin:0 0 6px">诊断报告</h2>'+
-    '<div class="stat"><div>本轮正确率<b>'+acc+'%</b></div><div>答对 / 已答<b>'+ok+' / '+ansN+'</b></div>'+
-    '<div>累计练题<b>'+(ST.ans||0)+'</b></div><div>累计正确率<b>'+(ST.ans? Math.round(ST.ok*100/ST.ans):0)+'%</b></div></div>'+
-    (recs? '<div class="meta">按正确率从低到高，以下是<b>优先补</b>的部分（点「去补」直接跳到正文）：</div>'+recs
-         : '<div class="meta">没有明显短板，继续保持闪卡＋回译。</div>')+
-    (bad.length? '<div class="meta" style="margin-top:12px">本轮错题（已回到第 0 盒，下轮必出）：</div>'+
-      bad.map(q=>'<div class="card"><span class="tag">'+q.tag+'</span><div class="jp" style="font-size:14px">'+(q.stem.length>60? q.stem.slice(0,60)+'…':q.stem)+'</div><div class="extra" style="display:block">'+q.exp+'</div></div>').join('')
-      : '')+
-    '<div class="row"><button class="p" onclick="document.getElementById(\'quizPanel\').classList.remove(\'on\')">关闭</button>'+
-    '<button onclick="location.hash=\'\';">留在页面</button></div>';
+    '<h2 style="font-size:17px;margin:0 0 6px">诊断报告</h2>' +
+    '<div class="stat"><div>本轮正确率<b>'+acc+'%</b></div><div>答对 / 已答<b>'+ok+' / '+answered+'</b></div>' +
+    '<div>能力值 Elo<b>'+Math.round(myR())+'</b></div><div>第五题预计<b>'+est+' / 30</b></div></div>' +
+    '<div class="meta">能力值说明：起点 1000，答对升、答错降；题目难度也跟着动，所以这个数字只会随<b>真实水平</b>变化，不会被刷题刷高。' +
+    '「第五题预计」＝按你现在的能力，在全部 134 题上的平均命中率折算成 30 分制。</div>' +
+    (krows? '<div class="meta" style="margin-top:12px"><b>按题型</b>（从低到高，越低越该练）</div>' + krows : '') +
+    (trows? '<div class="meta" style="margin-top:12px"><b>按考点</b>（至少答过 2 题的才统计）</div>' + trows : '') +
+    (bad.length? '<div class="meta" style="margin-top:14px"><b>本轮错题</b>（已回第 0 盒，下轮必出）</div>' +
+      bad.map(q=>'<div class="card"><span class="tag">'+q.kind+' · '+q.tag+'</span><div class="jp" style="font-size:14px">'+
+        (q.stem.length>64? q.stem.slice(0,64)+'…' : q.stem)+'</div><div class="extra" style="display:block">'+q.exp+'</div></div>').join('')
+      : '<div class="meta" style="margin-top:12px">本轮全对。要不要加练 8 题？系统会自动提高难度。</div>') +
+    '<div class="row"><button class="p" id="qAgain">再来 8 题（专攻弱项）</button>' +
+    '<button id="qWrong">只练错题</button><button id="qClose">关闭</button></div>';
+  $('#qClose').onclick = ()=> $('#quizPanel').classList.remove('on');
+  $('#qAgain').onclick = ()=> openQuiz();
+  $('#qWrong').onclick = ()=>{
+    const pool = QZB.filter(q => (QZ[q.k]||{}).w > 0);
+    if(!pool.length){ renderQuiz(); return; }
+    ses = pool.slice().sort(()=>Math.random()-0.5).slice(0, 8);
+    si = 0; ok = 0; bad = []; answered = 0; renderQuiz();
+  };
 }
 $('#quizBtn').onclick = ()=> openQuiz();
 $('#quizBtn2').onclick = ()=> openQuiz();
 $('#quizBtnM').onclick = ()=> openQuiz();
-$$('.panel .x').forEach(b=> b.onclick = ()=> b.closest('.panel').classList.remove('on'));
+(function fillKinds(){
+  const sel = $('#quizKind'); if(!sel || !D.qkinds) return;
+  D.qkinds.forEach(k=>{
+    const o = document.createElement('option'); o.value = k; o.textContent = k;
+    sel.appendChild(o);
+  });
+})();
+$('#quizHint') && ($('#quizHint').checked = !!S.get('qhint', 0));
+$('#quizHint') && $('#quizHint').addEventListener('change', e=> S.set('qhint', e.target.checked?1:0));
 
 /* ---------- 6. 今日计划（按剩余天数＋掌握度动态排序） ---------- */
 function daysLeft(){ return Math.max(0, Math.ceil((EXAM - Date.now())/86400000)); }
@@ -965,9 +1084,16 @@ page = """<!DOCTYPE html>
 
 <div class="panel" id="quizPanel"><div class="sheet">
   <button class="x">✕</button>
-  <h2>🧪 智能测验 <select id="quizN" style="font-family:inherit;font-size:13px;padding:4px 6px;border-radius:8px;border:1px solid #ccd6e3">
+  <h2>🧪 智能测验 <select id="quizN">
     <option value="8">8 题</option><option value="12" selected>12 题</option><option value="20">20 题</option><option value="999">全部</option></select></h2>
-  <div class="meta">题库自动生成自「40 例错译档案 ＋ 10 个高危词 ＋ 一词多面孔」，干扰项也是真实错译（不是乱填）。答错回第 0 盒，标签弱点会被加权，下一轮专挑你的短板。</div>
+  <div class="meta">题库 134 题 · 7 类题型（错译排雷／高危词／一词多面孔／信号词公式／满分择优／回译定位／主干识别）。
+    每题带<b>难度先验</b>，答完按 <b>Elo</b> 同时更新「你的能力值」和「这题的难度」，下一题专挑你 <b>七成能答对</b> 的区间（最近发展区）。</div>
+  <div class="qm">
+    <label>范围 <select id="quizKind">
+      <option value="">全部 7 类（混合）</option>
+    </select></label>
+    <label id="quizHintWrap"><input type="checkbox" id="quizHint"> 显示题型与出处（默认隐藏，防靠标签猜）</label>
+  </div>
   <div id="quizBody"></div>
 </div></div>
 
