@@ -59,6 +59,9 @@ a{color:var(--accent);text-decoration:none}
 .toc a.l2{padding-left:16px;font-size:12.5px;color:#a7b4cd}
 .toc a:hover{background:#1e2946;color:#fff}
 .toc a.on{background:rgba(47,111,237,.4);color:#fff}
+.foot{margin-top:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.foot a{font-size:12.2px;color:#9db2d6;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.04)}
+.foot a:hover{background:#1e2946;color:#fff}
 #main{margin-left:310px;padding:34px 40px 90px;max-width:1000px;background:var(--card);min-height:100vh;box-shadow:0 0 40px rgba(20,30,50,.08)}
 #main h1{font-size:25px;border-bottom:3px solid var(--accent);padding-bottom:10px;margin:34px 0 18px}
 #main h2{font-size:19px;margin:34px 0 14px;padding:8px 12px;background:#f2f6fc;border-left:5px solid var(--accent);border-radius:4px;scroll-margin-top:16px}
@@ -112,6 +115,9 @@ function search(){
   if(!out.length) res.innerHTML='<div class="res">没有匹配（试试「のに」「てしまう」「S45」）</div>';
 }
 q.addEventListener('input', search);
+// 深链：grammar.html?q=のに —— 从「日译中心路」页的语法延伸 chips 跳进来
+const QP = new URLSearchParams(location.search).get('q');
+if(QP){ q.value = QP; search(); }
 // 滚动高亮当前章节
 const obs = new IntersectionObserver(es=>{
   es.forEach(e=>{ if(e.isIntersecting){
@@ -148,6 +154,10 @@ page = f"""<!DOCTYPE html>
   <nav class="toc">
   {toc_html()}
   </nav>
+  <div class="foot">
+    <a href="index.html">🏠 首页 · 24 天复习</a>
+    <a href="yakuchu.html">🈶 日译中心路（老师点名五段）</a>
+  </div>
 </aside>
 <main id="main">{body}</main>
 <div class="top">

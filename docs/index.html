@@ -432,6 +432,7 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
       <div class="qhint">支持模糊匹配：输入 <b>使役</b> / <b>て形</b> / <b>ぎょうしゅ</b> / <b>中译日</b> 等语法点或知识点 · 按 <b>/</b> 键快速打开</div>
       <div class="qcount" id="qCount"></div>
       <div class="qres" id="qRes"></div>
+      <div id="qResYaku5"></div>
     </div>
   </div>
 </div>
@@ -451,6 +452,7 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
       <button class="ov-btn" id="lessonsBtn">📖 课文全文 · 注音汇总</button>
       <button class="ov-btn" id="annotBtn">✒️ 考点标注 · 圈点勾画</button>
       <a class="ov-btn" href="grammar.html">📘 语法全书 · 语法＋日译中</a>
+      <a class="ov-btn" href="yakuchu.html">🈶 日译中心路 · 老师点名五段</a>
       <div class="side-tools">
         <button class="ov-btn" id="calBtn2">🗓 任意日期</button>
         <button class="ov-btn" id="searchBtn2">🔍 知识搜索</button>
@@ -1596,6 +1598,54 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
   });
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape'){ var opened=document.querySelectorAll('.vf.tip-on'); for(var i=0;i<opened.length;i++) opened[i].classList.remove('tip-on'); }
+  });
+})();
+</script>
+
+<script src="yakuchu-index.js"></script>
+<script>
+/* ===== 跨页搜索：把《日译中心路·老师点名五段》并入本站知识搜索 ===== */
+(function(){
+  const box = document.getElementById('qResYaku5');
+  const inp = document.getElementById('qInput');
+  if(!box || !inp || !window.YAKU5) return;
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function score(t, q){
+    const lt = t.toLowerCase(), lq = q.toLowerCase();
+    let sc = 0;
+    if(lt.includes(lq)) sc += 40 + lq.length*3;
+    const chars = [...new Set(lq)];
+    const hit = chars.filter(c => lt.includes(c)).length;
+    if(chars.length) sc += Math.round(20*hit/chars.length);
+    // 顺序子序列（模糊）
+    if(lq.length >= 2){
+      let i = 0; for(const ch of lt){ if(ch === lq[i]) i++; if(i === lq.length) break; }
+      if(i === lq.length) sc += 12;
+    }
+    return sc;
+  }
+  function snip(t, q){
+    const i = t.toLowerCase().indexOf(q.toLowerCase());
+    if(i < 0) return esc(t.slice(0,66)) + (t.length>66?'…':'');
+    const a = Math.max(0, i-22), b = Math.min(t.length, i+q.length+46);
+    return (a>0?'…':'') + esc(t.slice(a,i)) + '<mark>' + esc(t.slice(i,i+q.length)) + '</mark>' + esc(t.slice(i+q.length,b)) + (b<t.length?'…':'');
+  }
+  let tm = null;
+  inp.addEventListener('input', () => {
+    clearTimeout(tm);
+    tm = setTimeout(() => {
+      const q = inp.value.trim();
+      if(!q){ box.innerHTML = ''; return; }
+      const out = [];
+      for(const e of window.YAKU5){ const s = score(e.t + ' ' + e.text, q); if(s > 12) out.push({e, s}); }
+      out.sort((a,b)=>b.s-a.s);
+      if(!out.length){ box.innerHTML=''; return; }
+      const top = out.slice(0,8);
+      box.innerHTML = '<div style="margin:14px 0 6px;font-size:12.5px;font-weight:800;color:#4f7cff">🈶 来自《日译中心路 · 老师点名五段》</div>' +
+        top.map(({e}) => '<a class="qrow" href="yakuchu.html#'+e.id+'" style="text-decoration:none;color:inherit;display:block">' +
+          '<div class="qd">'+e.kind+' · '+esc(e.t)+'</div><div class="qt">'+snip(e.text, q)+'</div></a>').join('') +
+        '<a class="qrow" href="yakuchu.html" style="display:block;text-decoration:none;color:#4f7cff;font-size:12.5px">在《日译中心路》里继续搜「'+esc(q)+'」→</a>';
+    }, 180);
   });
 })();
 </script>
