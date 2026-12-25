@@ -325,6 +325,84 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
 .pane.on{display:block}
 @media print{.ltab-bar,.exam-filters,.lesson-tools,.memo-tip,.exam-tip{display:none!important}.pane{display:block!important}.hide-ja .memo-ja{filter:none;opacity:1}.hide-rt .memo-ja rt,.hide-reading .exam-reading,.hide-reading .exam-word rt{visibility:visible!important}}
 </style>
+<style>
+/* ============ 考点标注 · 圈点勾画（特别栏目） ============ */
+.ap-legend{display:flex;flex-wrap:wrap;gap:13px;align-items:center;font-size:12.5px;color:var(--muted);margin:10px 0;padding:9px 13px;background:var(--card);border:1px solid var(--line);border-radius:11px}
+.ap-legend .it{display:inline-flex;align-items:center;gap:6px}
+.ap-legend .ln{display:inline-block;width:24px;height:0;border-bottom:2px solid rgba(206,64,44,.62)}
+.ap-legend .ln.dash{border-bottom:2px dashed rgba(112,66,200,.62)}
+.ap-legend .sw{display:inline-block;width:24px;height:13px;border-radius:3px;background:rgba(255,213,92,.42)}
+.ap-legend .sw.seg{background:rgba(56,116,255,.12);box-shadow:inset 3px 0 0 rgba(56,116,255,.55)}
+.ap-legend .lbtn{margin-left:auto}
+.ap-text{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-top:10px}
+.ap-text .asent{font-size:16.5px;line-height:2.15;padding:3px 8px;border-radius:7px;margin:1px 0;transition:background .15s}
+.ap-text .asent.inseg{background:rgba(56,116,255,.07);box-shadow:inset 3px 0 0 rgba(56,116,255,.42)}
+.apt{cursor:pointer;border-radius:3px;transition:background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.apt.kw{background:rgba(255,213,92,.34)}
+.apt.kg{border-bottom:2px solid rgba(206,64,44,.6);padding-bottom:1px}
+.apt.kt{border-bottom:2px dashed rgba(112,66,200,.6);padding-bottom:1px}
+.apt.kx{border-bottom:2px solid rgba(16,140,92,.58);padding-bottom:1px}
+.apt:hover{background:rgba(255,196,60,.5);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.apt.kg:hover,.apt.kt:hover,.apt.kx:hover{background:rgba(255,213,92,.3)}
+body.annot-off .apt{background:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
+.ap-back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;margin:4px 0 2px}
+.ap-back:hover{border-color:var(--accent);color:var(--accent)}
+.ap-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.ap-count{font-size:12.5px;color:var(--muted)}
+/* 清单 */
+.ap-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ap-filters .kbtn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.ap-filters .kbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ap-filters input{flex:1;min-width:190px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;font-family:inherit;background:var(--card);color:var(--ink)}
+.ap-grp{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.4px;display:flex;align-items:center;gap:8px}
+.ap-grp:after{content:"";flex:1;height:1px;background:var(--line)}
+.ap-row{display:flex;gap:10px;align-items:baseline;padding:9px 13px;border:1px solid var(--line);border-radius:11px;background:var(--card);margin:5px 0;cursor:pointer;transition:.14s}
+.ap-row:hover{border-color:var(--accent);transform:translateX(3px);box-shadow:0 6px 16px rgba(20,26,46,.07)}
+.ap-row .rid{flex:0 0 46px;font-size:11.5px;font-weight:700;color:#fff;background:var(--navy);border-radius:7px;text-align:center;padding:2px 0}
+.ap-row .rid.kw{background:#b07d10}.ap-row .rid.kg{background:#b03a2c}.ap-row .rid.kt{background:#6a45c0}
+.ap-row .rid.seg{background:#2b5bd0}.ap-row .rid.ex,.ap-row .rid.ext{background:#0e8a5f}
+.ap-row .rmain{flex:1;min-width:0}
+.ap-row .rt{font-size:13.5px;font-weight:600}
+.ap-row .rp{font-size:12px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.ap-row .rd{flex:0 0 auto;font-size:11.5px;color:#3b64e0;background:var(--accent-soft);border-radius:7px;padding:2px 8px;white-space:nowrap}
+.ap-row .rlv{flex:0 0 auto;font-size:12px;color:#c98a00}
+/* 详情抽屉（面板，不是 tag） */
+.apd-mask{position:fixed;inset:0;background:rgba(15,20,35,.45);opacity:0;pointer-events:none;transition:.2s;z-index:60}
+.apd-mask.on{opacity:1;pointer-events:auto}
+.apd{position:fixed;top:0;right:0;bottom:0;width:min(430px,93vw);background:#fff;z-index:61;transform:translateX(106%);transition:transform .26s cubic-bezier(.2,.8,.3,1);box-shadow:-20px 0 50px rgba(10,14,30,.25);display:flex;flex-direction:column}
+.apd.on{transform:none}
+.apd-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,#141a2e,#27335a);color:#fff}
+.apd-head .t{font-size:14.5px;font-weight:700}
+.apd-head .s{font-size:11.5px;opacity:.75;margin-top:2px}
+.apd-close{background:rgba(255,255,255,.18);border:0;color:#fff;min-width:32px;height:32px;border-radius:9px;font-size:16px;cursor:pointer}
+.apd-body{padding:15px 17px 30px;overflow:auto;font-size:14px;line-height:1.85;color:var(--ink)}
+.apd-body h5{font-size:11.5px;color:var(--muted);font-weight:700;margin:15px 0 5px;letter-spacing:1px}
+.apd-body h5:first-child{margin-top:2px}
+.apd-badges{display:flex;gap:6px;flex-wrap:wrap}
+.apd-badges span{font-size:11.5px;border-radius:99px;padding:2px 10px;background:var(--accent-soft);color:#2b4bb5}
+.apd-badges span.lv{background:#fff3d6;color:#a4700a}
+.apd-orig{background:#fffdf2;border-left:3px solid #e0a92c;padding:7px 10px;border-radius:0 7px 7px 0;font-size:13.5px}
+.apd-sent{background:#f6f8fc;border-left:3px solid var(--accent);padding:7px 10px;border-radius:0 7px 7px 0;font-size:13.5px}
+.apd-q{background:#f7f9fc;border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin:7px 0}
+.apd-q .qq{font-weight:600;color:#1f3a5f;font-size:13.5px}
+.apd-q .qo{font-size:13px;color:#444;margin-top:4px;line-height:1.7}
+.apd-q .qa{color:#c00;font-weight:700;font-size:13px;margin-top:4px}
+.apd-pts{list-style:none;margin:4px 0;padding:0}
+.apd-pts li{font-size:12.8px;color:#333;padding:3px 0 3px 15px;position:relative}
+.apd-pts li:before{content:"◆";position:absolute;left:0;top:6px;color:#3b64e0;font-size:9px}
+.apd-dest{font-size:12.5px;color:#555;background:#f2f4f8;border-radius:9px;padding:7px 10px}
+.apd-switch{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.apd-switch button{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.apd-switch button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:640px){
+  .apd{top:auto;left:0;height:78vh;width:100%;border-radius:18px 18px 0 0;transform:translateY(106%)}
+  .apd.on{transform:none}
+  .ap-text{padding:14px 13px}
+  .ap-text .asent{font-size:15.5px;line-height:2.05}
+}
+@media print{.ap-legend,.ap-nav,.ap-filters,.apd,.apd-mask{display:none!important}.ap-text .asent{background:none!important;box-shadow:none!important}.apt{background:none!important;border-bottom:1px solid #999!important}}
+</style>
 
 </head>
 <body class="vf-mode-off">
@@ -371,6 +449,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
     <div class="nav-scroll">
       <button class="ov-btn" id="ovBtn">🗂 总览 · 日程表与科学性说明</button>
       <button class="ov-btn" id="lessonsBtn">📖 课文全文 · 注音汇总</button>
+      <button class="ov-btn" id="annotBtn">✒️ 考点标注 · 圈点勾画</button>
       <div class="side-tools">
         <button class="ov-btn" id="calBtn2">🗓 任意日期</button>
         <button class="ov-btn" id="searchBtn2">🔍 知识搜索</button>
@@ -411,6 +490,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
 <script src="data.js"></script>
 <script src="lessons.js"></script>
 <script src="lesson-translations.js"></script>
+<script src="exam-points.js"></script>
 <script>
 (function(){
   const P = window.PLAN;
@@ -901,6 +981,300 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
     const aside = document.getElementById('dayToc');
     if (aside) aside.classList.remove('on');
   }
+  // ===== 考点标注 · 圈点勾画（特别栏目） =====
+  const EXAMPTS = (window.PLAN && window.PLAN.examPts && window.PLAN.examPts.items) || [];
+  const AP_KIND = {word:'汉字词考点', grammar:'语法句型考点', trans:'中译日句型', seg:'日译中段落',
+                   note:'补充备注', duty:'考务信息', ex:'官方例题', ext:'本卷自编'};
+  const AP_KCLS = {word:'kw', grammar:'kg', trans:'kt', ex:'kx', ext:'kx', note:'kg', duty:'kg'};
+  const AP_GROUP_DEF = [['word','汉字词（一/二 题源）'],['grammar','句型语法（三 题源）'],
+                        ['trans','中译日 6 句（四）'],['seg','日译中段落（五）'],
+                        ['ex','官方例题'],['ext','自编题（读解/课外段）'],['note','备注'],['duty','考务']];
+  let apAnnotOn = true;
+  try { apAnnotOn = localStorage.getItem('apAnnot') !== '0'; } catch(e){}
+  function apApplyOn(){ document.body.classList.toggle('annot-off', !apAnnotOn); }
+
+  /* plain-text 映射：跳过注音 rt 与变位装饰，建立 plain→html 下标 */
+  function apPlainMap(h){
+    let plain=''; const map=[]; let i=0; const n=h.length;
+    while(i<n){
+      if(h[i]==='<'){
+        const j=h.indexOf('>',i); if(j<0) break;
+        const tag=h.slice(i,j+1);
+        if(/^<rt[ >]/i.test(tag)){ const e=h.indexOf('</rt>',j); i=(e<0?j+1:e+5); continue; }
+        if(/^<i class="vf-chip"/.test(tag)){ const e=h.indexOf('</i>',j); i=(e<0?j+1:e+4); continue; }
+        if(/^<span class="vf-full"/.test(tag)){ const e=h.indexOf('</span>',j); i=(e<0?j+1:e+7); continue; }
+        i=j+1; continue;
+      }
+      plain+=h[i]; map.push(i); i++;
+    }
+    map.push(n);
+    return {plain,map};
+  }
+  /* 把标注锚点包进句子 HTML（长锚点在外层；同锚点合并 data-aid） */
+  function apWrap(html, anns){
+    if(!anns || !anns.length) return html;
+    const byAnc={};
+    anns.forEach(a=>{ (byAnc[a.anchor]=byAnc[a.anchor]||[]).push(a); });
+    const groups=Object.keys(byAnc).map(k=>({
+      anchor:k, ids:byAnc[k].map(x=>x.id), kcls:byAnc[k][0].kcls
+    })).sort((a,b)=>b.anchor.length-a.anchor.length);
+    groups.forEach(g=>{
+      const {plain,map}=apPlainMap(html);
+      const idx=plain.indexOf(g.anchor);
+      if(idx<0){ console.warn('[annot] 锚点未命中', g.ids, g.anchor); return; }
+      const s=map[idx], e=map[idx+g.anchor.length-1]+1;
+      html = html.slice(0,s) + `<span class="apt ${g.kcls}" data-aid="${g.ids.join(' ')}">`
+           + html.slice(s,e) + '</span>' + html.slice(e);
+    });
+    return html;
+  }
+  function apLesHtmlId(lid){ const k=EXAM_ORDER.indexOf(lid); return k>=0 ? LESSONS[k].id : null; }
+  function apSentText(lid, si){
+    const k=EXAM_ORDER.indexOf(lid); if(k<0) return '';
+    const s=LESSONS[k].sents[si]; return s==null ? '' : apPlainMap(s).plain;
+  }
+
+  /* ---------- 详情抽屉 ---------- */
+  let apdList=[], apdIdx=0;
+  function apdEls(){
+    let mask=document.getElementById('apdMask');
+    if(!mask){
+      mask=document.createElement('div'); mask.id='apdMask'; mask.className='apd-mask';
+      const p=document.createElement('aside'); p.id='apd'; p.className='apd'; p.setAttribute('role','dialog');
+      document.body.appendChild(mask); document.body.appendChild(p);
+      mask.addEventListener('click', apdClose);
+    }
+    return {mask, panel:document.getElementById('apd')};
+  }
+  function apdClose(){ const {mask,panel}=apdEls(); mask.classList.remove('on'); panel.classList.remove('on'); }
+  function apdOpen(ids){
+    const list=(Array.isArray(ids)?ids:String(ids).split(' '))
+      .map(id=>EXAMPTS.find(x=>x.id===id)).filter(Boolean);
+    if(!list.length) return;
+    apdList=list; apdIdx=0; apdRender();
+    const {mask,panel}=apdEls(); mask.classList.add('on'); panel.classList.add('on');
+  }
+  function apdRender(){
+    const it=apdList[apdIdx]; if(!it) return;
+    const {panel}=apdEls();
+    const kind=AP_KIND[it.kind]||it.kind;
+    const dispTitle = it.kind==='seg'
+      ? `五-${it.segNo} 段 · 日译中（${it.lesson||''}）`
+      : (it.title||it.id);
+    let h=`<div class="apd-head"><div><div class="t">${escHtml(dispTitle)}</div>
+      <div class="s">${escHtml(it.id)} · ${escHtml(kind)} · ${escHtml(it.src||'')}</div></div>
+      <button class="apd-close" aria-label="关闭">✕</button></div><div class="apd-body">`;
+    h+=`<div class="apd-badges"><span>${escHtml(kind)}</span><span class="lv">${escHtml(it.lv||'')}</span>
+        <span>${escHtml(it.mark||'标注')}</span></div>`;
+    if(apdList.length>1){
+      h+=`<h5>同处标注（${apdIdx+1}/${apdList.length}）</h5><div class="apd-switch">`+
+        apdList.map((x,i)=>`<button data-i="${i}" class="${i===apdIdx?'on':''}">${escHtml(x.id)}</button>`).join('')+`</div>`;
+    }
+    if(it.lesson && it.sent!=null && it.kind!=='seg'){
+      const t=apSentText(it.lesson, it.sent);
+      if(t) h+=`<h5>课文原句（${escHtml(it.lesson)}）</h5><div class="apd-sent">${escHtml(t)}</div>`;
+    }
+    if(it.orig && it.kind!=='seg') h+=`<h5>手写原句 / 词条</h5><div class="apd-orig">${escHtml(it.orig)}</div>`;
+    if(it.point) h+=`<h5>考点</h5><div>${escHtml(it.point)}</div>`;
+    if(it.trap) h+=`<h5>易错陷阱</h5><div>${escHtml(it.trap)}</div>`;
+    if(it.kind==='trans' && it.answer) h+=`<h5>标准答案（日）</h5><div class="apd-orig">${escHtml(it.answer)}</div>`;
+    if(it.kind==='seg'){
+      if(it.jp) h+=`<h5>段落原文</h5><div class="apd-sent">${escHtml(it.jp)}</div>`;
+      if(it.cn) h+=`<h5>参考译文</h5><div>${escHtml(it.cn)}</div>`;
+      if(it.pts && it.pts.length) h+=`<h5>采分点（每段 5 分）</h5><ul class="apd-pts">`+
+        it.pts.map(p=>`<li>${escHtml(p)}</li>`).join('')+`</ul>`;
+    }
+    if(it.exam && it.exam.length){
+      h+=`<h5>考试题（点击查看完整题）</h5>` + it.exam.map(q=>{
+        let s=`<div class="apd-q"><div class="qq">${escHtml(q.q||'')}　${escHtml(q.stem||'')}</div>`;
+        if(q.opts && q.opts.length) s+=`<div class="qo">${q.opts.map(escHtml).join('　')}</div>`;
+        if(q.ans) s+=`<div class="qa">答案：${escHtml(q.ans)}</div>`;
+        return s+`</div>`;
+      }).join('');
+    }
+    if(it.dest) h+=`<h5>去向</h5><div class="apd-dest">${escHtml(it.dest)}</div>`;
+    h+=`</div>`;
+    panel.innerHTML=h;
+    panel.querySelector('.apd-close').onclick=apdClose;
+    panel.querySelectorAll('.apd-switch button').forEach(b=>{
+      b.onclick=()=>{ apdIdx=+b.dataset.i; apdRender(); };
+    });
+  }
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') apdClose(); });
+
+  /* ---------- 栏目入口 ---------- */
+  function renderAnnot(tab){
+    stopSpeak(); tab=tab||'texts'; mode='annot'; showPager(false);
+    apApplyOn();
+    const c=document.getElementById('content');
+    document.getElementById('tbTitle').textContent='✒️ 考点标注 · 圈点勾画';
+    document.getElementById('tbDate').textContent='prep 四图 → 8 篇课文 · 点击划线看考题';
+    const nSeg=EXAMPTS.filter(x=>x.kind==='seg').length;
+    const nAnchor=EXAMPTS.filter(x=>x.anchor && x.lesson).length;
+    document.getElementById('chips').innerHTML=
+      `<span class="chip txt"><b>${EXAMPTS.length}</b> 处标注</span>`+
+      `<span class="chip new">${nAnchor} 处课文划线 · ${nSeg} 段翻译段</span>`;
+    const tabBar=`<div class="ltab-bar">
+      <button class="ltab" data-tab="texts">✒️ 课文标注 <span style="opacity:.7">8篇</span></button>
+      <button class="ltab" data-tab="list">📋 全部清单 <span style="opacity:.7">${EXAMPTS.length}</span></button>
+    </div>`;
+    if(!EXAMPTS.length){
+      c.innerHTML=tabBar+`<div class="pane"><h1>考点标注</h1><p>数据未加载（缺少 exam-points.js）。</p></div>`;
+      return;
+    }
+    const legend=`<div class="ap-legend">
+      <span class="it"><span class="sw"></span>汉字词（一/二）</span>
+      <span class="it"><i class="ln"></i>句型语法（三）</span>
+      <span class="it"><i class="ln dash"></i>中译日落点（四）</span>
+      <span class="it"><span class="sw seg"></span>日译中段落（五）</span>
+      <span class="it" style="color:#999">点击任意标注 → 详情与考题</span>
+      <button class="lbtn" id="apToggle">${apAnnotOn?'🖍 高亮：开':'🖍 高亮：关'}</button>
+    </div>`;
+    const textsPane=`<div class="pane" id="pane-ap-texts">
+      <h1>考点标注 · 圈点勾画版</h1>
+      <p class="lesson-src">把老师最后一节课的全部圈点勾画（prep 四图 A–J 逐条）落到 8 篇课文原位：
+      荧光＝汉字词、红下划线＝句型语法、紫虚线＝中译日句型落点、蓝底＝日译中翻译段。
+      <b>默认不打扰阅读</b>，点任意标注看「考点＋课文原句＋考试题＋答案」；右上可一键关掉全部高亮。</p>
+      ${legend}
+      <div class="lessons-grid">` +
+      EXAM_ORDER.map(lid=>{
+        const k=EXAM_ORDER.indexOf(lid), L=LESSONS[k];
+        const n=EXAMPTS.filter(x=>x.lesson===lid).length;
+        return `<button class="lesson-card" data-lid="${escHtml(lid)}">
+          <div class="no">${escHtml(L.unit)} · ${escHtml(L.no)}</div>
+          <h3>${L.titleHtml}</h3>
+          <div class="cn">${escHtml(L.cn)}</div>
+          <div class="meta"><span>📄 ${L.count} 行</span><span>✒️ ${n} 处标注</span></div>
+        </button>`;
+      }).join('') + `</div></div>`;
+    const listPane=`<div class="pane" id="pane-ap-list">
+      <h1>全部考点清单（${EXAMPTS.length} 处 · 可搜索）</h1>
+      <p class="lesson-src">「要看的、可能考的」全在这里：按课文分组，点任意一行查看详情与对应考题。</p>
+      <div class="ap-filters">
+        <button class="kbtn on" data-k="">全部</button>
+        ${AP_GROUP_DEF.filter(([k])=>EXAMPTS.some(x=>x.kind===k)).map(([k,n])=>
+          `<button class="kbtn" data-k="${k}">${n} ${EXAMPTS.filter(x=>x.kind===k).length}</button>`).join('')}
+        <input id="apSearch" placeholder="搜索：编号 / 内容 / 考点 / 题号…（如 賢明、てある、五-3）" autocomplete="off">
+      </div>
+      <div id="apList"></div>
+    </div>`;
+    c.innerHTML = tabBar + (tab==='list' ? listPane : textsPane);
+    const pane0=c.querySelector('.pane'); if(pane0) pane0.classList.add('on');
+    c.querySelectorAll('.ltab').forEach(b=>{
+      b.classList.toggle('on', b.dataset.tab===tab);
+      b.onclick=()=>renderAnnot(b.dataset.tab);
+    });
+    try{ history.replaceState(null,'','#annot'); }catch(e){}
+    const tg=document.getElementById('apToggle');
+    if(tg) tg.onclick=()=>{ apAnnotOn=!apAnnotOn; try{localStorage.setItem('apAnnot',apAnnotOn?'1':'0');}catch(e){}
+      apApplyOn(); renderAnnot('texts'); };
+    c.querySelectorAll('.lesson-card[data-lid]').forEach(b=>{ b.onclick=()=>renderAnnotText(b.dataset.lid); });
+    if(tab==='list'){ apBindFilters(); apRenderList(''); }
+  }
+
+  /* ---------- 单篇课文标注视图 ---------- */
+  function renderAnnotText(lid){
+    stopSpeak(); hideDayToc(); mode='annot'; showPager(false); apApplyOn();
+    const k=EXAM_ORDER.indexOf(lid); if(k<0){ renderAnnot('texts'); return; }
+    const L=LESSONS[k];
+    const c=document.getElementById('content');
+    document.getElementById('tbTitle').textContent='✒️ '+L.title;
+    document.getElementById('tbDate').textContent=`${L.unit} · ${L.no} · 圈点勾画标注版`;
+    const mine=EXAMPTS.filter(x=>x.lesson===lid);
+    document.getElementById('chips').innerHTML=
+      `<span class="chip txt"><b>${mine.length}</b> 处标注</span><span class="chip rev">点划线看考题</span>`;
+    const segRanges={};
+    mine.filter(x=>x.kind==='seg' && x.rng).forEach(x=>{
+      const key=x.sent+'_'+x.rng;
+      (segRanges[key]=segRanges[key]||{s:x.sent,n:x.rng,ids:[]}).ids.push(x.id);
+    });
+    const segList=Object.values(segRanges);
+    const wordAnns=mine.filter(x=>x.anchor && x.sent!=null && x.kind!=='seg')
+      .map(x=>({id:x.id, sent:x.sent, anchor:x.anchor, kcls:AP_KCLS[x.kind]||'kg'}));
+    const html=L.sents.map((raw,i)=>{
+      const sg=segList.find(g=>i>=g.s && i<g.s+g.n);
+      const h=apWrap(raw, wordAnns.filter(a=>a.sent===i));
+      const cls='asent'+(sg?' inseg':'');
+      const aid=sg?` data-aid="${sg.ids.join(' ')}"`:'';
+      return `<div class="${cls}"${aid}>${h}</div>`;
+    }).join('');
+    const prev=k>0?LESSONS[k-1]:null, next=k<LESSONS.length-1?LESSONS[k+1]:null;
+    c.innerHTML=`
+      <button class="ap-back" id="apBack">← 返回考点标注一览</button>
+      <div class="ap-nav">
+        ${prev?`<button class="ap-back" data-go="${escHtml(EXAM_ORDER[k-1])}">‹ ${escHtml(prev.title)}</button>`:''}
+        ${next?`<button class="ap-back" data-go="${escHtml(EXAM_ORDER[k+1])}">${escHtml(next.title)} ›</button>`:''}
+        <span class="ap-count">✒️ 本篇 ${mine.length} 处 · 荧光＝词｜红＝句型｜紫＝中译日｜蓝底＝翻译段</span>
+        <button class="lbtn" id="apToggle" style="margin-left:auto">${apAnnotOn?'🖍 高亮：开':'🖍 高亮：关'}</button>
+      </div>
+      <div class="ap-text">${html}</div>`;
+    document.getElementById('apBack').onclick=()=>renderAnnot('texts');
+    c.querySelectorAll('[data-go]').forEach(b=>{ b.onclick=()=>renderAnnotText(b.dataset.go); });
+    const tg=document.getElementById('apToggle');
+    if(tg) tg.onclick=()=>{ apAnnotOn=!apAnnotOn; try{localStorage.setItem('apAnnot',apAnnotOn?'1':'0');}catch(e){}
+      apApplyOn(); renderAnnotText(lid); };
+  }
+
+  /* ---------- 清单视图 ---------- */
+  let apFiltK='', apFiltQ='';
+  function apBindFilters(){
+    const c=document.getElementById('content');
+    c.querySelectorAll('.ap-filters .kbtn').forEach(b=>{
+      b.onclick=()=>{ apFiltK=b.dataset.k;
+        c.querySelectorAll('.ap-filters .kbtn').forEach(x=>x.classList.toggle('on', x===b));
+        apRenderList(apFiltQ); };
+    });
+    const s=document.getElementById('apSearch');
+    if(s) s.oninput=()=>{ apFiltQ=s.value.trim(); apRenderList(apFiltQ); };
+  }
+  function apMatch(it,q){
+    if(!q) return true;
+    const q2=q.toLowerCase();
+    return [it.id,it.title,it.point,it.content,it.dest,it.orig,it.mark,
+            ...(it.exam||[]).map(e=>(e.q||'')+(e.stem||''))]
+      .join(' ').toLowerCase().includes(q2);
+  }
+  function apRenderList(q){
+    const box=document.getElementById('apList'); if(!box) return;
+    const pass=it=>(!apFiltK||it.kind===apFiltK) && apMatch(it,q);
+    const row=it=>{
+      const dest=(it.exam&&it.exam[0]&&it.exam[0].q)||it.dest||'';
+      return `<div class="ap-row" data-aid="${escHtml(it.id)}">
+        <span class="rid ${AP_KCLS[it.kind]||''} ${it.kind}">${escHtml(it.id)}</span>
+        <span class="rmain"><span class="rt">${escHtml(it.title||it.id)}</span>
+          <span class="rp">${escHtml(it.point||it.content||'')}</span></span>
+        <span class="rd">${escHtml(dest)}</span><span class="rlv">${escHtml(it.lv||'')}</span>
+      </div>`;
+    };
+    let h='';
+    EXAM_ORDER.forEach(lid=>{
+      const list=EXAMPTS.filter(x=>x.lesson===lid && pass(x));
+      if(list.length){
+        const L=LESSONS[EXAM_ORDER.indexOf(lid)];
+        h+=`<div class="ap-grp">${escHtml(lid)} ${escHtml(L.title)} · ${list.length}</div>`+
+           list.map(row).join('');
+      }
+    });
+    AP_GROUP_DEF.forEach(([k,label])=>{
+      const list=EXAMPTS.filter(x=>(!x.lesson||x.kind==='seg'&&false) && x.kind===k && pass(x));
+      const list2=EXAMPTS.filter(x=>!x.lesson && x.kind===k && pass(x));
+      if(list2.length) h+=`<div class="ap-grp">${escHtml(label)} · ${list2.length}</div>`+list2.map(row).join('');
+    });
+    const rest=EXAMPTS.filter(x=>!x.lesson && !AP_GROUP_DEF.some(([k])=>x.kind===k) && pass(x));
+    if(rest.length) h+=`<div class="ap-grp">其他 · ${rest.length}</div>`+rest.map(row).join('');
+    box.innerHTML=h || `<p class="lesson-src">没有匹配的考点。</p>`;
+  }
+
+  /* 点击委托：划线 / 段落 / 清单行 → 详情抽屉 */
+  (function(){
+    const c=document.getElementById('content');
+    c.addEventListener('click', e=>{
+      const t=e.target.closest && e.target.closest('[data-aid]');
+      if(t && t.dataset.aid) apdOpen(t.dataset.aid);
+    });
+    apApplyOn();
+  })();
+
   function renderLessons(tab){
     stopSpeak();
     tab = tab || 'texts';
@@ -1182,6 +1556,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
     closeSide(); current = 0;
   }
   document.getElementById('lessonsBtn').onclick = () => renderLessons('texts');
+  document.getElementById('annotBtn').onclick = () => renderAnnot('texts');
 
   // 启动：hash 优先，否则今天
   const m=(location.hash||'').match(/^#d(\d\d)$/);
@@ -1189,6 +1564,7 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
   else if(location.hash==='#overview') renderOverview();
   else if(location.hash==='#lessons') renderLessons('texts');
   else if(location.hash==='#memorize' || location.hash==='#kanji') renderLessons(location.hash.slice(1));
+  else if(location.hash==='#annot') renderAnnot('texts');
   else if(location.hash.startsWith('#lesson/')) renderLesson(location.hash.slice(8));
   else render(T.id,{instant:true});
 })();
