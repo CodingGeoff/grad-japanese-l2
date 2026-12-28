@@ -81,13 +81,13 @@ rows = ["| 课·号 | 词 | 读音 | 一题（汉字→读音） | 二题（假�
         "|:--:|---|---|:--:|:--:|---|"]
 for c,n,w,r,k,note in W:
     if k=="K":
-        a,b="✔ 可出","✔ 可出（若课本正文用假名）"
+        a,b="✔","✔"
     elif k=="k":
-        a,b="✘ 不可（无印刷汉字）","✔ 可出（须补汉字）"
+        a,b="✘ 无汉字","✔ 须补汉字"
     elif k=="g":
-        a,b="✘ 不可（片假名）","✘ 不可"
+        a,b="✘ 片假名","✘"
     else:
-        a,b="✘ 不可（词缀）","✘ 不可"
+        a,b="✘ 词缀","✘"
     rows.append(f"| {c} #{n} | {w} | {r} | {a} | {b} | {note} |")
 open('/home/user/grad-japanese-l2/考试/_final/words_table.md','w').write("\n".join(rows)+"\n")
 K=sum(1 for x in W if x[4]=="K"); k_=sum(1 for x in W if x[4]=="k")
