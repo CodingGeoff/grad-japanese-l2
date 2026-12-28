@@ -30,5 +30,6 @@ site/
 uploads/
 *.private.*
 
-# 原始大音频（212MB，>100MB）不入库；保留 40kbps 瘦身版 _slim.mp3
+# 原始大音频（>100MB）不入库；保留 40kbps 瘦身版 _slim.mp3
 lecture/final-g1y1/日语期末复习重点与考试提醒.mp3
+lecture/final-g1y1/20260911 第一次课.mp3
