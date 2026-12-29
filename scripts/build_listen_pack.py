@@ -92,10 +92,25 @@ def teacher_highlights():
     return out
 
 
+def concat_full_lectures():
+    """把 12 次课＋复习课共 15 段原声按顺序无损拼成一个完整大文件。"""
+    srcs = sorted(LECT.glob("*slim.mp3"))
+    assert len(srcs) == 15, f"预期 15 段，实际 {len(srcs)}"
+    concat = TMP / "concat_full.txt"
+    concat.write_text("\n".join(f"file '{p.as_posix()}'" for p in srcs), encoding="utf-8")
+    out = PACK / "03_老师上课原声全集_12次课+复习课_完整拼接.mp3"
+    subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
+                    "-c", "copy", str(out)],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("完整拼接 ->", out.name, out.stat().st_size, "bytes")
+    return out
+
+
 def write_m3u():
     items = [
         ("01_耳朵里的复习课_浓缩口播.mp3", "浓缩口播（约8分，睡前/路上/循环听）"),
         ("02_老师原声精华带_复习课点名.mp3", "老师原声·复习课点名精华（约11分，最高优先）"),
+        ("03_老师上课原声全集_12次课+复习课_完整拼接.mp3", "老师上课原声全集·完整拼接（18.4小时，整夜循环）"),
         (str(LECT / "日语期末复习重点与考试提醒_slim.mp3"), "老师原声·期末复习课完整版（92分，最终口径）"),
         (str(LECT / "20261106 第七次课_slim.mp3"), "第七次课·翻译评分实训＋つまり段"),
         (str(LECT / "20261127 第九次课_slim.mp3"), "第九次课·2-3信号と色 p26 第2、3段"),
@@ -126,6 +141,8 @@ async def main():
     await tts_chunks()
     print("=== 剪辑老师原声精华 ===")
     teacher_highlights()
+    print("=== 完整拼接 12 次课＋复习课 ===")
+    concat_full_lectures()
     print("=== 生成播放列表 ===")
     write_m3u()
     shutil.rmtree(TMP, ignore_errors=True)
