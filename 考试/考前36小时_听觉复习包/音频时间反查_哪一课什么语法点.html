@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音频时间反查 · 哪一课 / 什么语法点</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--ink:#1f2633;--muted:#667085;--line:#e6e8ef;
+ --navy:#141a2e;--navy2:#1e2742;--accent:#4668e8;--accent-soft:#eef2ff;--A:#137a45;--B:#a85a00;--C:#5c6672}
+html[data-theme=dark]{color-scheme:dark;--bg:#11151f;--card:#1a2030;--ink:#e5e9f2;--muted:#9aa4b8;
+ --line:#2c3448;--navy:#0c1018;--navy2:#141a28;--accent:#7c9bff;--accent-soft:#1d2740;--A:#5fd49a;--B:#f0b566;--C:#9aa4b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+ font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:24px 28px;
+ box-shadow:0 8px 30px rgba(20,26,46,.18);position:relative;overflow:hidden}
+header h1{font-size:22px;line-height:1.4;font-weight:700}
+header .sub{font-size:13px;color:#aeb9d6;margin-top:6px}
+header .theme{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+ color:#fff;border-radius:9px;padding:6px 12px;font-size:12px;cursor:pointer}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-top:18px;
+ box-shadow:0 2px 14px rgba(20,26,46,.04)}
+.label{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;
+ font-size:13px;cursor:pointer;transition:.15s;font-family:inherit}
+.tab:hover{border-color:var(--accent)}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.inputrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:220px;padding:12px 15px;font-size:18px;font-weight:700;border:2px solid var(--line);
+ border-radius:10px;background:var(--card);color:var(--ink);outline:none;font-family:inherit}
+input[type=text]:focus{border-color:var(--accent)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:10px 15px;
+ font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.slider{width:100%;margin-top:14px;accent-color:var(--accent)}
+.result{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--card);
+ border-left:5px solid var(--accent)}
+.result .lesson{font-size:25px;font-weight:800;color:var(--accent);line-height:1.3}
+.result .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.p-A{background:rgba(19,122,69,.12);color:var(--A);border-color:var(--A)}
+.p-B{background:rgba(168,90,0,.12);color:var(--B);border-color:var(--B)}
+.p-C{background:rgba(92,102,114,.12);color:var(--C);border-color:var(--C)}
+.result .desc{font-size:16px;line-height:1.75}
+.result .nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.timeline{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+.timeline .seg{height:100%;cursor:pointer;transition:.1s;position:relative}
+.timeline .seg:hover{filter:brightness(1.15)}
+.timeline .seg.A{background:var(--A)}
+.timeline .seg.B{background:var(--B)}
+.timeline .seg.C{background:var(--C)}
+.timeline .seg.gap{background:var(--line)}
+.timeline .cur{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px #000;z-index:2}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+input.search{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);
+ color:var(--ink);font-size:14px;outline:none;font-family:inherit}
+input.search:focus{border-color:var(--accent)}
+.list{margin-top:12px;max-height:420px;overflow-y:auto}
+.row{display:flex;gap:12px;align-items:baseline;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;
+ border-radius:7px;font-size:13.5px}
+.row:hover{background:var(--accent-soft)}
+.row .t{font-family:Consolas,monospace;font-weight:700;color:var(--accent);white-space:nowrap}
+.row .ls{font-weight:700;white-space:nowrap}
+.row .d{color:var(--muted);flex:1}
+mark{background:#ffe58a;color:#201a00;border-radius:2px;padding:0 1px}
+html[data-theme=dark] mark{background:#7a5c00;color:#fff}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:600px){header h1{font-size:18px}.result .lesson{font-size:20px}.wrap{padding:14px 11px 60px}}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <h1>听到几小时几分 → 这是哪一课、什么语法点</h1>
+    <div class="sub">输入正在听的音频时间点，立刻定位课次、原课时间段与讲解内容 · 三份拼接音频精确对齐</div>
+    <button class="theme" id="themeBtn">🌙 深色</button>
+  </header>
+
+  <div class="panel">
+    <div class="label">① 选择你在听哪一份音频</div>
+    <div class="tabs" id="tabs"></div>
+    <div class="hint" id="duration"></div>
+  </div>
+
+  <div class="panel">
+    <div class="label">② 输入时间点（如 02:15:30、135分、2小时15分）</div>
+    <div class="inputrow">
+      <input type="text" id="timeInput" placeholder="例如 2小时15分 或 02:15:30 或 135:20" autocomplete="off">
+      <button class="btn" id="goBtn">定位</button>
+    </div>
+    <div class="hint">支持「几小时几分」「几小时几分几秒」「HH:MM:SS」「MM:SS」「纯数字=分钟」；也可拖动下方进度条或点击色块。</div>
+    <input type="range" class="slider" id="slider" min="0" max="1000" value="0">
+    <div class="timeline" id="timeline"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="lesson" id="rLesson">—</div>
+    <div class="meta" id="rMeta"></div>
+    <div class="desc" id="rDesc">输入时间后显示讲解内容。</div>
+    <div class="nav">
+      <button class="btn" id="prevBtn">← 上一段</button>
+      <button class="btn" id="nextBtn">下一段 →</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="label">③ 反查语法点 / 课次（输入关键词，点结果直达该时间点）</div>
+    <input class="search" id="search" placeholder="例如：べき、つまり、偏黑、评分实训、第五次课、〜ばすむ…">
+    <div class="list" id="list"></div>
+  </div>
+
+  <footer>音频时间反查 · 时间轴由各拼接脚本段表精确导出 · 本地离线可用</footer>
+</div>
+<script>
+const DATA = [{"id": "05", "name": "05 分级变速（★推荐）", "total": 52346.1, "segs": [{"t0": 0.0, "t1": 5144.0, "lesson": "期末复习课", "src": "01:00–86:44", "level": "A", "speed": 1.0, "label": "复习课·第1–5题全部考点＋默写易错字＋日译中点名＋考场纪律"}, {"t0": 5144.0, "t1": 5845.7, "lesson": "第一次课", "src": "06:25–19:52", "level": "B", "speed": 1.15, "label": "题型与分数规则逐题交代（含「每项第一句为主」「建议默写」）"}, {"t0": 5845.7, "t1": 6468.0, "lesson": "第一次课", "src": "25:00–39:00", "level": "C", "speed": 1.35, "label": "第1课单词表逐词精讲＋语法框架（词性/自他）"}, {"t0": 6468.0, "t1": 6791.0, "lesson": "第一次课", "src": "53:30–58:53", "level": "A", "speed": 1.0, "label": "「表現と文型」优先·教师用书译文观（第四题总纲原话）"}, {"t0": 6791.0, "t1": 7737.0, "lesson": "第一次课", "src": "60:08–78:16", "level": "B", "speed": 1.15, "label": "「言葉の使い方」逐句＋口述译文"}, {"t0": 7737.0, "t1": 8060.0, "lesson": "第一次课", "src": "78:18–85:34", "level": "C", "speed": 1.35, "label": "词性总复习·四大句种·形容词四形式六说法"}, {"t0": 8060.0, "t1": 9636.3, "lesson": "第二次课", "src": "00:00–35:28", "level": "C", "speed": 1.35, "label": "动词分类·体言用言·动词活用与五段音便（底层语法复盘）"}, {"t0": 9636.3, "t1": 12081.5, "lesson": "第二次课", "src": "35:28–82:20", "level": "B", "speed": 1.15, "label": "「言葉の使い方」すべて/連続/常に/振り返る/まさに/改めて＋高频句型"}, {"t0": 12081.5, "t1": 12568.5, "lesson": "第三次课", "src": "00:00–08:07", "level": "A", "speed": 1.0, "label": "提前调讲第2课文型「〜という〜」（四-10）"}, {"t0": 12568.5, "t1": 13368.5, "lesson": "第三次课", "src": "08:07–23:27", "level": "B", "speed": 1.15, "label": "「改めて」＋「〜における〜」＋论文标题示范"}, {"t0": 13368.5, "t1": 13713.0, "lesson": "第三次课", "src": "23:27–31:12", "level": "C", "speed": 1.35, "label": "敬语三大板块总讲"}, {"t0": 13713.0, "t1": 13869.3, "lesson": "第三次课", "src": "31:12–34:43", "level": "C", "speed": 1.35, "label": "「8.事情」「9.〜さ」"}, {"t0": 13869.3, "t1": 14548.3, "lesson": "第三次课", "src": "34:43–46:02", "level": "A", "speed": 1.0, "label": "「表現と文型」3.べき 全解（四-2）"}, {"t0": 14548.3, "t1": 15485.3, "lesson": "第三次课", "src": "46:02–61:39", "level": "A", "speed": 1.0, "label": "「表現と文型」1.〜にせよ〜にせよ＋考试题型插播★（四-7）"}, {"t0": 15485.3, "t1": 15969.3, "lesson": "第三次课", "src": "61:39–69:43", "level": "A", "speed": 1.0, "label": "「2.〜において」vs「〜における」＋たりたり（四-1）"}, {"t0": 15969.3, "t1": 16384.3, "lesson": "第三次课", "src": "69:43–76:38", "level": "A", "speed": 1.0, "label": "「4.〜ということだ」＋「〜にする」（四-8）"}, {"t0": 16384.3, "t1": 17633.0, "lesson": "第四次课", "src": "08:24–32:20", "level": "B", "speed": 1.15, "label": "1-1 第1–3段＋〜のです全解"}, {"t0": 17633.0, "t1": 18406.0, "lesson": "第四次课", "src": "45:21–60:10", "level": "B", "speed": 1.15, "label": "1-1 第4–5段＋〜となる vs 〜になる"}, {"t0": 18406.0, "t1": 19394.0, "lesson": "第四次课", "src": "60:10–76:38", "level": "A", "speed": 1.0, "label": "★五-1「年齢を重ねた今」段（60:10–76:38，日译中点名）"}, {"t0": 19394.0, "t1": 19783.0, "lesson": "第四次课", "src": "76:38–83:07", "level": "A", "speed": 1.0, "label": "★若さ段（76:38–83:07，日译中点名）"}, {"t0": 19783.0, "t1": 20168.9, "lesson": "第五次课·P1", "src": "00:00–08:41", "level": "C", "speed": 1.35, "label": "书信格式导入（抬头/寒暄/署名/敬语框架）"}, {"t0": 20168.9, "t1": 20924.6, "lesson": "第五次课·P1", "src": "08:41–23:10", "level": "B", "speed": 1.15, "label": "1-2 第2–4段（さすが/〜そうです/〜代わりに/〜ております/〜てある）"}, {"t0": 20924.6, "t1": 21579.6, "lesson": "第五次课·P1", "src": "23:10–34:05", "level": "A", "speed": 1.0, "label": "★五-2 第5段＋「〜てほしい」全解（四-6，日译中点名）"}, {"t0": 21579.6, "t1": 22357.6, "lesson": "第五次课·P1", "src": "34:05–47:03", "level": "A", "speed": 1.0, "label": "★五-2 第6段＋〜ていただく/〜を胸に/感谢（日译中点名）"}, {"t0": 22357.6, "t1": 23037.6, "lesson": "第五次课·P1", "src": "47:03–60:05", "level": "B", "speed": 1.15, "label": "1-3 邮件前半（メール自由度/〜てから/〜ようになりました）"}, {"t0": 23037.6, "t1": 23478.5, "lesson": "第五次课·P2", "src": "00:00–08:27", "level": "B", "speed": 1.15, "label": "1-3 后半（〜の傍ら/〜に頼る/〜たら〜と思う/メル友）"}, {"t0": 23478.5, "t1": 23921.4, "lesson": "第五次课·P2", "src": "08:27–18:25", "level": "C", "speed": 1.35, "label": "第2课「言葉の使い方」前4词（もともと/人目/〜っぽい/落ち着く）"}, {"t0": 23921.4, "t1": 25051.0, "lesson": "第六次课·P1", "src": "00:00–21:39", "level": "B", "speed": 1.15, "label": "2-1 言葉の使い方：落ち着く/つまり/保つ/適する/逆"}, {"t0": 25051.0, "t1": 25779.0, "lesson": "第六次课·P1", "src": "21:39–33:47", "level": "A", "speed": 1.0, "label": "★見える三句型全解＋見える vs 見られる（四-11）"}, {"t0": 25779.0, "t1": 26199.0, "lesson": "第六次课·P1", "src": "33:47–43:14", "level": "C", "speed": 1.35, "label": "〜うえに/〜つもりでした/一段と/身に着ける"}, {"t0": 26199.0, "t1": 26649.0, "lesson": "第六次课·P1", "src": "43:14–50:44", "level": "A", "speed": 1.0, "label": "★表現と文型 1 〜(の)は〜ためだ＋2 〜という〜（四-3、四-10）"}, {"t0": 26649.0, "t1": 26800.8, "lesson": "第六次课·P2", "src": "00:00–03:25", "level": "C", "speed": 1.35, "label": "らしい 续讲（有依据推测）vs 〜っぽい"}, {"t0": 26800.8, "t1": 27503.8, "lesson": "第六次课·P2", "src": "03:25–15:08", "level": "A", "speed": 1.0, "label": "★表現と文型 3/4 〜く見せる＋見える vs 見せる 深度辨析（四-12）"}, {"t0": 27503.8, "t1": 27719.8, "lesson": "第六次课·P2", "src": "15:08–18:44", "level": "A", "speed": 1.0, "label": "★表現と文型 5 〜から来る＋〜といわれている（四-4）"}, {"t0": 27719.8, "t1": 28045.8, "lesson": "第六次课·P2", "src": "18:44–24:10", "level": "A", "speed": 1.0, "label": "〔考试预警〕单词读音／字形／促音拨音浊音与易混义"}, {"t0": 28045.8, "t1": 28890.2, "lesson": "第七次课", "src": "07:24–23:35", "level": "B", "speed": 1.15, "label": "2-1 第1–2段＋对比句（身に着ける/黒っぽい/〜て中顿）"}, {"t0": 28890.2, "t1": 29575.2, "lesson": "第七次课", "src": "23:35–35:00", "level": "A", "speed": 1.0, "label": "★第2段长句抽骨＋翻译评分实训（偏黑/防暑防寒/让人感受到/・与や）"}, {"t0": 29575.2, "t1": 30084.2, "lesson": "第七次课", "src": "35:00–43:29", "level": "A", "speed": 1.0, "label": "★五-3「つまり…遮ってくれる…〜のに役立つ」段（日译中点名）"}, {"t0": 30084.2, "t1": 31319.8, "lesson": "第七次课", "src": "55:23–79:04", "level": "B", "speed": 1.15, "label": "2-1 第3段起＋举例＋原因（〜に適した/〜から来ています/強められて見える）"}, {"t0": 31319.8, "t1": 31666.8, "lesson": "第七次课", "src": "79:04–84:51", "level": "A", "speed": 1.0, "label": "★第4段 体が大きく見え vs 体を小さく見せます（見える/見せる落地）＋结尾"}, {"t0": 31666.8, "t1": 31895.7, "lesson": "第八次课", "src": "00:00–05:09", "level": "C", "speed": 1.35, "label": "2-1 结尾句收尾（〜ようにする/〜ていく/くする vs にする）"}, {"t0": 31895.7, "t1": 32965.3, "lesson": "第八次课", "src": "05:45–26:15", "level": "B", "speed": 1.15, "label": "2-2 第1–2段前半（一軒/区切られていて/〜によって/それにふさわしく）"}, {"t0": 32965.3, "t1": 33224.3, "lesson": "第八次课", "src": "26:15–30:34", "level": "A", "speed": 1.0, "label": "★「湿っぽく」段（26:15–30:34，老师语法点＋五题备选F）"}, {"t0": 33224.3, "t1": 33758.2, "lesson": "第八次课", "src": "30:34–40:48", "level": "B", "speed": 1.15, "label": "2-2 第2段后半＋「遵守原文」"}, {"t0": 33758.2, "t1": 34715.2, "lesson": "第八次课", "src": "40:48–56:45", "level": "A", "speed": 1.0, "label": "★2-2 设问段＋翻译评分实训（近く見え/遠く見える、借用教师用书不扣分）"}, {"t0": 34715.2, "t1": 35049.1, "lesson": "第八次课", "src": "56:45–63:09", "level": "B", "speed": 1.15, "label": "2-2 第4段应用＋工夫を凝らす"}, {"t0": 35049.1, "t1": 35776.1, "lesson": "第八次课", "src": "66:14–80:10", "level": "B", "speed": 1.15, "label": "2-3 第1–2段＋★青信号＝绿灯"}, {"t0": 35776.1, "t1": 35862.7, "lesson": "第九次课", "src": "00:00–01:57", "level": "C", "speed": 1.35, "label": "复习 2-3 第2段"}, {"t0": 35862.7, "t1": 36873.7, "lesson": "第九次课", "src": "04:01–20:52", "level": "A", "speed": 1.0, "label": "★2-3 第3段前半＋四大假定 と/たら/ば/なら 系统辨析"}, {"t0": 36873.7, "t1": 37391.7, "lesson": "第九次课", "src": "20:52–29:30", "level": "A", "speed": 1.0, "label": "★五-4 第2段「さらに…黄・だいだい…注意を引き付ける」（日译中点名）"}, {"t0": 37391.7, "t1": 37839.7, "lesson": "第九次课", "src": "29:30–36:58", "level": "A", "speed": 1.0, "label": "★五-4 第3段「それだけでは…誰にでも…ものでなければ」（日译中点名）"}, {"t0": 37839.7, "t1": 38815.4, "lesson": "第九次课", "src": "36:58–55:40", "level": "B", "speed": 1.15, "label": "2-3 第4–5段（万国共通/心を左右する/働きかける＋设问）"}, {"t0": 38815.4, "t1": 40091.9, "lesson": "第九次课", "src": "55:48–80:16", "level": "B", "speed": 1.15, "label": "第3课「言葉の使い方」ズルズル/組む/そろえる＋てある"}, {"t0": 40091.9, "t1": 40803.0, "lesson": "第十次课", "src": "00:00–16:00", "level": "C", "speed": 1.35, "label": "そろえる/しゃがむ/つまむ/ベタベタ 例词"}, {"t0": 40803.0, "t1": 41223.0, "lesson": "第十次课", "src": "16:00–24:03", "level": "B", "speed": 1.15, "label": "嫌う vs 憎む＋受身「れる／られる」书面层级＋〜により"}, {"t0": 41223.0, "t1": 42220.0, "lesson": "第十次课", "src": "24:03–40:40", "level": "A", "speed": 1.0, "label": "★文型1「〜とか〜とかいう〜」（四-13）"}, {"t0": 42220.0, "t1": 42789.0, "lesson": "第十次课", "src": "40:40–50:09", "level": "A", "speed": 1.0, "label": "★文型2「まい」否定推量＋复杂接续（四-14）"}, {"t0": 42789.0, "t1": 43552.0, "lesson": "第十次课", "src": "50:09–62:52", "level": "A", "speed": 1.0, "label": "★文型3「〜ばすむ」（四-5）"}, {"t0": 43552.0, "t1": 43983.0, "lesson": "第十次课", "src": "62:52–70:03", "level": "A", "speed": 1.0, "label": "★文型4「〜て(は)かなわない」＋「は」考点（四-15）"}, {"t0": 43983.0, "t1": 44228.0, "lesson": "第十次课", "src": "70:03–74:08", "level": "A", "speed": 1.0, "label": "★文型5「〜てほしい」（四-6）"}, {"t0": 44228.0, "t1": 44552.4, "lesson": "第十次课", "src": "74:08–80:21", "level": "B", "speed": 1.15, "label": "主课文导入：p29–31 字词与插图"}, {"t0": 44552.4, "t1": 44699.0, "lesson": "第十一次课", "src": "00:44–04:02", "level": "C", "speed": 1.35, "label": "「読む前に」两问＋导入（〜に好奇心を持つ）"}, {"t0": 44699.0, "t1": 45261.0, "lesson": "第十一次课", "src": "04:02–13:24", "level": "A", "speed": 1.0, "label": "★五-5「私はマンガ家なので…」逐词（日译中点名）"}, {"t0": 45261.0, "t1": 46601.9, "lesson": "第十一次课", "src": "13:24–39:06", "level": "B", "speed": 1.15, "label": "3-1 第2段（ズルズル/音を立てる vs 音が立ってしまう）"}, {"t0": 46601.9, "t1": 47520.2, "lesson": "第十一次课", "src": "39:06–56:42", "level": "B", "speed": 1.15, "label": "3-1 第3段（イスとテーブル/正座がいいとは思うまい〔要背〕）"}, {"t0": 47520.2, "t1": 48348.0, "lesson": "第十一次课", "src": "56:42–72:34", "level": "B", "speed": 1.15, "label": "3-1 第4–5段（しゃがむ/右手でつまむ/着たまま〔常考〕）"}, {"t0": 48348.0, "t1": 48575.0, "lesson": "第十一次课", "src": "72:34–76:21", "level": "A", "speed": 1.0, "label": "★第6段前半「知っていればすむことなのに…憎まれてはかなわない」（考过最多）"}, {"t0": 48575.0, "t1": 48773.3, "lesson": "第十一次课", "src": "76:21–80:09", "level": "B", "speed": 1.15, "label": "第6段后半＋尾段预告（今こそ/お役に立つよう）"}, {"t0": 48773.3, "t1": 48878.3, "lesson": "第十二次课", "src": "00:00–01:45", "level": "A", "speed": 1.0, "label": "阅读文三不考＋题型总说明（题型情报）"}, {"t0": 48878.3, "t1": 49422.3, "lesson": "第十二次课", "src": "06:15–15:19", "level": "A", "speed": 1.0, "label": "★3-1 末段＋考试预警（今こそ/お役に立つよう/今年只考教材现成句子）"}, {"t0": 49422.3, "t1": 50866.6, "lesson": "第十二次课", "src": "15:19–43:00", "level": "B", "speed": 1.15, "label": "3-2《透明な殻》文体/标题/首句至第5句（あたかも〜がごとし）"}, {"t0": 50866.6, "t1": 52163.1, "lesson": "第十二次课", "src": "52:20–77:11", "level": "B", "speed": 1.15, "label": "3-2 第6段至「人目がうるさい…と戒める風」"}, {"t0": 52163.1, "t1": 52346.1, "lesson": "第十二次课", "src": "77:11–80:14", "level": "A", "speed": 1.0, "label": "★3-2 末段「人目にあまる振る舞い…世の中も…」（复习课开场精讲）"}]}, {"id": "04", "name": "04 考点精华（只留可考·原速）", "total": 57982.0, "segs": [{"t0": 0.0, "t1": 5144.0, "lesson": "期末复习课", "src": "01:00–86:44", "level": "全原速", "speed": 1.0, "label": "复习课·第1–5题全部考点＋默写易错字＋日译中点名＋考场纪律（01:00–86:44，去开头无语音与课后闲聊）"}, {"t0": 5144.0, "t1": 5951.0, "lesson": "第一次课", "src": "06:25–19:52", "level": "全原速", "speed": 1.0, "label": "题型与分数规则逐题交代（06:25–19:52）"}, {"t0": 5951.0, "t1": 6791.0, "lesson": "第一次课", "src": "25:00–39:00", "level": "全原速", "speed": 1.0, "label": "第1课单词表逐词精讲＋语法框架（25:00–39:00）"}, {"t0": 6791.0, "t1": 7114.0, "lesson": "第一次课", "src": "53:30–58:53", "level": "全原速", "speed": 1.0, "label": "「表現と文型」优先·教师用书译文观（53:30–58:53）"}, {"t0": 7114.0, "t1": 8202.0, "lesson": "第一次课", "src": "60:08–78:16", "level": "全原速", "speed": 1.0, "label": "「言葉の使い方」逐句＋口述译文（60:08–78:16）"}, {"t0": 8202.0, "t1": 8638.0, "lesson": "第一次课", "src": "78:18–85:34", "level": "全原速", "speed": 1.0, "label": "词性总复习·四大句种·形容词四形式六说法（78:18–85:34）"}, {"t0": 8638.0, "t1": 13578.0, "lesson": "第二次课", "src": "00:00–82:20", "level": "全原速", "speed": 1.0, "label": "动词分类·活用音便·言葉の使い方逐句（00:00–82:20，含てある/すべて/連続/常に/振り返る/まさに/改めて）"}, {"t0": 13578.0, "t1": 18176.0, "lesson": "第三次课", "src": "00:00–76:38", "level": "全原速", "speed": 1.0, "label": "第1课「表現と文型」5项全解＋敬语＋事情＋～さ＋べき＋～にせよ＋～において＋～ということだ（00:00–76:38）"}, {"t0": 18176.0, "t1": 19612.0, "lesson": "第四次课", "src": "08:24–32:20", "level": "全原速", "speed": 1.0, "label": "1-1 第1–3段＋〜のです全解（08:24–32:20）"}, {"t0": 19612.0, "t1": 21878.0, "lesson": "第四次课", "src": "45:21–83:07", "level": "全原速", "speed": 1.0, "label": "1-1 第4–7段＋若さ段＋五-1「年齢を重ねた今」段（45:21–83:07）"}, {"t0": 21878.0, "t1": 25483.0, "lesson": "第五次课·P1", "src": "00:00–60:05", "level": "全原速", "speed": 1.0, "label": "1-2 书信全段＋五-2＋〜てほしい全解＋1-3 前半（P1 00:00–60:05）"}, {"t0": 25483.0, "t1": 26588.0, "lesson": "第五次课·P2", "src": "00:00–18:25", "level": "全原速", "speed": 1.0, "label": "1-3 后半＋第2课言葉の使い方前4词（P2 00:00–18:25）"}, {"t0": 26588.0, "t1": 29632.0, "lesson": "第六次课·P1", "src": "00:00–50:44", "level": "全原速", "speed": 1.0, "label": "2-1 言葉の使い方9词＋見える三句型＋表現と文型1/2（P1 00:00–50:44）"}, {"t0": 29632.0, "t1": 31082.0, "lesson": "第六次课·P2", "src": "00:00–24:10", "level": "全原速", "speed": 1.0, "label": "表現と文型3/4/5＋考试预警·读音字形（P2 00:00–24:10）"}, {"t0": 31082.0, "t1": 33247.0, "lesson": "第七次课", "src": "07:24–43:29", "level": "全原速", "speed": 1.0, "label": "2-1 第1–2段＋★翻译评分实训＋五-3「つまり…」段（07:24–43:29）"}, {"t0": 33247.0, "t1": 35015.0, "lesson": "第七次课", "src": "55:23–84:51", "level": "全原速", "speed": 1.0, "label": "2-1 第3–4段＋見える/見せる＋结尾段（55:23–84:51）"}, {"t0": 35015.0, "t1": 35324.0, "lesson": "第八次课", "src": "00:00–05:09", "level": "全原速", "speed": 1.0, "label": "2-1 结尾句收尾（00:00–05:09）"}, {"t0": 35324.0, "t1": 38768.0, "lesson": "第八次课", "src": "05:45–63:09", "level": "全原速", "speed": 1.0, "label": "2-2 全段＋★湿っぽく＋翻译评分实训＋工夫を凝らす（05:45–63:09）"}, {"t0": 38768.0, "t1": 39604.0, "lesson": "第八次课", "src": "66:14–80:10", "level": "全原速", "speed": 1.0, "label": "2-3 第1–2段＋青信号＝绿灯（66:14–80:10）"}, {"t0": 39604.0, "t1": 42944.0, "lesson": "第九次课", "src": "00:00–55:40", "level": "全原速", "speed": 1.0, "label": "2-3 第2–5段＋四大假定＋五-4 p26 第2、3段（00:00–55:40）"}, {"t0": 42944.0, "t1": 44412.0, "lesson": "第九次课", "src": "55:48–80:16", "level": "全原速", "speed": 1.0, "label": "第3课言葉の使い方：ズルズル/組む/そろえる＋てある（55:48–80:16）"}, {"t0": 44412.0, "t1": 49233.0, "lesson": "第十次课", "src": "00:00–80:21", "level": "全原速", "speed": 1.0, "label": "第3课言葉の使い方＋文型5项（とか/まい/ばすむ/てはかなわない/てほしい）＋主课文导入（00:00–80:21）"}, {"t0": 49233.0, "t1": 53998.0, "lesson": "第十一次课", "src": "00:44–80:09", "level": "全原速", "speed": 1.0, "label": "3-1 逐段＋五-5「私はマンガ家なので」＋音を立てる＋知っていればすむ（00:44–80:09）"}, {"t0": 53998.0, "t1": 54103.0, "lesson": "第十二次课", "src": "00:00–01:45", "level": "全原速", "speed": 1.0, "label": "阅读文三不考＋题型总说明（00:00–01:45）"}, {"t0": 54103.0, "t1": 56308.0, "lesson": "第十二次课", "src": "06:15–43:00", "level": "全原速", "speed": 1.0, "label": "3-1 末段＋考试预警＋3-2 文体/标题/首句至第5句（06:15–43:00）"}, {"t0": 56308.0, "t1": 57982.0, "lesson": "第十二次课", "src": "52:20–80:14", "level": "全原速", "speed": 1.0, "label": "3-2 第6段至末段＋★人目にあまる（52:20–80:14）"}]}, {"id": "03", "name": "03 完整拼接（全原速·未删减）", "total": 66196.5, "segs": [{"t0": 60728.9, "t1": 65872.9, "lesson": "期末复习课", "src": "01:00–86:44", "level": "A", "speed": 1.0, "label": "复习课·第1–5题全部考点＋默写易错字＋日译中点名＋考场纪律"}, {"t0": 385.0, "t1": 1192.0, "lesson": "第一次课", "src": "06:25–19:52", "level": "B", "speed": 1.0, "label": "题型与分数规则逐题交代（含「每项第一句为主」「建议默写」）"}, {"t0": 1500.0, "t1": 2340.0, "lesson": "第一次课", "src": "25:00–39:00", "level": "C", "speed": 1.0, "label": "第1课单词表逐词精讲＋语法框架（词性/自他）"}, {"t0": 3210.0, "t1": 3533.0, "lesson": "第一次课", "src": "53:30–58:53", "level": "A", "speed": 1.0, "label": "「表現と文型」优先·教师用书译文观（第四题总纲原话）"}, {"t0": 3608.0, "t1": 4696.0, "lesson": "第一次课", "src": "60:08–78:16", "level": "B", "speed": 1.0, "label": "「言葉の使い方」逐句＋口述译文"}, {"t0": 4698.0, "t1": 5134.0, "lesson": "第一次课", "src": "78:18–85:34", "level": "C", "speed": 1.0, "label": "词性总复习·四大句种·形容词四形式六说法"}, {"t0": 5229.1, "t1": 7357.1, "lesson": "第二次课", "src": "00:00–35:28", "level": "C", "speed": 1.0, "label": "动词分类·体言用言·动词活用与五段音便（底层语法复盘）"}, {"t0": 7357.1, "t1": 10169.1, "lesson": "第二次课", "src": "35:28–82:20", "level": "B", "speed": 1.0, "label": "「言葉の使い方」すべて/連続/常に/振り返る/まさに/改めて＋高频句型"}, {"t0": 11028.6, "t1": 11515.6, "lesson": "第三次课", "src": "00:00–08:07", "level": "A", "speed": 1.0, "label": "提前调讲第2课文型「〜という〜」（四-10）"}, {"t0": 11515.6, "t1": 12435.6, "lesson": "第三次课", "src": "08:07–23:27", "level": "B", "speed": 1.0, "label": "「改めて」＋「〜における〜」＋论文标题示范"}, {"t0": 12435.6, "t1": 12900.6, "lesson": "第三次课", "src": "23:27–31:12", "level": "C", "speed": 1.0, "label": "敬语三大板块总讲"}, {"t0": 12900.6, "t1": 13111.6, "lesson": "第三次课", "src": "31:12–34:43", "level": "C", "speed": 1.0, "label": "「8.事情」「9.〜さ」"}, {"t0": 13111.6, "t1": 13790.6, "lesson": "第三次课", "src": "34:43–46:02", "level": "A", "speed": 1.0, "label": "「表現と文型」3.べき 全解（四-2）"}, {"t0": 13790.6, "t1": 14727.6, "lesson": "第三次课", "src": "46:02–61:39", "level": "A", "speed": 1.0, "label": "「表現と文型」1.〜にせよ〜にせよ＋考试题型插播★（四-7）"}, {"t0": 14727.6, "t1": 15211.6, "lesson": "第三次课", "src": "61:39–69:43", "level": "A", "speed": 1.0, "label": "「2.〜において」vs「〜における」＋たりたり（四-1）"}, {"t0": 15211.6, "t1": 15626.6, "lesson": "第三次课", "src": "69:43–76:38", "level": "A", "speed": 1.0, "label": "「4.〜ということだ」＋「〜にする」（四-8）"}, {"t0": 16130.6, "t1": 17566.6, "lesson": "第四次课", "src": "08:24–32:20", "level": "B", "speed": 1.0, "label": "1-1 第1–3段＋〜のです全解"}, {"t0": 18347.6, "t1": 19236.6, "lesson": "第四次课", "src": "45:21–60:10", "level": "B", "speed": 1.0, "label": "1-1 第4–5段＋〜となる vs 〜になる"}, {"t0": 19236.6, "t1": 20224.6, "lesson": "第四次课", "src": "60:10–76:38", "level": "A", "speed": 1.0, "label": "★五-1「年齢を重ねた今」段（60:10–76:38，日译中点名）"}, {"t0": 20224.6, "t1": 20613.6, "lesson": "第四次课", "src": "76:38–83:07", "level": "A", "speed": 1.0, "label": "★若さ段（76:38–83:07，日译中点名）"}, {"t0": 21436.4, "t1": 21957.4, "lesson": "第五次课·P1", "src": "00:00–08:41", "level": "C", "speed": 1.0, "label": "书信格式导入（抬头/寒暄/署名/敬语框架）"}, {"t0": 21957.4, "t1": 22826.4, "lesson": "第五次课·P1", "src": "08:41–23:10", "level": "B", "speed": 1.0, "label": "1-2 第2–4段（さすが/〜そうです/〜代わりに/〜ております/〜てある）"}, {"t0": 22826.4, "t1": 23481.4, "lesson": "第五次课·P1", "src": "23:10–34:05", "level": "A", "speed": 1.0, "label": "★五-2 第5段＋「〜てほしい」全解（四-6，日译中点名）"}, {"t0": 23481.4, "t1": 24259.4, "lesson": "第五次课·P1", "src": "34:05–47:03", "level": "A", "speed": 1.0, "label": "★五-2 第6段＋〜ていただく/〜を胸に/感谢（日译中点名）"}, {"t0": 24259.4, "t1": 25041.4, "lesson": "第五次课·P1", "src": "47:03–60:05", "level": "B", "speed": 1.0, "label": "1-3 邮件前半（メール自由度/〜てから/〜ようになりました）"}, {"t0": 25042.4, "t1": 25549.4, "lesson": "第五次课·P2", "src": "00:00–08:27", "level": "B", "speed": 1.0, "label": "1-3 后半（〜の傍ら/〜に頼る/〜たら〜と思う/メル友）"}, {"t0": 25549.4, "t1": 26147.4, "lesson": "第五次课·P2", "src": "08:27–18:25", "level": "C", "speed": 1.0, "label": "第2课「言葉の使い方」前4词（もともと/人目/〜っぽい/落ち着く）"}, {"t0": 26148.0, "t1": 27447.0, "lesson": "第六次课·P1", "src": "00:00–21:39", "level": "B", "speed": 1.0, "label": "2-1 言葉の使い方：落ち着く/つまり/保つ/適する/逆"}, {"t0": 27447.0, "t1": 28175.0, "lesson": "第六次课·P1", "src": "21:39–33:47", "level": "A", "speed": 1.0, "label": "★見える三句型全解＋見える vs 見られる（四-11）"}, {"t0": 28175.0, "t1": 28742.0, "lesson": "第六次课·P1", "src": "33:47–43:14", "level": "C", "speed": 1.0, "label": "〜うえに/〜つもりでした/一段と/身に着ける"}, {"t0": 28742.0, "t1": 29192.0, "lesson": "第六次课·P1", "src": "43:14–50:44", "level": "A", "speed": 1.0, "label": "★表現と文型 1 〜(の)は〜ためだ＋2 〜という〜（四-3、四-10）"}, {"t0": 29192.9, "t1": 29397.9, "lesson": "第六次课·P2", "src": "00:00–03:25", "level": "C", "speed": 1.0, "label": "らしい 续讲（有依据推测）vs 〜っぽい"}, {"t0": 29397.9, "t1": 30100.9, "lesson": "第六次课·P2", "src": "03:25–15:08", "level": "A", "speed": 1.0, "label": "★表現と文型 3/4 〜く見せる＋見える vs 見せる 深度辨析（四-12）"}, {"t0": 30100.9, "t1": 30316.9, "lesson": "第六次课·P2", "src": "15:08–18:44", "level": "A", "speed": 1.0, "label": "★表現と文型 5 〜から来る＋〜といわれている（四-4）"}, {"t0": 30316.9, "t1": 30642.9, "lesson": "第六次课·P2", "src": "18:44–24:10", "level": "A", "speed": 1.0, "label": "〔考试预警〕单词读音／字形／促音拨音浊音与易混义"}, {"t0": 31267.9, "t1": 32238.9, "lesson": "第七次课", "src": "07:24–23:35", "level": "B", "speed": 1.0, "label": "2-1 第1–2段＋对比句（身に着ける/黒っぽい/〜て中顿）"}, {"t0": 32238.9, "t1": 32923.9, "lesson": "第七次课", "src": "23:35–35:00", "level": "A", "speed": 1.0, "label": "★第2段长句抽骨＋翻译评分实训（偏黑/防暑防寒/让人感受到/・与や）"}, {"t0": 32923.9, "t1": 33432.9, "lesson": "第七次课", "src": "35:00–43:29", "level": "A", "speed": 1.0, "label": "★五-3「つまり…遮ってくれる…〜のに役立つ」段（日译中点名）"}, {"t0": 34146.9, "t1": 35567.9, "lesson": "第七次课", "src": "55:23–79:04", "level": "B", "speed": 1.0, "label": "2-1 第3段起＋举例＋原因（〜に適した/〜から来ています/強められて見える）"}, {"t0": 35567.9, "t1": 35914.9, "lesson": "第七次课", "src": "79:04–84:51", "level": "A", "speed": 1.0, "label": "★第4段 体が大きく見え vs 体を小さく見せます（見える/見せる落地）＋结尾"}, {"t0": 35917.8, "t1": 36226.8, "lesson": "第八次课", "src": "00:00–05:09", "level": "C", "speed": 1.0, "label": "2-1 结尾句收尾（〜ようにする/〜ていく/くする vs にする）"}, {"t0": 36262.8, "t1": 37492.8, "lesson": "第八次课", "src": "05:45–26:15", "level": "B", "speed": 1.0, "label": "2-2 第1–2段前半（一軒/区切られていて/〜によって/それにふさわしく）"}, {"t0": 37492.8, "t1": 37751.8, "lesson": "第八次课", "src": "26:15–30:34", "level": "A", "speed": 1.0, "label": "★「湿っぽく」段（26:15–30:34，老师语法点＋五题备选F）"}, {"t0": 37751.8, "t1": 38365.8, "lesson": "第八次课", "src": "30:34–40:48", "level": "B", "speed": 1.0, "label": "2-2 第2段后半＋「遵守原文」"}, {"t0": 38365.8, "t1": 39322.8, "lesson": "第八次课", "src": "40:48–56:45", "level": "A", "speed": 1.0, "label": "★2-2 设问段＋翻译评分实训（近く見え/遠く見える、借用教师用书不扣分）"}, {"t0": 39322.8, "t1": 39706.8, "lesson": "第八次课", "src": "56:45–63:09", "level": "B", "speed": 1.0, "label": "2-2 第4段应用＋工夫を凝らす"}, {"t0": 39891.8, "t1": 40727.8, "lesson": "第八次课", "src": "66:14–80:10", "level": "B", "speed": 1.0, "label": "2-3 第1–2段＋★青信号＝绿灯"}, {"t0": 41001.3, "t1": 41118.3, "lesson": "第九次课", "src": "00:00–01:57", "level": "C", "speed": 1.0, "label": "复习 2-3 第2段"}, {"t0": 41242.3, "t1": 42253.3, "lesson": "第九次课", "src": "04:01–20:52", "level": "A", "speed": 1.0, "label": "★2-3 第3段前半＋四大假定 と/たら/ば/なら 系统辨析"}, {"t0": 42253.3, "t1": 42771.3, "lesson": "第九次课", "src": "20:52–29:30", "level": "A", "speed": 1.0, "label": "★五-4 第2段「さらに…黄・だいだい…注意を引き付ける」（日译中点名）"}, {"t0": 42771.3, "t1": 43219.3, "lesson": "第九次课", "src": "29:30–36:58", "level": "A", "speed": 1.0, "label": "★五-4 第3段「それだけでは…誰にでも…ものでなければ」（日译中点名）"}, {"t0": 43219.3, "t1": 44341.3, "lesson": "第九次课", "src": "36:58–55:40", "level": "B", "speed": 1.0, "label": "2-3 第4–5段（万国共通/心を左右する/働きかける＋设问）"}, {"t0": 44349.3, "t1": 45817.3, "lesson": "第九次课", "src": "55:48–80:16", "level": "B", "speed": 1.0, "label": "第3课「言葉の使い方」ズルズル/組む/そろえる＋てある"}, {"t0": 45809.8, "t1": 46769.8, "lesson": "第十次课", "src": "00:00–16:00", "level": "C", "speed": 1.0, "label": "そろえる/しゃがむ/つまむ/ベタベタ 例词"}, {"t0": 46769.8, "t1": 47252.8, "lesson": "第十次课", "src": "16:00–24:03", "level": "B", "speed": 1.0, "label": "嫌う vs 憎む＋受身「れる／られる」书面层级＋〜により"}, {"t0": 47252.8, "t1": 48249.8, "lesson": "第十次课", "src": "24:03–40:40", "level": "A", "speed": 1.0, "label": "★文型1「〜とか〜とかいう〜」（四-13）"}, {"t0": 48249.8, "t1": 48818.8, "lesson": "第十次课", "src": "40:40–50:09", "level": "A", "speed": 1.0, "label": "★文型2「まい」否定推量＋复杂接续（四-14）"}, {"t0": 48818.8, "t1": 49581.8, "lesson": "第十次课", "src": "50:09–62:52", "level": "A", "speed": 1.0, "label": "★文型3「〜ばすむ」（四-5）"}, {"t0": 49581.8, "t1": 50012.8, "lesson": "第十次课", "src": "62:52–70:03", "level": "A", "speed": 1.0, "label": "★文型4「〜て(は)かなわない」＋「は」考点（四-15）"}, {"t0": 50012.8, "t1": 50257.8, "lesson": "第十次课", "src": "70:03–74:08", "level": "A", "speed": 1.0, "label": "★文型5「〜てほしい」（四-6）"}, {"t0": 50257.8, "t1": 50630.8, "lesson": "第十次课", "src": "74:08–80:21", "level": "B", "speed": 1.0, "label": "主课文导入：p29–31 字词与插图"}, {"t0": 50690.9, "t1": 50888.9, "lesson": "第十一次课", "src": "00:44–04:02", "level": "C", "speed": 1.0, "label": "「読む前に」两问＋导入（〜に好奇心を持つ）"}, {"t0": 50888.9, "t1": 51450.9, "lesson": "第十一次课", "src": "04:02–13:24", "level": "A", "speed": 1.0, "label": "★五-5「私はマンガ家なので…」逐词（日译中点名）"}, {"t0": 51450.9, "t1": 52992.9, "lesson": "第十一次课", "src": "13:24–39:06", "level": "B", "speed": 1.0, "label": "3-1 第2段（ズルズル/音を立てる vs 音が立ってしまう）"}, {"t0": 52992.9, "t1": 54048.9, "lesson": "第十一次课", "src": "39:06–56:42", "level": "B", "speed": 1.0, "label": "3-1 第3段（イスとテーブル/正座がいいとは思うまい〔要背〕）"}, {"t0": 54048.9, "t1": 55000.9, "lesson": "第十一次课", "src": "56:42–72:34", "level": "B", "speed": 1.0, "label": "3-1 第4–5段（しゃがむ/右手でつまむ/着たまま〔常考〕）"}, {"t0": 55000.9, "t1": 55227.9, "lesson": "第十一次课", "src": "72:34–76:21", "level": "A", "speed": 1.0, "label": "★第6段前半「知っていればすむことなのに…憎まれてはかなわない」（考过最多）"}, {"t0": 55227.9, "t1": 55455.9, "lesson": "第十一次课", "src": "76:21–80:09", "level": "B", "speed": 1.0, "label": "第6段后半＋尾段预告（今こそ/お役に立つよう）"}, {"t0": 55819.8, "t1": 55924.8, "lesson": "第十二次课", "src": "00:00–01:45", "level": "A", "speed": 1.0, "label": "阅读文三不考＋题型总说明（题型情报）"}, {"t0": 56194.8, "t1": 56738.8, "lesson": "第十二次课", "src": "06:15–15:19", "level": "A", "speed": 1.0, "label": "★3-1 末段＋考试预警（今こそ/お役に立つよう/今年只考教材现成句子）"}, {"t0": 56738.8, "t1": 58399.8, "lesson": "第十二次课", "src": "15:19–43:00", "level": "B", "speed": 1.0, "label": "3-2《透明な殻》文体/标题/首句至第5句（あたかも〜がごとし）"}, {"t0": 58959.8, "t1": 60450.8, "lesson": "第十二次课", "src": "52:20–77:11", "level": "B", "speed": 1.0, "label": "3-2 第6段至「人目がうるさい…と戒める風」"}, {"t0": 60450.8, "t1": 60633.8, "lesson": "第十二次课", "src": "77:11–80:14", "level": "A", "speed": 1.0, "label": "★3-2 末段「人目にあまる振る舞い…世の中も…」（复习课开场精讲）"}]}];
+let cur = 0, idx = 0;
+const $ = id => document.getElementById(id);
+
+function fmt(t){
+  t=Math.max(0,Math.floor(t)); const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60;
+  return (h>0? String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function parseTime(str){
+  str=str.trim().replace(/：/g,':').replace(/\s+/g,'');
+  if(!str) return null;
+  let m;
+  if((m=str.match(/^(\d+):(\d+):(\d+)$/))) return +m[1]*3600+ +m[2]*60+ +m[3];
+  if((m=str.match(/^(\d+):(\d+)$/))) return +m[1]*60+ +m[2];
+  if((m=str.match(/^(\d+)小时(\d+)分(?:(\d+)秒)?$/))) return +m[1]*3600+ +m[2]*60+ +(m[3]||0);
+  if((m=str.match(/^(\d+)小时(?:(\d+)分)?$/))) return +m[1]*3600+ +(m[2]||0)*60;
+  if((m=str.match(/^(\d+)分(?:(\d+)秒)?$/))) return +m[1]*60+ +(m[2]||0);
+  if((m=str.match(/^(\d+)秒$/))) return +m[1];
+  if((m=str.match(/^(\d+(?:\.\d+)?)$/))) return Math.round(+m[1]*60);  // 纯数字按分钟
+  return null;
+}
+function audio(){ return DATA[idx]; }
+
+function renderTabs(){
+  $('tabs').innerHTML = DATA.map((a,i)=>`<button class="tab ${i===idx?'on':''}" data-i="${i}">${a.name}</button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ idx=+b.dataset.i; renderTabs(); renderTimeline(); renderSearch(); setTime(0); });
+  $('duration').textContent = `总时长 ${fmt(audio().total)}（${audio().segs.length} 个已标注考点段）`;
+  const id=audio().id;
+  $('legend').innerHTML = (id==='05')
+    ? `<span><i style="background:var(--A)"></i>A 重点·原速</span><span><i style="background:var(--B)"></i>B 次重点·1.15×</span><span><i style="background:var(--C)"></i>C 基础·1.35×</span>`
+    : (id==='04')
+    ? `<span><i style="background:var(--A)"></i>考点段·全原速</span>`
+    : `<span><i style="background:var(--A)"></i>A 重点</span><span><i style="background:var(--B)"></i>B 次重点</span><span><i style="background:var(--C)"></i>C 基础</span><span>（03 全原速·未删减）</span>`;
+}
+function renderTimeline(){
+  const a=audio(), T=a.total, tl=$('timeline'); tl.innerHTML='';
+  a.segs.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='seg '+(s.level==='全原速'?'A':s.level);
+    d.style.width=(100*(s.t1-s.t0)/T)+'%';
+    d.title=`${fmt(s.t0)}–${fmt(s.t1)} ${s.lesson}｜${s.label}`;
+    d.onclick=()=>setTime(s.t0+0.5);
+    tl.appendChild(d);
+  });
+  const c=document.createElement('div'); c.className='cur'; c.id='cur'; tl.appendChild(c);
+}
+function locate(t){
+  const segs=audio().segs;
+  for(let i=0;i<segs.length;i++) if(t>=segs[i].t0 && t<segs[i].t1) return {i, s:segs[i], gap:false};
+  // 落在未收录间隙
+  let i=segs.findIndex(s=>s.t0>t);
+  if(i===-1) i=segs.length-1;
+  return {i, s:segs[i], gap:true};
+}
+function setTime(t){
+  const a=audio(); cur=Math.min(Math.max(0,t),a.total);
+  const loc=locate(cur);
+  $('slider').value=Math.round(cur/a.total*1000);
+  const curEl=$('cur'); if(curEl) curEl.style.left=(100*cur/a.total)+'%';
+  const s=loc.s;
+  $('rLesson').textContent = loc.gap ? '未收录段（闲聊／心路／非考点）' : s.lesson;
+  let pills=`<span class="pill">当前 ${fmt(cur)}</span>`;
+  if(!loc.gap){
+    const grade = (audio().id==='03') ? '全原速·未删减'
+      : (s.level==='全原速' ? '考点·原速' : ('等级 '+s.level+' · '+s.speed.toFixed(2)+'×'));
+    pills+=`<span class="pill p-${s.level==='全原速'?'A':s.level}">${grade}</span>`;
+    pills+=`<span class="pill">原课 ${s.src}</span>`;
+    pills+=`<span class="pill">本音频 ${fmt(s.t0)}–${fmt(s.t1)}</span>`;
+  }
+  $('rMeta').innerHTML=pills;
+  $('rDesc').innerHTML = loc.gap
+    ? `这一段在 <b>${s.lesson}</b>（原课 ${s.src} 附近）与下一个考点之间，是老师上课的寒暄、闲聊、学习心路或标注「今年不考」的内容——<b>04／05 已剪掉</b>，若不小心听到可直接跳过。下一个考点：<b>${s.label}</b>。`
+    : s.label;
+}
+function renderSearch(){
+  const q=$('search').value.trim().toLowerCase(), segs=audio().segs;
+  const hits=segs.map((s,i)=>({s,i})).filter(({s})=>!q || (s.lesson+s.label+s.src).toLowerCase().includes(q));
+  $('list').innerHTML = hits.slice(0,120).map(({s,i})=>{
+    const hl = q ? s.label.replace(new RegExp('('+q.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>') : s.label;
+    return `<div class="row" data-t="${s.t0}"><span class="t">${fmt(s.t0)}</span><span class="ls">${s.lesson}</span><span class="d">${hl}</span></div>`;
+  }).join('') || '<div class="hint">没有匹配的段，换个关键词试试。</div>';
+  $('list').querySelectorAll('.row').forEach(r=>r.onclick=()=>{ setTime(+r.dataset.t+0.5); window.scrollTo({top:180,behavior:'smooth'}); });
+}
+// 事件
+$('goBtn').onclick=()=>{ const t=parseTime($('timeInput').value); if(t===null){ $('rDesc').innerHTML='<b>没看懂这个时间格式</b>，试试 02:15:30、2小时15分 或 135分。'; return; } setTime(t); };
+$('timeInput').addEventListener('keydown',e=>{ if(e.key==='Enter') $('goBtn').click(); });
+$('slider').oninput=e=>setTime(e.target.value/1000*audio().total);
+$('search').oninput=renderSearch;
+$('prevBtn').onclick=()=>{ const loc=locate(cur); const i=loc.gap?loc.i:Math.max(0,loc.i-1); setTime(audio().segs[i].t0+0.5); };
+$('nextBtn').onclick=()=>{ const loc=locate(cur); const i=Math.min(audio().segs.length-1,(loc.gap?loc.i:loc.i)+1); setTime(audio().segs[i].t0+0.5); };
+const themeBtn=$('themeBtn');
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'☀ 浅色':'🌙 深色';
+ try{localStorage.setItem('tl-theme',t)}catch(e){}}
+setTheme((()=>{try{return localStorage.getItem('tl-theme')||'light'}catch(e){return 'light'}})());
+themeBtn.onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+renderTabs(); renderTimeline(); renderSearch(); setTime(0);
+</script></body></html>
