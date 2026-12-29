@@ -80,4 +80,11 @@ jobs:
             exit 0
           fi
           git commit -m "chore(语法): 同步 kanji-tool 的语法点导出 [skip-sync]"
-          git push
+            # 并发保护：另一个 workflow 可能刚提交过（实测撞过一次 fetch first）
+            for i in 1 2 3; do
+              if git push; then echo "push ok (第 $i 次)"; break; fi
+              echo "push 被拒，rebase 后重试（第 $i 次）"
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+              sleep $((i * 3))
+              [ "$i" = 3 ] && { echo "::error::push 三次均失败"; exit 1; }
+            done

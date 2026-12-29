@@ -142,8 +142,8 @@ def main(argv=None) -> int:
             print(f'::error::…共 {len(errs)} 条错误', file=sys.stderr)
         return 1
 
-    print(f"OK schema={doc['schema_version']} count={doc['count']} "
-          f"content_sha={doc.get('content_sha', '?')[:12]}")
+    print(f"OK schema={doc['schema_version']} count={doc['count']}"
+          + (f" content_sha={doc['content_sha'][:12]}" if doc.get('content_sha') else ''))
 
     # GitHub Actions job summary（本地跑时退化成普通输出）
     lines = []

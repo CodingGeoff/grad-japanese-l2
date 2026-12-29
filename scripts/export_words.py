@@ -119,9 +119,10 @@ def main(argv=None) -> int:
             print(f'::error::{e}', file=sys.stderr)
         return 1
 
+    # 说明：**不写入 content_sha**。文件自己被某个 commit 装着，那个 commit 就是溯源；
+    # 若把 sha 写进内容里，每跑一次都会产生新字节 → 触发无意义的提交与下游重同步。
     doc = {
         'schema_version': SCHEMA_VERSION,
-        'content_sha': a.content_sha or 'local',
         'generated_by': 'grad-japanese-l2/scripts/export_words.py',
         'count': len(items),
         'items': items,

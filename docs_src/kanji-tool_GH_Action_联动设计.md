@@ -42,6 +42,7 @@
 | 7 | **没有对账** | 两个 cron（03:17 / 04:41）互不知情，也没有"落后多远"的判据 | 信号丢了没人发现；出问题后只能靠人肉盯 |
 | 8 | **不装依赖** | 模板里没有 `pip install -r requirements.txt`；而 `tools_gen_grammar_points.py` 依赖 `fugashi` | **实测第一次跑就是 `ModuleNotFoundError: No module named 'fugashi'`**（run 52454667012） |
 | 9 | **按错误路径找上游** | 上游文件若被平铺到临时目录，工具按 `<repo>/考试/…`、`<repo>/docs/…` 相对路径找会失败 | 必须先还原上游目录结构（v2 已按真实路径落地） |
+| 10 | **并发 push 撞车** | 两个 workflow 同时 dispatch → 后一个 `git push` 被拒（实测 `! [rejected] main -> main (fetch first)`，run 52457169638） | 提交步骤改成 **push 失败→`pull --rebase --autostash`→重试 3 次** |
 
 ---
 
@@ -84,7 +85,6 @@
 ```jsonc
 {
   "schema_version": "1.0",
-  "content_sha": "94800005f1a7…",
   "generated_by": "grad-japanese-l2/scripts/export_words.py",
   "count": 74,
   "items": [{
@@ -108,6 +108,10 @@
 | 词缀（`〜ら`/`片〜` 等） | 8 |
 | 片假名（`ピンク`/`ズルズル` 等） | 6 |
 | 文件体积 | 31,907 B（85×85 规范化、`sort_keys`、按 `id` 排序 ⇒ 字节可复现） |
+
+> **不写 `content_sha` 进文件**：文件由某个 commit 装着，那个 commit 本身就是溯源；
+> 若把 sha 写进内容，每跑一次都会产生新字节 → 触发无意义提交与下游重同步。
+> 实测改成"不带 sha"后，连续两次导出**字节完全相同**（`sha256=4e29f8be…`），幂等才真正成立。
 
 **七条契约规矩**：只加字段不改语义 · 无时间戳 · NFC · `id` 不复用 · `count == len(items)` · 未知字段忽略 / 缺必需字段即 fail（报 JSON Pointer） · 主版本不匹配**拒绝构建**。
 
@@ -194,6 +198,7 @@
 | 语法生产失败 | 只在 `.stage/` 里失败，**不覆盖** `data/`（旧版登记表不动） | 登记表保持上次好状态 |
 | l2 侧缺 `KANJI_TOOL_TOKEN` | 明确 warning + 跳过（不改文件） | 语法镜像停更，但**不会写坏文件** |
 | 提交被分支保护挡 | 失败但不影响已发布内容 | 需人工处理，有明确报错 |
+| 两个 workflow 同时提交 | push 被拒 → 自动 `pull --rebase --autostash` 重试 3 次 | 用户无感，最终两者都落地 |
 
 **一句话原则**：降级 > 失败 > 脏数据。任何链条断掉，线上"至少和上一版一样好"。
 
@@ -230,6 +235,8 @@ gh workflow run vocab-sync.yml  -R CodingGeoff/kanji-tool -f dry_run=true
 | kanji-tool `grammar-sync` 第 1 次 | ❌ `ModuleNotFoundError: fugashi` | 暴露缺陷 #8 → 补 `pip install` 步骤 |
 | kanji-tool `grammar-sync` 第 2 次 | ❌ 上游文件路径不对 | 暴露缺陷 #9 → 改为按真实路径下载到 `.l2/考试/…`、`.l2/docs/…` + 生成失败自动回滚 |
 | kanji-tool `grammar-sync` 第 3 次 | ✅ success · run `52454827785` | 拉取 3 个上游文件 → 生成登记表 → 校验通过（无变化故未提交） |
+| l2 `grammar-sync-mirror`（配好 `KANJI_TOOL_TOKEN` 后） | ✅ success · run `52457167269` | **证明令牌方向正确**：读 private 仓 `data/grammar_export.json`（199,344 B）→ 提交 `d824484` |
+| l2 `export-words` 同期并行跑 | ❌ 被 mirror 抢了 push | 暴露缺陷 #10 → 全部提交步骤加重试 |
 
 > 这三连败→成功，正是"设计必须真跑一遍"的最好理由：**前两个缺陷在纸面上完全看不出来。**
 

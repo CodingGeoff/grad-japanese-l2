@@ -69,7 +69,14 @@ jobs:
           else
             git commit -m "chore(词池): 导出 data/words.json（schema v1）" \
                        -m "源表：考试/_final/words_table.md；条数 $(python3 -c 'import json;print(json.load(open("data/words.json"))["count"])')"
-            git push
+          # 并发保护：另一个 workflow 可能刚提交过（实测撞过一次 fetch first）
+          for i in 1 2 3; do
+            if git push; then echo "push ok (第 $i 次)"; break; fi
+            echo "push 被拒，rebase 后重试（第 $i 次）"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+            sleep $((i * 3))
+            [ "$i" = 3 ] && { echo "::error::push 三次均失败"; exit 1; }
+          done
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
