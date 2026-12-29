@@ -161,7 +161,57 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
   #main h2{page-break-after:avoid}#main table{page-break-inside:auto}
   body.blind #main .bb,body.blind #main tr td:nth-child(2){filter:none!important}
 }
-</style></head><body>
+</style><style id="mob-fix">
+/* ── 手机适配（由 scripts/mobile_fix.py 注入，勿手改，改脚本后重跑） ── */
+@media (max-width: 760px){
+  /* 1) 宽表格 → 卡片行：不再左右滑动 */
+  .tw{overflow-x:visible !important;border:0 !important;border-radius:0 !important;margin:10px 0 !important}
+  table,table[data-cards]{min-width:0 !important;max-width:100% !important;
+    display:block;width:100%;border-collapse:collapse}
+  table[data-cards] thead{display:none}
+  table[data-cards] tbody{display:block;width:100%}
+  table[data-cards] tr{display:block;width:100%;box-sizing:border-box;
+    border:1px solid var(--line,#e3e7f2);border-radius:12px;background:#fff;
+    padding:8px 10px;margin:0 0 8px 0}
+  table[data-cards] td{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px;
+    width:100% !important;box-sizing:border-box;border:0 !important;padding:2px 0 !important;
+    font-size:14.5px;line-height:1.7;text-align:left !important;white-space:normal !important}
+  table[data-cards] td[data-l]:not([data-l=""])::before{
+    content:attr(data-l);font-size:11px;font-weight:700;letter-spacing:.02em;
+    color:#98a1b6;padding-top:3px}
+  table[data-cards] td:first-child{display:block;font-weight:700;color:#2c3550;
+    font-size:15px;margin-bottom:2px}
+  table[data-cards] td:first-child::before{display:block;color:#b3bbd0;margin-bottom:1px;padding-top:0}
+
+  /* 2) 长串（URL / 代码 / 假名长词）允许断行，别把版心撑宽 */
+  body{overflow-wrap:anywhere}
+  code,pre,kbd,samp{white-space:pre-wrap !important;overflow-wrap:anywhere}
+  pre{max-width:100%;overflow-x:auto}
+
+  /* 3) 可点区域够大 + 正文字号适合拇指阅读 */
+  .p{margin:10px 0}
+  a.chip,.seek,.pill,.deep{min-height:0}
+  .seek{padding:2px 7px}
+  input,button,select,textarea{font-size:16px}   /* 避免 iOS 聚焦时自动放大 */
+  .topbar,.mob-modes{gap:6px}
+
+  /* 4) 侧栏抽屉化：默认不占位，点 ☰ 才出现 */
+  .sidebar{position:fixed !important;left:0;top:0;bottom:0;z-index:60;
+    transform:translateX(-100%);transition:transform .22s ease;
+    box-shadow:0 8px 40px rgba(16,24,48,.25)}
+  .sidebar.open{transform:none}
+  .nav-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+  /* 5) 正文两栏/粘性元素在窄屏一律单列 */
+  .cols,.grid2,.two-col{display:block !important}
+  .sticky{position:static !important}
+}
+@media (max-width: 420px){
+  table[data-cards] td{font-size:14px}
+  body{font-size:15px}
+}
+</style>
+</head><body>
 <button class="hamb" id="hamb">☰</button>
 <aside id="side">
   <h1>🈶 日译中心路 · 老师点名的五段</h1>
@@ -284,7 +334,6 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
   <div class="foot">
     <a href="index.html">🏠 首页 · 24 天复习</a>
     <a href="grammar.html">📘 语法全书（195 句全量）</a>
-    <a href="kaochang.html">🖊 考场速写本 · 五题全答案（照抄＋朗读）</a>
     <a href="https://github.com/CodingGeoff/grad-japanese-l2/blob/main/%E8%80%83%E8%AF%95/%E6%97%A5%E8%AF%91%E4%B8%AD%E5%BF%83%E8%B7%AF_%E8%80%81%E5%B8%88%E7%82%B9%E5%90%8D%E4%BA%94%E6%AE%B5_%E4%B8%A4%E4%B8%87%E5%AD%97.pdf" target="_blank" rel="noopener">📄 本文 PDF（48 页）</a>
     <a href="https://github.com/CodingGeoff/grad-japanese-l2/blob/main/%E8%80%83%E8%AF%95/%E6%97%A5%E8%AF%91%E4%B8%AD%E5%BF%83%E8%B7%AF_%E8%80%81%E5%B8%88%E7%82%B9%E5%90%8D%E4%BA%94%E6%AE%B5_%E4%B8%A4%E4%B8%87%E5%AD%97.md" target="_blank" rel="noopener">📝 本文 Markdown</a>
   </div>
@@ -300,7 +349,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <hr />
 <h2 id="s0">第 0 章 先锁定范围：老师到底点了哪五段</h2>
 <h3 id="01-prep" data-sec="1">0.1 五段的出处（prep 页码清单 = 命题清单）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">段</th>
@@ -313,52 +362,52 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">五-1</td>
-<td>1-1 賢明な選択（第 4 段）</td>
-<td style="text-align: center;">页码清单第 1 项</td>
-<td style="text-align: center;">4</td>
-<td>第 2 章</td>
-<td>押题卷五-1 原句命中</td>
+<td style="text-align: center;" data-l="段">五-1</td>
+<td data-l="出处">1-1 賢明な選択（第 4 段）</td>
+<td style="text-align: center;" data-l="prep 标注">页码清单第 1 项</td>
+<td style="text-align: center;" data-l="句数">4</td>
+<td data-l="本文位置">第 2 章</td>
+<td data-l="已知命中">押题卷五-1 原句命中</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-2</td>
-<td>1-2 高校の恩師への手紙</td>
-<td style="text-align: center;"><strong>P12</strong></td>
-<td style="text-align: center;">3</td>
-<td>第 3 章</td>
-<td>押题卷五-2 原句命中</td>
+<td style="text-align: center;" data-l="段">五-2</td>
+<td data-l="出处">1-2 高校の恩師への手紙</td>
+<td style="text-align: center;" data-l="prep 标注"><strong>P12</strong></td>
+<td style="text-align: center;" data-l="句数">3</td>
+<td data-l="本文位置">第 3 章</td>
+<td data-l="已知命中">押题卷五-2 原句命中</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-3</td>
-<td>2-2 部屋と色</td>
-<td style="text-align: center;"><strong>P16</strong></td>
-<td style="text-align: center;">3</td>
-<td>第 4 章</td>
-<td>押题卷五-3 原句命中</td>
+<td style="text-align: center;" data-l="段">五-3</td>
+<td data-l="出处">2-2 部屋と色</td>
+<td style="text-align: center;" data-l="prep 标注"><strong>P16</strong></td>
+<td style="text-align: center;" data-l="句数">3</td>
+<td data-l="本文位置">第 4 章</td>
+<td data-l="已知命中">押题卷五-3 原句命中</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-4</td>
-<td>2-3 信号と色</td>
-<td style="text-align: center;"><strong>P26</strong></td>
-<td style="text-align: center;">5</td>
-<td>第 5 章</td>
-<td>押题卷五-4 原句命中</td>
+<td style="text-align: center;" data-l="段">五-4</td>
+<td data-l="出处">2-3 信号と色</td>
+<td style="text-align: center;" data-l="prep 标注"><strong>P26</strong></td>
+<td style="text-align: center;" data-l="句数">5</td>
+<td data-l="本文位置">第 5 章</td>
+<td data-l="已知命中">押题卷五-4 原句命中</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-5</td>
-<td>3-1 習慣とマナー（<strong>第 1 段</strong>）</td>
-<td style="text-align: center;"><strong>P29 Para.1</strong></td>
-<td style="text-align: center;">2</td>
-<td>第 6 章</td>
-<td>押题卷五-5 原句命中</td>
+<td style="text-align: center;" data-l="段">五-5</td>
+<td data-l="出处">3-1 習慣とマナー（<strong>第 1 段</strong>）</td>
+<td style="text-align: center;" data-l="prep 标注"><strong>P29 Para.1</strong></td>
+<td style="text-align: center;" data-l="句数">2</td>
+<td data-l="本文位置">第 6 章</td>
+<td data-l="已知命中">押题卷五-5 原句命中</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-6</td>
-<td>课外</td>
-<td style="text-align: center;">—（押题卷自编）</td>
-<td style="text-align: center;">4</td>
-<td>第 7 章</td>
-<td>押题卷五-6</td>
+<td style="text-align: center;" data-l="段">五-6</td>
+<td data-l="出处">课外</td>
+<td style="text-align: center;" data-l="prep 标注">—（押题卷自编）</td>
+<td style="text-align: center;" data-l="句数">4</td>
+<td data-l="本文位置">第 7 章</td>
+<td data-l="已知命中">押题卷五-6</td>
 </tr>
 </tbody>
 </table>
@@ -371,7 +420,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li><strong>主语大量省略</strong>（尤其 1-2、3-1）→ 中文不补主语就变成"没有主语的日语中文"。</li>
 </ol>
 <h3 id="03-90" data-sec="1">0.3 本文怎么用（三遍法，总共 90 分钟）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">遍</th>
@@ -381,26 +430,26 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">第 1 遍</td>
-<td>读每句的「切块＋词义决策」，理解<strong>为什么</strong>这么切、这么选义</td>
-<td>50 分钟</td>
+<td style="text-align: center;" data-l="遍">第 1 遍</td>
+<td data-l="做什么">读每句的「切块＋词义决策」，理解<strong>为什么</strong>这么切、这么选义</td>
+<td data-l="时间">50 分钟</td>
 </tr>
 <tr>
-<td style="text-align: center;">第 2 遍</td>
-<td>只看原文，自己译，再对照「三个版本」看自己停在哪一档</td>
-<td>30 分钟</td>
+<td style="text-align: center;" data-l="遍">第 2 遍</td>
+<td data-l="做什么">只看原文，自己译，再对照「三个版本」看自己停在哪一档</td>
+<td data-l="时间">30 分钟</td>
 </tr>
 <tr>
-<td style="text-align: center;">第 3 遍</td>
-<td>考前一周：只看每章的「满分译文＋口诀＋扣分点」</td>
-<td>10 分钟／五段</td>
+<td style="text-align: center;" data-l="遍">第 3 遍</td>
+<td data-l="做什么">考前一周：只看每章的「满分译文＋口诀＋扣分点」</td>
+<td data-l="时间">10 分钟／五段</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="s1">第 1 章 心路的基本功：译文是怎么从零长出来的</h2>
 <h3 id="s11" data-sec="1">1.1 译文不是"想出来的"，是四步"造出来的"</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">层</th>
@@ -410,30 +459,30 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><strong>① 义（词）</strong></td>
-<td>这个词在这个语境里<strong>取哪个义</strong>？</td>
-<td>「気づく」译成"注意到"没错，但「自分でも気づく分岐点」要译"自己也能察觉的岔路"</td>
+<td style="text-align: center;" data-l="层"><strong>① 义（词）</strong></td>
+<td data-l="你要回答的问题">这个词在这个语境里<strong>取哪个义</strong>？</td>
+<td data-l="出错的表现">「気づく」译成"注意到"没错，但「自分でも気づく分岐点」要译"自己也能察觉的岔路"</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>② 构（句）</strong></td>
-<td>谁修饰谁？主干是哪个？省略的主语是谁？</td>
-<td>把长定语当主干 →"认真烦恼了的事"（错）／"认真烦恼过的时候"（对）</td>
+<td style="text-align: center;" data-l="层"><strong>② 构（句）</strong></td>
+<td data-l="你要回答的问题">谁修饰谁？主干是哪个？省略的主语是谁？</td>
+<td data-l="出错的表现">把长定语当主干 →"认真烦恼了的事"（错）／"认真烦恼过的时候"（对）</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>③ 篇（逻辑）</strong></td>
-<td>这句和前句是因果、转折还是举例？</td>
-<td>「のに」译成"因为" → 整段逻辑反了</td>
+<td style="text-align: center;" data-l="层"><strong>③ 篇（逻辑）</strong></td>
+<td data-l="你要回答的问题">这句和前句是因果、转折还是举例？</td>
+<td data-l="出错的表现">「のに」译成"因为" → 整段逻辑反了</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>④ 文（中文）</strong></td>
-<td>中文怎么说才像中国人写的？</td>
-<td>"在都市的电车之中，很多人用书和手机度过时间"（日语中文）</td>
+<td style="text-align: center;" data-l="层"><strong>④ 文（中文）</strong></td>
+<td data-l="你要回答的问题">中文怎么说才像中国人写的？</td>
+<td data-l="出错的表现">"在都市的电车之中，很多人用书和手机度过时间"（日语中文）</td>
 </tr>
 </tbody>
 </table>
 <p><strong>四层里最容易丢分的是 ③</strong>：单句都懂，连起来不通。本文每章都会给你一段「全段结构图」，就是专门练 ③。</p>
 <h3 id="s12" data-sec="1">1.2 直译与意译的分界线（三条硬规则）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>情况</th>
@@ -443,24 +492,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td><strong>惯用句、身体部位句</strong></td>
-<td>必须意译，字面译＝错</td>
-<td>ヒザを組む → 跷二郎腿（不是"组膝盖"）；音を立てる → 发出声响</td>
+<td data-l="情况"><strong>惯用句、身体部位句</strong></td>
+<td data-l="处理">必须意译，字面译＝错</td>
+<td data-l="例">ヒザを組む → 跷二郎腿（不是"组膝盖"）；音を立てる → 发出声响</td>
 </tr>
 <tr>
-<td><strong>受身（尤其无生物、自发）</strong></td>
-<td>转主动或加"不由得／被"</td>
-<td>故郷が思い出されます → 不由得想起故乡</td>
+<td data-l="情况"><strong>受身（尤其无生物、自发）</strong></td>
+<td data-l="处理">转主动或加"不由得／被"</td>
+<td data-l="例">故郷が思い出されます → 不由得想起故乡</td>
 </tr>
 <tr>
-<td><strong>省略的主语／宾语</strong></td>
-<td>补出来，但不要补人名</td>
-<td>（私は）外国で失敗をすると → 我在国外一出错</td>
+<td data-l="情况"><strong>省略的主语／宾语</strong></td>
+<td data-l="处理">补出来，但不要补人名</td>
+<td data-l="例">（私は）外国で失敗をすると → 我在国外一出错</td>
 </tr>
 <tr>
-<td>其余</td>
-<td><strong>尽量直译，保留原句信息量</strong></td>
-<td>五倍から十倍以上も遠くから → 远五到十倍以上</td>
+<td data-l="情况">其余</td>
+<td data-l="处理"><strong>尽量直译，保留原句信息量</strong></td>
+<td data-l="例">五倍から十倍以上も遠くから → 远五到十倍以上</td>
 </tr>
 </tbody>
 </table>
@@ -475,7 +524,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li><strong>中文不成句</strong>：长定语套长定语，读三遍还不懂 → 阅卷老师会按"理解错误"处理。</li>
 </ol>
 <h3 id="14-3" data-sec="1">1.4 考场 3 分钟／段的流程（背下来）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">秒</th>
@@ -484,20 +533,20 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">0–20</td>
-<td>通读整段，判断文体与时态，标出<strong>数字、否定、转折</strong>三处</td>
+<td style="text-align: center;" data-l="秒">0–20</td>
+<td data-l="动作">通读整段，判断文体与时态，标出<strong>数字、否定、转折</strong>三处</td>
 </tr>
 <tr>
-<td style="text-align: center;">20–60</td>
-<td>逐句圈谓语（句尾或中顿处），在心里补主语</td>
+<td style="text-align: center;" data-l="秒">20–60</td>
+<td data-l="动作">逐句圈谓语（句尾或中顿处），在心里补主语</td>
 </tr>
 <tr>
-<td style="text-align: center;">60–150</td>
-<td>一句一句译，<strong>先译主干，再补修饰</strong>；不确定的词用上位词兜住（如「軌跡」→"轨迹"不行就用"一条条走过的路"）</td>
+<td style="text-align: center;" data-l="秒">60–150</td>
+<td data-l="动作">一句一句译，<strong>先译主干，再补修饰</strong>；不确定的词用上位词兜住（如「軌跡」→"轨迹"不行就用"一条条走过的路"）</td>
 </tr>
 <tr>
-<td style="text-align: center;">150–180</td>
-<td>通读自己的中文，做三件事：拆长句、补主语、把"的"字连用砍掉</td>
+<td style="text-align: center;" data-l="秒">150–180</td>
+<td data-l="动作">通读自己的中文，做三件事：拆长句、补主语、把"的"字连用砍掉</td>
 </tr>
 </tbody>
 </table>
@@ -522,7 +571,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </code></pre>
 <p><strong>逻辑类型</strong>：<strong>总—分—反推</strong>。中文必须把这条线保住：先"我深感"、再"举例对比"、最后"要是…就没有…"。线一断，五句译对也不给满分。</p>
 <p><strong>本段采分点预估（5 分制的分解）</strong>：</p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">点</th>
@@ -532,34 +581,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">①</td>
-<td>「まさに…軌跡であるなあ」的断定＋感叹语气</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">①</td>
+<td data-l="内容">「まさに…軌跡であるなあ」的断定＋感叹语气</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">②</td>
-<td>「改めて」＝再一次（不是"改了"）</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">②</td>
+<td data-l="内容">「改めて」＝再一次（不是"改了"）</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">③</td>
-<td>「真剣に悩んだときのこと」＝认真烦恼<strong>过的时候</strong>的事</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">③</td>
+<td data-l="内容">「真剣に悩んだときのこと」＝认真烦恼<strong>过的时候</strong>的事</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">④</td>
-<td>「〜ときなどは」打包作主语</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">④</td>
+<td data-l="内容">「〜ときなどは」打包作主语</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑤</td>
-<td>「〜ていたら…ない」反事实假设</td>
-<td style="text-align: center;">1.5</td>
+<td style="text-align: center;" data-l="点">⑤</td>
+<td data-l="内容">「〜ていたら…ない」反事实假设</td>
+<td style="text-align: center;" data-l="分值">1.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑥</td>
-<td>中文通顺、四个句子连成一段</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">⑥</td>
+<td data-l="内容">中文通顺、四个句子连成一段</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 </tbody>
 </table>
@@ -571,7 +620,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>年齢を重ねた今、</code>｜<code>自分の過去を振り返って見ますと、</code>｜<code>人生はまさに分岐点の軌跡であるなあと</code>｜<code>改めて強く感じます</code></p>
 <p><strong>词义决策（4 个关键点）</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -582,28 +631,28 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>年齢を重ねる</td>
-<td>①年龄叠加 ②上了年纪</td>
-<td><strong>②上了年纪／如今年岁已长</strong></td>
-<td>惯用表达，直译"年龄重叠"不是中文</td>
+<td data-l="词">年齢を重ねる</td>
+<td data-l="候选义">①年龄叠加 ②上了年纪</td>
+<td data-l="这里的正确取义"><strong>②上了年纪／如今年岁已长</strong></td>
+<td data-l="理由">惯用表达，直译"年龄重叠"不是中文</td>
 </tr>
 <tr>
-<td>振り返って見ますと</td>
-<td>①回头看看 ②回顾起来</td>
-<td><strong>②回顾起来</strong></td>
-<td>「〜て見る」是"试着做"，此处是"回顾一下，结果发现"</td>
+<td data-l="词">振り返って見ますと</td>
+<td data-l="候选义">①回头看看 ②回顾起来</td>
+<td data-l="这里的正确取义"><strong>②回顾起来</strong></td>
+<td data-l="理由">「〜て見る」是"试着做"，此处是"回顾一下，结果发现"</td>
 </tr>
 <tr>
-<td>軌跡</td>
-<td>①轨迹 ②走过的路</td>
-<td><strong>轨迹（可加"连成的"）</strong></td>
-<td>抽象名词，中文"轨迹"够用，但<strong>必须让它动起来</strong>：由一个个岔路口连成的轨迹</td>
+<td data-l="词">軌跡</td>
+<td data-l="候选义">①轨迹 ②走过的路</td>
+<td data-l="这里的正确取义"><strong>轨迹（可加"连成的"）</strong></td>
+<td data-l="理由">抽象名词，中文"轨迹"够用，但<strong>必须让它动起来</strong>：由一个个岔路口连成的轨迹</td>
 </tr>
 <tr>
-<td>改めて</td>
-<td>①改了 ②再一次</td>
-<td><strong>②再一次／重新</strong></td>
-<td>副词，与"改"无关，别被汉字骗</td>
+<td data-l="词">改めて</td>
+<td data-l="候选义">①改了 ②再一次</td>
+<td data-l="这里的正确取义"><strong>②再一次／重新</strong></td>
+<td data-l="理由">副词，与"改"无关，别被汉字骗</td>
 </tr>
 </tbody>
 </table>
@@ -614,7 +663,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>「なあ」是<strong>感叹</strong>，中文用"真是……啊"来对应，不译也不会错，但译了更像人话，阅卷印象分更好。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -624,19 +673,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>年龄重叠的现在，回顾自己的过去一看，人生正是分岔点的轨迹啊，我重新强烈地感到。</td>
-<td>词都对、句不像中文；「年龄重叠」「分岔点」露馅 → 约 2/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">年龄重叠的现在，回顾自己的过去一看，人生正是分岔点的轨迹啊，我重新强烈地感到。</td>
+<td data-l="评价">词都对、句不像中文；「年龄重叠」「分岔点」露馅 → 约 2/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>上了年纪的今天，回顾自己的过去，我再次强烈地感到，人生真是由一个个岔路口组成的轨迹。</td>
-<td>通顺、信息全 → 4/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">上了年纪的今天，回顾自己的过去，我再次强烈地感到，人生真是由一个个岔路口组成的轨迹。</td>
+<td data-l="评价">通顺、信息全 → 4/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。</strong></td>
-<td>语气、逻辑、中文感都在 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。</strong></td>
+<td data-l="评价">语气、逻辑、中文感都在 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -655,7 +704,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>いろいろな分岐点があり、</code>｜<code>小さな分岐点のことは忘れましたが、</code>｜<code>真剣に悩んだときのことを</code>｜<code>思い出します</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -665,19 +714,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>真剣に悩む</td>
-<td>认真地苦恼、认真思索过</td>
-<td>"真剣"不是"认真严肃"，"悩む"不是"烦恼"就完——这里是"为选择苦苦思索"</td>
+<td data-l="词">真剣に悩む</td>
+<td data-l="正确取义">认真地苦恼、认真思索过</td>
+<td data-l="常犯错">"真剣"不是"认真严肃"，"悩む"不是"烦恼"就完——这里是"为选择苦苦思索"</td>
 </tr>
 <tr>
-<td>〜ときのこと</td>
-<td>……<strong>的时候</strong>的事</td>
-<td>漏掉"的时候"，把「とき」直接吞掉 → 丢点</td>
+<td data-l="词">〜ときのこと</td>
+<td data-l="正确取义">……<strong>的时候</strong>的事</td>
+<td data-l="常犯错">漏掉"的时候"，把「とき」直接吞掉 → 丢点</td>
 </tr>
 <tr>
-<td>忘れました</td>
-<td>已经忘了</td>
-<td>译"忘记"（现在时）也可以，但"已经忘了"更贴</td>
+<td data-l="词">忘れました</td>
+<td data-l="正确取义">已经忘了</td>
+<td data-l="常犯错">译"忘记"（现在时）也可以，但"已经忘了"更贴</td>
 </tr>
 </tbody>
 </table>
@@ -687,7 +736,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>省略的主语是「私」，中文补"我"；但前半句「いろいろな分岐点があり」的主语是"（人生中）有无数的岔路口"，不是"我"——<strong>一句里两个主语，中文要分开</strong>。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -697,19 +746,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>有各种各样的分岔点，小分岔点的事情忘记了，但是认真苦恼的时候的事情想起来。</td>
-<td>三个"的事情"叠在一起，不像中文 → 2/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">有各种各样的分岔点，小分岔点的事情忘记了，但是认真苦恼的时候的事情想起来。</td>
+<td data-l="评价">三个"的事情"叠在一起，不像中文 → 2/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>人生中有过很多岔路口，小的那些已经忘了，但认真烦恼过的时刻我还记得。</td>
-<td>通顺、信息足 → 4/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">人生中有过很多岔路口，小的那些已经忘了，但认真烦恼过的时刻我还记得。</td>
+<td data-l="评价">通顺、信息足 → 4/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>一生中岔路口无数，小的那些早已忘记，但当年为选择认真苦恼过的情形，我至今还记得。</strong></td>
-<td>加了"当年／情形"，中文有画面 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>一生中岔路口无数，小的那些早已忘记，但当年为选择认真苦恼过的情形，我至今还记得。</strong></td>
+<td data-l="评价">加了"当年／情形"，中文有画面 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -728,7 +777,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>日本語学専攻を選択したとき、</code>｜<code>研究者の道を選んだときなどは、</code>｜<code>大きな分岐点でした</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -738,19 +787,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>日本語学専攻</td>
-<td><strong>日语学专业</strong></td>
-<td>「日本語」是日语，「日本語学」是"日语学（研究日语的学问）"。译"日语专业"可接受，但<strong>"日语学专业"更准</strong></td>
+<td data-l="词">日本語学専攻</td>
+<td data-l="正确取义"><strong>日语学专业</strong></td>
+<td data-l="说明">「日本語」是日语，「日本語学」是"日语学（研究日语的学问）"。译"日语专业"可接受，但<strong>"日语学专业"更准</strong></td>
 </tr>
 <tr>
-<td>研究者の道</td>
-<td>研究者之路／做学问的道路</td>
-<td>「道」＝道路、方向，不是"道教"</td>
+<td data-l="词">研究者の道</td>
+<td data-l="正确取义">研究者之路／做学问的道路</td>
+<td data-l="说明">「道」＝道路、方向，不是"道教"</td>
 </tr>
 <tr>
-<td>〜などは</td>
-<td>……等等（这些）</td>
-<td>打包作用：把前面两件事合成一个话题</td>
+<td data-l="词">〜などは</td>
+<td data-l="正确取义">……等等（这些）</td>
+<td data-l="说明">打包作用：把前面两件事合成一个话题</td>
 </tr>
 </tbody>
 </table>
@@ -760,7 +809,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>注意中文<strong>不要译成"是大的分岔点"</strong>（名词裸译），要补"我人生中的"这层所属，句子才落地。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -770,19 +819,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>选择日语学专业的时候，选择研究者道路的时候等，是大的分岔点。</td>
-<td>"的时候等，是"中文断裂 → 2/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">选择日语学专业的时候，选择研究者道路的时候等，是大的分岔点。</td>
+<td data-l="评价">"的时候等，是"中文断裂 → 2/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>选择日语学专业、选择研究者道路，这些都是人生的大岔路口。</td>
-<td>通顺 → 4/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">选择日语学专业、选择研究者道路，这些都是人生的大岔路口。</td>
+<td data-l="评价">通顺 → 4/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>当年选日语学专业、选走研究这条路，对我来说都是人生的大岔路口。</strong></td>
-<td>加了"当年／对我来说"，自然 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>当年选日语学专业、选走研究这条路，对我来说都是人生的大岔路口。</strong></td>
+<td data-l="评价">加了"当年／对我来说"，自然 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -800,7 +849,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>それぞれの分岐点において</code>｜<code>別の道を選択していたら、</code>｜<code>今日の私はないのです</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -810,24 +859,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>それぞれの</td>
-<td>每一个</td>
-<td>漏了就少一层"处处"的意思</td>
+<td data-l="词">それぞれの</td>
+<td data-l="正确取义">每一个</td>
+<td data-l="说明">漏了就少一层"处处"的意思</td>
 </tr>
 <tr>
-<td>〜において</td>
-<td>在……（场合）</td>
-<td>书面版「で」，中文"在每一个岔路口"</td>
+<td data-l="词">〜において</td>
+<td data-l="正确取义">在……（场合）</td>
+<td data-l="说明">书面版「で」，中文"在每一个岔路口"</td>
 </tr>
 <tr>
-<td>〜ていたら</td>
-<td><strong>如果当时……了</strong></td>
-<td>「た形＋ら」＋过去状态＝<strong>反事实</strong>：事实上没选</td>
+<td data-l="词">〜ていたら</td>
+<td data-l="正确取义"><strong>如果当时……了</strong></td>
+<td data-l="说明">「た形＋ら」＋过去状态＝<strong>反事实</strong>：事实上没选</td>
 </tr>
 <tr>
-<td>今日の私はない</td>
-<td>就没有今天的我</td>
-<td>「ない」是否定存在，不是"不在"</td>
+<td data-l="词">今日の私はない</td>
+<td data-l="正确取义">就没有今天的我</td>
+<td data-l="说明">「ない」是否定存在，不是"不在"</td>
 </tr>
 </tbody>
 </table>
@@ -837,7 +886,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>语序：「それぞれの分岐点において」是状语，中文可前置，也可后置成"在每一个岔路口，要是……"。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -847,19 +896,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>在各个分岔点选择了别的道路的话，今天的我是不存在的。</td>
-<td>"是不存在的"太生硬 → 3/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">在各个分岔点选择了别的道路的话，今天的我是不存在的。</td>
+<td data-l="评价">"是不存在的"太生硬 → 3/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>如果在每个岔路口都选了别的路，就没有今天的我。</td>
-<td>信息全、通顺 → 4.5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">如果在每个岔路口都选了别的路，就没有今天的我。</td>
+<td data-l="评价">信息全、通顺 → 4.5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。</strong></td>
-<td>反事实语气＋"每一个"＋中文收尾 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。</strong></td>
+<td data-l="评价">反事实语气＋"每一个"＋中文收尾 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -882,7 +931,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。一生中岔路口无数，小的那些早已忘记，但当年为选择认真苦恼过的情形，我至今还记得。选日语学专业、走研究这条路，对我来说都是人生的大岔路口。要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。</strong></p>
 </blockquote>
 <p><strong>改动清单（这就是"润色"在做什么）</strong>：</p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>改动</th>
@@ -891,24 +940,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>「分岐点」第一次译"岔路口"，后面统一</td>
-<td>术语统一，中文不重复"分岔点"</td>
+<td data-l="改动">「分岐点」第一次译"岔路口"，后面统一</td>
+<td data-l="原因">术语统一，中文不重复"分岔点"</td>
 </tr>
 <tr>
-<td>「いろいろな分岐点があり」→"一生中岔路口无数"</td>
-<td>把存在句改成中文习惯的话题句</td>
+<td data-l="改动">「いろいろな分岐点があり」→"一生中岔路口无数"</td>
+<td data-l="原因">把存在句改成中文习惯的话题句</td>
 </tr>
 <tr>
-<td>「〜ときのこと」→"当年……的情形"</td>
-<td>补"当年"，时间感出来</td>
+<td data-l="改动">「〜ときのこと」→"当年……的情形"</td>
+<td data-l="原因">补"当年"，时间感出来</td>
 </tr>
 <tr>
-<td>加"我至今还记得"</td>
-<td>中文需要一个明确的主语收尾</td>
+<td data-l="改动">加"我至今还记得"</td>
+<td data-l="原因">中文需要一个明确的主语收尾</td>
 </tr>
 <tr>
-<td>「〜ときなどは」→"……，对我来说都是……"</td>
-<td>把打包话题落成"对我"的所属</td>
+<td data-l="改动">「〜ときなどは」→"……，对我来说都是……"</td>
+<td data-l="原因">把打包话题落成"对我"的所属</td>
 </tr>
 </tbody>
 </table>
@@ -920,7 +969,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li><strong>反事实的时间标记</strong>：日语靠「ていたら」，中文靠"当时／当年／要是"。<strong>没有时间词，反事实就不成立。</strong></li>
 </ol>
 <h3 id="27-3-25" data-sec="1">2.7 盲译自测（不看上文，3 分钟译完，再对照 2.5）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>自评项</th>
@@ -929,28 +978,28 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>我译出了"上了年纪"而不是"年龄重叠"</td>
-<td>□</td>
+<td data-l="自评项">我译出了"上了年纪"而不是"年龄重叠"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>我译出了"再一次（重新）"</td>
-<td>□</td>
+<td data-l="自评项">我译出了"再一次（重新）"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>我保住了"小的忘了／认真烦恼过的记得"这组对比</td>
-<td>□</td>
+<td data-l="自评项">我保住了"小的忘了／认真烦恼过的记得"这组对比</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>我把"选专业、走研究路"打包成了主语</td>
-<td>□</td>
+<td data-l="自评项">我把"选专业、走研究路"打包成了主语</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>最后一句有"要是……就不会……了"</td>
-<td>□</td>
+<td data-l="自评项">最后一句有"要是……就不会……了"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>整段读起来像中文，不像日语直译</td>
-<td>□</td>
+<td data-l="自评项">整段读起来像中文，不像日语直译</td>
+<td data-l="是／否">□</td>
 </tr>
 </tbody>
 </table>
@@ -973,7 +1022,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>逻辑类型</strong>：<strong>递进</strong>（地 → 人 → 事）。三句都是"想家"，但一层比一层具体。中文要把"越发具体"的感觉保下来，最好的办法是三句用<strong>同一主语"我"</strong>贯穿（日语三句都没主语）。</p>
 <p><strong>为什么这段容易被判"平淡但扣分"</strong>：句子短，人人都会译，但<strong>三个点最容易丢</strong>：自发受身、情感形容词的主客关系、愿望句的"早"。</p>
 <p><strong>本段采分点预估</strong>：</p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">点</th>
@@ -983,29 +1032,29 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">①</td>
-<td>「思い出されます」＝不由得想起（自发）</td>
-<td style="text-align: center;">1.5</td>
+<td style="text-align: center;" data-l="点">①</td>
+<td data-l="内容">「思い出されます」＝不由得想起（自发）</td>
+<td style="text-align: center;" data-l="分值">1.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">②</td>
-<td>「懐かしい」＝令人怀念（<strong>对象作主语</strong>）</td>
-<td style="text-align: center;">1.5</td>
+<td style="text-align: center;" data-l="点">②</td>
+<td data-l="内容">「懐かしい」＝令人怀念（<strong>对象作主语</strong>）</td>
+<td style="text-align: center;" data-l="分值">1.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">③</td>
-<td>「も…も…も」＝都</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">③</td>
+<td data-l="内容">「も…も…も」＝都</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">④</td>
-<td>「早く」＝早点（程度）</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">④</td>
+<td data-l="内容">「早く」＝早点（程度）</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑤</td>
-<td>「てほしいと思っています」＝一直盼着</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">⑤</td>
+<td data-l="内容">「てほしいと思っています」＝一直盼着</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table>
@@ -1017,7 +1066,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>暇な時には</code>｜<code>故郷が</code>｜<code>思い出されます</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1028,16 +1077,16 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>暇な時</td>
-<td>①闲的时候 ②有空时</td>
-<td><strong>空闲的时候／闲下来的时候</strong></td>
-<td>「暇」在这里是"没事做的空档"</td>
+<td data-l="词">暇な時</td>
+<td data-l="候选">①闲的时候 ②有空时</td>
+<td data-l="正确取义"><strong>空闲的时候／闲下来的时候</strong></td>
+<td data-l="理由">「暇」在这里是"没事做的空档"</td>
 </tr>
 <tr>
-<td>思い出される</td>
-<td>①被想起 ②不由得想起</td>
-<td><strong>②不由得想起（自发）</strong></td>
-<td>这是日语的<strong>自发受身</strong>：不是"被谁想起"，而是"自然而然地浮现在心里"</td>
+<td data-l="词">思い出される</td>
+<td data-l="候选">①被想起 ②不由得想起</td>
+<td data-l="正确取义"><strong>②不由得想起（自发）</strong></td>
+<td data-l="理由">这是日语的<strong>自发受身</strong>：不是"被谁想起"，而是"自然而然地浮现在心里"</td>
 </tr>
 </tbody>
 </table>
@@ -1047,7 +1096,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>「には」＝"在……的时候（这种情形下）"，比单纯的「は」多一层"每当……"的反复感 → 中文"一有空／闲下来的时候"。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1057,19 +1106,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>在闲暇的时候，故乡被想起来。</td>
-<td>受身照搬＋"被想起来"不是中文 → 2/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">在闲暇的时候，故乡被想起来。</td>
+<td data-l="评价">受身照搬＋"被想起来"不是中文 → 2/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>空闲的时候，我总会想起故乡。</td>
-<td>转主动，正确 → 4/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">空闲的时候，我总会想起故乡。</td>
+<td data-l="评价">转主动，正确 → 4/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>一闲下来，故乡就不由得浮现在眼前。</strong></td>
-<td>补"不由得"＋"浮现"，自发感保住了 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>一闲下来，故乡就不由得浮现在眼前。</strong></td>
+<td data-l="评价">补"不由得"＋"浮现"，自发感保住了 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1088,7 +1137,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>両親も、</code>｜<code>同級生も、</code>｜<code>先生も</code>｜<code>みんな懐かしいです</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1098,19 +1147,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>懐かしい</td>
-<td><strong>令人怀念的、让人想念的</strong></td>
-<td>中文"怀念"通常是"我怀念他们"（我作主语）；日语这里是"他们<strong>让我</strong>怀念"（他们作主语）</td>
+<td data-l="词">懐かしい</td>
+<td data-l="正确取义"><strong>令人怀念的、让人想念的</strong></td>
+<td data-l="陷阱">中文"怀念"通常是"我怀念他们"（我作主语）；日语这里是"他们<strong>让我</strong>怀念"（他们作主语）</td>
 </tr>
 <tr>
-<td>も…も…も</td>
-<td>……也好，……也好，都</td>
-<td>不要译成"也…也…也…"，中文用"都"收</td>
+<td data-l="词">も…も…も</td>
+<td data-l="正确取义">……也好，……也好，都</td>
+<td data-l="陷阱">不要译成"也…也…也…"，中文用"都"收</td>
 </tr>
 <tr>
-<td>みんな</td>
-<td>全都</td>
-<td>与「も」重复强调，中文可合并成"人人都"</td>
+<td data-l="词">みんな</td>
+<td data-l="正确取义">全都</td>
+<td data-l="陷阱">与「も」重复强调，中文可合并成"人人都"</td>
 </tr>
 </tbody>
 </table>
@@ -1120,7 +1169,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>所以这句的正确中文骨架是：<strong>"父母、同学、老师，人人都让我怀念。"</strong>（感受者"我"作宾语）</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1130,19 +1179,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>父母也、同学也、老师也都很怀念。</td>
-<td>"谁怀念？"歧义，中文失败 → 2/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">父母也、同学也、老师也都很怀念。</td>
+<td data-l="评价">"谁怀念？"歧义，中文失败 → 2/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>父母、同学、老师，都让我怀念。</td>
-<td>主客关系对了 → 4.5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">父母、同学、老师，都让我怀念。</td>
+<td data-l="评价">主客关系对了 → 4.5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>父母、同学、老师，每一个人都让我无比怀念。</strong></td>
-<td>加"每一个人"承接三重「も」 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>父母、同学、老师，每一个人都让我无比怀念。</strong></td>
+<td data-l="评价">加"每一个人"承接三重「も」 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1161,7 +1210,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>早く</code>｜<code>冬休みが始まってほしい</code>｜<code>と思っています</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1171,19 +1220,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>早く</td>
-<td><strong>早点、快快（地）</strong></td>
-<td>不是"很早"；这里修饰"开始"，是<strong>期望的早晚</strong></td>
+<td data-l="词">早く</td>
+<td data-l="正确取义"><strong>早点、快快（地）</strong></td>
+<td data-l="陷阱">不是"很早"；这里修饰"开始"，是<strong>期望的早晚</strong></td>
 </tr>
 <tr>
-<td>〜てほしい</td>
-<td>希望（某事／某人）……</td>
-<td>不是"想要自己做"，那是「〜たい」</td>
+<td data-l="词">〜てほしい</td>
+<td data-l="正确取义">希望（某事／某人）……</td>
+<td data-l="陷阱">不是"想要自己做"，那是「〜たい」</td>
 </tr>
 <tr>
-<td>と思っています</td>
-<td><strong>一直这么盼着／心里一直想着</strong></td>
-<td>不是"我认为"；「思っている」是持续的心理状态</td>
+<td data-l="词">と思っています</td>
+<td data-l="正确取义"><strong>一直这么盼着／心里一直想着</strong></td>
+<td data-l="陷阱">不是"我认为"；「思っている」是持续的心理状态</td>
 </tr>
 </tbody>
 </table>
@@ -1193,7 +1242,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>「と思っています」是<strong>持续愿望</strong>，中文最贴的说法是"一直盼着／早就盼着"，而不是"我希望"（那太像表态）。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1203,19 +1252,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>早点寒假开始被希望着，我在想。</td>
-<td>典型的机翻 → 1/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">早点寒假开始被希望着，我在想。</td>
+<td data-l="评价">典型的机翻 → 1/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>我希望寒假早点开始。</td>
-<td>正确但太平，少了"盼"的味道 → 3.5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">我希望寒假早点开始。</td>
+<td data-l="评价">正确但太平，少了"盼"的味道 → 3.5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>我天天盼着寒假早点开始。</strong></td>
-<td>"盼着"对应「てほしい」，"天天"对应「思っている」的持续 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>我天天盼着寒假早点开始。</strong></td>
+<td data-l="评价">"盼着"对应「てほしい」，"天天"对应「思っている」的持续 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1238,7 +1287,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>一闲下来，故乡就不由得浮现在眼前。父母、同学、老师，每一个人都让我无比怀念。我天天盼着寒假能早点开始。</strong></p>
 </blockquote>
 <p><strong>改动清单</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>改动</th>
@@ -1247,20 +1296,20 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>"被想起来"→"不由得浮现在眼前"</td>
-<td>自发受身转主动</td>
+<td data-l="改动">"被想起来"→"不由得浮现在眼前"</td>
+<td data-l="原因">自发受身转主动</td>
 </tr>
 <tr>
-<td>"都很怀念"→"让我无比怀念"</td>
-<td>主客关系对调</td>
+<td data-l="改动">"都很怀念"→"让我无比怀念"</td>
+<td data-l="原因">主客关系对调</td>
 </tr>
 <tr>
-<td>"被希望着，我在想"→"我天天盼着"</td>
-<td>愿望句合并成一个中文动词</td>
+<td data-l="改动">"被希望着，我在想"→"我天天盼着"</td>
+<td data-l="原因">愿望句合并成一个中文动词</td>
 </tr>
 <tr>
-<td>三句都用"我"作感受者</td>
-<td>日语靠省略，中文靠显性主语串起来</td>
+<td data-l="改动">三句都用"我"作感受者</td>
+<td data-l="原因">日语靠省略，中文靠显性主语串起来</td>
 </tr>
 </tbody>
 </table>
@@ -1272,7 +1321,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li><strong>"想家"的三层递进</strong>：故乡（地）→ 亲人师友（人）→ 寒假（事）。中文三句的语序<strong>不要调整</strong>，这个递进本身就是评分老师感受到的"译得好"。</li>
 </ol>
 <h3 id="s36" data-sec="1">3.6 盲译自测</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>自评项</th>
@@ -1281,24 +1330,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>"思い出されます"我译出了"不由得／总会"</td>
-<td>□</td>
+<td data-l="自评项">"思い出されます"我译出了"不由得／总会"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>"懐かしい"我译成了"让我怀念"而不是"都很怀念"</td>
-<td>□</td>
+<td data-l="自评项">"懐かしい"我译成了"让我怀念"而不是"都很怀念"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>三句我都补了主语"我"</td>
-<td>□</td>
+<td data-l="自评项">三句我都补了主语"我"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>我译出了"早点／盼着"</td>
-<td>□</td>
+<td data-l="自评项">我译出了"早点／盼着"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>整段读起来像一封信，而不是说明书</td>
-<td>□</td>
+<td data-l="自评项">整段读起来像一封信，而不是说明书</td>
+<td data-l="是／否">□</td>
 </tr>
 </tbody>
 </table>
@@ -1320,7 +1369,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>逻辑类型</strong>：<strong>设问 → 解释 → 应用</strong>。这是说明文最标准的三段式，中文必须<strong>把"问"的语气保留</strong>（"大家有没有过……"），否则整段会变成平淡的陈述。</p>
 <p><strong>⚠️ 本段是全卷最值得警惕的一段</strong>：第 1 句里<strong>同时出现了「のに」（逆接）和「ので」（原因）</strong>——两个只差一个假名、语法身份完全相反的形式。<strong>它们在同一句里各管一摊，绝不能一律译成"因为"或"但是"。</strong></p>
 <p><strong>本段采分点预估</strong>：</p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">点</th>
@@ -1330,39 +1379,39 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">①</td>
-<td>「同じ場所にあるのに」＝明明在同一位置（逆接）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">①</td>
+<td data-l="内容">「同じ場所にあるのに」＝明明在同一位置（逆接）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">②</td>
-<td>「近く見え／遠く見える」＝看着近／看着远（<strong>必须带"看着"</strong>）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">②</td>
+<td data-l="内容">「近く見え／遠く見える」＝看着近／看着远（<strong>必须带"看着"</strong>）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">③</td>
-<td>「〜ので不思議に思った」＝（因此）觉得不可思议</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">③</td>
+<td data-l="内容">「〜ので不思議に思った」＝（因此）觉得不可思议</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">④</td>
-<td>「色合いや明るさの違いによって」＝根据色调和明暗的不同</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">④</td>
+<td data-l="内容">「色合いや明るさの違いによって」＝根据色调和明暗的不同</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑤</td>
-<td>「飛び出して見える／引っ込んで見える」＝显得前突／后退</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">⑤</td>
+<td data-l="内容">「飛び出して見える／引っ込んで見える」＝显得前突／后退</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑥</td>
-<td>「実際より広く見せる」＝显得比实际更宽敞</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">⑥</td>
+<td data-l="内容">「実際より広く見せる」＝显得比实际更宽敞</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑦</td>
-<td>「工夫を凝らしています」＝下功夫（不能译"凝"）</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">⑦</td>
+<td data-l="内容">「工夫を凝らしています」＝下功夫（不能译"凝"）</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 </tbody>
 </table>
@@ -1374,7 +1423,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>ところで、</code>｜<code>みなさんは、</code>｜<code>夜空に輝くネオンサインを見て、</code>｜<code>同じ場所にあるのに、</code>｜<code>赤や黄は近く見え、青や緑は遠く見えるので</code>｜<code>不思議に思ったというような経験はありませんか</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1384,34 +1433,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>ところで</td>
-<td><strong>话说回来、顺便说</strong></td>
-<td>话题转换词，不译也不扣分，但译了句子更连贯</td>
+<td data-l="词">ところで</td>
+<td data-l="正确取义"><strong>话说回来、顺便说</strong></td>
+<td data-l="陷阱">话题转换词，不译也不扣分，但译了句子更连贯</td>
 </tr>
 <tr>
-<td>夜空に輝く</td>
-<td>在夜空中闪耀的</td>
-<td>「輝く」直接修饰「ネオンサイン」，中文前置</td>
+<td data-l="词">夜空に輝く</td>
+<td data-l="正确取义">在夜空中闪耀的</td>
+<td data-l="陷阱">「輝く」直接修饰「ネオンサイン」，中文前置</td>
 </tr>
 <tr>
-<td>同じ場所にある<strong>のに</strong></td>
-<td>明明在同一个地方（<strong>却</strong>）</td>
-<td><strong>逆接</strong>！译"因为"直接错 1 分</td>
+<td data-l="词">同じ場所にある<strong>のに</strong></td>
+<td data-l="正确取义">明明在同一个地方（<strong>却</strong>）</td>
+<td data-l="陷阱"><strong>逆接</strong>！译"因为"直接错 1 分</td>
 </tr>
 <tr>
-<td>近く<strong>見え</strong>／遠く<strong>見える</strong></td>
-<td><strong>看起来近／看起来远</strong></td>
-<td>「見える」＝显得，不是"能看见"</td>
+<td data-l="词">近く<strong>見え</strong>／遠く<strong>見える</strong></td>
+<td data-l="正确取义"><strong>看起来近／看起来远</strong></td>
+<td data-l="陷阱">「見える」＝显得，不是"能看见"</td>
 </tr>
 <tr>
-<td>〜<strong>ので</strong></td>
-<td>因为（…所以觉得不可思议）</td>
-<td>这里的「ので」是<strong>因果</strong>，与上面的「のに」相反</td>
+<td data-l="词">〜<strong>ので</strong></td>
+<td data-l="正确取义">因为（…所以觉得不可思议）</td>
+<td data-l="陷阱">这里的「ので」是<strong>因果</strong>，与上面的「のに」相反</td>
 </tr>
 <tr>
-<td>というような経験はありませんか</td>
-<td>有没有过这样的经历</td>
-<td>设问句式的固定说法</td>
+<td data-l="词">というような経験はありませんか</td>
+<td data-l="正确取义">有没有过这样的经历</td>
+<td data-l="陷阱">设问句式的固定说法</td>
 </tr>
 </tbody>
 </table>
@@ -1427,7 +1476,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1437,19 +1486,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>话说回来，大家看着夜空中闪耀的霓虹灯，明明在同一个地方，因为红和黄看起来近，青和绿看起来远，所以觉得不可思议这样的经历有没有？</td>
-<td>读到最后才懂在问什么 → 2.5/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">话说回来，大家看着夜空中闪耀的霓虹灯，明明在同一个地方，因为红和黄看起来近，青和绿看起来远，所以觉得不可思议这样的经历有没有？</td>
+<td data-l="评价">读到最后才懂在问什么 → 2.5/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>大家有没有过这样的经历：看着夜空中的霓虹灯，明明在同一个位置，红的黄的看起来近，青的绿的看起来远，觉得很不可思议？</td>
-<td>主干提前，通顺 → 4/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">大家有没有过这样的经历：看着夜空中的霓虹灯，明明在同一个位置，红的黄的看起来近，青的绿的看起来远，觉得很不可思议？</td>
+<td data-l="评价">主干提前，通顺 → 4/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>话说回来，大家有没有过这样的体会：望着夜空中闪烁的霓虹灯，明明都在同一个位置，红黄两色看着近，青绿两色看着远，心里直觉得不可思议？</strong></td>
-<td>"体会／望着／看着近"三处更贴中文 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>话说回来，大家有没有过这样的体会：望着夜空中闪烁的霓虹灯，明明都在同一个位置，红黄两色看着近，青绿两色看着远，心里直觉得不可思议？</strong></td>
+<td data-l="评价">"体会／望着／看着近"三处更贴中文 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1469,7 +1518,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>これは、</code>｜<code>色には、</code>｜<code>色合いや明るさの違いによって、</code>｜<code>手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とが</code>｜<code>あるためです</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1479,34 +1528,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>色合い</td>
-<td>色调、色彩的调子</td>
-<td>不是"颜色相合"</td>
+<td data-l="词">色合い</td>
+<td data-l="正确取义">色调、色彩的调子</td>
+<td data-l="陷阱">不是"颜色相合"</td>
 </tr>
 <tr>
-<td>明るさ</td>
-<td>明度、明暗</td>
-<td>不是"亮度值"这种技术词，日常译"明暗"即可</td>
+<td data-l="词">明るさ</td>
+<td data-l="正确取义">明度、明暗</td>
+<td data-l="陷阱">不是"亮度值"这种技术词，日常译"明暗"即可</td>
 </tr>
 <tr>
-<td>〜によって</td>
-<td>根据……（不同而不同）</td>
-<td>不是"被"</td>
+<td data-l="词">〜によって</td>
+<td data-l="正确取义">根据……（不同而不同）</td>
+<td data-l="陷阱">不是"被"</td>
 </tr>
 <tr>
-<td>手前の方へ飛び出して見える</td>
-<td>看起来向眼前突出</td>
-<td>「手前」＝近前、这一侧</td>
+<td data-l="词">手前の方へ飛び出して見える</td>
+<td data-l="正确取义">看起来向眼前突出</td>
+<td data-l="陷阱">「手前」＝近前、这一侧</td>
 </tr>
 <tr>
-<td>後ろの方へ引っ込んで見える</td>
-<td>看起来向后退缩</td>
-<td>「引っ込む」＝缩进去</td>
+<td data-l="词">後ろの方へ引っ込んで見える</td>
+<td data-l="正确取义">看起来向后退缩</td>
+<td data-l="陷阱">「引っ込む」＝缩进去</td>
 </tr>
 <tr>
-<td>〜ためです</td>
-<td>是因为……</td>
-<td>与上句的「ので」呼应：<strong>一个是"因为（从句）"，一个是"是因为（句末）"</strong>，中文都译"因为"，但位置不同</td>
+<td data-l="词">〜ためです</td>
+<td data-l="正确取义">是因为……</td>
+<td data-l="陷阱">与上句的「ので」呼应：<strong>一个是"因为（从句）"，一个是"是因为（句末）"</strong>，中文都译"因为"，但位置不同</td>
 </tr>
 </tbody>
 </table>
@@ -1517,7 +1566,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>术语加分：这两类颜色在色彩学上叫<strong>前进色／后退色</strong>。<strong>译出"前进色、后退色"＋括号解释，是让阅卷老师眼前一亮的做法</strong>（不会加分，但会让人觉得你真懂）。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1527,19 +1576,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>这是因为，颜色里，根据色调和明亮的不同，有向前面跳出来看的颜色和向后面缩进去看的颜色。</td>
-<td>"跳出来看""缩进去看"生硬 → 3/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">这是因为，颜色里，根据色调和明亮的不同，有向前面跳出来看的颜色和向后面缩进去看的颜色。</td>
+<td data-l="评价">"跳出来看""缩进去看"生硬 → 3/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>这是因为颜色会因色调和明暗的不同，分成看起来向前突出的和看起来向后缩进的两种。</td>
-<td>通顺、信息全 → 4/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">这是因为颜色会因色调和明暗的不同，分成看起来向前突出的和看起来向后缩进的两种。</td>
+<td data-l="评价">通顺、信息全 → 4/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>这是因为，颜色会随色调与明暗的差异，分成两种：一种看上去向眼前突出（前进色），一种看上去向后退缩（后退色）。</strong></td>
-<td>拆句＋术语 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>这是因为，颜色会随色调与明暗的差异，分成两种：一种看上去向眼前突出（前进色），一种看上去向后退缩（后退色）。</strong></td>
+<td data-l="评价">拆句＋术语 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1558,7 +1607,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>この働きをうまく利用すれば、</code>｜<code>狭い部屋を実際より広く見せるということもできるので、</code>｜<code>建築設計家などは、</code>｜<code>色の組み合わせ方に</code>｜<code>いろいろと工夫を凝らしています</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1568,34 +1617,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>働き</td>
-<td>作用、功能</td>
-<td>不是"工作"</td>
+<td data-l="词">働き</td>
+<td data-l="正确取义">作用、功能</td>
+<td data-l="陷阱">不是"工作"</td>
 </tr>
 <tr>
-<td>うまく利用すれば</td>
-<td>如果善加利用</td>
-<td>「ば」＝如果（假定）</td>
+<td data-l="词">うまく利用すれば</td>
+<td data-l="正确取义">如果善加利用</td>
+<td data-l="陷阱">「ば」＝如果（假定）</td>
 </tr>
 <tr>
-<td><strong>見せる</strong></td>
-<td><strong>使……显得</strong>（他动词）</td>
-<td>不是"给……看"！这里和「見える」（自动）配对</td>
+<td data-l="词"><strong>見せる</strong></td>
+<td data-l="正确取义"><strong>使……显得</strong>（他动词）</td>
+<td data-l="陷阱">不是"给……看"！这里和「見える」（自动）配对</td>
 </tr>
 <tr>
-<td>実際より</td>
-<td>比实际（更……）</td>
-<td>「より」＝比较基准，必须译出"比实际"</td>
+<td data-l="词">実際より</td>
+<td data-l="正确取义">比实际（更……）</td>
+<td data-l="陷阱">「より」＝比较基准，必须译出"比实际"</td>
 </tr>
 <tr>
-<td>工夫を凝らす</td>
-<td>想尽办法、下功夫</td>
-<td>「凝らす」不能译"凝"；固定搭配</td>
+<td data-l="词">工夫を凝らす</td>
+<td data-l="正确取义">想尽办法、下功夫</td>
+<td data-l="陷阱">「凝らす」不能译"凝"；固定搭配</td>
 </tr>
 <tr>
-<td>組み合わせ方</td>
-<td>搭配方式、配色的方法</td>
-<td>「〜方」＝方法</td>
+<td data-l="词">組み合わせ方</td>
+<td data-l="正确取义">搭配方式、配色的方法</td>
+<td data-l="陷阱">「〜方」＝方法</td>
 </tr>
 </tbody>
 </table>
@@ -1605,7 +1654,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>主语「建築設計家などは」出现在句子<strong>中后段</strong>（日语允许），中文要<strong>提前</strong>：「所以建筑设计师们……」。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1615,19 +1664,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>如果巧妙利用这个作用，狭窄的房间比实际宽地给看这件事也能做，所以建筑设计师等，在颜色的组合方法上各种凝聚功夫。</td>
-<td>三处硬伤（给看／比实际宽地／凝聚功夫） → 2/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">如果巧妙利用这个作用，狭窄的房间比实际宽地给看这件事也能做，所以建筑设计师等，在颜色的组合方法上各种凝聚功夫。</td>
+<td data-l="评价">三处硬伤（给看／比实际宽地／凝聚功夫） → 2/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>如果善加利用这种作用，甚至可以让窄房间显得比实际宽敞，所以建筑设计师们在配色上想了很多办法。</td>
-<td>信息全、通顺 → 4/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">如果善加利用这种作用，甚至可以让窄房间显得比实际宽敞，所以建筑设计师们在配色上想了很多办法。</td>
+<td data-l="评价">信息全、通顺 → 4/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>只要善加利用这一特性，甚至能让狭小的房间看起来比实际更宽敞——正因如此，建筑设计师们才在配色上费尽心思、各显其能。</strong></td>
-<td>因果用破折号挑明，结尾两个四字词 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>只要善加利用这一特性，甚至能让狭小的房间看起来比实际更宽敞——正因如此，建筑设计师们才在配色上费尽心思、各显其能。</strong></td>
+<td data-l="评价">因果用破折号挑明，结尾两个四字词 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1650,7 +1699,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>话说回来，大家有没有过这样的体会：望着夜空中闪烁的霓虹灯，明明都在同一个位置，红黄两色看着近，青绿两色看着远，心里直觉得不可思议？这是因为，颜色会随色调与明暗的差异分成两种：一种看上去向眼前突出（前进色），一种看上去向后退缩（后退色）。只要善加利用这一特性，甚至能让狭小的房间看起来比实际更宽敞——正因如此，建筑设计师们才在配色上费尽心思、各显其能。</strong></p>
 </blockquote>
 <p><strong>改动清单</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>改动</th>
@@ -1659,24 +1708,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>主干"有没有过这样的体会"提到句首</td>
-<td>中文先问后述</td>
+<td data-l="改动">主干"有没有过这样的体会"提到句首</td>
+<td data-l="原因">中文先问后述</td>
 </tr>
 <tr>
-<td>"红黄／青绿"合成双色词</td>
-<td>中文习惯成对出现</td>
+<td data-l="改动">"红黄／青绿"合成双色词</td>
+<td data-l="原因">中文习惯成对出现</td>
 </tr>
 <tr>
-<td>"跳出来看"→"向眼前突出"</td>
-<td>术语准确</td>
+<td data-l="改动">"跳出来看"→"向眼前突出"</td>
+<td data-l="原因">术语准确</td>
 </tr>
 <tr>
-<td>"比实际宽地给看"→"看起来比实际更宽敞"</td>
-<td>中文形容词作补语</td>
+<td data-l="改动">"比实际宽地给看"→"看起来比实际更宽敞"</td>
+<td data-l="原因">中文形容词作补语</td>
 </tr>
 <tr>
-<td>"凝聚功夫"→"费尽心思、各显其能"</td>
-<td>惯用句意译</td>
+<td data-l="改动">"凝聚功夫"→"费尽心思、各显其能"</td>
+<td data-l="原因">惯用句意译</td>
 </tr>
 </tbody>
 </table>
@@ -1688,7 +1737,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li><strong>长定语的搬家</strong>：本段三句都有 30 字以上的定语（"从很远就能辨认的""看起来向眼前突出的"）。<strong>规则：定语短就前置，超过 15 字就切成小句，用"……，这种……"。</strong></li>
 </ol>
 <h3 id="s46" data-sec="1">4.6 盲译自测</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>自评项</th>
@@ -1697,28 +1746,28 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>第 1 句我译成了"有没有过这样的经历：……"</td>
-<td>□</td>
+<td data-l="自评项">第 1 句我译成了"有没有过这样的经历：……"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>"のに"我译成"明明…却"</td>
-<td>□</td>
+<td data-l="自评项">"のに"我译成"明明…却"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>"近く見え"我译出了"看着近"</td>
-<td>□</td>
+<td data-l="自评项">"近く見え"我译出了"看着近"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>第 2 句我拆成了"两种：一种…一种…"</td>
-<td>□</td>
+<td data-l="自评项">第 2 句我拆成了"两种：一种…一种…"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>第 3 句"見せる"我译成"使显得"而不是"给看"</td>
-<td>□</td>
+<td data-l="自评项">第 3 句"見せる"我译成"使显得"而不是"给看"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>我译出了"比实际更宽敞"</td>
-<td>□</td>
+<td data-l="自评项">我译出了"比实际更宽敞"</td>
+<td data-l="是／否">□</td>
 </tr>
 </tbody>
 </table>
@@ -1742,7 +1791,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>逻辑类型</strong>：<strong>事实 → 设问 → 原理 → 总结</strong>。这是说明文的标准骨架，中文必须保留"设问"这一拍：<strong>"这是为什么呢？"</strong>不能和前后句合并，它是段落的转轴。</p>
 <p><strong>本段的特殊价值</strong>：全段是<strong>三层"客观归纳语气"的递进</strong>——「ものです」（本来就是）→「ということになります」（也就是说）→「といえます」（可以说）。中文如果把这三层都译成"是"，段落就变成平铺直叙，读起来"没讲完"。<strong>这三层语气恰好各值 0.5 分。</strong></p>
 <p><strong>本段采分点预估</strong>：</p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">点</th>
@@ -1752,39 +1801,39 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">①</td>
-<td>三个引号词「止まれ／注意／進め」＝"停／注意／行"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">①</td>
+<td data-l="内容">三个引号词「止まれ／注意／進め」＝"停／注意／行"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">②</td>
-<td>「万国共通ですし」＝既是世界通用的，而且</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">②</td>
+<td data-l="内容">「万国共通ですし」＝既是世界通用的，而且</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">③</td>
-<td>「子供でも覚えやすいものです」＝连小孩都容易记住</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">③</td>
+<td data-l="内容">「子供でも覚えやすいものです」＝连小孩都容易记住</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">④</td>
-<td>「見た色に対して…感じを持ちます」＝对看到的颜色有各种感受</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">④</td>
+<td data-l="内容">「見た色に対して…感じを持ちます」＝对看到的颜色有各种感受</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑤</td>
-<td>「心を左右する」＝左右心理</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">⑤</td>
+<td data-l="内容">「心を左右する」＝左右心理</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑥</td>
-<td>「〜ということになります」＝也就是说</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">⑥</td>
+<td data-l="内容">「〜ということになります」＝也就是说</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑦</td>
-<td>「働きかけるという点を…巧みに利用した」＝巧妙利用了"起作用"这一点</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">⑦</td>
+<td data-l="内容">「働きかけるという点を…巧みに利用した」＝巧妙利用了"起作用"这一点</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table>
@@ -1796,7 +1845,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>ところが、</code>｜<code>信号機の赤が「止まれ」、黄が「注意」、緑(青)が「進め」の意味を示すことは、</code>｜<code>万国共通ですし、</code>｜<code>小さい子供でも覚えやすいものです</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1806,34 +1855,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>ところが</td>
-<td><strong>然而、可是</strong>（转折）</td>
-<td>与「ところで」（话说回来）只差一个假名，<strong>意思完全不同</strong></td>
+<td data-l="词">ところが</td>
+<td data-l="正确取义"><strong>然而、可是</strong>（转折）</td>
+<td data-l="陷阱">与「ところで」（话说回来）只差一个假名，<strong>意思完全不同</strong></td>
 </tr>
 <tr>
-<td>意味を示す</td>
-<td>表示……的意思</td>
-<td>「示す」＝显示、表示</td>
+<td data-l="词">意味を示す</td>
+<td data-l="正确取义">表示……的意思</td>
+<td data-l="陷阱">「示す」＝显示、表示</td>
 </tr>
 <tr>
-<td>万国共通</td>
-<td>世界通用、各国共通</td>
-<td>不是"万国共通的"这种生硬直译，中文说"全世界都一样"</td>
+<td data-l="词">万国共通</td>
+<td data-l="正确取义">世界通用、各国共通</td>
+<td data-l="陷阱">不是"万国共通的"这种生硬直译，中文说"全世界都一样"</td>
 </tr>
 <tr>
-<td>ですし</td>
-<td>既是……，而且……（并列理由）</td>
-<td>「し」列举理由，中文用"既是…又…"或"而且"</td>
+<td data-l="词">ですし</td>
+<td data-l="正确取义">既是……，而且……（并列理由）</td>
+<td data-l="陷阱">「し」列举理由，中文用"既是…又…"或"而且"</td>
 </tr>
 <tr>
-<td>子供<strong>でも</strong></td>
-<td><strong>连</strong>小孩<strong>都</strong></td>
-<td>「でも」＝极端例示，不译"也"</td>
+<td data-l="词">子供<strong>でも</strong></td>
+<td data-l="正确取义"><strong>连</strong>小孩<strong>都</strong></td>
+<td data-l="陷阱">「でも」＝极端例示，不译"也"</td>
 </tr>
 <tr>
-<td>覚えやすい<strong>ものです</strong></td>
-<td>本来就是容易记住的</td>
-<td>「ものです」＝事物的本性、理所当然，中文用"本来就／自然是"</td>
+<td data-l="词">覚えやすい<strong>ものです</strong></td>
+<td data-l="正确取义">本来就是容易记住的</td>
+<td data-l="陷阱">「ものです」＝事物的本性、理所当然，中文用"本来就／自然是"</td>
 </tr>
 </tbody>
 </table>
@@ -1844,7 +1893,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>三个引号词必须<strong>加引号直译</strong>：'停'／'注意'／'行'。这是"引用标志"，丢了就等于改写交通规则。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1854,19 +1903,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>然而，信号机的红表示"停止"、黄表示"注意"、绿（青）表示"前进"的意思这件事，是万国共通，而且是小孩子也容易记住的东西。</td>
-<td>尾巴太日语 → 3/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">然而，信号机的红表示"停止"、黄表示"注意"、绿（青）表示"前进"的意思这件事，是万国共通，而且是小孩子也容易记住的东西。</td>
+<td data-l="评价">尾巴太日语 → 3/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>然而，红绿灯的红灯表示"停"、黄灯表示"注意"、绿灯表示"行"，这是全世界通用的，连小孩子都很容易记住。</td>
-<td>通顺、信息全 → 4.5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">然而，红绿灯的红灯表示"停"、黄灯表示"注意"、绿灯表示"行"，这是全世界通用的，连小孩子都很容易记住。</td>
+<td data-l="评价">通顺、信息全 → 4.5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>然而，红灯表示"停"、黄灯表示"注意"、绿灯（青灯）表示"行"——这套含义全世界都一样，而且连小孩子都记得住。</strong></td>
-<td>破折号收拢三个引号＋"连…都" → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>然而，红灯表示"停"、黄灯表示"注意"、绿灯（青灯）表示"行"——这套含义全世界都一样，而且连小孩子都记得住。</strong></td>
+<td data-l="评价">破折号收拢三个引号＋"连…都" → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1887,7 +1936,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>词义决策</strong>：<code>なぜ</code>＝为什么；<code>でしょうか</code>＝礼貌推测疑问（比「ですか」委婉）。</p>
 <p><strong>结构决策</strong>：这是段落的<strong>转轴句</strong>，中文必须独立成句，用"这是为什么呢？"。<strong>不要</strong>合并成"这是因为……"，那会把设问变成陈述，段落节奏全毁。</p>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1897,19 +1946,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>这是为什么呢。</td>
-<td>句号错（应为问号）→ 3/5（短句也扣分）</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">这是为什么呢。</td>
+<td data-l="评价">句号错（应为问号）→ 3/5（短句也扣分）</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>这是为什么呢？</td>
-<td>正确 → 5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">这是为什么呢？</td>
+<td data-l="评价">正确 → 5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>这是为什么呢？</strong>（可加"这究竟是为什么呢？"）</td>
-<td>5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>这是为什么呢？</strong>（可加"这究竟是为什么呢？"）</td>
+<td data-l="评价">5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1922,7 +1971,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </blockquote>
 <p><strong>切块</strong>：<code>私たちは、</code>｜<code>見た色に対して</code>｜<code>さまざまな感じを持ちます</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1932,25 +1981,25 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>〜に対して</td>
-<td>对……（对象）</td>
-<td>不是"相反"（那是「に対して」的另一种对比用法，此处是对象）</td>
+<td data-l="词">〜に対して</td>
+<td data-l="正确取义">对……（对象）</td>
+<td data-l="陷阱">不是"相反"（那是「に対して」的另一种对比用法，此处是对象）</td>
 </tr>
 <tr>
-<td>見た色</td>
-<td>看到的颜色</td>
-<td>「見た」是"看过之后"的完成状态</td>
+<td data-l="词">見た色</td>
+<td data-l="正确取义">看到的颜色</td>
+<td data-l="陷阱">「見た」是"看过之后"的完成状态</td>
 </tr>
 <tr>
-<td>感じを持つ</td>
-<td>产生／抱有感受</td>
-<td>中文说"有感受"稍生硬，用"会产生各种感受"</td>
+<td data-l="词">感じを持つ</td>
+<td data-l="正确取义">产生／抱有感受</td>
+<td data-l="陷阱">中文说"有感受"稍生硬，用"会产生各种感受"</td>
 </tr>
 </tbody>
 </table>
 <p><strong>结构决策</strong>：主干很清楚，唯一要调整的是中文搭配——"对颜色有感受"不如"看到颜色会产生各种感受"自然。</p>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -1960,19 +2009,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>我们，对看到的颜色持有各种各样的感觉。</td>
-<td>"持有感觉"不像中文 → 3.5/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">我们，对看到的颜色持有各种各样的感觉。</td>
+<td data-l="评价">"持有感觉"不像中文 → 3.5/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>我们看到颜色，会产生各种感受。</td>
-<td>通顺 → 4.5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">我们看到颜色，会产生各种感受。</td>
+<td data-l="评价">通顺 → 4.5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>我们看到颜色，心里就会生出各种各样的感受。</strong></td>
-<td>补"心里"、用"生出" → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>我们看到颜色，心里就会生出各种各样的感受。</strong></td>
+<td data-l="评价">补"心里"、用"生出" → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -1985,7 +2034,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </blockquote>
 <p><strong>切块</strong>：<code>逆にいえば、</code>｜<code>色は、</code>｜<code>私たちの心を左右する働きが</code>｜<code>あるということになります</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -1995,19 +2044,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>逆にいえば</td>
-<td>反过来说</td>
-<td>「逆に」＝反过来，不是"相反地（错）"</td>
+<td data-l="词">逆にいえば</td>
+<td data-l="正确取义">反过来说</td>
+<td data-l="陷阱">「逆に」＝反过来，不是"相反地（错）"</td>
 </tr>
 <tr>
-<td>左右する</td>
-<td>左右、影响</td>
-<td>「心を左右する」＝左右情绪心理</td>
+<td data-l="词">左右する</td>
+<td data-l="正确取义">左右、影响</td>
+<td data-l="陷阱">「心を左右する」＝左右情绪心理</td>
 </tr>
 <tr>
-<td>〜ということになります</td>
-<td><strong>也就是说／可以理解为</strong>（归纳）</td>
-<td>不是"会变成"！这是"逻辑归纳"句式</td>
+<td data-l="词">〜ということになります</td>
+<td data-l="正确取义"><strong>也就是说／可以理解为</strong>（归纳）</td>
+<td data-l="陷阱">不是"会变成"！这是"逻辑归纳"句式</td>
 </tr>
 </tbody>
 </table>
@@ -2017,7 +2066,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>这句是<strong>原理的结论句</strong>，语气比前句更"定"，中文用"也就是说"体现这种"往下压一步"的感觉。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -2027,19 +2076,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>反过来说，颜色，有左右我们的心的作用这件事会变成。</td>
-<td>"会变成"错译 → 2/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">反过来说，颜色，有左右我们的心的作用这件事会变成。</td>
+<td data-l="评价">"会变成"错译 → 2/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>反过来说，也就是说，颜色具有左右我们心理的作用。</td>
-<td>正确 → 4.5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">反过来说，也就是说，颜色具有左右我们心理的作用。</td>
+<td data-l="评价">正确 → 4.5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>反过来说就是——颜色具有左右我们情绪的作用。</strong></td>
-<td>"反过来说就是"一气呵成 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>反过来说就是——颜色具有左右我们情绪的作用。</strong></td>
+<td data-l="评价">"反过来说就是"一气呵成 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -2058,7 +2107,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>交差点の信号機は、</code>｜<code>このように、</code>｜<code>色が人間の心に働きかけるという点を、</code>｜<code>巧みに利用したものだ</code>｜<code>といえます</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -2068,29 +2117,29 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>働きかける</td>
-<td><strong>对……起作用、作用于</strong></td>
-<td>不是"开始工作"，比「影響する」更有"主动施力"的意味</td>
+<td data-l="词">働きかける</td>
+<td data-l="正确取义"><strong>对……起作用、作用于</strong></td>
+<td data-l="陷阱">不是"开始工作"，比「影響する」更有"主动施力"的意味</td>
 </tr>
 <tr>
-<td>という点</td>
-<td>这一点</td>
-<td>打包器，不能省</td>
+<td data-l="词">という点</td>
+<td data-l="正确取义">这一点</td>
+<td data-l="陷阱">打包器，不能省</td>
 </tr>
 <tr>
-<td>巧みに</td>
-<td>巧妙地</td>
-<td>—</td>
+<td data-l="词">巧みに</td>
+<td data-l="正确取义">巧妙地</td>
+<td data-l="陷阱">—</td>
 </tr>
 <tr>
-<td>利用した<strong>ものだ</strong></td>
-<td>是（利用了…的）东西／做法</td>
-<td>「もの」＝事物、装置，指信号灯本身</td>
+<td data-l="词">利用した<strong>ものだ</strong></td>
+<td data-l="正确取义">是（利用了…的）东西／做法</td>
+<td data-l="陷阱">「もの」＝事物、装置，指信号灯本身</td>
 </tr>
 <tr>
-<td><strong>といえます</strong></td>
-<td><strong>可以说</strong></td>
-<td>归纳＋留余地的语气，<strong>必须译出"可以说"</strong></td>
+<td data-l="词"><strong>といえます</strong></td>
+<td data-l="正确取义"><strong>可以说</strong></td>
+<td data-l="陷阱">归纳＋留余地的语气，<strong>必须译出"可以说"</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2106,7 +2155,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -2116,19 +2165,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>十字路口的信号机，像这样，把颜色对人间的心开始工作的这一点，巧妙地利用了的东西可以说。</td>
-<td>三处硬伤 → 1.5/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">十字路口的信号机，像这样，把颜色对人间的心开始工作的这一点，巧妙地利用了的东西可以说。</td>
+<td data-l="评价">三处硬伤 → 1.5/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>十字路口的红绿灯，就是这样巧妙地利用了颜色会对人的心理起作用这一点。</td>
-<td>正确、通顺 → 4/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">十字路口的红绿灯，就是这样巧妙地利用了颜色会对人的心理起作用这一点。</td>
+<td data-l="评价">正确、通顺 → 4/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>可以说，十字路口的红绿灯，正是这样巧妙地利用了"颜色能对人的心理起作用"这一点。</strong></td>
-<td>"可以说"提前＋引号保留原句 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>可以说，十字路口的红绿灯，正是这样巧妙地利用了"颜色能对人的心理起作用"这一点。</strong></td>
+<td data-l="评价">"可以说"提前＋引号保留原句 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -2151,7 +2200,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>然而，红灯表示"停"、黄灯表示"注意"、绿灯（青灯）表示"行"——这套含义全世界都一样，而且连小孩子都记得住。这是为什么呢？我们看到颜色，心里就会生出各种各样的感受。反过来说就是——颜色具有左右我们情绪的作用。可以说，十字路口的红绿灯，正是这样巧妙地利用了"颜色能对人的心理起作用"这一点。</strong></p>
 </blockquote>
 <p><strong>改动清单</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>改动</th>
@@ -2160,24 +2209,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>三色含义用破折号收拢</td>
-<td>中文避免"…这件事，是…"的西式结构</td>
+<td data-l="改动">三色含义用破折号收拢</td>
+<td data-l="原因">中文避免"…这件事，是…"的西式结构</td>
 </tr>
 <tr>
-<td>"持有各种各样的感觉"→"心里就会生出各种各样的感受"</td>
-<td>中文搭配</td>
+<td data-l="改动">"持有各种各样的感觉"→"心里就会生出各种各样的感受"</td>
+<td data-l="原因">中文搭配</td>
 </tr>
 <tr>
-<td>"这件事会变成"→"反过来说就是"</td>
-<td>归纳句式的正确中文形态</td>
+<td data-l="改动">"这件事会变成"→"反过来说就是"</td>
+<td data-l="原因">归纳句式的正确中文形态</td>
 </tr>
 <tr>
-<td>"开始工作"→"起作用"</td>
-<td>关键词纠正</td>
+<td data-l="改动">"开始工作"→"起作用"</td>
+<td data-l="原因">关键词纠正</td>
 </tr>
 <tr>
-<td>"可以说"提到句首</td>
-<td>中文归纳语气的位置</td>
+<td data-l="改动">"可以说"提到句首</td>
+<td data-l="原因">中文归纳语气的位置</td>
 </tr>
 </tbody>
 </table>
@@ -2189,7 +2238,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li><strong>动词的"力度"</strong>：「左右する」＞「働きかける」＞「感じを持つ」。原文三级递进：先"有感受"，再"能左右"，最后"能起作用（被利用）"。<strong>中文选词要体现力度递增</strong>：感受 → 左右 → 起作用。</li>
 </ol>
 <h3 id="s58" data-sec="1">5.8 盲译自测</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>自评项</th>
@@ -2198,28 +2247,28 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>三个引号词我原样保留了</td>
-<td>□</td>
+<td data-l="自评项">三个引号词我原样保留了</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>"子供でも"我译成"连小孩都"</td>
-<td>□</td>
+<td data-l="自评项">"子供でも"我译成"连小孩都"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>设问句我独立成句并加了问号</td>
-<td>□</td>
+<td data-l="自评项">设问句我独立成句并加了问号</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>"ということになります"我译成"也就是说"</td>
-<td>□</td>
+<td data-l="自评项">"ということになります"我译成"也就是说"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>"働きかける"我译成"起作用"而不是"工作"</td>
-<td>□</td>
+<td data-l="自评项">"働きかける"我译成"起作用"而不是"工作"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>"といえます"我译出了"可以说"</td>
-<td>□</td>
+<td data-l="自评项">"といえます"我译出了"可以说"</td>
+<td data-l="是／否">□</td>
 </tr>
 </tbody>
 </table>
@@ -2239,7 +2288,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>逻辑类型</strong>：<strong>因 → 果</strong>，只有两句，但<strong>句句是采分点</strong>。这段是五段里"字数最少、单位分值最高"的一段：90 字里塞了 3 个惯用（好奇心を持つ・失敗をする・見せる反応）＋1 个てしまう＋1 个ようだ。</p>
 <p><strong>为什么老师选这段</strong>：它是 3-1 全篇的"方法论句"——后面所有例子都在证明这句。<strong>读懂这句，等于拿到 3-1 的钥匙。</strong></p>
 <p><strong>本段采分点预估</strong>：</p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">点</th>
@@ -2249,39 +2298,39 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">①</td>
-<td>「ちょっとした動作」＝不经意的动作</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">①</td>
+<td data-l="内容">「ちょっとした動作」＝不经意的动作</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">②</td>
-<td>「わずかなしぐさ」＝细微的举止</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">②</td>
+<td data-l="内容">「わずかなしぐさ」＝细微的举止</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">③</td>
-<td>「〜に好奇心を持つ」＝对……抱有好奇</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">③</td>
+<td data-l="内容">「〜に好奇心を持つ」＝对……抱有好奇</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">④</td>
-<td>「見せる反応」＝（向我）表现出的反应</td>
-<td style="text-align: center;">1.5</td>
+<td style="text-align: center;" data-l="点">④</td>
+<td data-l="内容">「見せる反応」＝（向我）表现出的反应</td>
+<td style="text-align: center;" data-l="分值">1.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑤</td>
-<td>「人よりも敏感に」＝比一般人更敏感</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">⑤</td>
+<td data-l="内容">「人よりも敏感に」＝比一般人更敏感</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑥</td>
-<td>「感じてしまう」＝不由得感到</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="点">⑥</td>
+<td data-l="内容">「感じてしまう」＝不由得感到</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">⑦</td>
-<td>「ようだ」＝似乎、好像</td>
-<td style="text-align: center;">0.5</td>
+<td style="text-align: center;" data-l="点">⑦</td>
+<td data-l="内容">「ようだ」＝似乎、好像</td>
+<td style="text-align: center;" data-l="分值">0.5</td>
 </tr>
 </tbody>
 </table>
@@ -2293,7 +2342,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>私はマンガ家なので、</code>｜<code>人のちょっとした動作や、</code>｜<code>わずかなしぐさに</code>｜<code>好奇心を持つ</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -2303,34 +2352,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>マンガ家</td>
-<td>漫画家</td>
-<td>—</td>
+<td data-l="词">マンガ家</td>
+<td data-l="正确取义">漫画家</td>
+<td data-l="陷阱">—</td>
 </tr>
 <tr>
-<td><strong>ちょっとした</strong></td>
-<td><strong>不经意的、随手的、不起眼的</strong></td>
-<td>不是"一点点"；「ちょっとした」是连体词，含"看似微不足道"的评价</td>
+<td data-l="词"><strong>ちょっとした</strong></td>
+<td data-l="正确取义"><strong>不经意的、随手的、不起眼的</strong></td>
+<td data-l="陷阱">不是"一点点"；「ちょっとした」是连体词，含"看似微不足道"的评价</td>
 </tr>
 <tr>
-<td>動作</td>
-<td>动作</td>
-<td>与「しぐさ」并用时，動作偏身体的动，しぐさ偏"举止、神态"</td>
+<td data-l="词">動作</td>
+<td data-l="正确取义">动作</td>
+<td data-l="陷阱">与「しぐさ」并用时，動作偏身体的动，しぐさ偏"举止、神态"</td>
 </tr>
 <tr>
-<td><strong>わずかな</strong></td>
-<td><strong>细微的、些微的</strong></td>
-<td>不是"少"；与「ちょっとした」并列时是近义叠用，中文要换词避免重复</td>
+<td data-l="词"><strong>わずかな</strong></td>
+<td data-l="正确取义"><strong>细微的、些微的</strong></td>
+<td data-l="陷阱">不是"少"；与「ちょっとした」并列时是近义叠用，中文要换词避免重复</td>
 </tr>
 <tr>
-<td>しぐさ</td>
-<td>举止、举动、肢体语言</td>
-<td>不译"姿势"（那是「姿勢」）</td>
+<td data-l="词">しぐさ</td>
+<td data-l="正确取义">举止、举动、肢体语言</td>
+<td data-l="陷阱">不译"姿势"（那是「姿勢」）</td>
 </tr>
 <tr>
-<td>〜に好奇心を持つ</td>
-<td>对……抱有好奇心</td>
-<td>「に」标记好奇的对象，不能换「を」</td>
+<td data-l="词">〜に好奇心を持つ</td>
+<td data-l="正确取义">对……抱有好奇心</td>
+<td data-l="陷阱">「に」标记好奇的对象，不能换「を」</td>
 </tr>
 </tbody>
 </table>
@@ -2341,7 +2390,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>本句省略的主语是"我"，中文补"我"。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -2351,19 +2400,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>我是漫画家，所以对人的一点点动作和微小的姿势有好奇心。</td>
-<td>"一点点动作""姿势"两处不准 → 3/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">我是漫画家，所以对人的一点点动作和微小的姿势有好奇心。</td>
+<td data-l="评价">"一点点动作""姿势"两处不准 → 3/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>我是漫画家，所以对人的细小动作和细微举止抱有好奇心。</td>
-<td>正确、通顺 → 4.5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">我是漫画家，所以对人的细小动作和细微举止抱有好奇心。</td>
+<td data-l="评价">正确、通顺 → 4.5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。</strong></td>
-<td>"不经意的""总抱着"更像随笔 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。</strong></td>
+<td data-l="评价">"不经意的""总抱着"更像随笔 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -2383,7 +2432,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>切块</strong>
 <code>だから</code>｜<code>私が外国で失敗をすると、</code>｜<code>すぐ、</code>｜<code>その国の人びとが私に見せる反応を、</code>｜<code>人よりも敏感に</code>｜<code>感じてしまうようだ</code></p>
 <p><strong>词义决策</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -2393,44 +2442,44 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>失敗をする</td>
-<td><strong>出错、闹出笑话、做出失礼的事</strong></td>
-<td>不是"失败（考试挂科）"；此处指礼仪上的"出洋相"</td>
+<td data-l="词">失敗をする</td>
+<td data-l="正确取义"><strong>出错、闹出笑话、做出失礼的事</strong></td>
+<td data-l="陷阱">不是"失败（考试挂科）"；此处指礼仪上的"出洋相"</td>
 </tr>
 <tr>
-<td>〜すると</td>
-<td>一……就……</td>
-<td>恒常条件，中文"一……就"</td>
+<td data-l="词">〜すると</td>
+<td data-l="正确取义">一……就……</td>
+<td data-l="陷阱">恒常条件，中文"一……就"</td>
 </tr>
 <tr>
-<td>すぐ</td>
-<td>立刻、马上</td>
-<td>程度词，漏了丢分</td>
+<td data-l="词">すぐ</td>
+<td data-l="正确取义">立刻、马上</td>
+<td data-l="陷阱">程度词，漏了丢分</td>
 </tr>
 <tr>
-<td><strong>私に見せる反応</strong></td>
-<td><strong>（当地人）向我表现出的反应</strong></td>
-<td>「見せる」在这里＝"表露、显示出（态度）"，<strong>不是"给我看"</strong></td>
+<td data-l="词"><strong>私に見せる反応</strong></td>
+<td data-l="正确取义"><strong>（当地人）向我表现出的反应</strong></td>
+<td data-l="陷阱">「見せる」在这里＝"表露、显示出（态度）"，<strong>不是"给我看"</strong></td>
 </tr>
 <tr>
-<td>人よりも</td>
-<td>比一般人（更）</td>
-<td>「よりも」＝比较基准</td>
+<td data-l="词">人よりも</td>
+<td data-l="正确取义">比一般人（更）</td>
+<td data-l="陷阱">「よりも」＝比较基准</td>
 </tr>
 <tr>
-<td>敏感に感じる</td>
-<td>敏感地察觉到</td>
-<td>「感じる」在此偏"察觉、感受到"</td>
+<td data-l="词">敏感に感じる</td>
+<td data-l="正确取义">敏感地察觉到</td>
+<td data-l="陷阱">「感じる」在此偏"察觉、感受到"</td>
 </tr>
 <tr>
-<td><strong>〜てしまう</strong></td>
-<td><strong>不由得、不自觉地</strong></td>
-<td>加"不由自主"的味道，<strong>必译</strong></td>
+<td data-l="词"><strong>〜てしまう</strong></td>
+<td data-l="正确取义"><strong>不由得、不自觉地</strong></td>
+<td data-l="陷阱">加"不由自主"的味道，<strong>必译</strong></td>
 </tr>
 <tr>
-<td>〜ようだ</td>
-<td>似乎、好像</td>
-<td>推量，<strong>必译</strong></td>
+<td data-l="词">〜ようだ</td>
+<td data-l="正确取义">似乎、好像</td>
+<td data-l="陷阱">推量，<strong>必译</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2442,7 +2491,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li>语序重排：<strong>条件 → 立刻 → 察觉得到 → 对象 → 方式（比一般人敏感）→ 语气（不由得／似乎）</strong>。</li>
 </ul>
 <p><strong>三个版本对比</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>版本</th>
@@ -2452,19 +2501,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr data-ver="直译">
-<td>直译</td>
-<td>所以我一旦在国外失败，马上，那个国家的人们给我看的反应，比人更敏感地不由得感到好像。</td>
-<td>三处硬伤（给我看／比人／好像的位置） → 2/5</td>
+<td data-l="版本">直译</td>
+<td data-l="译文">所以我一旦在国外失败，马上，那个国家的人们给我看的反应，比人更敏感地不由得感到好像。</td>
+<td data-l="评价">三处硬伤（给我看／比人／好像的位置） → 2/5</td>
 </tr>
 <tr data-ver="合格">
-<td>合格</td>
-<td>所以我在国外一出错，马上就能比一般人更敏感地察觉到当地人对我的反应。</td>
-<td>信息全、通顺，但<strong>漏了「てしまう」和「ようだ」</strong> → 3.5/5</td>
+<td data-l="版本">合格</td>
+<td data-l="译文">所以我在国外一出错，马上就能比一般人更敏感地察觉到当地人对我的反应。</td>
+<td data-l="评价">信息全、通顺，但<strong>漏了「てしまう」和「ようだ」</strong> → 3.5/5</td>
 </tr>
 <tr data-ver="满分">
-<td><strong>满分</strong></td>
-<td><strong>所以我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。</strong></td>
-<td>てしまう＝不由自主；ようだ收在"就会…"的推测语气里 → 5/5</td>
+<td data-l="版本"><strong>满分</strong></td>
+<td data-l="译文"><strong>所以我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。</strong></td>
+<td data-l="评价">てしまう＝不由自主；ようだ收在"就会…"的推测语气里 → 5/5</td>
 </tr>
 </tbody>
 </table>
@@ -2488,7 +2537,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。也正因如此，我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。</strong></p>
 </blockquote>
 <p><strong>改动清单</strong></p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>改动</th>
@@ -2497,24 +2546,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>"一点点动作/微小的姿势"→"不经意的动作、细微的举止"</td>
-<td>两个近义词用不同中文，避免重复</td>
+<td data-l="改动">"一点点动作/微小的姿势"→"不经意的动作、细微的举止"</td>
+<td data-l="原因">两个近义词用不同中文，避免重复</td>
 </tr>
 <tr>
-<td>第二个"所以"→"也正因如此"</td>
-<td>中文避免连续两个"所以"</td>
+<td data-l="改动">第二个"所以"→"也正因如此"</td>
+<td data-l="原因">中文避免连续两个"所以"</td>
 </tr>
 <tr>
-<td>"给我看的反应"→"对我表现出的反应"</td>
-<td>关键词纠正</td>
+<td data-l="改动">"给我看的反应"→"对我表现出的反应"</td>
+<td data-l="原因">关键词纠正</td>
 </tr>
 <tr>
-<td>"不由得感到好像"→"不由自主地察觉到"</td>
-<td>把てしまう＋ようだ融进中文语气</td>
+<td data-l="改动">"不由得感到好像"→"不由自主地察觉到"</td>
+<td data-l="原因">把てしまう＋ようだ融进中文语气</td>
 </tr>
 <tr>
-<td>调整"比人更敏感地"→"比别人更敏感地"</td>
-<td>中文必须说"比一般人／别人"</td>
+<td data-l="改动">调整"比人更敏感地"→"比别人更敏感地"</td>
+<td data-l="原因">中文必须说"比一般人／别人"</td>
 </tr>
 </tbody>
 </table>
@@ -2526,7 +2575,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li><strong>随笔体的语感</strong>：3-1 用「だ・である」体，语气随意而带观察趣味。中文不要译得太正式（"本人系一名漫画家"❌），也不要太俚俗。<strong>尺度：像一篇登在报纸上的专栏随笔。</strong></li>
 </ol>
 <h3 id="s65" data-sec="1">6.5 盲译自测</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>自评项</th>
@@ -2535,28 +2584,28 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>"ちょっとした／わずかな"我用了两个不同的中文词</td>
-<td>□</td>
+<td data-l="自评项">"ちょっとした／わずかな"我用了两个不同的中文词</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>"見せる反応"我译成"表现出的反应"而不是"给我看的反应"</td>
-<td>□</td>
+<td data-l="自评项">"見せる反応"我译成"表现出的反应"而不是"给我看的反应"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>我译出了"不由自主（てしまう）"</td>
-<td>□</td>
+<td data-l="自评项">我译出了"不由自主（てしまう）"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>我译出了"比一般人更敏感"和"马上"</td>
-<td>□</td>
+<td data-l="自评项">我译出了"比一般人更敏感"和"马上"</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>我保住了"似乎／就会"的推测语气</td>
-<td>□</td>
+<td data-l="自评项">我保住了"似乎／就会"的推测语气</td>
+<td data-l="是／否">□</td>
 </tr>
 <tr>
-<td>全句我只用了一个"我"作主语</td>
-<td>□</td>
+<td data-l="自评项">全句我只用了一个"我"作主语</td>
+<td data-l="是／否">□</td>
 </tr>
 </tbody>
 </table>
@@ -2603,7 +2652,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>在都市的电车里，很多人都用书或手机打发时间。有读书的，有听音乐的，也有打瞌睡的——打发时间的方式各种各样。我在电车里看书时，有时在到站之前就能把一本书读完。不过，拥挤的电车里没法集中注意力，所以高峰时段我尽量不带书出门。</strong></p>
 </blockquote>
 <h3 id="s74" data-sec="1">7.4 课外段的三个通用判断</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>遇到</th>
@@ -2613,26 +2662,26 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td><code>〜と</code></td>
-<td>后面是"总会／一…就"的自然结果</td>
-<td>一……就／每当……</td>
+<td data-l="遇到"><code>〜と</code></td>
+<td data-l="怎么判">后面是"总会／一…就"的自然结果</td>
+<td data-l="怎么译">一……就／每当……</td>
 </tr>
 <tr>
-<td><code>〜までに</code></td>
-<td>后面跟的是时点</td>
-<td>在……之前</td>
+<td data-l="遇到"><code>〜までに</code></td>
+<td data-l="怎么判">后面跟的是时点</td>
+<td data-l="怎么译">在……之前</td>
 </tr>
 <tr>
-<td><code>〜ようにしている</code></td>
-<td>主语是人，动作是习惯</td>
-<td>尽量／有意识地……</td>
+<td data-l="遇到"><code>〜ようにしている</code></td>
+<td data-l="怎么判">主语是人，动作是习惯</td>
+<td data-l="怎么译">尽量／有意识地……</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="s8">第 8 章 五段横向对比：一张表带走全部关键词</h2>
 <h3 id="s81" data-sec="1">8.1 五段各自的"必译信号"分布</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">段</th>
@@ -2646,54 +2695,54 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">五-1</td>
-<td>が</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-<td>なあ／です</td>
-<td>年齢を重ねる・胸</td>
+<td style="text-align: center;" data-l="段">五-1</td>
+<td data-l="逆接">が</td>
+<td data-l="因果">—</td>
+<td data-l="受身">—</td>
+<td data-l="使役">—</td>
+<td data-l="推量/归纳">なあ／です</td>
+<td data-l="惯用句">年齢を重ねる・胸</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-2</td>
-<td>—</td>
-<td>（信体）</td>
-<td><strong>思い出される（自发）</strong></td>
-<td>—</td>
-<td>てほしい／思っている</td>
-<td>懐かしい</td>
+<td style="text-align: center;" data-l="段">五-2</td>
+<td data-l="逆接">—</td>
+<td data-l="因果">（信体）</td>
+<td data-l="受身"><strong>思い出される（自发）</strong></td>
+<td data-l="使役">—</td>
+<td data-l="推量/归纳">てほしい／思っている</td>
+<td data-l="惯用句">懐かしい</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-3</td>
-<td><strong>のに</strong></td>
-<td><strong>ので</strong></td>
-<td>—</td>
-<td><strong>見せる</strong></td>
-<td>というような</td>
-<td>工夫を凝らす</td>
+<td style="text-align: center;" data-l="段">五-3</td>
+<td data-l="逆接"><strong>のに</strong></td>
+<td data-l="因果"><strong>ので</strong></td>
+<td data-l="受身">—</td>
+<td data-l="使役"><strong>見せる</strong></td>
+<td data-l="推量/归纳">というような</td>
+<td data-l="惯用句">工夫を凝らす</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-4</td>
-<td><strong>ところが／し</strong></td>
-<td>ので</td>
-<td>使われている系</td>
-<td>—</td>
-<td><strong>ものです／ということになる／といえます</strong></td>
-<td>働きかける・左右する</td>
+<td style="text-align: center;" data-l="段">五-4</td>
+<td data-l="逆接"><strong>ところが／し</strong></td>
+<td data-l="因果">ので</td>
+<td data-l="受身">使われている系</td>
+<td data-l="使役">—</td>
+<td data-l="推量/归纳"><strong>ものです／ということになる／といえます</strong></td>
+<td data-l="惯用句">働きかける・左右する</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-5</td>
-<td>—</td>
-<td>なので／だから</td>
-<td>—</td>
-<td><strong>見せる（表现）</strong></td>
-<td><strong>てしまう／ようだ</strong></td>
-<td>好奇心を持つ・失敗をする</td>
+<td style="text-align: center;" data-l="段">五-5</td>
+<td data-l="逆接">—</td>
+<td data-l="因果">なので／だから</td>
+<td data-l="受身">—</td>
+<td data-l="使役"><strong>見せる（表现）</strong></td>
+<td data-l="推量/归纳"><strong>てしまう／ようだ</strong></td>
+<td data-l="惯用句">好奇心を持つ・失敗をする</td>
 </tr>
 </tbody>
 </table>
 <h3 id="s82" data-sec="1">8.2 十个高危词（一个词译错，整句掉档）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -2704,69 +2753,69 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>年齢を重ねる</td>
-<td>上了年纪</td>
-<td>年龄重叠</td>
-<td>五-1</td>
+<td data-l="词">年齢を重ねる</td>
+<td data-l="正确译">上了年纪</td>
+<td data-l="常见错译">年龄重叠</td>
+<td data-l="出现段">五-1</td>
 </tr>
 <tr>
-<td>改めて</td>
-<td>再一次、重新</td>
-<td>改了</td>
-<td>五-1</td>
+<td data-l="词">改めて</td>
+<td data-l="正确译">再一次、重新</td>
+<td data-l="常见错译">改了</td>
+<td data-l="出现段">五-1</td>
 </tr>
 <tr>
-<td>思い出される</td>
-<td>不由得想起</td>
-<td>被想起</td>
-<td>五-2</td>
+<td data-l="词">思い出される</td>
+<td data-l="正确译">不由得想起</td>
+<td data-l="常见错译">被想起</td>
+<td data-l="出现段">五-2</td>
 </tr>
 <tr>
-<td>懐かしい</td>
-<td>令人怀念</td>
-<td>（他们）很怀念</td>
-<td>五-2</td>
+<td data-l="词">懐かしい</td>
+<td data-l="正确译">令人怀念</td>
+<td data-l="常见错译">（他们）很怀念</td>
+<td data-l="出现段">五-2</td>
 </tr>
 <tr>
-<td>見える</td>
-<td>看起来、显得</td>
-<td>能看见</td>
-<td>五-3</td>
+<td data-l="词">見える</td>
+<td data-l="正确译">看起来、显得</td>
+<td data-l="常见错译">能看见</td>
+<td data-l="出现段">五-3</td>
 </tr>
 <tr>
-<td><strong>見せる</strong></td>
-<td>①使显得 ②表现出</td>
-<td>给看</td>
-<td>五-3／五-5</td>
+<td data-l="词"><strong>見せる</strong></td>
+<td data-l="正确译">①使显得 ②表现出</td>
+<td data-l="常见错译">给看</td>
+<td data-l="出现段">五-3／五-5</td>
 </tr>
 <tr>
-<td>働きかける</td>
-<td>起作用</td>
-<td>开始工作</td>
-<td>五-4</td>
+<td data-l="词">働きかける</td>
+<td data-l="正确译">起作用</td>
+<td data-l="常见错译">开始工作</td>
+<td data-l="出现段">五-4</td>
 </tr>
 <tr>
-<td>左右する</td>
-<td>左右、支配</td>
-<td>左右（位置）</td>
-<td>五-4</td>
+<td data-l="词">左右する</td>
+<td data-l="正确译">左右、支配</td>
+<td data-l="常见错译">左右（位置）</td>
+<td data-l="出现段">五-4</td>
 </tr>
 <tr>
-<td>ちょっとした</td>
-<td>不经意的</td>
-<td>一点点</td>
-<td>五-5</td>
+<td data-l="词">ちょっとした</td>
+<td data-l="正确译">不经意的</td>
+<td data-l="常见错译">一点点</td>
+<td data-l="出现段">五-5</td>
 </tr>
 <tr>
-<td>失敗をする</td>
-<td>出错、失礼</td>
-<td>失败（挂科）</td>
-<td>五-5</td>
+<td data-l="词">失敗をする</td>
+<td data-l="正确译">出错、失礼</td>
+<td data-l="常见错译">失败（挂科）</td>
+<td data-l="出现段">五-5</td>
 </tr>
 </tbody>
 </table>
 <h3 id="s83" data-sec="1">8.3 同一个词的多副面孔（本卷最值得记的一组）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -2777,34 +2826,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>見せる</td>
-<td>使显得（体を小さく見せる）</td>
-<td>表现出（反応を見せる）</td>
-<td>出示给人看（切符を見せる）</td>
+<td data-l="词">見せる</td>
+<td data-l="面孔 1">使显得（体を小さく見せる）</td>
+<td data-l="面孔 2">表现出（反応を見せる）</td>
+<td data-l="面孔 3">出示给人看（切符を見せる）</td>
 </tr>
 <tr>
-<td>思い出す</td>
-<td>想起（他动词）</td>
-<td>—</td>
-<td>思い出される＝不由得想起（自发）</td>
+<td data-l="词">思い出す</td>
+<td data-l="面孔 1">想起（他动词）</td>
+<td data-l="面孔 2">—</td>
+<td data-l="面孔 3">思い出される＝不由得想起（自发）</td>
 </tr>
 <tr>
-<td>感じる</td>
-<td>感到</td>
-<td>感じさせる＝让人感到（使役）</td>
-<td>感じてしまう＝不由得感到</td>
+<td data-l="词">感じる</td>
+<td data-l="面孔 1">感到</td>
+<td data-l="面孔 2">感じさせる＝让人感到（使役）</td>
+<td data-l="面孔 3">感じてしまう＝不由得感到</td>
 </tr>
 <tr>
-<td>もの</td>
-<td>东西（利用したもの）</td>
-<td>本来就是（覚えやすいものです）</td>
-<td>ものの＝虽然（另一篇）</td>
+<td data-l="词">もの</td>
+<td data-l="面孔 1">东西（利用したもの）</td>
+<td data-l="面孔 2">本来就是（覚えやすいものです）</td>
+<td data-l="面孔 3">ものの＝虽然（另一篇）</td>
 </tr>
 <tr>
-<td>こと</td>
-<td>事情</td>
-<td>〜ことになる＝也就是说</td>
-<td>〜たことがある＝有过</td>
+<td data-l="词">こと</td>
+<td data-l="面孔 1">事情</td>
+<td data-l="面孔 2">〜ことになる＝也就是说</td>
+<td data-l="面孔 3">〜たことがある＝有过</td>
 </tr>
 </tbody>
 </table>
@@ -2812,7 +2861,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>"日语句子长、中文句子短"——这是本质差别。</strong></p>
 <p>日语允许一个句子挂三四个定语从句，中文不允许。所以<strong>每一段都要做同一件事：把一个长句切成两三个中文短句，用破折号、冒号、"也就是说"、"正因为如此"连接。</strong></p>
 <p>五段的切开位置：</p>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">段</th>
@@ -2822,36 +2871,36 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">五-1</td>
-<td>第 1 句在「感じます」前切</td>
-<td>冒号（"我深感：…"）</td>
+<td style="text-align: center;" data-l="段">五-1</td>
+<td data-l="切开点">第 1 句在「感じます」前切</td>
+<td data-l="中文连接词">冒号（"我深感：…"）</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-2</td>
-<td>每句都短，不切</td>
-<td>三句用"我"串起来</td>
+<td style="text-align: center;" data-l="段">五-2</td>
+<td data-l="切开点">每句都短，不切</td>
+<td data-l="中文连接词">三句用"我"串起来</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-3</td>
-<td>第 1 句在「経験はありませんか」前切</td>
-<td>冒号（"有没有过这样的经历：…"）</td>
+<td style="text-align: center;" data-l="段">五-3</td>
+<td data-l="切开点">第 1 句在「経験はありませんか」前切</td>
+<td data-l="中文连接词">冒号（"有没有过这样的经历：…"）</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-4</td>
-<td>第 1 句在「ことは」处切；第 5 句把"可以说"提前</td>
-<td>破折号＋"可以说"</td>
+<td style="text-align: center;" data-l="段">五-4</td>
+<td data-l="切开点">第 1 句在「ことは」处切；第 5 句把"可以说"提前</td>
+<td data-l="中文连接词">破折号＋"可以说"</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-5</td>
-<td>第 2 句在「察觉得到」处切</td>
-<td>"就会…"</td>
+<td style="text-align: center;" data-l="段">五-5</td>
+<td data-l="切开点">第 2 句在「察觉得到」处切</td>
+<td data-l="中文连接词">"就会…"</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="9-sop">第 9 章 考场 SOP 与自评量表</h2>
 <h3 id="91-15" data-sec="1">9.1 五段 15 分钟的自测流程（考前每天一遍）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">步</th>
@@ -2861,30 +2910,30 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>只看日语原文，把五段各译一遍（不查任何东西）</td>
-<td style="text-align: center;">12 分钟</td>
+<td style="text-align: center;" data-l="步">1</td>
+<td data-l="动作">只看日语原文，把五段各译一遍（不查任何东西）</td>
+<td style="text-align: center;" data-l="时间">12 分钟</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>对照本文「满分译文」，逐句找差异，只记<strong>自己没想到的那一个点</strong></td>
-<td style="text-align: center;">8 分钟</td>
+<td style="text-align: center;" data-l="步">2</td>
+<td data-l="动作">对照本文「满分译文」，逐句找差异，只记<strong>自己没想到的那一个点</strong></td>
+<td style="text-align: center;" data-l="时间">8 分钟</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>把差异点写成一句话（例："見せる＝表现出，不是给看"）</td>
-<td style="text-align: center;">2 分钟</td>
+<td style="text-align: center;" data-l="步">3</td>
+<td data-l="动作">把差异点写成一句话（例："見せる＝表现出，不是给看"）</td>
+<td style="text-align: center;" data-l="时间">2 分钟</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>第二天先看这些一句话笔记，再重译</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;" data-l="步">4</td>
+<td data-l="动作">第二天先看这些一句话笔记，再重译</td>
+<td style="text-align: center;" data-l="时间">—</td>
 </tr>
 </tbody>
 </table>
 <p><strong>五段全部差异点如果只剩 5 条以内，第五题就在 27 分以上。</strong></p>
 <h3 id="92-03-15-5" data-sec="1">9.2 五维自评量表（每维 0–3 分，满分 15 → 折算为 5 分制）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>维度</th>
@@ -2896,39 +2945,39 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td><strong>信息完整</strong></td>
-<td>漏掉整句意思</td>
-<td>漏 2 个以上信息点</td>
-<td>漏 1 个（多为程度/推量）</td>
-<td>全译出</td>
+<td data-l="维度"><strong>信息完整</strong></td>
+<td data-l="0 分">漏掉整句意思</td>
+<td data-l="1 分">漏 2 个以上信息点</td>
+<td data-l="2 分">漏 1 个（多为程度/推量）</td>
+<td data-l="3 分">全译出</td>
 </tr>
 <tr>
-<td><strong>逻辑关系</strong></td>
-<td>因果/转折搞反</td>
-<td>有 1 处译错关系</td>
-<td>关系对但连接词生硬</td>
-<td>关系清晰、连接自然</td>
+<td data-l="维度"><strong>逻辑关系</strong></td>
+<td data-l="0 分">因果/转折搞反</td>
+<td data-l="1 分">有 1 处译错关系</td>
+<td data-l="2 分">关系对但连接词生硬</td>
+<td data-l="3 分">关系清晰、连接自然</td>
 </tr>
 <tr>
-<td><strong>关键词</strong></td>
-<td>高危词错 3 个以上</td>
-<td>错 2 个</td>
-<td>错 1 个</td>
-<td>全对</td>
+<td data-l="维度"><strong>关键词</strong></td>
+<td data-l="0 分">高危词错 3 个以上</td>
+<td data-l="1 分">错 2 个</td>
+<td data-l="2 分">错 1 个</td>
+<td data-l="3 分">全对</td>
 </tr>
 <tr>
-<td><strong>中文通顺</strong></td>
-<td>读不懂</td>
-<td>需读两遍</td>
-<td>通顺但稍生硬</td>
-<td>像中文原作</td>
+<td data-l="维度"><strong>中文通顺</strong></td>
+<td data-l="0 分">读不懂</td>
+<td data-l="1 分">需读两遍</td>
+<td data-l="2 分">通顺但稍生硬</td>
+<td data-l="3 分">像中文原作</td>
 </tr>
 <tr>
-<td><strong>语气</strong></td>
-<td>感叹/推测/归纳全丢</td>
-<td>丢 2 类</td>
-<td>丢 1 类</td>
-<td>完整（なあ／ようだ／といえます）</td>
+<td data-l="维度"><strong>语气</strong></td>
+<td data-l="0 分">感叹/推测/归纳全丢</td>
+<td data-l="1 分">丢 2 类</td>
+<td data-l="2 分">丢 1 类</td>
+<td data-l="3 分">完整（なあ／ようだ／といえます）</td>
 </tr>
 </tbody>
 </table>
@@ -2940,7 +2989,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <li><strong>每章的「口诀」一行</strong>（五-1〜五-5 共 12 条）</li>
 </ol>
 <h3 id="s94" data-sec="1">9.4 十二句口诀总表（背这张就够进场）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">段</th>
@@ -2949,52 +2998,52 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">五-1①</td>
-<td>「と」一落，先说内容再说"感到"；まさに＋なあ＝"真的就是……啊"</td>
+<td style="text-align: center;" data-l="段">五-1①</td>
+<td data-l="口诀">「と」一落，先说内容再说"感到"；まさに＋なあ＝"真的就是……啊"</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-1②</td>
-<td>「小忘大记」——先把这组对比摆好，再填内容</td>
+<td style="text-align: center;" data-l="段">五-1②</td>
+<td data-l="口诀">「小忘大记」——先把这组对比摆好，再填内容</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-1③</td>
-<td>「とき…などは」＝把例子打包当主语</td>
+<td style="text-align: center;" data-l="段">五-1③</td>
+<td data-l="口诀">「とき…などは」＝把例子打包当主语</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-1④</td>
-<td>「〜ていたら＋ない」＝反事实，中文必带"要是…就不会…了"</td>
+<td style="text-align: center;" data-l="段">五-1④</td>
+<td data-l="口诀">「〜ていたら＋ない」＝反事实，中文必带"要是…就不会…了"</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-2①</td>
-<td>自发受身＝"不由得"；主语从"物"换成"我"</td>
+<td style="text-align: center;" data-l="段">五-2①</td>
+<td data-l="口诀">自发受身＝"不由得"；主语从"物"换成"我"</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-2②</td>
-<td>情感形容词的主语是"对象"，中文改成"让人……"</td>
+<td style="text-align: center;" data-l="段">五-2②</td>
+<td data-l="口诀">情感形容词的主语是"对象"，中文改成"让人……"</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-2③</td>
-<td>「てほしい」＝盼（事态）；「と思っている」＝一直这么想</td>
+<td style="text-align: center;" data-l="段">五-2③</td>
+<td data-l="口诀">「てほしい」＝盼（事态）；「と思っている」＝一直这么想</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-3①</td>
-<td>长句先抓尾巴「経験はありませんか」；「のに」＝明明却</td>
+<td style="text-align: center;" data-l="段">五-3①</td>
+<td data-l="口诀">长句先抓尾巴「経験はありませんか」；「のに」＝明明却</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-3②</td>
-<td>「これは…ためです」＝这是因为；两个「と」＝两种</td>
+<td style="text-align: center;" data-l="段">五-3②</td>
+<td data-l="口诀">「これは…ためです」＝这是因为；两个「と」＝两种</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-3③</td>
-<td>「見せる」＝使显得；「ば…ので」＝如果…所以…</td>
+<td style="text-align: center;" data-l="段">五-3③</td>
+<td data-l="口诀">「見せる」＝使显得；「ば…ので」＝如果…所以…</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-4</td>
-<td>三个引号原样搬；「でも」＝连…都；「といえます」＝可以说</td>
+<td style="text-align: center;" data-l="段">五-4</td>
+<td data-l="口诀">三个引号原样搬；「でも」＝连…都；「といえます」＝可以说</td>
 </tr>
 <tr>
-<td style="text-align: center;">五-5</td>
-<td>見せる＝表现出；てしまう＝不由自主；ようだ＝就会</td>
+<td style="text-align: center;" data-l="段">五-5</td>
+<td data-l="口诀">見せる＝表现出；てしまう＝不由自主；ようだ＝就会</td>
 </tr>
 </tbody>
 </table>
@@ -3005,7 +3054,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <strong>用法</strong>：考前只看「错译」栏，问自己"我会不会也这样译"——会，就记住对应的正译。</p>
 </blockquote>
 <h3 id="101-1-8" data-sec="1">10.1 五-1 相关（8 例）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -3017,65 +3066,65 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>年齢を重ねた今</td>
-<td>年龄重叠的现在</td>
-<td>如今年纪大了</td>
-<td>惯用句，字面直译不成中文</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="原文">年齢を重ねた今</td>
+<td data-l="错译">年龄重叠的现在</td>
+<td data-l="正译">如今年纪大了</td>
+<td data-l="为什么错">惯用句，字面直译不成中文</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>振り返って見ますと</td>
-<td>回头看看的话</td>
-<td>回顾起来</td>
-<td>「て見る」是"试着做"，此处是契机</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="原文">振り返って見ますと</td>
+<td data-l="错译">回头看看的话</td>
+<td data-l="正译">回顾起来</td>
+<td data-l="为什么错">「て見る」是"试着做"，此处是契机</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>まさに…軌跡である</td>
-<td>正是…的轨迹</td>
-<td>真的就是…连成的轨迹</td>
-<td>抽象名词要让它"动起来"</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="原文">まさに…軌跡である</td>
+<td data-l="错译">正是…的轨迹</td>
+<td data-l="正译">真的就是…连成的轨迹</td>
+<td data-l="为什么错">抽象名词要让它"动起来"</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>改めて強く感じます</td>
-<td>改了强烈地感到</td>
-<td>再一次深切地感到</td>
-<td>「改めて」＝重新，与"改"无关</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="原文">改めて強く感じます</td>
+<td data-l="错译">改了强烈地感到</td>
+<td data-l="正译">再一次深切地感到</td>
+<td data-l="为什么错">「改めて」＝重新，与"改"无关</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>真剣に悩んだときのこと</td>
-<td>认真烦恼的事情</td>
-<td>认真苦恼过的那时候的情形</td>
-<td>漏「とき」，丢一个信息点</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="原文">真剣に悩んだときのこと</td>
+<td data-l="错译">认真烦恼的事情</td>
+<td data-l="正译">认真苦恼过的那时候的情形</td>
+<td data-l="为什么错">漏「とき」，丢一个信息点</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>〜ときなどは、大きな分岐点でした</td>
-<td>的时候等，是大的分岔点</td>
-<td>选专业、走研究路，都是人生大岔路口</td>
-<td>「などは」是打包，不是"等是"</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="原文">〜ときなどは、大きな分岐点でした</td>
+<td data-l="错译">的时候等，是大的分岔点</td>
+<td data-l="正译">选专业、走研究路，都是人生大岔路口</td>
+<td data-l="为什么错">「などは」是打包，不是"等是"</td>
 </tr>
 <tr>
-<td style="text-align: center;">7</td>
-<td>〜ていたら、今日の私はない</td>
-<td>如果选了别的路，没有今天的我</td>
-<td>要是当时选了别的路，就不会有今天的我了</td>
-<td>反事实要有"要是当时…就不会…了"</td>
+<td style="text-align: center;" data-l="#">7</td>
+<td data-l="原文">〜ていたら、今日の私はない</td>
+<td data-l="错译">如果选了别的路，没有今天的我</td>
+<td data-l="正译">要是当时选了别的路，就不会有今天的我了</td>
+<td data-l="为什么错">反事实要有"要是当时…就不会…了"</td>
 </tr>
 <tr>
-<td style="text-align: center;">8</td>
-<td>別の道</td>
-<td>别的道路</td>
-<td>另一条路</td>
-<td>"别"在此易生歧义（"别的"vs"不要"）</td>
+<td style="text-align: center;" data-l="#">8</td>
+<td data-l="原文">別の道</td>
+<td data-l="错译">别的道路</td>
+<td data-l="正译">另一条路</td>
+<td data-l="为什么错">"别"在此易生歧义（"别的"vs"不要"）</td>
 </tr>
 </tbody>
 </table>
 <h3 id="102-2-6" data-sec="1">10.2 五-2 相关（6 例）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -3087,51 +3136,51 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">9</td>
-<td>故郷が思い出されます</td>
-<td>故乡被想起来</td>
-<td>不由得想起故乡</td>
-<td>自发受身，不译"被"</td>
+<td style="text-align: center;" data-l="#">9</td>
+<td data-l="原文">故郷が思い出されます</td>
+<td data-l="错译">故乡被想起来</td>
+<td data-l="正译">不由得想起故乡</td>
+<td data-l="为什么错">自发受身，不译"被"</td>
 </tr>
 <tr>
-<td style="text-align: center;">10</td>
-<td>暇な時には</td>
-<td>在闲的时间里</td>
-<td>一闲下来</td>
-<td>「には」含反复感</td>
+<td style="text-align: center;" data-l="#">10</td>
+<td data-l="原文">暇な時には</td>
+<td data-l="错译">在闲的时间里</td>
+<td data-l="正译">一闲下来</td>
+<td data-l="为什么错">「には」含反复感</td>
 </tr>
 <tr>
-<td style="text-align: center;">11</td>
-<td>両親も、同級生も、先生もみんな懐かしい</td>
-<td>父母、同学、老师也都很怀念</td>
-<td>都让我无比怀念</td>
-<td>情感形容词对象作主语，中文要转成"让人"</td>
+<td style="text-align: center;" data-l="#">11</td>
+<td data-l="原文">両親も、同級生も、先生もみんな懐かしい</td>
+<td data-l="错译">父母、同学、老师也都很怀念</td>
+<td data-l="正译">都让我无比怀念</td>
+<td data-l="为什么错">情感形容词对象作主语，中文要转成"让人"</td>
 </tr>
 <tr>
-<td style="text-align: center;">12</td>
-<td>早く冬休みが始まってほしい</td>
-<td>想早点让寒假开始</td>
-<td>盼着寒假早点开始</td>
-<td>「てほしい」≠「たい」</td>
+<td style="text-align: center;" data-l="#">12</td>
+<td data-l="原文">早く冬休みが始まってほしい</td>
+<td data-l="错译">想早点让寒假开始</td>
+<td data-l="正译">盼着寒假早点开始</td>
+<td data-l="为什么错">「てほしい」≠「たい」</td>
 </tr>
 <tr>
-<td style="text-align: center;">13</td>
-<td>と思っています</td>
-<td>我认为</td>
-<td>一直这么盼着</td>
-<td>「思っている」是持续心理状态</td>
+<td style="text-align: center;" data-l="#">13</td>
+<td data-l="原文">と思っています</td>
+<td data-l="错译">我认为</td>
+<td data-l="正译">一直这么盼着</td>
+<td data-l="为什么错">「思っている」是持续心理状态</td>
 </tr>
 <tr>
-<td style="text-align: center;">14</td>
-<td>みんな</td>
-<td>大家</td>
-<td>全都／每一个人</td>
-<td>「みんな」在此指前面那些人，不是"大家"</td>
+<td style="text-align: center;" data-l="#">14</td>
+<td data-l="原文">みんな</td>
+<td data-l="错译">大家</td>
+<td data-l="正译">全都／每一个人</td>
+<td data-l="为什么错">「みんな」在此指前面那些人，不是"大家"</td>
 </tr>
 </tbody>
 </table>
 <h3 id="103-3-10" data-sec="1">10.3 五-3 相关（10 例）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -3143,79 +3192,79 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">15</td>
-<td>同じ場所にあるのに</td>
-<td>因为在同一个地方</td>
-<td>明明都在同一个位置（却）</td>
-<td>「のに」是逆接，译成因→逻辑反</td>
+<td style="text-align: center;" data-l="#">15</td>
+<td data-l="原文">同じ場所にあるのに</td>
+<td data-l="错译">因为在同一个地方</td>
+<td data-l="正译">明明都在同一个位置（却）</td>
+<td data-l="为什么错">「のに」是逆接，译成因→逻辑反</td>
 </tr>
 <tr>
-<td style="text-align: center;">16</td>
-<td>近く見え</td>
-<td>很近</td>
-<td>看起来近</td>
-<td>「見える」＝显得</td>
+<td style="text-align: center;" data-l="#">16</td>
+<td data-l="原文">近く見え</td>
+<td data-l="错译">很近</td>
+<td data-l="正译">看起来近</td>
+<td data-l="为什么错">「見える」＝显得</td>
 </tr>
 <tr>
-<td style="text-align: center;">17</td>
-<td>遠く見えるので</td>
-<td>因为能看得很远</td>
-<td>看着远，所以</td>
-<td>「見える」不是"能看见"</td>
+<td style="text-align: center;" data-l="#">17</td>
+<td data-l="原文">遠く見えるので</td>
+<td data-l="错译">因为能看得很远</td>
+<td data-l="正译">看着远，所以</td>
+<td data-l="为什么错">「見える」不是"能看见"</td>
 </tr>
 <tr>
-<td style="text-align: center;">18</td>
-<td>不思議に思ったというような経験はありませんか</td>
-<td>觉得不可思议这样的经验没有吗</td>
-<td>有没有过这样的体会：…觉得不可思议？</td>
-<td>主干要提前，设问语气要保住</td>
+<td style="text-align: center;" data-l="#">18</td>
+<td data-l="原文">不思議に思ったというような経験はありませんか</td>
+<td data-l="错译">觉得不可思议这样的经验没有吗</td>
+<td data-l="正译">有没有过这样的体会：…觉得不可思议？</td>
+<td data-l="为什么错">主干要提前，设问语气要保住</td>
 </tr>
 <tr>
-<td style="text-align: center;">19</td>
-<td>色合いや明るさ</td>
-<td>颜色的相合和明亮</td>
-<td>色调与明暗</td>
-<td>「色合い」是色调</td>
+<td style="text-align: center;" data-l="#">19</td>
+<td data-l="原文">色合いや明るさ</td>
+<td data-l="错译">颜色的相合和明亮</td>
+<td data-l="正译">色调与明暗</td>
+<td data-l="为什么错">「色合い」是色调</td>
 </tr>
 <tr>
-<td style="text-align: center;">20</td>
-<td>違いによって</td>
-<td>被不同</td>
-<td>随……的差异</td>
-<td>「によって」＝根据、随</td>
+<td style="text-align: center;" data-l="#">20</td>
+<td data-l="原文">違いによって</td>
+<td data-l="错译">被不同</td>
+<td data-l="正译">随……的差异</td>
+<td data-l="为什么错">「によって」＝根据、随</td>
 </tr>
 <tr>
-<td style="text-align: center;">21</td>
-<td>手前の方へ飛び出して見える</td>
-<td>向前面跳出来看</td>
-<td>看上去向眼前突出</td>
-<td>复合动词＋見える的意译</td>
+<td style="text-align: center;" data-l="#">21</td>
+<td data-l="原文">手前の方へ飛び出して見える</td>
+<td data-l="错译">向前面跳出来看</td>
+<td data-l="正译">看上去向眼前突出</td>
+<td data-l="为什么错">复合动词＋見える的意译</td>
 </tr>
 <tr>
-<td style="text-align: center;">22</td>
-<td>後ろの方へ引っ込んで見える</td>
-<td>向后缩进去看</td>
-<td>看上去向后退缩</td>
-<td>同上</td>
+<td style="text-align: center;" data-l="#">22</td>
+<td data-l="原文">後ろの方へ引っ込んで見える</td>
+<td data-l="错译">向后缩进去看</td>
+<td data-l="正译">看上去向后退缩</td>
+<td data-l="为什么错">同上</td>
 </tr>
 <tr>
-<td style="text-align: center;">23</td>
-<td>実際より広く見せる</td>
-<td>比实际宽地给看</td>
-<td>显得比实际更宽敞</td>
-<td>「見せる」＝使显得</td>
+<td style="text-align: center;" data-l="#">23</td>
+<td data-l="原文">実際より広く見せる</td>
+<td data-l="错译">比实际宽地给看</td>
+<td data-l="正译">显得比实际更宽敞</td>
+<td data-l="为什么错">「見せる」＝使显得</td>
 </tr>
 <tr>
-<td style="text-align: center;">24</td>
-<td>工夫を凝らしています</td>
-<td>凝聚着功夫</td>
-<td>费尽心思、各显其能</td>
-<td>惯用句，不能拆字译</td>
+<td style="text-align: center;" data-l="#">24</td>
+<td data-l="原文">工夫を凝らしています</td>
+<td data-l="错译">凝聚着功夫</td>
+<td data-l="正译">费尽心思、各显其能</td>
+<td data-l="为什么错">惯用句，不能拆字译</td>
 </tr>
 </tbody>
 </table>
 <h3 id="104-4-10" data-sec="1">10.4 五-4 相关（10 例）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -3227,79 +3276,79 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">25</td>
-<td>ところが</td>
-<td>话说回来</td>
-<td>然而</td>
-<td>与「ところで」只差一个假名</td>
+<td style="text-align: center;" data-l="#">25</td>
+<td data-l="原文">ところが</td>
+<td data-l="错译">话说回来</td>
+<td data-l="正译">然而</td>
+<td data-l="为什么错">与「ところで」只差一个假名</td>
 </tr>
 <tr>
-<td style="text-align: center;">26</td>
-<td>「止まれ」「進め」</td>
-<td>停止、前进（不加引号）</td>
-<td>"停""行"（保留引号）</td>
-<td>引号是引用标志，删掉＝改写原意</td>
+<td style="text-align: center;" data-l="#">26</td>
+<td data-l="原文">「止まれ」「進め」</td>
+<td data-l="错译">停止、前进（不加引号）</td>
+<td data-l="正译">"停""行"（保留引号）</td>
+<td data-l="为什么错">引号是引用标志，删掉＝改写原意</td>
 </tr>
 <tr>
-<td style="text-align: center;">27</td>
-<td>万国共通ですし</td>
-<td>是万国共通</td>
-<td>全世界都一样，而且</td>
-<td>「し」并列理由</td>
+<td style="text-align: center;" data-l="#">27</td>
+<td data-l="原文">万国共通ですし</td>
+<td data-l="错译">是万国共通</td>
+<td data-l="正译">全世界都一样，而且</td>
+<td data-l="为什么错">「し」并列理由</td>
 </tr>
 <tr>
-<td style="text-align: center;">28</td>
-<td>小さい子供でも</td>
-<td>小孩子也</td>
-<td>连小孩子都</td>
-<td>「でも」＝极端例示</td>
+<td style="text-align: center;" data-l="#">28</td>
+<td data-l="原文">小さい子供でも</td>
+<td data-l="错译">小孩子也</td>
+<td data-l="正译">连小孩子都</td>
+<td data-l="为什么错">「でも」＝极端例示</td>
 </tr>
 <tr>
-<td style="text-align: center;">29</td>
-<td>覚えやすいものです</td>
-<td>是容易记的东西</td>
-<td>本来就容易记住</td>
-<td>「ものです」＝本性/理所当然</td>
+<td style="text-align: center;" data-l="#">29</td>
+<td data-l="原文">覚えやすいものです</td>
+<td data-l="错译">是容易记的东西</td>
+<td data-l="正译">本来就容易记住</td>
+<td data-l="为什么错">「ものです」＝本性/理所当然</td>
 </tr>
 <tr>
-<td style="text-align: center;">30</td>
-<td>見た色に対して</td>
-<td>对看到的颜色相反</td>
-<td>对看到的颜色</td>
-<td>「に対して」此处是对象</td>
+<td style="text-align: center;" data-l="#">30</td>
+<td data-l="原文">見た色に対して</td>
+<td data-l="错译">对看到的颜色相反</td>
+<td data-l="正译">对看到的颜色</td>
+<td data-l="为什么错">「に対して」此处是对象</td>
 </tr>
 <tr>
-<td style="text-align: center;">31</td>
-<td>心を左右する</td>
-<td>使心左右</td>
-<td>左右心理</td>
-<td>中文"左右"是及物动词</td>
+<td style="text-align: center;" data-l="#">31</td>
+<td data-l="原文">心を左右する</td>
+<td data-l="错译">使心左右</td>
+<td data-l="正译">左右心理</td>
+<td data-l="为什么错">中文"左右"是及物动词</td>
 </tr>
 <tr>
-<td style="text-align: center;">32</td>
-<td>〜ということになります</td>
-<td>会变成…这件事</td>
-<td>也就是说……</td>
-<td>归纳句式，不是"变成"</td>
+<td style="text-align: center;" data-l="#">32</td>
+<td data-l="原文">〜ということになります</td>
+<td data-l="错译">会变成…这件事</td>
+<td data-l="正译">也就是说……</td>
+<td data-l="为什么错">归纳句式，不是"变成"</td>
 </tr>
 <tr>
-<td style="text-align: center;">33</td>
-<td>働きかける</td>
-<td>开始工作</td>
-<td>起作用、施加影响</td>
-<td>复合动词误解</td>
+<td style="text-align: center;" data-l="#">33</td>
+<td data-l="原文">働きかける</td>
+<td data-l="错译">开始工作</td>
+<td data-l="正译">起作用、施加影响</td>
+<td data-l="为什么错">复合动词误解</td>
 </tr>
 <tr>
-<td style="text-align: center;">34</td>
-<td>巧みに利用したものだといえます</td>
-<td>巧妙地利用了的东西可以说</td>
-<td>可以说正是巧妙利用了……</td>
-<td>「といえます」＝可以说（提句首）</td>
+<td style="text-align: center;" data-l="#">34</td>
+<td data-l="原文">巧みに利用したものだといえます</td>
+<td data-l="错译">巧妙地利用了的东西可以说</td>
+<td data-l="正译">可以说正是巧妙利用了……</td>
+<td data-l="为什么错">「といえます」＝可以说（提句首）</td>
 </tr>
 </tbody>
 </table>
 <h3 id="105-5-6" data-sec="1">10.5 五-5 与课外段相关（6 例）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -3311,53 +3360,53 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">35</td>
-<td>ちょっとした動作</td>
-<td>一点点动作</td>
-<td>不经意的动作</td>
-<td>连体词的评价义</td>
+<td style="text-align: center;" data-l="#">35</td>
+<td data-l="原文">ちょっとした動作</td>
+<td data-l="错译">一点点动作</td>
+<td data-l="正译">不经意的动作</td>
+<td data-l="为什么错">连体词的评价义</td>
 </tr>
 <tr>
-<td style="text-align: center;">36</td>
-<td>わずかなしぐさ</td>
-<td>微小的姿势</td>
-<td>细微的举止</td>
-<td>「しぐさ」≠「姿勢」</td>
+<td style="text-align: center;" data-l="#">36</td>
+<td data-l="原文">わずかなしぐさ</td>
+<td data-l="错译">微小的姿势</td>
+<td data-l="正译">细微的举止</td>
+<td data-l="为什么错">「しぐさ」≠「姿勢」</td>
 </tr>
 <tr>
-<td style="text-align: center;">37</td>
-<td>外国で失敗をすると</td>
-<td>在国外失败的时候</td>
-<td>在国外一出错</td>
-<td>此处指礼仪上的失礼</td>
+<td style="text-align: center;" data-l="#">37</td>
+<td data-l="原文">外国で失敗をすると</td>
+<td data-l="错译">在国外失败的时候</td>
+<td data-l="正译">在国外一出错</td>
+<td data-l="为什么错">此处指礼仪上的失礼</td>
 </tr>
 <tr>
-<td style="text-align: center;">38</td>
-<td>私に見せる反応</td>
-<td>给我看的反应</td>
-<td>对我表现出的反应</td>
-<td>第三副面孔：表现出</td>
+<td style="text-align: center;" data-l="#">38</td>
+<td data-l="原文">私に見せる反応</td>
+<td data-l="错译">给我看的反应</td>
+<td data-l="正译">对我表现出的反应</td>
+<td data-l="为什么错">第三副面孔：表现出</td>
 </tr>
 <tr>
-<td style="text-align: center;">39</td>
-<td>敏感に感じてしまうようだ</td>
-<td>敏感地感到好像</td>
-<td>就不由自主地、比别人更敏感地察觉到</td>
-<td>「てしまう」＋「ようだ」都要落地</td>
+<td style="text-align: center;" data-l="#">39</td>
+<td data-l="原文">敏感に感じてしまうようだ</td>
+<td data-l="错译">敏感地感到好像</td>
+<td data-l="正译">就不由自主地、比别人更敏感地察觉到</td>
+<td data-l="为什么错">「てしまう」＋「ようだ」都要落地</td>
 </tr>
 <tr>
-<td style="text-align: center;">40</td>
-<td>混雑する時間帯には本を持ち歩かないようにしている</td>
-<td>在拥挤的时间段不带书</td>
-<td>高峰时段我尽量不带书出门</td>
-<td>「ようにしている」＝有意为之的习惯</td>
+<td style="text-align: center;" data-l="#">40</td>
+<td data-l="原文">混雑する時間帯には本を持ち歩かないようにしている</td>
+<td data-l="错译">在拥挤的时间段不带书</td>
+<td data-l="正译">高峰时段我尽量不带书出门</td>
+<td data-l="为什么错">「ようにしている」＝有意为之的习惯</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="11_1">第 11 章 应急预案：老师真换了段怎么办</h2>
 <h3 id="s111" data-sec="1">11.1 换段的三种可能（以及概率）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>情况</th>
@@ -3367,24 +3416,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>五段原样出现（页码清单全中）</td>
-<td style="text-align: center;">高（≥70%）</td>
-<td>本文五段直接背＋练</td>
+<td data-l="情况">五段原样出现（页码清单全中）</td>
+<td style="text-align: center;" data-l="概率">高（≥70%）</td>
+<td data-l="对策">本文五段直接背＋练</td>
 </tr>
 <tr>
-<td>五段里换掉 1–2 段（考同篇别的段）</td>
-<td style="text-align: center;">中</td>
-<td>用全书第二部同篇的其他句</td>
+<td data-l="情况">五段里换掉 1–2 段（考同篇别的段）</td>
+<td style="text-align: center;" data-l="概率">中</td>
+<td data-l="对策">用全书第二部同篇的其他句</td>
 </tr>
 <tr>
-<td>完全换到未准备的篇（如 3-2 透明な殻）</td>
-<td style="text-align: center;">低</td>
-<td>用第 11.2 的三分钟流程现场处理</td>
+<td data-l="情况">完全换到未准备的篇（如 3-2 透明な殻）</td>
+<td style="text-align: center;" data-l="概率">低</td>
+<td data-l="对策">用第 11.2 的三分钟流程现场处理</td>
 </tr>
 </tbody>
 </table>
 <h3 id="s112" data-sec="1">11.2 三分钟现场处理法（任何一段都能用）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">步</th>
@@ -3394,24 +3443,24 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1（30 秒）</td>
-<td>数句子、圈谓语、定文体（です・ます / だ・である）</td>
-<td>文体决定中文的正式度</td>
+<td style="text-align: center;" data-l="步">1（30 秒）</td>
+<td data-l="动作">数句子、圈谓语、定文体（です・ます / だ・である）</td>
+<td data-l="提示">文体决定中文的正式度</td>
 </tr>
 <tr>
-<td style="text-align: center;">2（60 秒）</td>
-<td>逐句切块：名词块＋助词；把每个助词在心里翻译一次</td>
-<td>「が＝主格/转折」「に＝对象/时间」「を＝宾语」</td>
+<td style="text-align: center;" data-l="步">2（60 秒）</td>
+<td data-l="动作">逐句切块：名词块＋助词；把每个助词在心里翻译一次</td>
+<td data-l="提示">「が＝主格/转折」「に＝对象/时间」「を＝宾语」</td>
 </tr>
 <tr>
-<td style="text-align: center;">3（60 秒）</td>
-<td>找信号词：のに／ので／が／てしまう／れる／ば／ものです</td>
-<td>这七类覆盖 90% 的采分点</td>
+<td style="text-align: center;" data-l="步">3（60 秒）</td>
+<td data-l="动作">找信号词：のに／ので／が／てしまう／れる／ば／ものです</td>
+<td data-l="提示">这七类覆盖 90% 的采分点</td>
 </tr>
 <tr>
-<td style="text-align: center;">4（90 秒）</td>
-<td>写成中文：先主干后修饰，长句切短句</td>
-<td>宁可朴素，不要漏信息</td>
+<td style="text-align: center;" data-l="步">4（90 秒）</td>
+<td data-l="动作">写成中文：先主干后修饰，长句切短句</td>
+<td data-l="提示">宁可朴素，不要漏信息</td>
 </tr>
 </tbody>
 </table>
@@ -3459,7 +3508,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 剩下的只是句型与语序问题。下表按段排列，「本段译法」一栏写的是<strong>在该句语境里的中文</strong>，不是词典义。</p>
 </blockquote>
 <h3 id="121-11-1" data-sec="1">12.1 五-1（1-1）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -3470,93 +3519,93 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>年齢</td>
-<td>ねんれい</td>
-<td>年龄</td>
-<td>年齢を重ねる＝上了年纪</td>
+<td data-l="词">年齢</td>
+<td data-l="读音">ねんれい</td>
+<td data-l="词义">年龄</td>
+<td data-l="本段译法／提示">年齢を重ねる＝上了年纪</td>
 </tr>
 <tr>
-<td>重ねる</td>
-<td>かさねる</td>
-<td>重叠、累积</td>
-<td>不译"重叠"，译"上了（年纪）"</td>
+<td data-l="词">重ねる</td>
+<td data-l="读音">かさねる</td>
+<td data-l="词义">重叠、累积</td>
+<td data-l="本段译法／提示">不译"重叠"，译"上了（年纪）"</td>
 </tr>
 <tr>
-<td>振り返る</td>
-<td>ふりかえる</td>
-<td>回顾、回头看</td>
-<td>回顾</td>
+<td data-l="词">振り返る</td>
+<td data-l="读音">ふりかえる</td>
+<td data-l="词义">回顾、回头看</td>
+<td data-l="本段译法／提示">回顾</td>
 </tr>
 <tr>
-<td>軌跡</td>
-<td>きせき</td>
-<td>轨迹</td>
-<td>轨迹（可补"连成的"）</td>
+<td data-l="词">軌跡</td>
+<td data-l="读音">きせき</td>
+<td data-l="词义">轨迹</td>
+<td data-l="本段译法／提示">轨迹（可补"连成的"）</td>
 </tr>
 <tr>
-<td>改めて</td>
-<td>あらためて</td>
-<td>重新、再一次</td>
-<td>再一次、重新</td>
+<td data-l="词">改めて</td>
+<td data-l="读音">あらためて</td>
+<td data-l="词义">重新、再一次</td>
+<td data-l="本段译法／提示">再一次、重新</td>
 </tr>
 <tr>
-<td>真剣</td>
-<td>しんけん</td>
-<td>认真</td>
-<td>认真地（ナ形容词）</td>
+<td data-l="词">真剣</td>
+<td data-l="读音">しんけん</td>
+<td data-l="词义">认真</td>
+<td data-l="本段译法／提示">认真地（ナ形容词）</td>
 </tr>
 <tr>
-<td>悩む</td>
-<td>なやむ</td>
-<td>苦恼、烦恼</td>
-<td>为选择苦恼</td>
+<td data-l="词">悩む</td>
+<td data-l="读音">なやむ</td>
+<td data-l="词义">苦恼、烦恼</td>
+<td data-l="本段译法／提示">为选择苦恼</td>
 </tr>
 <tr>
-<td>思い出す</td>
-<td>おもいだす</td>
-<td>想起</td>
-<td>记起、还记得</td>
+<td data-l="词">思い出す</td>
+<td data-l="读音">おもいだす</td>
+<td data-l="词义">想起</td>
+<td data-l="本段译法／提示">记起、还记得</td>
 </tr>
 <tr>
-<td>専攻</td>
-<td>せんこう</td>
-<td>专业</td>
-<td>日语学专业</td>
+<td data-l="词">専攻</td>
+<td data-l="读音">せんこう</td>
+<td data-l="词义">专业</td>
+<td data-l="本段译法／提示">日语学专业</td>
 </tr>
 <tr>
-<td>選択</td>
-<td>せんたく</td>
-<td>选择</td>
-<td>选（动词化）</td>
+<td data-l="词">選択</td>
+<td data-l="读音">せんたく</td>
+<td data-l="词义">选择</td>
+<td data-l="本段译法／提示">选（动词化）</td>
 </tr>
 <tr>
-<td>研究者</td>
-<td>けんきゅうしゃ</td>
-<td>研究者</td>
-<td>做研究（的人）</td>
+<td data-l="词">研究者</td>
+<td data-l="读音">けんきゅうしゃ</td>
+<td data-l="词义">研究者</td>
+<td data-l="本段译法／提示">做研究（的人）</td>
 </tr>
 <tr>
-<td>分岐点</td>
-<td>ぶんきてん</td>
-<td>岔路口、分岔点</td>
-<td>岔路口（统一译法）</td>
+<td data-l="词">分岐点</td>
+<td data-l="读音">ぶんきてん</td>
+<td data-l="词义">岔路口、分岔点</td>
+<td data-l="本段译法／提示">岔路口（统一译法）</td>
 </tr>
 <tr>
-<td>可能性</td>
-<td>かのうせい</td>
-<td>可能性</td>
-<td>可能性</td>
+<td data-l="词">可能性</td>
+<td data-l="读音">かのうせい</td>
+<td data-l="词义">可能性</td>
+<td data-l="本段译法／提示">可能性</td>
 </tr>
 <tr>
-<td>選択肢</td>
-<td>せんたくし</td>
-<td>选项</td>
-<td>可供选择的路</td>
+<td data-l="词">選択肢</td>
+<td data-l="读音">せんたくし</td>
+<td data-l="词义">选项</td>
+<td data-l="本段译法／提示">可供选择的路</td>
 </tr>
 </tbody>
 </table>
 <h3 id="122-21-2" data-sec="1">12.2 五-2（1-2）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -3567,63 +3616,63 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>暇</td>
-<td>ひま</td>
-<td>空闲</td>
-<td>一闲下来</td>
+<td data-l="词">暇</td>
+<td data-l="读音">ひま</td>
+<td data-l="词义">空闲</td>
+<td data-l="本段译法／提示">一闲下来</td>
 </tr>
 <tr>
-<td>故郷</td>
-<td>こきょう</td>
-<td>故乡</td>
-<td>故乡</td>
+<td data-l="词">故郷</td>
+<td data-l="读音">こきょう</td>
+<td data-l="词义">故乡</td>
+<td data-l="本段译法／提示">故乡</td>
 </tr>
 <tr>
-<td>思い出される</td>
-<td>おもいだされる</td>
-<td>（自发）不由得想起</td>
-<td><strong>不由得浮现在眼前</strong></td>
+<td data-l="词">思い出される</td>
+<td data-l="读音">おもいだされる</td>
+<td data-l="词义">（自发）不由得想起</td>
+<td data-l="本段译法／提示"><strong>不由得浮现在眼前</strong></td>
 </tr>
 <tr>
-<td>両親</td>
-<td>りょうしん</td>
-<td>父母</td>
-<td>父母</td>
+<td data-l="词">両親</td>
+<td data-l="读音">りょうしん</td>
+<td data-l="词义">父母</td>
+<td data-l="本段译法／提示">父母</td>
 </tr>
 <tr>
-<td>同級生</td>
-<td>どうきゅうせい</td>
-<td>同学</td>
-<td>同学</td>
+<td data-l="词">同級生</td>
+<td data-l="读音">どうきゅうせい</td>
+<td data-l="词义">同学</td>
+<td data-l="本段译法／提示">同学</td>
 </tr>
 <tr>
-<td>懐かしい</td>
-<td>なつかしい</td>
-<td>令人怀念</td>
-<td><strong>让人怀念</strong>（对象作主语→"让人"）</td>
+<td data-l="词">懐かしい</td>
+<td data-l="读音">なつかしい</td>
+<td data-l="词义">令人怀念</td>
+<td data-l="本段译法／提示"><strong>让人怀念</strong>（对象作主语→"让人"）</td>
 </tr>
 <tr>
-<td>冬休み</td>
-<td>ふゆやすみ</td>
-<td>寒假</td>
-<td>寒假</td>
+<td data-l="词">冬休み</td>
+<td data-l="读音">ふゆやすみ</td>
+<td data-l="词义">寒假</td>
+<td data-l="本段译法／提示">寒假</td>
 </tr>
 <tr>
-<td>始まる</td>
-<td>はじまる</td>
-<td>开始</td>
-<td>开始（自动词）</td>
+<td data-l="词">始まる</td>
+<td data-l="读音">はじまる</td>
+<td data-l="词义">开始</td>
+<td data-l="本段译法／提示">开始（自动词）</td>
 </tr>
 <tr>
-<td>ほしい</td>
-<td>—</td>
-<td>想要（てほしい＝希望…）</td>
-<td>盼着</td>
+<td data-l="词">ほしい</td>
+<td data-l="读音">—</td>
+<td data-l="词义">想要（てほしい＝希望…）</td>
+<td data-l="本段译法／提示">盼着</td>
 </tr>
 </tbody>
 </table>
 <h3 id="123-32-2" data-sec="1">12.3 五-3（2-2）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -3634,147 +3683,147 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>夜空</td>
-<td>よぞら</td>
-<td>夜空</td>
-<td>夜空</td>
+<td data-l="词">夜空</td>
+<td data-l="读音">よぞら</td>
+<td data-l="词义">夜空</td>
+<td data-l="本段译法／提示">夜空</td>
 </tr>
 <tr>
-<td>輝く</td>
-<td>かがやく</td>
-<td>闪耀</td>
-<td>闪烁、闪耀</td>
+<td data-l="词">輝く</td>
+<td data-l="读音">かがやく</td>
+<td data-l="词义">闪耀</td>
+<td data-l="本段译法／提示">闪烁、闪耀</td>
 </tr>
 <tr>
-<td>ネオンサイン</td>
-<td>—</td>
-<td>霓虹灯</td>
-<td>霓虹灯</td>
+<td data-l="词">ネオンサイン</td>
+<td data-l="读音">—</td>
+<td data-l="词义">霓虹灯</td>
+<td data-l="本段译法／提示">霓虹灯</td>
 </tr>
 <tr>
-<td>場所</td>
-<td>ばしょ</td>
-<td>地方、位置</td>
-<td>位置</td>
+<td data-l="词">場所</td>
+<td data-l="读音">ばしょ</td>
+<td data-l="词义">地方、位置</td>
+<td data-l="本段译法／提示">位置</td>
 </tr>
 <tr>
-<td>近い／遠い</td>
-<td>ちかい／とおい</td>
-<td>近／远</td>
-<td><strong>看起来近／看起来远</strong></td>
+<td data-l="词">近い／遠い</td>
+<td data-l="读音">ちかい／とおい</td>
+<td data-l="词义">近／远</td>
+<td data-l="本段译法／提示"><strong>看起来近／看起来远</strong></td>
 </tr>
 <tr>
-<td>不思議</td>
-<td>ふしぎ</td>
-<td>不可思议</td>
-<td>不可思议</td>
+<td data-l="词">不思議</td>
+<td data-l="读音">ふしぎ</td>
+<td data-l="词义">不可思议</td>
+<td data-l="本段译法／提示">不可思议</td>
 </tr>
 <tr>
-<td>経験</td>
-<td>けいけん</td>
-<td>经历</td>
-<td>经历、体会</td>
+<td data-l="词">経験</td>
+<td data-l="读音">けいけん</td>
+<td data-l="词义">经历</td>
+<td data-l="本段译法／提示">经历、体会</td>
 </tr>
 <tr>
-<td>色合い</td>
-<td>いろあい</td>
-<td>色调</td>
-<td>色调</td>
+<td data-l="词">色合い</td>
+<td data-l="读音">いろあい</td>
+<td data-l="词义">色调</td>
+<td data-l="本段译法／提示">色调</td>
 </tr>
 <tr>
-<td>明るさ</td>
-<td>あかるさ</td>
-<td>明亮程度</td>
-<td>明暗</td>
+<td data-l="词">明るさ</td>
+<td data-l="读音">あかるさ</td>
+<td data-l="词义">明亮程度</td>
+<td data-l="本段译法／提示">明暗</td>
 </tr>
 <tr>
-<td>違い</td>
-<td>ちがい</td>
-<td>不同、差异</td>
-<td>差异</td>
+<td data-l="词">違い</td>
+<td data-l="读音">ちがい</td>
+<td data-l="词义">不同、差异</td>
+<td data-l="本段译法／提示">差异</td>
 </tr>
 <tr>
-<td>手前</td>
-<td>てまえ</td>
-<td>跟前、这一侧</td>
-<td>眼前（方向上）</td>
+<td data-l="词">手前</td>
+<td data-l="读音">てまえ</td>
+<td data-l="词义">跟前、这一侧</td>
+<td data-l="本段译法／提示">眼前（方向上）</td>
 </tr>
 <tr>
-<td>飛び出す</td>
-<td>とびだす</td>
-<td>突出、跳出</td>
-<td>向眼前突出</td>
+<td data-l="词">飛び出す</td>
+<td data-l="读音">とびだす</td>
+<td data-l="词义">突出、跳出</td>
+<td data-l="本段译法／提示">向眼前突出</td>
 </tr>
 <tr>
-<td>引っ込む</td>
-<td>ひっこむ</td>
-<td>缩进、退入</td>
-<td>向后退缩</td>
+<td data-l="词">引っ込む</td>
+<td data-l="读音">ひっこむ</td>
+<td data-l="词义">缩进、退入</td>
+<td data-l="本段译法／提示">向后退缩</td>
 </tr>
 <tr>
-<td>働き</td>
-<td>はたらき</td>
-<td>作用、功能</td>
-<td>作用、特性</td>
+<td data-l="词">働き</td>
+<td data-l="读音">はたらき</td>
+<td data-l="词义">作用、功能</td>
+<td data-l="本段译法／提示">作用、特性</td>
 </tr>
 <tr>
-<td>利用</td>
-<td>りよう</td>
-<td>利用</td>
-<td>利用</td>
+<td data-l="词">利用</td>
+<td data-l="读音">りよう</td>
+<td data-l="词义">利用</td>
+<td data-l="本段译法／提示">利用</td>
 </tr>
 <tr>
-<td>狭い／広い</td>
-<td>せまい／ひろい</td>
-<td>窄／宽</td>
-<td>狭小／宽敞</td>
+<td data-l="词">狭い／広い</td>
+<td data-l="读音">せまい／ひろい</td>
+<td data-l="词义">窄／宽</td>
+<td data-l="本段译法／提示">狭小／宽敞</td>
 </tr>
 <tr>
-<td>実際</td>
-<td>じっさい</td>
-<td>实际</td>
-<td>比实际（更）</td>
+<td data-l="词">実際</td>
+<td data-l="读音">じっさい</td>
+<td data-l="词义">实际</td>
+<td data-l="本段译法／提示">比实际（更）</td>
 </tr>
 <tr>
-<td>見せる</td>
-<td>みせる</td>
-<td>①使显得 ②表现出 ③给看</td>
-<td><strong>使显得</strong>（本段）</td>
+<td data-l="词">見せる</td>
+<td data-l="读音">みせる</td>
+<td data-l="词义">①使显得 ②表现出 ③给看</td>
+<td data-l="本段译法／提示"><strong>使显得</strong>（本段）</td>
 </tr>
 <tr>
-<td>建築</td>
-<td>けんちく</td>
-<td>建筑</td>
-<td>建筑</td>
+<td data-l="词">建築</td>
+<td data-l="读音">けんちく</td>
+<td data-l="词义">建筑</td>
+<td data-l="本段译法／提示">建筑</td>
 </tr>
 <tr>
-<td>設計家</td>
-<td>せっけいか</td>
-<td>设计师</td>
-<td>建筑设计师</td>
+<td data-l="词">設計家</td>
+<td data-l="读音">せっけいか</td>
+<td data-l="词义">设计师</td>
+<td data-l="本段译法／提示">建筑设计师</td>
 </tr>
 <tr>
-<td>組み合わせ</td>
-<td>くみあわせ</td>
-<td>搭配</td>
-<td>配色、搭配</td>
+<td data-l="词">組み合わせ</td>
+<td data-l="读音">くみあわせ</td>
+<td data-l="词义">搭配</td>
+<td data-l="本段译法／提示">配色、搭配</td>
 </tr>
 <tr>
-<td>工夫</td>
-<td>くふう</td>
-<td>办法、巧思</td>
-<td>费尽心思</td>
+<td data-l="词">工夫</td>
+<td data-l="读音">くふう</td>
+<td data-l="词义">办法、巧思</td>
+<td data-l="本段译法／提示">费尽心思</td>
 </tr>
 <tr>
-<td>凝らす</td>
-<td>こらす</td>
-<td>集中（心思）</td>
-<td>工夫を凝らす＝下功夫</td>
+<td data-l="词">凝らす</td>
+<td data-l="读音">こらす</td>
+<td data-l="词义">集中（心思）</td>
+<td data-l="本段译法／提示">工夫を凝らす＝下功夫</td>
 </tr>
 </tbody>
 </table>
 <h3 id="124-42-3" data-sec="1">12.4 五-4（2-3）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -3785,99 +3834,99 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>信号機</td>
-<td>しんごうき</td>
-<td>红绿灯</td>
-<td>红绿灯、信号灯</td>
+<td data-l="词">信号機</td>
+<td data-l="读音">しんごうき</td>
+<td data-l="词义">红绿灯</td>
+<td data-l="本段译法／提示">红绿灯、信号灯</td>
 </tr>
 <tr>
-<td>止まれ</td>
-<td>とまれ</td>
-<td>停（命令形）</td>
-<td>"停"</td>
+<td data-l="词">止まれ</td>
+<td data-l="读音">とまれ</td>
+<td data-l="词义">停（命令形）</td>
+<td data-l="本段译法／提示">"停"</td>
 </tr>
 <tr>
-<td>進め</td>
-<td>すすめ</td>
-<td>前进（命令形）</td>
-<td>"行"</td>
+<td data-l="词">進め</td>
+<td data-l="读音">すすめ</td>
+<td data-l="词义">前进（命令形）</td>
+<td data-l="本段译法／提示">"行"</td>
 </tr>
 <tr>
-<td>注意</td>
-<td>ちゅうい</td>
-<td>注意</td>
-<td>"注意"</td>
+<td data-l="词">注意</td>
+<td data-l="读音">ちゅうい</td>
+<td data-l="词义">注意</td>
+<td data-l="本段译法／提示">"注意"</td>
 </tr>
 <tr>
-<td>意味</td>
-<td>いみ</td>
-<td>意思、含义</td>
-<td>含义</td>
+<td data-l="词">意味</td>
+<td data-l="读音">いみ</td>
+<td data-l="词义">意思、含义</td>
+<td data-l="本段译法／提示">含义</td>
 </tr>
 <tr>
-<td>示す</td>
-<td>しめす</td>
-<td>表示、显示</td>
-<td>表示</td>
+<td data-l="词">示す</td>
+<td data-l="读音">しめす</td>
+<td data-l="词义">表示、显示</td>
+<td data-l="本段译法／提示">表示</td>
 </tr>
 <tr>
-<td>万国共通</td>
-<td>ばんこくきょうつう</td>
-<td>世界通用</td>
-<td>全世界都一样</td>
+<td data-l="词">万国共通</td>
+<td data-l="读音">ばんこくきょうつう</td>
+<td data-l="词义">世界通用</td>
+<td data-l="本段译法／提示">全世界都一样</td>
 </tr>
 <tr>
-<td>子供</td>
-<td>こども</td>
-<td>小孩</td>
-<td>小孩子</td>
+<td data-l="词">子供</td>
+<td data-l="读音">こども</td>
+<td data-l="词义">小孩</td>
+<td data-l="本段译法／提示">小孩子</td>
 </tr>
 <tr>
-<td>覚える</td>
-<td>おぼえる</td>
-<td>记住</td>
-<td>记住</td>
+<td data-l="词">覚える</td>
+<td data-l="读音">おぼえる</td>
+<td data-l="词义">记住</td>
+<td data-l="本段译法／提示">记住</td>
 </tr>
 <tr>
-<td>感じ</td>
-<td>かんじ</td>
-<td>感受</td>
-<td>感受</td>
+<td data-l="词">感じ</td>
+<td data-l="读音">かんじ</td>
+<td data-l="词义">感受</td>
+<td data-l="本段译法／提示">感受</td>
 </tr>
 <tr>
-<td>心</td>
-<td>こころ</td>
-<td>心、心理</td>
-<td>心理、情绪</td>
+<td data-l="词">心</td>
+<td data-l="读音">こころ</td>
+<td data-l="词义">心、心理</td>
+<td data-l="本段译法／提示">心理、情绪</td>
 </tr>
 <tr>
-<td>左右する</td>
-<td>さゆうする</td>
-<td>左右、支配</td>
-<td>左右</td>
+<td data-l="词">左右する</td>
+<td data-l="读音">さゆうする</td>
+<td data-l="词义">左右、支配</td>
+<td data-l="本段译法／提示">左右</td>
 </tr>
 <tr>
-<td>交差点</td>
-<td>こうさてん</td>
-<td>十字路口</td>
-<td>十字路口</td>
+<td data-l="词">交差点</td>
+<td data-l="读音">こうさてん</td>
+<td data-l="词义">十字路口</td>
+<td data-l="本段译法／提示">十字路口</td>
 </tr>
 <tr>
-<td>巧み</td>
-<td>たくみ</td>
-<td>巧妙</td>
-<td>巧妙地</td>
+<td data-l="词">巧み</td>
+<td data-l="读音">たくみ</td>
+<td data-l="词义">巧妙</td>
+<td data-l="本段译法／提示">巧妙地</td>
 </tr>
 <tr>
-<td>働きかける</td>
-<td>はたらきかける</td>
-<td>对…施加作用</td>
-<td><strong>起作用</strong>（不是"开始工作"）</td>
+<td data-l="词">働きかける</td>
+<td data-l="读音">はたらきかける</td>
+<td data-l="词义">对…施加作用</td>
+<td data-l="本段译法／提示"><strong>起作用</strong>（不是"开始工作"）</td>
 </tr>
 </tbody>
 </table>
 <h3 id="125-53-1-6" data-sec="1">12.5 五-5（3-1）与五-6（课外）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -3888,141 +3937,141 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td>マンガ家</td>
-<td>まんがか</td>
-<td>漫画家</td>
-<td>漫画家</td>
+<td data-l="词">マンガ家</td>
+<td data-l="读音">まんがか</td>
+<td data-l="词义">漫画家</td>
+<td data-l="本段译法／提示">漫画家</td>
 </tr>
 <tr>
-<td>動作</td>
-<td>どうさ</td>
-<td>动作</td>
-<td>动作</td>
+<td data-l="词">動作</td>
+<td data-l="读音">どうさ</td>
+<td data-l="词义">动作</td>
+<td data-l="本段译法／提示">动作</td>
 </tr>
 <tr>
-<td>しぐさ</td>
-<td>しぐさ</td>
-<td>举止、举动</td>
-<td>举止（不是"姿势"）</td>
+<td data-l="词">しぐさ</td>
+<td data-l="读音">しぐさ</td>
+<td data-l="词义">举止、举动</td>
+<td data-l="本段译法／提示">举止（不是"姿势"）</td>
 </tr>
 <tr>
-<td>好奇心</td>
-<td>こうきしん</td>
-<td>好奇心</td>
-<td>好奇心</td>
+<td data-l="词">好奇心</td>
+<td data-l="读音">こうきしん</td>
+<td data-l="词义">好奇心</td>
+<td data-l="本段译法／提示">好奇心</td>
 </tr>
 <tr>
-<td>失敗</td>
-<td>しっぱい</td>
-<td>失败、闪失</td>
-<td>出错、失礼</td>
+<td data-l="词">失敗</td>
+<td data-l="读音">しっぱい</td>
+<td data-l="词义">失败、闪失</td>
+<td data-l="本段译法／提示">出错、失礼</td>
 </tr>
 <tr>
-<td>反応</td>
-<td>はんのう</td>
-<td>反应</td>
-<td>反应（表现出的）</td>
+<td data-l="词">反応</td>
+<td data-l="读音">はんのう</td>
+<td data-l="词义">反应</td>
+<td data-l="本段译法／提示">反应（表现出的）</td>
 </tr>
 <tr>
-<td>敏感</td>
-<td>びんかん</td>
-<td>敏感</td>
-<td>敏感地</td>
+<td data-l="词">敏感</td>
+<td data-l="读音">びんかん</td>
+<td data-l="词义">敏感</td>
+<td data-l="本段译法／提示">敏感地</td>
 </tr>
 <tr>
-<td>感じる</td>
-<td>かんじる</td>
-<td>感到</td>
-<td>察觉到</td>
+<td data-l="词">感じる</td>
+<td data-l="读音">かんじる</td>
+<td data-l="词义">感到</td>
+<td data-l="本段译法／提示">察觉到</td>
 </tr>
 <tr>
-<td>都会</td>
-<td>とかい</td>
-<td>都市</td>
-<td>都市</td>
+<td data-l="词">都会</td>
+<td data-l="读音">とかい</td>
+<td data-l="词义">都市</td>
+<td data-l="本段译法／提示">都市</td>
 </tr>
 <tr>
-<td>携帯電話</td>
-<td>けいたいでんわ</td>
-<td>手机</td>
-<td>手机</td>
+<td data-l="词">携帯電話</td>
+<td data-l="读音">けいたいでんわ</td>
+<td data-l="词义">手机</td>
+<td data-l="本段译法／提示">手机</td>
 </tr>
 <tr>
-<td>過ごす</td>
-<td>すごす</td>
-<td>度过</td>
-<td>打发（时间）</td>
+<td data-l="词">過ごす</td>
+<td data-l="读音">すごす</td>
+<td data-l="词义">度过</td>
+<td data-l="本段译法／提示">打发（时间）</td>
 </tr>
 <tr>
-<td>読書</td>
-<td>どくしょ</td>
-<td>读书</td>
-<td>看书</td>
+<td data-l="词">読書</td>
+<td data-l="读音">どくしょ</td>
+<td data-l="词义">读书</td>
+<td data-l="本段译法／提示">看书</td>
 </tr>
 <tr>
-<td>聴く</td>
-<td>きく</td>
-<td>听</td>
-<td>听（音乐）</td>
+<td data-l="词">聴く</td>
+<td data-l="读音">きく</td>
+<td data-l="词义">听</td>
+<td data-l="本段译法／提示">听（音乐）</td>
 </tr>
 <tr>
-<td>居眠り</td>
-<td>いねむり</td>
-<td>打瞌睡</td>
-<td>打瞌睡</td>
+<td data-l="词">居眠り</td>
+<td data-l="读音">いねむり</td>
+<td data-l="词义">打瞌睡</td>
+<td data-l="本段译法／提示">打瞌睡</td>
 </tr>
 <tr>
-<td>目的地</td>
-<td>もくてきち</td>
-<td>目的地</td>
-<td>目的地、终点站</td>
+<td data-l="词">目的地</td>
+<td data-l="读音">もくてきち</td>
+<td data-l="词义">目的地</td>
+<td data-l="本段译法／提示">目的地、终点站</td>
 </tr>
 <tr>
-<td>一冊</td>
-<td>いっさつ</td>
-<td>一本</td>
-<td>一本（书）</td>
+<td data-l="词">一冊</td>
+<td data-l="读音">いっさつ</td>
+<td data-l="词义">一本</td>
+<td data-l="本段译法／提示">一本（书）</td>
 </tr>
 <tr>
-<td>読み終える</td>
-<td>よみおえる</td>
-<td>读完</td>
-<td>读完</td>
+<td data-l="词">読み終える</td>
+<td data-l="读音">よみおえる</td>
+<td data-l="词义">读完</td>
+<td data-l="本段译法／提示">读完</td>
 </tr>
 <tr>
-<td>混む</td>
-<td>こむ</td>
-<td>拥挤</td>
-<td>拥挤的</td>
+<td data-l="词">混む</td>
+<td data-l="读音">こむ</td>
+<td data-l="词义">拥挤</td>
+<td data-l="本段译法／提示">拥挤的</td>
 </tr>
 <tr>
-<td>集中</td>
-<td>しゅうちゅう</td>
-<td>集中</td>
-<td>集中注意力</td>
+<td data-l="词">集中</td>
+<td data-l="读音">しゅうちゅう</td>
+<td data-l="词义">集中</td>
+<td data-l="本段译法／提示">集中注意力</td>
 </tr>
 <tr>
-<td>混雑</td>
-<td>こんざつ</td>
-<td>拥挤</td>
-<td>高峰、拥挤</td>
+<td data-l="词">混雑</td>
+<td data-l="读音">こんざつ</td>
+<td data-l="词义">拥挤</td>
+<td data-l="本段译法／提示">高峰、拥挤</td>
 </tr>
 <tr>
-<td>時間帯</td>
-<td>じかんたい</td>
-<td>时间段</td>
-<td>时段</td>
+<td data-l="词">時間帯</td>
+<td data-l="读音">じかんたい</td>
+<td data-l="词义">时间段</td>
+<td data-l="本段译法／提示">时段</td>
 </tr>
 <tr>
-<td>持ち歩く</td>
-<td>もちあるく</td>
-<td>随身携带</td>
-<td>带出门</td>
+<td data-l="词">持ち歩く</td>
+<td data-l="读音">もちあるく</td>
+<td data-l="词义">随身携带</td>
+<td data-l="本段译法／提示">带出门</td>
 </tr>
 </tbody>
 </table>
 <h3 id="s126" data-sec="1">12.6 一词多义的三个"考场杀手"</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>词</th>
@@ -4032,19 +4081,19 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td><strong>見せる</strong></td>
-<td>使显得／表现出／给看</td>
-<td>后面接「〜く」「小さく」→ 使显得；接「反応」「態度」→ 表现出；接人＋に → 给看</td>
+<td data-l="词"><strong>見せる</strong></td>
+<td data-l="三种中文">使显得／表现出／给看</td>
+<td data-l="判断方法">后面接「〜く」「小さく」→ 使显得；接「反応」「態度」→ 表现出；接人＋に → 给看</td>
 </tr>
 <tr>
-<td><strong>感じる</strong></td>
-<td>感到／感觉到（自发）／感じさせる＝让人感到</td>
-<td>有「させる」就是"让人"；有「てしまう」就是"不由得"</td>
+<td data-l="词"><strong>感じる</strong></td>
+<td data-l="三种中文">感到／感觉到（自发）／感じさせる＝让人感到</td>
+<td data-l="判断方法">有「させる」就是"让人"；有「てしまう」就是"不由得"</td>
 </tr>
 <tr>
-<td><strong>もの</strong></td>
-<td>东西／（本性）本来就是／ものの＝虽然</td>
-<td>句末「ものです」→ 本来就；「利用したもの」→ 东西／做法</td>
+<td data-l="词"><strong>もの</strong></td>
+<td data-l="三种中文">东西／（本性）本来就是／ものの＝虽然</td>
+<td data-l="判断方法">句末「ものです」→ 本来就；「利用したもの」→ 东西／做法</td>
 </tr>
 </tbody>
 </table>
@@ -4058,7 +4107,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </ul>
 <p><strong>它解决的是"看得懂但写不出"的问题</strong>——这正是第五题最常见的困境。</p>
 <h3 id="132-20-25" data-sec="1">13.2 20 天日程（每天 25 分钟）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">天</th>
@@ -4068,79 +4117,79 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">D1–D2</td>
-<td>五-1：先盲译→对照→回译第 1、4 句</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D1–D2</td>
+<td data-l="内容">五-1：先盲译→对照→回译第 1、4 句</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D3–D4</td>
-<td>五-2：三句全走一遍回译</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D3–D4</td>
+<td data-l="内容">五-2：三句全走一遍回译</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D5–D6</td>
-<td>五-3：三句，重点回译"のに/ので"同句</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D5–D6</td>
+<td data-l="内容">五-3：三句，重点回译"のに/ので"同句</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D7–D8</td>
-<td>五-4：五句，重点回译"ものです/ということになる/といえます"</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D7–D8</td>
+<td data-l="内容">五-4：五句，重点回译"ものです/ということになる/といえます"</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D9–D10</td>
-<td>五-5：两句，重点回译"見せる/てしまう/ようだ"</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D9–D10</td>
+<td data-l="内容">五-5：两句，重点回译"見せる/てしまう/ようだ"</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D11</td>
-<td>五-6 课外段四句</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D11</td>
+<td data-l="内容">五-6 课外段四句</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D12</td>
-<td>第 10 章错译档案 40 例，逐条自问"我会不会这样译"</td>
-<td style="text-align: center;">20 分</td>
+<td style="text-align: center;" data-l="天">D12</td>
+<td data-l="内容">第 10 章错译档案 40 例，逐条自问"我会不会这样译"</td>
+<td style="text-align: center;" data-l="时长">20 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D13</td>
-<td>第 8.2 十个高危词＋8.3 一词多面孔</td>
-<td style="text-align: center;">15 分</td>
+<td style="text-align: center;" data-l="天">D13</td>
+<td data-l="内容">第 8.2 十个高危词＋8.3 一词多面孔</td>
+<td style="text-align: center;" data-l="时长">15 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D14–D15</td>
-<td>五段整体限时盲译（每段 3 分钟，共 15 分钟），对照满分译文</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D14–D15</td>
+<td data-l="内容">五段整体限时盲译（每段 3 分钟，共 15 分钟），对照满分译文</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D16</td>
-<td>只做"回译"：把五段的满分译文译回日语</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D16</td>
+<td data-l="内容">只做"回译"：把五段的满分译文译回日语</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D17</td>
-<td>12 句口诀默写＋第 9.2 五维自评</td>
-<td style="text-align: center;">15 分</td>
+<td style="text-align: center;" data-l="天">D17</td>
+<td data-l="内容">12 句口诀默写＋第 9.2 五维自评</td>
+<td style="text-align: center;" data-l="时长">15 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D18</td>
-<td>全书第二部随机抽 6 句（防换段）</td>
-<td style="text-align: center;">20 分</td>
+<td style="text-align: center;" data-l="天">D18</td>
+<td data-l="内容">全书第二部随机抽 6 句（防换段）</td>
+<td style="text-align: center;" data-l="时长">20 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D19</td>
-<td>全部五段＋课外段再盲译一遍，只统计"漏掉的信号词"</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D19</td>
+<td data-l="内容">全部五段＋课外段再盲译一遍，只统计"漏掉的信号词"</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">D20</td>
-<td>考场 SOP 演练：25 分钟做一套完整第五题（6 段）</td>
-<td style="text-align: center;">25 分</td>
+<td style="text-align: center;" data-l="天">D20</td>
+<td data-l="内容">考场 SOP 演练：25 分钟做一套完整第五题（6 段）</td>
+<td style="text-align: center;" data-l="时长">25 分</td>
 </tr>
 </tbody>
 </table>
 <h3 id="s133" data-sec="1">13.3 记录表（打印出来手填）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>日期</th>
@@ -4152,25 +4201,25 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td></td>
-<td></td>
-<td style="text-align: center;"></td>
-<td></td>
-<td></td>
+<td data-l="日期"></td>
+<td data-l="段"></td>
+<td style="text-align: center;" data-l="盲译自评（0–15）"></td>
+<td data-l="漏掉的信号词"></td>
+<td data-l="明天要记住的一句话"></td>
 </tr>
 <tr>
-<td></td>
-<td></td>
-<td style="text-align: center;"></td>
-<td></td>
-<td></td>
+<td data-l="日期"></td>
+<td data-l="段"></td>
+<td style="text-align: center;" data-l="盲译自评（0–15）"></td>
+<td data-l="漏掉的信号词"></td>
+<td data-l="明天要记住的一句话"></td>
 </tr>
 <tr>
-<td></td>
-<td></td>
-<td style="text-align: center;"></td>
-<td></td>
-<td></td>
+<td data-l="日期"></td>
+<td data-l="段"></td>
+<td style="text-align: center;" data-l="盲译自评（0–15）"></td>
+<td data-l="漏掉的信号词"></td>
+<td data-l="明天要记住的一句话"></td>
 </tr>
 </tbody>
 </table>
@@ -4196,7 +4245,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <blockquote class="bb">
 <p>如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。一生中岔路口无数，小的那些早已忘记，但当年为选择认真苦恼过的情形，我至今还记得。选日语学专业、走研究这条路，对我来说都是人生的大岔路口。要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。</p>
 </blockquote>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -4207,52 +4256,52 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>我上了年纪</td>
-<td>如今年纪大了</td>
-<td>更贴「年齢を重ねた今」的时间感</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="3 分写法">我上了年纪</td>
+<td data-l="5 分写法">如今年纪大了</td>
+<td data-l="差在哪">更贴「年齢を重ねた今」的时间感</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>深深感到人生就是…</td>
-<td>深感：人生真的就是…啊</td>
-<td>冒号＋感叹，保住「なあ」</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="3 分写法">深深感到人生就是…</td>
+<td data-l="5 分写法">深感：人生真的就是…啊</td>
+<td data-l="差在哪">冒号＋感叹，保住「なあ」</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>由岔路口组成的轨迹</td>
-<td>由一个个岔路口连成的轨迹</td>
-<td>"连成"让抽象名词动起来</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="3 分写法">由岔路口组成的轨迹</td>
+<td data-l="5 分写法">由一个个岔路口连成的轨迹</td>
+<td data-l="差在哪">"连成"让抽象名词动起来</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>人生有很多岔路口</td>
-<td>一生中岔路口无数</td>
-<td>中文话题句，更顺</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="3 分写法">人生有很多岔路口</td>
+<td data-l="5 分写法">一生中岔路口无数</td>
+<td data-l="差在哪">中文话题句，更顺</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>认真烦恼过的事</td>
-<td>当年为选择认真苦恼过的情形</td>
-<td>补"当年"，保住「とき」</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="3 分写法">认真烦恼过的事</td>
+<td data-l="5 分写法">当年为选择认真苦恼过的情形</td>
+<td data-l="差在哪">补"当年"，保住「とき」</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>选日语专业</td>
-<td>选日语学专业</td>
-<td>「日本語学」是"日语学"</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="3 分写法">选日语专业</td>
+<td data-l="5 分写法">选日语学专业</td>
+<td data-l="差在哪">「日本語学」是"日语学"</td>
 </tr>
 <tr>
-<td style="text-align: center;">7</td>
-<td>是很大的岔路口</td>
-<td>对我来说都是人生的大岔路口</td>
-<td>主语落地（"对我来说"）</td>
+<td style="text-align: center;" data-l="#">7</td>
+<td data-l="3 分写法">是很大的岔路口</td>
+<td data-l="5 分写法">对我来说都是人生的大岔路口</td>
+<td data-l="差在哪">主语落地（"对我来说"）</td>
 </tr>
 <tr>
-<td style="text-align: center;">8</td>
-<td>如果…选了别的路</td>
-<td>要是在每一个岔路口上我都选了另一条路</td>
-<td>反事实语气＋"每一个"</td>
+<td style="text-align: center;" data-l="#">8</td>
+<td data-l="3 分写法">如果…选了别的路</td>
+<td data-l="5 分写法">要是在每一个岔路口上我都选了另一条路</td>
+<td data-l="差在哪">反事实语气＋"每一个"</td>
 </tr>
 </tbody>
 </table>
@@ -4265,7 +4314,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <blockquote class="bb">
 <p>一闲下来，故乡就不由得浮现在眼前。父母、同学、老师，每一个人都让我无比怀念。我天天盼着寒假能早点开始。</p>
 </blockquote>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -4276,28 +4325,28 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>会想起故乡</td>
-<td>不由得浮现在眼前</td>
-<td>自发受身（0.5→1.5 分）</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="3 分写法">会想起故乡</td>
+<td data-l="5 分写法">不由得浮现在眼前</td>
+<td data-l="差在哪">自发受身（0.5→1.5 分）</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>都很怀念</td>
-<td>都让我无比怀念</td>
-<td>主客关系（本段最大坑）</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="3 分写法">都很怀念</td>
+<td data-l="5 分写法">都让我无比怀念</td>
+<td data-l="差在哪">主客关系（本段最大坑）</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>希望寒假早点开始</td>
-<td>我天天盼着寒假能早点开始</td>
-<td>「てほしい＋思っている」=盼</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="3 分写法">希望寒假早点开始</td>
+<td data-l="5 分写法">我天天盼着寒假能早点开始</td>
+<td data-l="差在哪">「てほしい＋思っている」=盼</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>三句都没主语</td>
-<td>三句用"我"贯穿</td>
-<td>中文必须有感受者</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="3 分写法">三句都没主语</td>
+<td data-l="5 分写法">三句用"我"贯穿</td>
+<td data-l="差在哪">中文必须有感受者</td>
 </tr>
 </tbody>
 </table>
@@ -4310,7 +4359,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <blockquote class="bb">
 <p>话说回来，大家有没有过这样的体会：望着夜空中闪烁的霓虹灯，明明都在同一个位置，红黄两色看着近，青绿两色看着远，心里直觉得不可思议？这是因为，颜色会随色调与明暗的差异分成两种：一种看上去向眼前突出（前进色），一种看上去向后退缩（后退色）。只要善加利用这一特性，甚至能让狭小的房间看起来比实际更宽敞——正因如此，建筑设计师们才在配色上费尽心思、各显其能。</p>
 </blockquote>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -4321,40 +4370,40 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>因为/所以…的经验有没有</td>
-<td>有没有过这样的体会：…？</td>
-<td>主干提前，设问保住</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="3 分写法">因为/所以…的经验有没有</td>
+<td data-l="5 分写法">有没有过这样的体会：…？</td>
+<td data-l="差在哪">主干提前，设问保住</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>在同一个地方</td>
-<td>明明都在同一个位置</td>
-<td>「のに」逆接（1 分）</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="3 分写法">在同一个地方</td>
+<td data-l="5 分写法">明明都在同一个位置</td>
+<td data-l="差在哪">「のに」逆接（1 分）</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>看起来近</td>
-<td>看着近（红黄两色）</td>
-<td>中文成对表述更顺</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="3 分写法">看起来近</td>
+<td data-l="5 分写法">看着近（红黄两色）</td>
+<td data-l="差在哪">中文成对表述更顺</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>有向前突出的和向后缩进的</td>
-<td>分成两种：一种…一种…</td>
-<td>拆句，两条并列清楚</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="3 分写法">有向前突出的和向后缩进的</td>
+<td data-l="5 分写法">分成两种：一种…一种…</td>
+<td data-l="差在哪">拆句，两条并列清楚</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>能看起来比实际大</td>
-<td>让…看起来比实际更宽敞</td>
-<td>「見せる」＝使显得</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="3 分写法">能看起来比实际大</td>
+<td data-l="5 分写法">让…看起来比实际更宽敞</td>
+<td data-l="差在哪">「見せる」＝使显得</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>在配色上下工夫</td>
-<td>才在配色上费尽心思、各显其能</td>
-<td>惯用句＋因果挑明</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="3 分写法">在配色上下工夫</td>
+<td data-l="5 分写法">才在配色上费尽心思、各显其能</td>
+<td data-l="差在哪">惯用句＋因果挑明</td>
 </tr>
 </tbody>
 </table>
@@ -4367,7 +4416,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <blockquote class="bb">
 <p>然而，红灯表示"停"、黄灯表示"注意"、绿灯（青灯）表示"行"——这套含义全世界都一样，而且连小孩子都记得住。这是为什么呢？我们看到颜色，心里就会生出各种各样的感受。反过来说就是——颜色具有左右我们情绪的作用。可以说，十字路口的红绿灯，正是这样巧妙地利用了"颜色能对人的心理起作用"这一点。</p>
 </blockquote>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -4378,34 +4427,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>是世界通用的</td>
-<td>全世界都一样，而且…</td>
-<td>「し」＝并列理由</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="3 分写法">是世界通用的</td>
+<td data-l="5 分写法">全世界都一样，而且…</td>
+<td data-l="差在哪">「し」＝并列理由</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>小孩子也容易记住</td>
-<td>连小孩子都记得住</td>
-<td>「でも」＝连…都</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="3 分写法">小孩子也容易记住</td>
+<td data-l="5 分写法">连小孩子都记得住</td>
+<td data-l="差在哪">「でも」＝连…都</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>有各种感觉</td>
-<td>心里就会生出各种各样的感受</td>
-<td>中文搭配＋程度</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="3 分写法">有各种感觉</td>
+<td data-l="5 分写法">心里就会生出各种各样的感受</td>
+<td data-l="差在哪">中文搭配＋程度</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>有左右我们心理的作用</td>
-<td>反过来说就是——…具有左右我们情绪的作用</td>
-<td>「ということになる」=也就是说</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="3 分写法">有左右我们心理的作用</td>
+<td data-l="5 分写法">反过来说就是——…具有左右我们情绪的作用</td>
+<td data-l="差在哪">「ということになる」=也就是说</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>巧妙利用了…这一点</td>
-<td><strong>可以说</strong>，…正是这样巧妙地利用了"…"这一点</td>
-<td>「といえます」=可以说</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="3 分写法">巧妙利用了…这一点</td>
+<td data-l="5 分写法"><strong>可以说</strong>，…正是这样巧妙地利用了"…"这一点</td>
+<td data-l="差在哪">「といえます」=可以说</td>
 </tr>
 </tbody>
 </table>
@@ -4418,7 +4467,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <blockquote class="bb">
 <p>我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。也正因如此，我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。</p>
 </blockquote>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -4429,39 +4478,39 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>小动作／细微姿势</td>
-<td>不经意的动作／细微的举止</td>
-<td>两处词义（1 分）</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="3 分写法">小动作／细微姿势</td>
+<td data-l="5 分写法">不经意的动作／细微的举止</td>
+<td data-l="差在哪">两处词义（1 分）</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>第二个"所以"</td>
-<td>也正因如此</td>
-<td>中文避免重复连接词</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="3 分写法">第二个"所以"</td>
+<td data-l="5 分写法">也正因如此</td>
+<td data-l="差在哪">中文避免重复连接词</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>失败时</td>
-<td>一出错</td>
-<td>「失敗をする」＝出错／失礼</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="3 分写法">失败时</td>
+<td data-l="5 分写法">一出错</td>
+<td data-l="差在哪">「失敗をする」＝出错／失礼</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>给我看的反应</td>
-<td>对我表现出的反应</td>
-<td><strong>1.5 分</strong></td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="3 分写法">给我看的反应</td>
+<td data-l="5 分写法">对我表现出的反应</td>
+<td data-l="差在哪"><strong>1.5 分</strong></td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>马上比人更敏感地感到</td>
-<td>马上就会不由自主地、比别人更敏感地察觉到</td>
-<td>てしまう＋ようだ＋比較</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="3 分写法">马上比人更敏感地感到</td>
+<td data-l="5 分写法">马上就会不由自主地、比别人更敏感地察觉到</td>
+<td data-l="差在哪">てしまう＋ようだ＋比較</td>
 </tr>
 </tbody>
 </table>
 <h3 id="146-3-5" data-sec="1">14.6 中文润色的六条规则（做完这六条，3 分变 5 分）</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -4471,34 +4520,34 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td><strong>一个"的"字后面不要跟第二个"的"</strong></td>
-<td>"由岔路口组成的轨迹"→"由一个个岔路口连成的轨迹"</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="规则"><strong>一个"的"字后面不要跟第二个"的"</strong></td>
+<td data-l="例">"由岔路口组成的轨迹"→"由一个个岔路口连成的轨迹"</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td><strong>连续两个"所以"改一个</strong></td>
-<td>"所以…所以…"→"因此…也正因如此…"</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="规则"><strong>连续两个"所以"改一个</strong></td>
+<td data-l="例">"所以…所以…"→"因此…也正因如此…"</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td><strong>长定语超过 15 字就切句</strong></td>
-<td>"看起来向眼前突出的颜色"→"一种看上去向眼前突出"</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="规则"><strong>长定语超过 15 字就切句</strong></td>
+<td data-l="例">"看起来向眼前突出的颜色"→"一种看上去向眼前突出"</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td><strong>成对概念用双字词</strong></td>
-<td>"红和黄"→"红黄两色"；"青和绿"→"青绿两色"</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="规则"><strong>成对概念用双字词</strong></td>
+<td data-l="例">"红和黄"→"红黄两色"；"青和绿"→"青绿两色"</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td><strong>连接词先落地再补内容</strong></td>
-<td>"反过来说就是——…"；"可以说，…"</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="规则"><strong>连接词先落地再补内容</strong></td>
+<td data-l="例">"反过来说就是——…"；"可以说，…"</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td><strong>收尾加一个中文特有的"了/啊/呢"</strong></td>
-<td>"就没有今天的我"→"就不会有今天的我了"</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="规则"><strong>收尾加一个中文特有的"了/啊/呢"</strong></td>
+<td data-l="例">"就没有今天的我"→"就不会有今天的我了"</td>
 </tr>
 </tbody>
 </table>
@@ -4513,7 +4562,7 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 <p><strong>换句话说：第五题的 30 分，有近 10 分不是"日语分"，而是"中文分"。</strong> 这也是为什么本文反复强调"润色"——<strong>它是真能加分的动作，不是修饰。</strong></p>
 <hr />
 <h3 id="_2" data-sec="1">附：本文与其它资料的分工</h3>
-<table>
+<table data-cards>
 <thead>
 <tr>
 <th>资料</th>
@@ -4522,20 +4571,20 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
 </thead>
 <tbody>
 <tr>
-<td><strong>本文</strong></td>
-<td>老师点名的 5 段＋1 课外段的<strong>逐句翻译心路</strong>（2.1 万字）</td>
+<td data-l="资料"><strong>本文</strong></td>
+<td data-l="管什么">老师点名的 5 段＋1 课外段的<strong>逐句翻译心路</strong>（2.1 万字）</td>
 </tr>
 <tr>
-<td>语法精讲（第一部）</td>
-<td>语法点为什么会那样（第三/四题）</td>
+<td data-l="资料">语法精讲（第一部）</td>
+<td data-l="管什么">语法点为什么会那样（第三/四题）</td>
 </tr>
 <tr>
-<td>全书第二部</td>
-<td>195 句的<strong>全篇</strong>逐句心路（备用，防止老师临时换段）</td>
+<td data-l="资料">全书第二部</td>
+<td data-l="管什么">195 句的<strong>全篇</strong>逐句心路（备用，防止老师临时换段）</td>
 </tr>
 <tr>
-<td>押题卷答案与详解</td>
-<td>标准答案与采分点</td>
+<td data-l="资料">押题卷答案与详解</td>
+<td data-l="管什么">标准答案与采分点</td>
 </tr>
 </tbody>
 </table>

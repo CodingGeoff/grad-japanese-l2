@@ -191,6 +191,56 @@ footer a{color:var(--navy)}
   table{box-shadow:none; border:1px solid #ccc}
 }
 </style>
+<style id="mob-fix">
+/* ── 手机适配（由 scripts/mobile_fix.py 注入，勿手改，改脚本后重跑） ── */
+@media (max-width: 760px){
+  /* 1) 宽表格 → 卡片行：不再左右滑动 */
+  .tw{overflow-x:visible !important;border:0 !important;border-radius:0 !important;margin:10px 0 !important}
+  table,table[data-cards]{min-width:0 !important;max-width:100% !important;
+    display:block;width:100%;border-collapse:collapse}
+  table[data-cards] thead{display:none}
+  table[data-cards] tbody{display:block;width:100%}
+  table[data-cards] tr{display:block;width:100%;box-sizing:border-box;
+    border:1px solid var(--line,#e3e7f2);border-radius:12px;background:#fff;
+    padding:8px 10px;margin:0 0 8px 0}
+  table[data-cards] td{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px;
+    width:100% !important;box-sizing:border-box;border:0 !important;padding:2px 0 !important;
+    font-size:14.5px;line-height:1.7;text-align:left !important;white-space:normal !important}
+  table[data-cards] td[data-l]:not([data-l=""])::before{
+    content:attr(data-l);font-size:11px;font-weight:700;letter-spacing:.02em;
+    color:#98a1b6;padding-top:3px}
+  table[data-cards] td:first-child{display:block;font-weight:700;color:#2c3550;
+    font-size:15px;margin-bottom:2px}
+  table[data-cards] td:first-child::before{display:block;color:#b3bbd0;margin-bottom:1px;padding-top:0}
+
+  /* 2) 长串（URL / 代码 / 假名长词）允许断行，别把版心撑宽 */
+  body{overflow-wrap:anywhere}
+  code,pre,kbd,samp{white-space:pre-wrap !important;overflow-wrap:anywhere}
+  pre{max-width:100%;overflow-x:auto}
+
+  /* 3) 可点区域够大 + 正文字号适合拇指阅读 */
+  .p{margin:10px 0}
+  a.chip,.seek,.pill,.deep{min-height:0}
+  .seek{padding:2px 7px}
+  input,button,select,textarea{font-size:16px}   /* 避免 iOS 聚焦时自动放大 */
+  .topbar,.mob-modes{gap:6px}
+
+  /* 4) 侧栏抽屉化：默认不占位，点 ☰ 才出现 */
+  .sidebar{position:fixed !important;left:0;top:0;bottom:0;z-index:60;
+    transform:translateX(-100%);transition:transform .22s ease;
+    box-shadow:0 8px 40px rgba(16,24,48,.25)}
+  .sidebar.open{transform:none}
+  .nav-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+  /* 5) 正文两栏/粘性元素在窄屏一律单列 */
+  .cols,.grid2,.two-col{display:block !important}
+  .sticky{position:static !important}
+}
+@media (max-width: 420px){
+  table[data-cards] td{font-size:14px}
+  body{font-size:15px}
+}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -398,7 +448,7 @@ footer a{color:var(--navy)}
 <hr />
 <h2 class="chh" id="ch1">第 0 章 先把这份文档用对</h2>
 <section class="sec" id="sec-ch1-1"><h3 id="ch1-1">0.1 卷面与时间（90 分钟怎么切）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>板块</th>
@@ -409,46 +459,46 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>一 汉字→假名</td>
-<td style="text-align: center;">5×1＝5</td>
-<td style="text-align: center;">3 分钟</td>
-<td>第 1 章</td>
+<td data-l="板块">一 汉字→假名</td>
+<td style="text-align: center;" data-l="分值">5×1＝5</td>
+<td style="text-align: center;" data-l="建议用时">3 分钟</td>
+<td data-l="这份文档对应章节">第 1 章</td>
 </tr>
 <tr>
-<td>二 假名→汉字</td>
-<td style="text-align: center;">5×1＝5</td>
-<td style="text-align: center;">3 分钟</td>
-<td>第 2 章</td>
+<td data-l="板块">二 假名→汉字</td>
+<td style="text-align: center;" data-l="分值">5×1＝5</td>
+<td style="text-align: center;" data-l="建议用时">3 分钟</td>
+<td data-l="这份文档对应章节">第 2 章</td>
 </tr>
 <tr>
-<td>三 语法（填空/选择）</td>
-<td style="text-align: center;">20×1＝20</td>
-<td style="text-align: center;">22 分钟</td>
-<td>第 3 章</td>
+<td data-l="板块">三 语法（填空/选择）</td>
+<td style="text-align: center;" data-l="分值">20×1＝20</td>
+<td style="text-align: center;" data-l="建议用时">22 分钟</td>
+<td data-l="这份文档对应章节">第 3 章</td>
 </tr>
 <tr>
-<td>四 中译日</td>
-<td style="text-align: center;">6×5＝30</td>
-<td style="text-align: center;">25 分钟</td>
-<td>第 4 章</td>
+<td data-l="板块">四 中译日</td>
+<td style="text-align: center;" data-l="分值">6×5＝30</td>
+<td style="text-align: center;" data-l="建议用时">25 分钟</td>
+<td data-l="这份文档对应章节">第 4 章</td>
 </tr>
 <tr>
-<td>五 日译中</td>
-<td style="text-align: center;">6×5＝30</td>
-<td style="text-align: center;">28 分钟</td>
-<td>第 5 章</td>
+<td data-l="板块">五 日译中</td>
+<td style="text-align: center;" data-l="分值">6×5＝30</td>
+<td style="text-align: center;" data-l="建议用时">28 分钟</td>
+<td data-l="这份文档对应章节">第 5 章</td>
 </tr>
 <tr>
-<td>六 课外读解</td>
-<td style="text-align: center;">5×2＝10</td>
-<td style="text-align: center;">7 分钟</td>
-<td>第 6 章</td>
+<td data-l="板块">六 课外读解</td>
+<td style="text-align: center;" data-l="分值">5×2＝10</td>
+<td style="text-align: center;" data-l="建议用时">7 分钟</td>
+<td data-l="这份文档对应章节">第 6 章</td>
 </tr>
 <tr>
-<td>检查</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">2 分钟</td>
-<td>第 8 章清单</td>
+<td data-l="板块">检查</td>
+<td style="text-align: center;" data-l="分值">—</td>
+<td style="text-align: center;" data-l="建议用时">2 分钟</td>
+<td data-l="这份文档对应章节">第 8 章清单</td>
 </tr>
 </tbody>
 </table></div>
@@ -460,7 +510,7 @@ footer a{color:var(--navy)}
 <li><strong>先写骨架，再补修饰</strong>：四题先落句型骨架（～において／～べき／～のは～ためです…），五题先落谓语和连接词（のに／ので／てしまう／ものです）。</li>
 </ol>
 </section><section class="sec deep" id="sec-ch1-3"><h3 id="ch1-3">0.3 全卷答案速览（考前 10 分钟就看这一页）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">题</th>
@@ -469,40 +519,40 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><strong>一</strong> 假名</td>
-<td>1 けんめい｜2 あざやか｜3 はんのう｜4 しょっき｜5 せいざ</td>
+<td style="text-align: center;" data-l="题"><strong>一</strong> 假名</td>
+<td data-l="答案（按题号顺序）">1 けんめい｜2 あざやか｜3 はんのう｜4 しょっき｜5 せいざ</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>一</strong> 若四选一</td>
-<td>B｜D｜A｜D｜C</td>
+<td style="text-align: center;" data-l="题"><strong>一</strong> 若四选一</td>
+<td data-l="答案（按题号顺序）">B｜D｜A｜D｜C</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>二</strong> 汉字</td>
-<td>1 遮る｜2 満ちる｜3 憎む｜4 焦げる｜5 組む</td>
+<td style="text-align: center;" data-l="题"><strong>二</strong> 汉字</td>
+<td data-l="答案（按题号顺序）">1 遮る｜2 満ちる｜3 憎む｜4 焦げる｜5 組む</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>二</strong> 若四选一</td>
-<td>A｜B｜C｜D｜A</td>
+<td style="text-align: center;" data-l="题"><strong>二</strong> 若四选一</td>
+<td data-l="答案（按题号顺序）">A｜B｜C｜D｜A</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>三</strong> 填空（20 空）</td>
-<td>1 に｜2 たり／たり｜3 常に｜4 なくては｜5 代わりに｜6 って｜7 週｜8 に｜9 傍ら｜10 おり｜11 くれる｜12 のに｜13 見せる｜14 われ｜15 によって｜16 でなければならない｜17 やすい｜18 まい｜19 ても｜20 まま</td>
+<td style="text-align: center;" data-l="题"><strong>三</strong> 填空（20 空）</td>
+<td data-l="答案（按题号顺序）">1 に｜2 たり／たり｜3 常に｜4 なくては｜5 代わりに｜6 って｜7 週｜8 に｜9 傍ら｜10 おり｜11 くれる｜12 のに｜13 見せる｜14 われ｜15 によって｜16 でなければならない｜17 やすい｜18 まい｜19 ても｜20 まま</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>三</strong> 若四选一</td>
-<td>A｜A｜B｜B｜A｜B｜C｜D｜C｜C｜B｜A｜D｜A｜D｜D｜D｜B｜C｜C</td>
+<td style="text-align: center;" data-l="题"><strong>三</strong> 若四选一</td>
+<td data-l="答案（按题号顺序）">A｜A｜B｜B｜A｜B｜C｜D｜C｜C｜B｜A｜D｜A｜D｜D｜D｜B｜C｜C</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>四</strong> 中译日</td>
-<td>6 句见 4.2；备用 9 句见 4.5</td>
+<td style="text-align: center;" data-l="题"><strong>四</strong> 中译日</td>
+<td data-l="答案（按题号顺序）">6 句见 4.2；备用 9 句见 4.5</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>五</strong> 日译中</td>
-<td>6 段译文见 5.1–5.6（每段 5 分）</td>
+<td style="text-align: center;" data-l="题"><strong>五</strong> 日译中</td>
+<td data-l="答案（按题号顺序）">6 段译文见 5.1–5.6（每段 5 分）</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong>六</strong> 读解</td>
-<td>1 A｜2 B｜3 C｜4 B｜5 C</td>
+<td style="text-align: center;" data-l="题"><strong>六</strong> 读解</td>
+<td data-l="答案（按题号顺序）">1 A｜2 B｜3 C｜4 B｜5 C</td>
 </tr>
 </tbody>
 </table></div>
@@ -522,7 +572,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>その中から<strong>賢明</strong>な選択をしなくてはなりません。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -531,20 +581,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>けんめい</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>けんめい</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>B</strong>（A げんめい／B けんめい／C けんみょう／D けいめい）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>B</strong>（A げんめい／B けんめい／C けんみょう／D けいめい）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>「賢」只有 <strong>けん</strong> 一个音读，不是 げん；「明」在这里是 <strong>めい</strong>（音读），不是 みょう（那是「名字・本名」的读法）。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">「賢」只有 <strong>けん</strong> 一个音读，不是 げん；「明」在这里是 <strong>めい</strong>（音读），不是 みょう（那是「名字・本名」的读法）。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td><strong>賢明＝けんめい</strong>，和「賢い（かしこい）」是两个词，别混。1-1 的<strong>标题词</strong>，必考级。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容"><strong>賢明＝けんめい</strong>，和「賢い（かしこい）」是两个词，别混。1-1 的<strong>标题词</strong>，必考级。</td>
 </tr>
 </tbody>
 </table></div>
@@ -552,7 +602,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>くすんだ色と<strong>鮮やか</strong>な色とを並べて見たとき、その違いが強められて見える。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -561,20 +611,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>あざやか</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>あざやか</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>D</strong>（A せんやか／B ざんやか／C あざやき／D あざやか）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>D</strong>（A せんやか／B ざんやか／C あざやき／D あざやか）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>「鮮」在「鮮やか」里是<strong>训读 あざ</strong>；形动（ナ形容词）词尾必须是 <strong>-やか</strong>，不是 -やき。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">「鮮」在「鮮やか」里是<strong>训读 あざ</strong>；形动（ナ形容词）词尾必须是 <strong>-やか</strong>，不是 -やき。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td><strong>鮮やか＝あざやか</strong>（鲜艳）；「新鮮（しんせん）」才是音读 せん。同一个字两副读音，这是最爱考的点。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容"><strong>鮮やか＝あざやか</strong>（鲜艳）；「新鮮（しんせん）」才是音读 せん。同一个字两副读音，这是最爱考的点。</td>
 </tr>
 </tbody>
 </table></div>
@@ -582,7 +632,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>その国の人びとが私に見せる<strong>反応</strong>を、人よりも敏感に感じてしまうようだ。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -591,20 +641,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>はんのう</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>はんのう</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>A</strong>（A はんのう／B ばんのう／C はんおう／D はんよう）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>A</strong>（A はんのう／B ばんのう／C はんおう／D はんよう）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>「応」音读 <strong>のう</strong>（不是 おう）；「反」是 <strong>はん</strong>（不是 ばん）。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">「応」音读 <strong>のう</strong>（不是 おう）；「反」是 <strong>はん</strong>（不是 ばん）。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td><strong>反応＝はんのう</strong>，与「対応（たいおう）」的 おう 不同——汉字同、读音不同，是最典型的陷阱。3-1 原句。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容"><strong>反応＝はんのう</strong>，与「対応（たいおう）」的 おう 不同——汉字同、读音不同，是最典型的陷阱。3-1 原句。</td>
 </tr>
 </tbody>
 </table></div>
@@ -612,7 +662,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>低いおぜんで食べていたので、<strong>食器</strong>が口から遠かった。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -621,20 +671,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>しょっき</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>しょっき</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>D</strong>（A しょくき／B しょうっき／C しょくぎ／D しょっき）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>D</strong>（A しょくき／B しょうっき／C しょくぎ／D しょっき）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>「食」＋「器」相接时发生<strong>促音便</strong>：しょく＋き → <strong>しょっき</strong>；「器」是清音 <strong>き</strong>，不是 ぎ。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">「食」＋「器」相接时发生<strong>促音便</strong>：しょく＋き → <strong>しょっき</strong>；「器」是清音 <strong>き</strong>，不是 ぎ。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td>同类促音词：<strong>学校（がっこう）・一緒（いっしょ）・出発（しゅっぱつ）</strong>。凡「く＋か行」多是促音。3-1 原句。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容">同类促音词：<strong>学校（がっこう）・一緒（いっしょ）・出発（しゅっぱつ）</strong>。凡「く＋か行」多是促音。3-1 原句。</td>
 </tr>
 </tbody>
 </table></div>
@@ -642,7 +692,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>韓国女性は<strong>正座</strong>がいいとは思うまい。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -651,20 +701,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>せいざ</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>せいざ</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>C</strong>（A せいき／B せいだ／C せいざ／D しょうざ）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>C</strong>（A せいき／B せいだ／C せいざ／D しょうざ）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>「正」音读 <strong>せい</strong>（しょう 是「正月」等特殊）；「座」音读 <strong>ざ</strong>（浊音），不是 き／だ。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">「正」音读 <strong>せい</strong>（しょう 是「正月」等特殊）；「座」音读 <strong>ざ</strong>（浊音），不是 き／だ。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td><strong>正座＝せいざ</strong>（跪坐）；同字「座」在「座席（ざせき）」里也是 ざ。3-1 原句，与三题第 18 题联动。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容"><strong>正座＝せいざ</strong>（跪坐）；同字「座」在「座席（ざせき）」里也是 ざ。3-1 原句，与三题第 18 题联动。</td>
 </tr>
 </tbody>
 </table></div>
@@ -672,7 +722,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>老师 prep 图 1 顶部就是这张表。<strong>如果真题换词，几乎一定从这 26 条里挑</strong>——所以这张表要能"遮住右边、只看汉字就读出来"。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -683,160 +733,160 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">A1</td>
-<td>賢明</td>
-<td><strong>けんめい</strong></td>
-<td>正卷一-1（★）1-1 标题词</td>
+<td style="text-align: center;" data-l="#">A1</td>
+<td data-l="汉字词">賢明</td>
+<td data-l="假名（要写的）"><strong>けんめい</strong></td>
+<td data-l="出处 / 说明">正卷一-1（★）1-1 标题词</td>
 </tr>
 <tr>
-<td style="text-align: center;">A2</td>
-<td>選択</td>
-<td><strong>せんたく</strong></td>
-<td>补充 1-1、2-10</td>
+<td style="text-align: center;" data-l="#">A2</td>
+<td data-l="汉字词">選択</td>
+<td data-l="假名（要写的）"><strong>せんたく</strong></td>
+<td data-l="出处 / 说明">补充 1-1、2-10</td>
 </tr>
 <tr>
-<td style="text-align: center;">A3</td>
-<td>満ちる</td>
-<td><strong>みちる</strong></td>
-<td>正卷二-2、三-1（★）训读</td>
+<td style="text-align: center;" data-l="#">A3</td>
+<td data-l="汉字词">満ちる</td>
+<td data-l="假名（要写的）"><strong>みちる</strong></td>
+<td data-l="出处 / 说明">正卷二-2、三-1（★）训读</td>
 </tr>
 <tr>
-<td style="text-align: center;">A4</td>
-<td>連続</td>
-<td><strong>れんぞく</strong></td>
-<td>补充 1-2</td>
+<td style="text-align: center;" data-l="#">A4</td>
+<td data-l="汉字词">連続</td>
+<td data-l="假名（要写的）"><strong>れんぞく</strong></td>
+<td data-l="出处 / 说明">补充 1-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">A5</td>
-<td>段階</td>
-<td><strong>だんかい</strong></td>
-<td>补充 1-3（階＝かい）</td>
+<td style="text-align: center;" data-l="#">A5</td>
+<td data-l="汉字词">段階</td>
+<td data-l="假名（要写的）"><strong>だんかい</strong></td>
+<td data-l="出处 / 说明">补充 1-3（階＝かい）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A6</td>
-<td>真剣</td>
-<td><strong>しんけん</strong></td>
-<td>补充 1-4、2-8</td>
+<td style="text-align: center;" data-l="#">A6</td>
+<td data-l="汉字词">真剣</td>
+<td data-l="假名（要写的）"><strong>しんけん</strong></td>
+<td data-l="出处 / 说明">补充 1-4、2-8</td>
 </tr>
 <tr>
-<td style="text-align: center;">A7</td>
-<td>悩む</td>
-<td><strong>なやむ</strong></td>
-<td>补充 1-5、2-9（悩＝なや）</td>
+<td style="text-align: center;" data-l="#">A7</td>
+<td data-l="汉字词">悩む</td>
+<td data-l="假名（要写的）"><strong>なやむ</strong></td>
+<td data-l="出处 / 说明">补充 1-5、2-9（悩＝なや）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A8</td>
-<td>事情</td>
-<td><strong>じじょう</strong></td>
-<td>补充 1-6、2-7（情＝じょう）</td>
+<td style="text-align: center;" data-l="#">A8</td>
+<td data-l="汉字词">事情</td>
+<td data-l="假名（要写的）"><strong>じじょう</strong></td>
+<td data-l="出处 / 说明">补充 1-6、2-7（情＝じょう）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A9</td>
-<td>防ぐ</td>
-<td><strong>ふせぐ</strong></td>
-<td>补充 1-7、2-6</td>
+<td style="text-align: center;" data-l="#">A9</td>
+<td data-l="汉字词">防ぐ</td>
+<td data-l="假名（要写的）"><strong>ふせぐ</strong></td>
+<td data-l="出处 / 说明">补充 1-7、2-6</td>
 </tr>
 <tr>
-<td style="text-align: center;">A10</td>
-<td>人目</td>
-<td><strong>ひとめ</strong></td>
-<td>补充 1-9、2-3、3-24</td>
+<td style="text-align: center;" data-l="#">A10</td>
+<td data-l="汉字词">人目</td>
+<td data-l="假名（要写的）"><strong>ひとめ</strong></td>
+<td data-l="出处 / 说明">补充 1-9、2-3、3-24</td>
 </tr>
 <tr>
-<td style="text-align: center;">A11</td>
-<td>食器</td>
-<td><strong>しょっき</strong></td>
-<td>正卷一-4（★）促音</td>
+<td style="text-align: center;" data-l="#">A11</td>
+<td data-l="汉字词">食器</td>
+<td data-l="假名（要写的）"><strong>しょっき</strong></td>
+<td data-l="出处 / 说明">正卷一-4（★）促音</td>
 </tr>
 <tr>
-<td style="text-align: center;">A12</td>
-<td>遮る</td>
-<td><strong>さえぎる</strong></td>
-<td>正卷二-1、三-11（★）</td>
+<td style="text-align: center;" data-l="#">A12</td>
+<td data-l="汉字词">遮る</td>
+<td data-l="假名（要写的）"><strong>さえぎる</strong></td>
+<td data-l="出处 / 说明">正卷二-1、三-11（★）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A13</td>
-<td>保つ</td>
-<td><strong>たもつ</strong></td>
-<td>正卷三-12（★）</td>
+<td style="text-align: center;" data-l="#">A13</td>
+<td data-l="汉字词">保つ</td>
+<td data-l="假名（要写的）"><strong>たもつ</strong></td>
+<td data-l="出处 / 说明">正卷三-12（★）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A14</td>
-<td>常に</td>
-<td><strong>つねに</strong></td>
-<td>正卷三-3（★）</td>
+<td style="text-align: center;" data-l="#">A14</td>
+<td data-l="汉字词">常に</td>
+<td data-l="假名（要写的）"><strong>つねに</strong></td>
+<td data-l="出处 / 说明">正卷三-3（★）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A15</td>
-<td>焦げる</td>
-<td><strong>こげる</strong></td>
-<td>正卷二-4（★）</td>
+<td style="text-align: center;" data-l="#">A15</td>
+<td data-l="汉字词">焦げる</td>
+<td data-l="假名（要写的）"><strong>こげる</strong></td>
+<td data-l="出处 / 说明">正卷二-4（★）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A16</td>
-<td>肌色</td>
-<td><strong>はだいろ</strong></td>
-<td>补充 1-11、2-4（肌＝はだ）</td>
+<td style="text-align: center;" data-l="#">A16</td>
+<td data-l="汉字词">肌色</td>
+<td data-l="假名（要写的）"><strong>はだいろ</strong></td>
+<td data-l="出处 / 说明">补充 1-11、2-4（肌＝はだ）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A17</td>
-<td>鮮やか</td>
-<td><strong>あざやか</strong></td>
-<td>正卷一-2（★）训读</td>
+<td style="text-align: center;" data-l="#">A17</td>
+<td data-l="汉字词">鮮やか</td>
+<td data-l="假名（要写的）"><strong>あざやか</strong></td>
+<td data-l="出处 / 说明">正卷一-2（★）训读</td>
 </tr>
 <tr>
-<td style="text-align: center;">A18</td>
-<td>正座</td>
-<td><strong>せいざ</strong></td>
-<td>正卷一-5（★）</td>
+<td style="text-align: center;" data-l="#">A18</td>
+<td data-l="汉字词">正座</td>
+<td data-l="假名（要写的）"><strong>せいざ</strong></td>
+<td data-l="出处 / 说明">正卷一-5（★）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A19</td>
-<td>嫌う</td>
-<td><strong>きらう</strong></td>
-<td>补充 1-10、2-2</td>
+<td style="text-align: center;" data-l="#">A19</td>
+<td data-l="汉字词">嫌う</td>
+<td data-l="假名（要写的）"><strong>きらう</strong></td>
+<td data-l="出处 / 说明">补充 1-10、2-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">A20</td>
-<td>憎む</td>
-<td><strong>にくむ</strong></td>
-<td>正卷二-3（★）训读</td>
+<td style="text-align: center;" data-l="#">A20</td>
+<td data-l="汉字词">憎む</td>
+<td data-l="假名（要写的）"><strong>にくむ</strong></td>
+<td data-l="出处 / 说明">正卷二-3（★）训读</td>
 </tr>
 <tr>
-<td style="text-align: center;">A21</td>
-<td>組む</td>
-<td><strong>くむ</strong></td>
-<td>正卷二-5（★）训读</td>
+<td style="text-align: center;" data-l="#">A21</td>
+<td data-l="汉字词">組む</td>
+<td data-l="假名（要写的）"><strong>くむ</strong></td>
+<td data-l="出处 / 说明">正卷二-5（★）训读</td>
 </tr>
 <tr>
-<td style="text-align: center;">A22</td>
-<td>反応</td>
-<td><strong>はんのう</strong></td>
-<td>正卷一-3（★）</td>
+<td style="text-align: center;" data-l="#">A22</td>
+<td data-l="汉字词">反応</td>
+<td data-l="假名（要写的）"><strong>はんのう</strong></td>
+<td data-l="出处 / 说明">正卷一-3（★）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A23</td>
-<td>改めて</td>
-<td><strong>あらためて</strong></td>
-<td>补充 3-2（五-1 也有）</td>
+<td style="text-align: center;" data-l="#">A23</td>
+<td data-l="汉字词">改めて</td>
+<td data-l="假名（要写的）"><strong>あらためて</strong></td>
+<td data-l="出处 / 说明">补充 3-2（五-1 也有）</td>
 </tr>
 <tr>
-<td style="text-align: center;">A24</td>
-<td>（分值注记 5＋5）</td>
-<td>—</td>
-<td>不是词条</td>
+<td style="text-align: center;" data-l="#">A24</td>
+<td data-l="汉字词">（分值注记 5＋5）</td>
+<td data-l="假名（要写的）">—</td>
+<td data-l="出处 / 说明">不是词条</td>
 </tr>
 <tr>
-<td style="text-align: center;">A25</td>
-<td>すぐ前に → 後で</td>
-<td>—</td>
-<td>这是 2-2 的<strong>读解对照</strong>（前进色/后退色），不是读音题</td>
+<td style="text-align: center;" data-l="#">A25</td>
+<td data-l="汉字词">すぐ前に → 後で</td>
+<td data-l="假名（要写的）">—</td>
+<td data-l="出处 / 说明">这是 2-2 的<strong>读解对照</strong>（前进色/后退色），不是读音题</td>
 </tr>
 <tr>
-<td style="text-align: center;">A26</td>
-<td>（字迹存疑）</td>
-<td>—</td>
-<td>不单独命题，其义由 A10「人目」覆盖</td>
+<td style="text-align: center;" data-l="#">A26</td>
+<td data-l="汉字词">（字迹存疑）</td>
+<td data-l="假名（要写的）">—</td>
+<td data-l="出处 / 说明">不单独命题，其义由 A10「人目」覆盖</td>
 </tr>
 </tbody>
 </table></div>
@@ -844,7 +894,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>一题只有 5 分，但如果老师换段、换词，出的<strong>一定是课文里的汉字词</strong>。下面 30 个是五段＋课外段里最可能被挖的，按"看到就能读"的标准过一遍。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>汉字词</th>
@@ -855,99 +905,99 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>分岐点</td>
-<td>ぶんきてん</td>
-<td>交差点</td>
-<td>こうさてん</td>
+<td data-l="汉字词">分岐点</td>
+<td data-l="假名">ぶんきてん</td>
+<td data-l="汉字词">交差点</td>
+<td data-l="假名">こうさてん</td>
 </tr>
 <tr>
-<td>軌跡</td>
-<td>きせき</td>
-<td>万国共通</td>
-<td>ばんこくきょうつう</td>
+<td data-l="汉字词">軌跡</td>
+<td data-l="假名">きせき</td>
+<td data-l="汉字词">万国共通</td>
+<td data-l="假名">ばんこくきょうつう</td>
 </tr>
 <tr>
-<td>専攻</td>
-<td>せんこう</td>
-<td>左右</td>
-<td>さゆう</td>
+<td data-l="汉字词">専攻</td>
+<td data-l="假名">せんこう</td>
+<td data-l="汉字词">左右</td>
+<td data-l="假名">さゆう</td>
 </tr>
 <tr>
-<td>研究者</td>
-<td>けんきゅうしゃ</td>
-<td>巧み</td>
-<td>たくみ</td>
+<td data-l="汉字词">研究者</td>
+<td data-l="假名">けんきゅうしゃ</td>
+<td data-l="汉字词">巧み</td>
+<td data-l="假名">たくみ</td>
 </tr>
 <tr>
-<td>故郷</td>
-<td>こきょう</td>
-<td>漫画家</td>
-<td>まんがか</td>
+<td data-l="汉字词">故郷</td>
+<td data-l="假名">こきょう</td>
+<td data-l="汉字词">漫画家</td>
+<td data-l="假名">まんがか</td>
 </tr>
 <tr>
-<td>両親</td>
-<td>りょうしん</td>
-<td>動作</td>
-<td>どうさ</td>
+<td data-l="汉字词">両親</td>
+<td data-l="假名">りょうしん</td>
+<td data-l="汉字词">動作</td>
+<td data-l="假名">どうさ</td>
 </tr>
 <tr>
-<td>同級生</td>
-<td>どうきゅうせい</td>
-<td>好奇心</td>
-<td>こうきしん</td>
+<td data-l="汉字词">同級生</td>
+<td data-l="假名">どうきゅうせい</td>
+<td data-l="汉字词">好奇心</td>
+<td data-l="假名">こうきしん</td>
 </tr>
 <tr>
-<td>懐かしい</td>
-<td>なつかしい</td>
-<td>敏感</td>
-<td>びんかん</td>
+<td data-l="汉字词">懐かしい</td>
+<td data-l="假名">なつかしい</td>
+<td data-l="汉字词">敏感</td>
+<td data-l="假名">びんかん</td>
 </tr>
 <tr>
-<td>夜空</td>
-<td>よぞら</td>
-<td>混雑</td>
-<td>こんざつ</td>
+<td data-l="汉字词">夜空</td>
+<td data-l="假名">よぞら</td>
+<td data-l="汉字词">混雑</td>
+<td data-l="假名">こんざつ</td>
 </tr>
 <tr>
-<td>輝く</td>
-<td>かがやく</td>
-<td>時間帯</td>
-<td>じかんたい</td>
+<td data-l="汉字词">輝く</td>
+<td data-l="假名">かがやく</td>
+<td data-l="汉字词">時間帯</td>
+<td data-l="假名">じかんたい</td>
 </tr>
 <tr>
-<td>色合い</td>
-<td>いろあい</td>
-<td>居眠り</td>
-<td>いねむり</td>
+<td data-l="汉字词">色合い</td>
+<td data-l="假名">いろあい</td>
+<td data-l="汉字词">居眠り</td>
+<td data-l="假名">いねむり</td>
 </tr>
 <tr>
-<td>明るさ</td>
-<td>あかるさ</td>
-<td>目的地</td>
-<td>もくてきち</td>
+<td data-l="汉字词">明るさ</td>
+<td data-l="假名">あかるさ</td>
+<td data-l="汉字词">目的地</td>
+<td data-l="假名">もくてきち</td>
 </tr>
 <tr>
-<td>建築</td>
-<td>けんちく</td>
-<td>携帯電話</td>
-<td>けいたいでんわ</td>
+<td data-l="汉字词">建築</td>
+<td data-l="假名">けんちく</td>
+<td data-l="汉字词">携帯電話</td>
+<td data-l="假名">けいたいでんわ</td>
 </tr>
 <tr>
-<td>設計</td>
-<td>せっけい</td>
-<td>一冊</td>
-<td>いっさつ</td>
+<td data-l="汉字词">設計</td>
+<td data-l="假名">せっけい</td>
+<td data-l="汉字词">一冊</td>
+<td data-l="假名">いっさつ</td>
 </tr>
 <tr>
-<td>工夫</td>
-<td>くふう</td>
-<td>集中</td>
-<td>しゅうちゅう</td>
+<td data-l="汉字词">工夫</td>
+<td data-l="假名">くふう</td>
+<td data-l="汉字词">集中</td>
+<td data-l="假名">しゅうちゅう</td>
 </tr>
 </tbody>
 </table></div>
 </section><section class="sec deep" id="sec-ch2-5"><h3 id="ch2-5">1.5 读音题最容易掉进去的 6 个坑</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>坑</th>
@@ -957,34 +1007,34 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>长音有无</td>
-<td>食器 <strong>しょっき</strong>（不是 しょくき）</td>
-<td>「く＋か行」多促音</td>
+<td data-l="坑">长音有无</td>
+<td data-l="例子">食器 <strong>しょっき</strong>（不是 しょくき）</td>
+<td data-l="一句话记法">「く＋か行」多促音</td>
 </tr>
 <tr>
-<td>浊音／清音</td>
-<td>正座 <strong>せいざ</strong>（不是 せいさ）</td>
-<td>「座」是浊音</td>
+<td data-l="坑">浊音／清音</td>
+<td data-l="例子">正座 <strong>せいざ</strong>（不是 せいさ）</td>
+<td data-l="一句话记法">「座」是浊音</td>
 </tr>
 <tr>
-<td>おう／のう</td>
-<td>反応 <strong>はんのう</strong>（不是 はんおう）</td>
-<td>「応」在サ变复合里多是 のう</td>
+<td data-l="坑">おう／のう</td>
+<td data-l="例子">反応 <strong>はんのう</strong>（不是 はんおう）</td>
+<td data-l="一句话记法">「応」在サ变复合里多是 のう</td>
 </tr>
 <tr>
-<td>音读／训读混用</td>
-<td>鮮やか <strong>あざやか</strong>（不是 せんやか）</td>
-<td>形容词多是训读</td>
+<td data-l="坑">音读／训读混用</td>
+<td data-l="例子">鮮やか <strong>あざやか</strong>（不是 せんやか）</td>
+<td data-l="一句话记法">形容词多是训读</td>
 </tr>
 <tr>
-<td>めい／みょう</td>
-<td>賢明 <strong>けんめい</strong>（不是 けんみょう）</td>
-<td>「明」＝めい</td>
+<td data-l="坑">めい／みょう</td>
+<td data-l="例子">賢明 <strong>けんめい</strong>（不是 けんみょう）</td>
+<td data-l="一句话记法">「明」＝めい</td>
 </tr>
 <tr>
-<td>长音拉错位置</td>
-<td>両親 <strong>りょうしん</strong>（不是 りょうしん）</td>
-<td>「う」是长音，别写成 りょしん</td>
+<td data-l="坑">长音拉错位置</td>
+<td data-l="例子">両親 <strong>りょうしん</strong>（不是 りょうしん）</td>
+<td data-l="一句话记法">「う」是长音，别写成 りょしん</td>
 </tr>
 </tbody>
 </table></div>
@@ -997,7 +1047,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>白や明るい色の衣服は、外からの熱を<strong>さえぎる</strong>ので、着ていて涼しい。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -1006,20 +1056,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>遮る</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>遮る</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>A</strong>（A 遮る／B 蔽る／C 避る／D 隔る）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>A</strong>（A 遮る／B 蔽る／C 避る／D 隔る）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>「遮る」＝遮挡（光线、热、视线），部首<strong>辶</strong>；「蔽」是「遮蔽」里的蔽，但它不能单独写「蔽る」；「避」是躲避（避ける）；「隔」是隔开（隔てる）。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">「遮る」＝遮挡（光线、热、视线），部首<strong>辶</strong>；「蔽」是「遮蔽」里的蔽，但它不能单独写「蔽る」；「避」是躲避（避ける）；「隔」是隔开（隔てる）。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td><strong>熱を遮る（さえぎる）</strong>：3-1 与 2-1 都出现，是老师 prep 图 1 A12 ＋图 3 E2 双点名。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容"><strong>熱を遮る（さえぎる）</strong>：3-1 与 2-1 都出现，是老师 prep 图 1 A12 ＋图 3 E2 双点名。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1027,7 +1077,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>若い皆さんの人生は、可能性に<strong>みち</strong>ています。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -1036,20 +1086,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>満ちる</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>満ちる</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>B</strong>（A 充ちる／B 満ちる／C 満る／D 盛る）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>B</strong>（A 充ちる／B 満ちる／C 満る／D 盛る）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>标准写法是「<strong>満ちる</strong>」（一段动词，送假名 ちる 必须写）；「充」是「充実」的字，日语不写「充ちる」；「満る」缺送假名；「盛る」是盛东西。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">标准写法是「<strong>満ちる</strong>」（一段动词，送假名 ちる 必须写）；「充」是「充実」的字，日语不写「充ちる」；「満る」缺送假名；「盛る」是盛东西。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td><strong>可能性に満ちています</strong>＝1-1 原句，同时也是三题第 1 题（に満ちる）。一题多考，务必记死。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容"><strong>可能性に満ちています</strong>＝1-1 原句，同时也是三题第 1 题（に満ちる）。一题多考，务必记死。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1057,7 +1107,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>知らない人に<strong>にく</strong>まれてはかなわない。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -1066,20 +1116,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>憎む</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>憎む</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>C</strong>（A 嫌む／B 戒む／C 憎む／D 忌む）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>C</strong>（A 嫌む／B 戒む／C 憎む／D 忌む）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>「憎む」＝憎恨（强烈）；「嫌う」读 <strong>きらう</strong>，读音就不同，是形近＋音近双重陷阱；「戒む」＝警戒；「忌む」＝忌讳。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">「憎む」＝憎恨（强烈）；「嫌う」读 <strong>きらう</strong>，读音就不同，是形近＋音近双重陷阱；「戒む」＝警戒；「忌む」＝忌讳。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td><strong>憎（にく）む ↔ 嫌（きら）う</strong>：老师 prep 同时点名 A19／A20，就是逼你分清这一对。3-1 原句。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容"><strong>憎（にく）む ↔ 嫌（きら）う</strong>：老师 prep 同时点名 A19／A20，就是逼你分清这一对。3-1 原句。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1087,7 +1137,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>この色は<strong>こげ</strong>茶色といって、いちばん暗い色だ。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -1096,20 +1146,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>焦げる</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>焦げる</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>D</strong>（A 焙げる／B 炒げる／C 焼ける／D 焦げる）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>D</strong>（A 焙げる／B 炒げる／C 焼ける／D 焦げる）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td><strong>こげ茶色</strong>＝深棕色，「焦げる」＝烧焦；「焙」「炒」是中文式用字，日语不用；「焼ける」读 やける，意思只是"烧、烤"。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容"><strong>こげ茶色</strong>＝深棕色，「焦げる」＝烧焦；「焙」「炒」是中文式用字，日语不用；「焼ける」读 やける，意思只是"烧、烤"。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td>2-1 原句；<strong>焦げ茶色</strong>是固定说法，出现在五-3 的"暗い色"那段，和 14 题（見せる）连着考。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容">2-1 原句；<strong>焦げ茶色</strong>是固定说法，出现在五-3 的"暗い色"那段，和 14 题（見せる）连着考。</td>
 </tr>
 </tbody>
 </table></div>
@@ -1117,7 +1167,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>両ひざをそろえて、ヒザを<strong>くん</strong>で食べる。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>项</th>
@@ -1126,25 +1176,25 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>你写</strong></td>
-<td><strong>組む</strong></td>
+<td data-l="项"><strong>你写</strong></td>
+<td data-l="内容"><strong>組む</strong></td>
 </tr>
 <tr>
-<td>若四选一</td>
-<td><strong>A</strong>（A 組む／B 結む／C 積む／D 揉む）</td>
+<td data-l="项">若四选一</td>
+<td data-l="内容"><strong>A</strong>（A 組む／B 結む／C 積む／D 揉む）</td>
 </tr>
 <tr>
-<td>为什么</td>
-<td>「（足を）組む」＝盘腿／交叠腿；「結む」不是日语词；「積む」＝堆积（读 つむ）；「揉む」＝揉（读 もむ）。</td>
+<td data-l="项">为什么</td>
+<td data-l="内容">「（足を）組む」＝盘腿／交叠腿；「結む」不是日语词；「積む」＝堆积（读 つむ）；「揉む」＝揉（读 もむ）。</td>
 </tr>
 <tr>
-<td>记忆钩</td>
-<td>3-1 原句「ヒザを組んで」；prep G4 直接点名。<strong>組（く）む</strong>＝组合、交叠。</td>
+<td data-l="项">记忆钩</td>
+<td data-l="内容">3-1 原句「ヒザを組んで」；prep G4 直接点名。<strong>組（く）む</strong>＝组合、交叠。</td>
 </tr>
 </tbody>
 </table></div>
 </section><section class="sec deep" id="sec-ch3-3"><h3 id="ch3-3">2.3 假名→汉字：同偏旁／形近字对照表（这一题的全套陷阱）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>假名</th>
@@ -1155,69 +1205,69 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>さえぎる</td>
-<td><strong>遮</strong>る</td>
-<td>蔽・避・隔</td>
-<td>遮＝挡住光热；蔽只用于「遮蔽」；避＝躲避；隔＝隔开</td>
+<td data-l="假名">さえぎる</td>
+<td data-l="正解"><strong>遮</strong>る</td>
+<td data-l="形近干扰">蔽・避・隔</td>
+<td data-l="一句辨析">遮＝挡住光热；蔽只用于「遮蔽」；避＝躲避；隔＝隔开</td>
 </tr>
 <tr>
-<td>みちる</td>
-<td><strong>満</strong>ちる</td>
-<td>充・盛</td>
-<td>満＝满溢；充＝充实的充；盛＝盛放</td>
+<td data-l="假名">みちる</td>
+<td data-l="正解"><strong>満</strong>ちる</td>
+<td data-l="形近干扰">充・盛</td>
+<td data-l="一句辨析">満＝满溢；充＝充实的充；盛＝盛放</td>
 </tr>
 <tr>
-<td>にくむ</td>
-<td><strong>憎</strong>む</td>
-<td>嫌・戒・忌</td>
-<td>憎＝恨；嫌（きらう）＝讨厌；戒＝警戒；忌＝忌讳</td>
+<td data-l="假名">にくむ</td>
+<td data-l="正解"><strong>憎</strong>む</td>
+<td data-l="形近干扰">嫌・戒・忌</td>
+<td data-l="一句辨析">憎＝恨；嫌（きらう）＝讨厌；戒＝警戒；忌＝忌讳</td>
 </tr>
 <tr>
-<td>こげる</td>
-<td><strong>焦</strong>げる</td>
-<td>焙・炒・焼</td>
-<td>焦＝烧焦；焙/炒是中文用字；焼（や）ける</td>
+<td data-l="假名">こげる</td>
+<td data-l="正解"><strong>焦</strong>げる</td>
+<td data-l="形近干扰">焙・炒・焼</td>
+<td data-l="一句辨析">焦＝烧焦；焙/炒是中文用字；焼（や）ける</td>
 </tr>
 <tr>
-<td>くむ</td>
-<td><strong>組</strong>む</td>
-<td>結・積・揉</td>
-<td>組＝交叠/编组；結（むすぶ）；積（つむ）；揉（もむ）</td>
+<td data-l="假名">くむ</td>
+<td data-l="正解"><strong>組</strong>む</td>
+<td data-l="形近干扰">結・積・揉</td>
+<td data-l="一句辨析">組＝交叠/编组；結（むすぶ）；積（つむ）；揉（もむ）</td>
 </tr>
 <tr>
-<td>ふせぐ</td>
-<td><strong>防</strong>ぐ</td>
-<td>妨・倣</td>
-<td>防＝预防；妨（さまた）げる＝妨碍；倣（なら）う＝模仿</td>
+<td data-l="假名">ふせぐ</td>
+<td data-l="正解"><strong>防</strong>ぐ</td>
+<td data-l="形近干扰">妨・倣</td>
+<td data-l="一句辨析">防＝预防；妨（さまた）げる＝妨碍；倣（なら）う＝模仿</td>
 </tr>
 <tr>
-<td>たもつ</td>
-<td><strong>保</strong>つ</td>
-<td>保・係・補</td>
-<td>保つ＝维持；係＝负责；補＝补</td>
+<td data-l="假名">たもつ</td>
+<td data-l="正解"><strong>保</strong>つ</td>
+<td data-l="形近干扰">保・係・補</td>
+<td data-l="一句辨析">保つ＝维持；係＝负责；補＝补</td>
 </tr>
 <tr>
-<td>つねに</td>
-<td><strong>常</strong>に</td>
-<td>恒・毎</td>
-<td>常に＝经常/总是；恒＝恒久；毎＝每</td>
+<td data-l="假名">つねに</td>
+<td data-l="正解"><strong>常</strong>に</td>
+<td data-l="形近干扰">恒・毎</td>
+<td data-l="一句辨析">常に＝经常/总是；恒＝恒久；毎＝每</td>
 </tr>
 <tr>
-<td>なやむ</td>
-<td><strong>悩</strong>む</td>
-<td>脳・煩</td>
-<td>悩＝苦恼；脳＝大脑；煩（わずら）う</td>
+<td data-l="假名">なやむ</td>
+<td data-l="正解"><strong>悩</strong>む</td>
+<td data-l="形近干扰">脳・煩</td>
+<td data-l="一句辨析">悩＝苦恼；脳＝大脑；煩（わずら）う</td>
 </tr>
 <tr>
-<td>ひとめ</td>
-<td><strong>人目</strong></td>
-<td>一目・人眼</td>
-<td>人目＝旁人的眼光（不是"一眼"）</td>
+<td data-l="假名">ひとめ</td>
+<td data-l="正解"><strong>人目</strong></td>
+<td data-l="形近干扰">一目・人眼</td>
+<td data-l="一句辨析">人目＝旁人的眼光（不是"一眼"）</td>
 </tr>
 </tbody>
 </table></div>
 </section><section class="sec deep" id="sec-ch3-4"><h3 id="ch3-4">2.4 汉字书写：五段里最容易写错的 6 个字</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>字（词）</th>
@@ -1228,40 +1278,40 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>分岐点</td>
-<td><strong>分岐点</strong>（ぶんきてん）</td>
-<td>分歧点</td>
-<td>日语用「岐」（山岔路），「歧」是中文简体，日语不写</td>
+<td data-l="字（词）">分岐点</td>
+<td data-l="正确写法"><strong>分岐点</strong>（ぶんきてん）</td>
+<td data-l="常见错写">分歧点</td>
+<td data-l="要点">日语用「岐」（山岔路），「歧」是中文简体，日语不写</td>
 </tr>
 <tr>
-<td>軌跡</td>
-<td><strong>軌跡</strong>（きせき）</td>
-<td>轨迹</td>
-<td>日语保留「跡」，「迹」是简体中文写法</td>
+<td data-l="字（词）">軌跡</td>
+<td data-l="正确写法"><strong>軌跡</strong>（きせき）</td>
+<td data-l="常见错写">轨迹</td>
+<td data-l="要点">日语保留「跡」，「迹」是简体中文写法</td>
 </tr>
 <tr>
-<td>懐かしい</td>
-<td><strong>懐かしい</strong>（なつかしい）</td>
-<td>怀念かしい</td>
-<td>「懐」＝心、怀；别写成中文"怀"</td>
+<td data-l="字（词）">懐かしい</td>
+<td data-l="正确写法"><strong>懐かしい</strong>（なつかしい）</td>
+<td data-l="常见错写">怀念かしい</td>
+<td data-l="要点">「懐」＝心、怀；别写成中文"怀"</td>
 </tr>
 <tr>
-<td>凝らす</td>
-<td><strong>凝らす</strong>（こらす）</td>
-<td>擬らす</td>
-<td>「工夫を凝らす」＝下功夫；「擬」是模仿</td>
+<td data-l="字（词）">凝らす</td>
+<td data-l="正确写法"><strong>凝らす</strong>（こらす）</td>
+<td data-l="常见错写">擬らす</td>
+<td data-l="要点">「工夫を凝らす」＝下功夫；「擬」是模仿</td>
 </tr>
 <tr>
-<td>輝く</td>
-<td><strong>輝く</strong>（かがやく）</td>
-<td>辉く</td>
-<td>「輝」＝闪耀，日语不简写</td>
+<td data-l="字（词）">輝く</td>
+<td data-l="正确写法"><strong>輝く</strong>（かがやく）</td>
+<td data-l="常见错写">辉く</td>
+<td data-l="要点">「輝」＝闪耀，日语不简写</td>
 </tr>
 <tr>
-<td>貼ってある</td>
-<td><strong>貼ってある</strong>（はってある）</td>
-<td>张ってある</td>
-<td>「貼る」＝张贴；「張る」是拉紧</td>
+<td data-l="字（词）">貼ってある</td>
+<td data-l="正确写法"><strong>貼ってある</strong>（はってある）</td>
+<td data-l="常见错写">张ってある</td>
+<td data-l="要点">「貼る」＝张贴；「張る」是拉紧</td>
 </tr>
 </tbody>
 </table></div>
@@ -1270,7 +1320,7 @@ footer a{color:var(--navy)}
 </blockquote>
 <hr />
 </section><section class="sec deep" id="sec-ch3-5"><h3 id="ch3-5">1.6 二十六词自测表（用手遮住右边，看到汉字就读）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>汉字</th>
@@ -1283,114 +1333,114 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>賢明</td>
-<td>けんめい</td>
-<td style="text-align: center;">☐</td>
-<td>保つ</td>
-<td>たもつ</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">賢明</td>
+<td data-l="假名">けんめい</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">保つ</td>
+<td data-l="假名">たもつ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>選択</td>
-<td>せんたく</td>
-<td style="text-align: center;">☐</td>
-<td>常に</td>
-<td>つねに</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">選択</td>
+<td data-l="假名">せんたく</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">常に</td>
+<td data-l="假名">つねに</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>満ちる</td>
-<td>みちる</td>
-<td style="text-align: center;">☐</td>
-<td>焦げる</td>
-<td>こげる</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">満ちる</td>
+<td data-l="假名">みちる</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">焦げる</td>
+<td data-l="假名">こげる</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>連続</td>
-<td>れんぞく</td>
-<td style="text-align: center;">☐</td>
-<td>肌色</td>
-<td>はだいろ</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">連続</td>
+<td data-l="假名">れんぞく</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">肌色</td>
+<td data-l="假名">はだいろ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>段階</td>
-<td>だんかい</td>
-<td style="text-align: center;">☐</td>
-<td>鮮やか</td>
-<td>あざやか</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">段階</td>
+<td data-l="假名">だんかい</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">鮮やか</td>
+<td data-l="假名">あざやか</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>真剣</td>
-<td>しんけん</td>
-<td style="text-align: center;">☐</td>
-<td>正座</td>
-<td>せいざ</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">真剣</td>
+<td data-l="假名">しんけん</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">正座</td>
+<td data-l="假名">せいざ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>悩む</td>
-<td>なやむ</td>
-<td style="text-align: center;">☐</td>
-<td>嫌う</td>
-<td>きらう</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">悩む</td>
+<td data-l="假名">なやむ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">嫌う</td>
+<td data-l="假名">きらう</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>事情</td>
-<td>じじょう</td>
-<td style="text-align: center;">☐</td>
-<td>憎む</td>
-<td>にくむ</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">事情</td>
+<td data-l="假名">じじょう</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">憎む</td>
+<td data-l="假名">にくむ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>防ぐ</td>
-<td>ふせぐ</td>
-<td style="text-align: center;">☐</td>
-<td>組む</td>
-<td>くむ</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">防ぐ</td>
+<td data-l="假名">ふせぐ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">組む</td>
+<td data-l="假名">くむ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>人目</td>
-<td>ひとめ</td>
-<td style="text-align: center;">☐</td>
-<td>反応</td>
-<td>はんのう</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">人目</td>
+<td data-l="假名">ひとめ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">反応</td>
+<td data-l="假名">はんのう</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>食器</td>
-<td>しょっき</td>
-<td style="text-align: center;">☐</td>
-<td>改めて</td>
-<td>あらためて</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">食器</td>
+<td data-l="假名">しょっき</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">改めて</td>
+<td data-l="假名">あらためて</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>遮る</td>
-<td>さえぎる</td>
-<td style="text-align: center;">☐</td>
-<td>段階／段どり</td>
-<td>だんかい</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">遮る</td>
+<td data-l="假名">さえぎる</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">段階／段どり</td>
+<td data-l="假名">だんかい</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>建築</td>
-<td>けんちく</td>
-<td style="text-align: center;">☐</td>
-<td>工夫</td>
-<td>くふう</td>
-<td style="text-align: center;">☐</td>
+<td data-l="汉字">建築</td>
+<td data-l="假名">けんちく</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="汉字">工夫</td>
+<td data-l="假名">くふう</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>怎么用</strong>：全部读对 → 第一题稳 5 分；有 3 个以上读错 → 考前每晚把这 3 个写成小卡片（正面汉字、背面假名），第二天先测卡片再翻书。</p>
 </section><section class="sec deep" id="sec-ch3-6"><h3 id="ch3-6">1.7 读音题的 12 组易混对照（这是命题人真正在考的东西）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>组</th>
@@ -1401,76 +1451,76 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>明</td>
-<td>賢明 <strong>けんめい</strong></td>
-<td>名字 <strong>みょうじ</strong></td>
-<td>めい／みょう</td>
+<td data-l="组">明</td>
+<td data-l="A">賢明 <strong>けんめい</strong></td>
+<td data-l="B">名字 <strong>みょうじ</strong></td>
+<td data-l="差别">めい／みょう</td>
 </tr>
 <tr>
-<td>応</td>
-<td>反応 <strong>はんのう</strong></td>
-<td>対応 <strong>たいおう</strong></td>
-<td>のう／おう</td>
+<td data-l="组">応</td>
+<td data-l="A">反応 <strong>はんのう</strong></td>
+<td data-l="B">対応 <strong>たいおう</strong></td>
+<td data-l="差别">のう／おう</td>
 </tr>
 <tr>
-<td>食</td>
-<td>食器 <strong>しょっき</strong></td>
-<td>食堂 <strong>しょくどう</strong></td>
-<td>促音有无</td>
+<td data-l="组">食</td>
+<td data-l="A">食器 <strong>しょっき</strong></td>
+<td data-l="B">食堂 <strong>しょくどう</strong></td>
+<td data-l="差别">促音有无</td>
 </tr>
 <tr>
-<td>生</td>
-<td>一生 <strong>いっしょう</strong></td>
-<td>先生 <strong>せんせい</strong></td>
-<td>しょう／せい（本卷不考，但同型）</td>
+<td data-l="组">生</td>
+<td data-l="A">一生 <strong>いっしょう</strong></td>
+<td data-l="B">先生 <strong>せんせい</strong></td>
+<td data-l="差别">しょう／せい（本卷不考，但同型）</td>
 </tr>
 <tr>
-<td>座</td>
-<td>正座 <strong>せいざ</strong></td>
-<td>座席 <strong>ざせき</strong></td>
-<td>ざ（都是浊音，注意别写成 さ）</td>
+<td data-l="组">座</td>
+<td data-l="A">正座 <strong>せいざ</strong></td>
+<td data-l="B">座席 <strong>ざせき</strong></td>
+<td data-l="差别">ざ（都是浊音，注意别写成 さ）</td>
 </tr>
 <tr>
-<td>人</td>
-<td>人目 <strong>ひとめ</strong></td>
-<td>人口 <strong>じんこう</strong></td>
-<td>训读／音读</td>
+<td data-l="组">人</td>
+<td data-l="A">人目 <strong>ひとめ</strong></td>
+<td data-l="B">人口 <strong>じんこう</strong></td>
+<td data-l="差别">训读／音读</td>
 </tr>
 <tr>
-<td>階</td>
-<td>段階 <strong>だんかい</strong></td>
-<td>一階 <strong>いっかい</strong></td>
-<td>促音有无</td>
+<td data-l="组">階</td>
+<td data-l="A">段階 <strong>だんかい</strong></td>
+<td data-l="B">一階 <strong>いっかい</strong></td>
+<td data-l="差别">促音有无</td>
 </tr>
 <tr>
-<td>真</td>
-<td>真剣 <strong>しんけん</strong></td>
-<td>写真 <strong>しゃしん</strong></td>
-<td>しん／しゃ</td>
+<td data-l="组">真</td>
+<td data-l="A">真剣 <strong>しんけん</strong></td>
+<td data-l="B">写真 <strong>しゃしん</strong></td>
+<td data-l="差别">しん／しゃ</td>
 </tr>
 <tr>
-<td>情</td>
-<td>事情 <strong>じじょう</strong></td>
-<td>情報 <strong>じょうほう</strong></td>
-<td>じょう</td>
+<td data-l="组">情</td>
+<td data-l="A">事情 <strong>じじょう</strong></td>
+<td data-l="B">情報 <strong>じょうほう</strong></td>
+<td data-l="差别">じょう</td>
 </tr>
 <tr>
-<td>肌</td>
-<td>肌色 <strong>はだいろ</strong></td>
-<td>肌着 <strong>はだぎ</strong></td>
-<td>都是训读 はだ</td>
+<td data-l="组">肌</td>
+<td data-l="A">肌色 <strong>はだいろ</strong></td>
+<td data-l="B">肌着 <strong>はだぎ</strong></td>
+<td data-l="差别">都是训读 はだ</td>
 </tr>
 <tr>
-<td>悩</td>
-<td>悩む <strong>なやむ</strong></td>
-<td>悩み <strong>なやみ</strong></td>
-<td>送假名 む／み</td>
+<td data-l="组">悩</td>
+<td data-l="A">悩む <strong>なやむ</strong></td>
+<td data-l="B">悩み <strong>なやみ</strong></td>
+<td data-l="差别">送假名 む／み</td>
 </tr>
 <tr>
-<td>焦</td>
-<td>焦げる <strong>こげる</strong></td>
-<td>焦る <strong>あせる</strong></td>
-<td>同一汉字两个训读！</td>
+<td data-l="组">焦</td>
+<td data-l="A">焦げる <strong>こげる</strong></td>
+<td data-l="B">焦る <strong>あせる</strong></td>
+<td data-l="差别">同一汉字两个训读！</td>
 </tr>
 </tbody>
 </table></div>
@@ -1478,7 +1528,7 @@ footer a{color:var(--navy)}
 <p>最后一组要特别记：<strong>焦げる＝こげる（烧焦）</strong>，而 <strong>焦る＝あせる（着急）</strong>。同一个字、两个训读，这类词最容易在选择题里设陷阱。</p>
 </blockquote>
 </section><section class="sec" id="sec-ch3-7"><h3 id="ch3-7">2.5 形近字扩充 12 组（第二题的完整陷阱库）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>假名</th>
@@ -1489,81 +1539,81 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>ふせぐ</td>
-<td><strong>防</strong>ぐ</td>
-<td>妨・倣</td>
-<td>防＝预防（防ぐ）；妨＝妨碍（妨げる）；倣＝模仿（倣う）</td>
+<td data-l="假名">ふせぐ</td>
+<td data-l="正解"><strong>防</strong>ぐ</td>
+<td data-l="干扰字">妨・倣</td>
+<td data-l="辨析">防＝预防（防ぐ）；妨＝妨碍（妨げる）；倣＝模仿（倣う）</td>
 </tr>
 <tr>
-<td>たもつ</td>
-<td><strong>保</strong>つ</td>
-<td>補・係</td>
-<td>保つ＝维持；補う（おぎなう）＝补充；係＝负责</td>
+<td data-l="假名">たもつ</td>
+<td data-l="正解"><strong>保</strong>つ</td>
+<td data-l="干扰字">補・係</td>
+<td data-l="辨析">保つ＝维持；補う（おぎなう）＝补充；係＝负责</td>
 </tr>
 <tr>
-<td>つねに</td>
-<td><strong>常</strong>に</td>
-<td>恒・毎</td>
-<td>常に＝经常；恒＝恒久；毎＝每</td>
+<td data-l="假名">つねに</td>
+<td data-l="正解"><strong>常</strong>に</td>
+<td data-l="干扰字">恒・毎</td>
+<td data-l="辨析">常に＝经常；恒＝恒久；毎＝每</td>
 </tr>
 <tr>
-<td>なやむ</td>
-<td><strong>悩</strong>む</td>
-<td>脳・煩</td>
-<td>悩＝苦恼；脳＝大脑（のう）；煩う（わずらう）＝烦恼</td>
+<td data-l="假名">なやむ</td>
+<td data-l="正解"><strong>悩</strong>む</td>
+<td data-l="干扰字">脳・煩</td>
+<td data-l="辨析">悩＝苦恼；脳＝大脑（のう）；煩う（わずらう）＝烦恼</td>
 </tr>
 <tr>
-<td>ひとめ</td>
-<td><strong>人目</strong></td>
-<td>一目</td>
-<td>人目＝旁人的眼光；一目＝一眼（一目でわかる）</td>
+<td data-l="假名">ひとめ</td>
+<td data-l="正解"><strong>人目</strong></td>
+<td data-l="干扰字">一目</td>
+<td data-l="辨析">人目＝旁人的眼光；一目＝一眼（一目でわかる）</td>
 </tr>
 <tr>
-<td>みちる</td>
-<td><strong>満</strong>ちる</td>
-<td>充・盛</td>
-<td>満ちる＝充满；充実；盛る＝盛放</td>
+<td data-l="假名">みちる</td>
+<td data-l="正解"><strong>満</strong>ちる</td>
+<td data-l="干扰字">充・盛</td>
+<td data-l="辨析">満ちる＝充满；充実；盛る＝盛放</td>
 </tr>
 <tr>
-<td>にくむ</td>
-<td><strong>憎</strong>む</td>
-<td>嫌・忌</td>
-<td>憎む＝恨；嫌う（きらう）＝讨厌；忌む＝忌讳</td>
+<td data-l="假名">にくむ</td>
+<td data-l="正解"><strong>憎</strong>む</td>
+<td data-l="干扰字">嫌・忌</td>
+<td data-l="辨析">憎む＝恨；嫌う（きらう）＝讨厌；忌む＝忌讳</td>
 </tr>
 <tr>
-<td>こげる</td>
-<td><strong>焦</strong>げる</td>
-<td>焼・焙</td>
-<td>焦げる＝烧焦；焼ける＝烧、烤</td>
+<td data-l="假名">こげる</td>
+<td data-l="正解"><strong>焦</strong>げる</td>
+<td data-l="干扰字">焼・焙</td>
+<td data-l="辨析">焦げる＝烧焦；焼ける＝烧、烤</td>
 </tr>
 <tr>
-<td>くむ</td>
-<td><strong>組</strong>む</td>
-<td>結・積</td>
-<td>組む＝交叠/编组；結ぶ＝系；積む＝堆</td>
+<td data-l="假名">くむ</td>
+<td data-l="正解"><strong>組</strong>む</td>
+<td data-l="干扰字">結・積</td>
+<td data-l="辨析">組む＝交叠/编组；結ぶ＝系；積む＝堆</td>
 </tr>
 <tr>
-<td>さえぎる</td>
-<td><strong>遮</strong>る</td>
-<td>蔽・避</td>
-<td>遮る＝挡住；避ける＝躲避；遮蔽（しゃへい）＝遮蔽</td>
+<td data-l="假名">さえぎる</td>
+<td data-l="正解"><strong>遮</strong>る</td>
+<td data-l="干扰字">蔽・避</td>
+<td data-l="辨析">遮る＝挡住；避ける＝躲避；遮蔽（しゃへい）＝遮蔽</td>
 </tr>
 <tr>
-<td>あざやか</td>
-<td><strong>鮮</strong>やか</td>
-<td>鮮明</td>
-<td>鮮やか＝鲜艳；鮮明（せんめい）＝鲜明</td>
+<td data-l="假名">あざやか</td>
+<td data-l="正解"><strong>鮮</strong>やか</td>
+<td data-l="干扰字">鮮明</td>
+<td data-l="辨析">鮮やか＝鲜艳；鮮明（せんめい）＝鲜明</td>
 </tr>
 <tr>
-<td>けんめい</td>
-<td><strong>賢明</strong></td>
-<td>賢名</td>
-<td>賢明＝明智；"賢名"不是词</td>
+<td data-l="假名">けんめい</td>
+<td data-l="正解"><strong>賢明</strong></td>
+<td data-l="干扰字">賢名</td>
+<td data-l="辨析">賢明＝明智；"賢名"不是词</td>
 </tr>
 </tbody>
 </table></div>
 </section><section class="sec deep" id="sec-ch3-8"><h3 id="ch3-8">2.6 假名→汉字自测表（遮右边，把汉字写出来）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>假名</th>
@@ -1576,52 +1626,52 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>さえぎる</td>
-<td>遮る</td>
-<td style="text-align: center;">☐</td>
-<td>こげる</td>
-<td>焦げる</td>
-<td style="text-align: center;">☐</td>
+<td data-l="假名">さえぎる</td>
+<td data-l="汉字">遮る</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="假名">こげる</td>
+<td data-l="汉字">焦げる</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>みちる</td>
-<td>満ちる</td>
-<td style="text-align: center;">☐</td>
-<td>くむ</td>
-<td>組む</td>
-<td style="text-align: center;">☐</td>
+<td data-l="假名">みちる</td>
+<td data-l="汉字">満ちる</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="假名">くむ</td>
+<td data-l="汉字">組む</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>にくむ</td>
-<td>憎む</td>
-<td style="text-align: center;">☐</td>
-<td>ふせぐ</td>
-<td>防ぐ</td>
-<td style="text-align: center;">☐</td>
+<td data-l="假名">にくむ</td>
+<td data-l="汉字">憎む</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="假名">ふせぐ</td>
+<td data-l="汉字">防ぐ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>たもつ</td>
-<td>保つ</td>
-<td style="text-align: center;">☐</td>
-<td>つねに</td>
-<td>常に</td>
-<td style="text-align: center;">☐</td>
+<td data-l="假名">たもつ</td>
+<td data-l="汉字">保つ</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="假名">つねに</td>
+<td data-l="汉字">常に</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>なやむ</td>
-<td>悩む</td>
-<td style="text-align: center;">☐</td>
-<td>ひとめ</td>
-<td>人目</td>
-<td style="text-align: center;">☐</td>
+<td data-l="假名">なやむ</td>
+<td data-l="汉字">悩む</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="假名">ひとめ</td>
+<td data-l="汉字">人目</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 <tr>
-<td>きらう</td>
-<td>嫌う</td>
-<td style="text-align: center;">☐</td>
-<td>はだいろ</td>
-<td>肌色</td>
-<td style="text-align: center;">☐</td>
+<td data-l="假名">きらう</td>
+<td data-l="汉字">嫌う</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
+<td data-l="假名">はだいろ</td>
+<td data-l="汉字">肌色</td>
+<td style="text-align: center;" data-l="✔／✘">☐</td>
 </tr>
 </tbody>
 </table></div>
@@ -1632,7 +1682,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>用法：左边是"空前空后"，中间加粗的是<strong>你要写进去的词</strong>；右边一列是"为什么"，考场上不用写，只用来核对。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -1644,144 +1694,144 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>可能性（　）満ちています</td>
-<td style="text-align: center;"><strong>に</strong></td>
-<td>「N に満ちる」固定搭配，に 表示"充满"的对象</td>
-<td>1-1</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="空前 … 空后">可能性（　）満ちています</td>
+<td style="text-align: center;" data-l="填空答案"><strong>に</strong></td>
+<td data-l="为什么（一句）">「N に満ちる」固定搭配，に 表示"充满"的对象</td>
+<td data-l="出处">1-1</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>決め（　）、…進ん（　）する</td>
-<td style="text-align: center;"><strong>たり／たり</strong></td>
-<td>「～たり～たりする」列举动作；两个都要 たり</td>
-<td>1-1</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="空前 … 空后">決め（　）、…進ん（　）する</td>
+<td style="text-align: center;" data-l="填空答案"><strong>たり／たり</strong></td>
+<td data-l="为什么（一句）">「～たり～たりする」列举动作；两个都要 たり</td>
+<td data-l="出处">1-1</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>私たちは（　）分岐点に立っている</td>
-<td style="text-align: center;"><strong>常に</strong></td>
-<td>"经常／总是"，与"随时都可能"呼应；一応/いつか/もともと 都不合</td>
-<td>1-1</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="空前 … 空后">私たちは（　）分岐点に立っている</td>
+<td style="text-align: center;" data-l="填空答案"><strong>常に</strong></td>
+<td data-l="为什么（一句）">"经常／总是"，与"随时都可能"呼应；一応/いつか/もともと 都不合</td>
+<td data-l="出处">1-1</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>賢明な選択をし（　）なりません</td>
-<td style="text-align: center;"><strong>なくては</strong></td>
-<td>「～なくてはならない」＝必须（课文原句用 なくては）</td>
-<td>1-1</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="空前 … 空后">賢明な選択をし（　）なりません</td>
+<td style="text-align: center;" data-l="填空答案"><strong>なくては</strong></td>
+<td data-l="为什么（一句）">「～なくてはならない」＝必须（课文原句用 なくては）</td>
+<td data-l="出处">1-1</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>授業時間数が少ない（　）、選択科目があって</td>
-<td style="text-align: center;"><strong>代わりに</strong></td>
-<td>"作为补偿／与之相对"，转折补偿句型「～かわりに」</td>
-<td>1-2</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="空前 … 空后">授業時間数が少ない（　）、選択科目があって</td>
+<td style="text-align: center;" data-l="填空答案"><strong>代わりに</strong></td>
+<td data-l="为什么（一句）">"作为补偿／与之相对"，转折补偿句型「～かわりに」</td>
+<td data-l="出处">1-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>ポスターが貼っ（　）あります</td>
-<td style="text-align: center;"><strong>て</strong></td>
-<td>他动词＋てある＝状态存续（貼ってある＝贴着）</td>
-<td>1-2</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="空前 … 空后">ポスターが貼っ（　）あります</td>
+<td style="text-align: center;" data-l="填空答案"><strong>て</strong></td>
+<td data-l="为什么（一句）">他动词＋てある＝状态存续（貼ってある＝贴着）</td>
+<td data-l="出处">1-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">7</td>
-<td>日本語の授業は（　）に 4 時間あります</td>
-<td style="text-align: center;"><strong>週</strong></td>
-<td>「週に＋数量」＝每周…；週間/毎週/週ごとに 都不接「に4時間」</td>
-<td>1-2</td>
+<td style="text-align: center;" data-l="#">7</td>
+<td data-l="空前 … 空后">日本語の授業は（　）に 4 時間あります</td>
+<td style="text-align: center;" data-l="填空答案"><strong>週</strong></td>
+<td data-l="为什么（一句）">「週に＋数量」＝每周…；週間/毎週/週ごとに 都不接「に4時間」</td>
+<td data-l="出处">1-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">8</td>
-<td>先生のお言葉を胸（　）、頑張ろうと思います</td>
-<td style="text-align: center;"><strong>に</strong></td>
-<td>「胸に（抱いて）」＝把…记在心里（惯用）</td>
-<td>1-2</td>
+<td style="text-align: center;" data-l="#">8</td>
+<td data-l="空前 … 空后">先生のお言葉を胸（　）、頑張ろうと思います</td>
+<td style="text-align: center;" data-l="填空答案"><strong>に</strong></td>
+<td data-l="为什么（一句）">「胸に（抱いて）」＝把…记在心里（惯用）</td>
+<td data-l="出处">1-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">9</td>
-<td>勉強の（　）、アルバイトをしています</td>
-<td style="text-align: center;"><strong>傍ら</strong></td>
-<td>「～の傍ら」＝一边…一边（书面）；ついで/そば/あいだ 均不合</td>
-<td>1-3</td>
+<td style="text-align: center;" data-l="#">9</td>
+<td data-l="空前 … 空后">勉強の（　）、アルバイトをしています</td>
+<td style="text-align: center;" data-l="填空答案"><strong>傍ら</strong></td>
+<td data-l="为什么（一句）">「～の傍ら」＝一边…一边（书面）；ついで/そば/あいだ 均不合</td>
+<td data-l="出处">1-3</td>
 </tr>
 <tr>
-<td style="text-align: center;">10</td>
-<td>演習は二つとって（　）、来月に発表が回ってくる</td>
-<td style="text-align: center;"><strong>おり</strong></td>
-<td>「～ており」＝书面中顿（ておる 的连用形）</td>
-<td>1-3</td>
+<td style="text-align: center;" data-l="#">10</td>
+<td data-l="空前 … 空后">演習は二つとって（　）、来月に発表が回ってくる</td>
+<td style="text-align: center;" data-l="填空答案"><strong>おり</strong></td>
+<td data-l="为什么（一句）">「～ており」＝书面中顿（ておる 的连用形）</td>
+<td data-l="出处">1-3</td>
 </tr>
 <tr>
-<td style="text-align: center;">11</td>
-<td>外からの熱を遮って（　）ので、涼しく</td>
-<td style="text-align: center;"><strong>くれる</strong></td>
-<td>授受：衣服"为我们"遮热 → てくれる</td>
-<td>2-1</td>
+<td style="text-align: center;" data-l="#">11</td>
+<td data-l="空前 … 空后">外からの熱を遮って（　）ので、涼しく</td>
+<td style="text-align: center;" data-l="填空答案"><strong>くれる</strong></td>
+<td data-l="为什么（一句）">授受：衣服"为我们"遮热 → てくれる</td>
+<td data-l="出处">2-1</td>
 </tr>
 <tr>
-<td style="text-align: center;">12</td>
-<td>暖かさを保つ（　）役立つのです</td>
-<td style="text-align: center;"><strong>のに</strong></td>
-<td>「～のに役立つ」＝对…有用（不是 ので！这是官方例题原句）</td>
-<td>2-1</td>
+<td style="text-align: center;" data-l="#">12</td>
+<td data-l="空前 … 空后">暖かさを保つ（　）役立つのです</td>
+<td style="text-align: center;" data-l="填空答案"><strong>のに</strong></td>
+<td data-l="为什么（一句）">「～のに役立つ」＝对…有用（不是 ので！这是官方例题原句）</td>
+<td data-l="出处">2-1</td>
 </tr>
 <tr>
-<td style="text-align: center;">13</td>
-<td>体を小さく（　）ます</td>
-<td style="text-align: center;"><strong>見せる</strong></td>
-<td>他动词"使显得"；見える 是自动词（小さく見えます）</td>
-<td>2-1</td>
+<td style="text-align: center;" data-l="#">13</td>
+<td data-l="空前 … 空后">体を小さく（　）ます</td>
+<td style="text-align: center;" data-l="填空答案"><strong>見せる</strong></td>
+<td data-l="为什么（一句）">他动词"使显得"；見える 是自动词（小さく見えます）</td>
+<td data-l="出处">2-1</td>
 </tr>
 <tr>
-<td style="text-align: center;">14</td>
-<td>もし、暗い色が使（　）ると、湿っぽくなり</td>
-<td style="text-align: center;"><strong>われ</strong></td>
-<td>使われる＋と → 使われ＋と（被动连用形＋と）</td>
-<td>2-2</td>
+<td style="text-align: center;" data-l="#">14</td>
+<td data-l="空前 … 空后">もし、暗い色が使（　）ると、湿っぽくなり</td>
+<td style="text-align: center;" data-l="填空答案"><strong>われ</strong></td>
+<td data-l="为什么（一句）">使われる＋と → 使われ＋と（被动连用形＋と）</td>
+<td data-l="出处">2-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">15</td>
-<td>色の組み合わせ（　）、いろいろな印象を与える</td>
-<td style="text-align: center;"><strong>によって</strong></td>
-<td>"根据／依…而"，表示依据</td>
-<td>2-2</td>
+<td style="text-align: center;" data-l="#">15</td>
+<td data-l="空前 … 空后">色の組み合わせ（　）、いろいろな印象を与える</td>
+<td style="text-align: center;" data-l="填空答案"><strong>によって</strong></td>
+<td data-l="为什么（一句）">"根据／依…而"，表示依据</td>
+<td data-l="出处">2-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">16</td>
-<td>誰にでも理解できるもの（　）</td>
-<td style="text-align: center;"><strong>でなければならない</strong></td>
-<td>「～でなければならない」＝必须是（义务）</td>
-<td>2-3</td>
+<td style="text-align: center;" data-l="#">16</td>
+<td data-l="空前 … 空后">誰にでも理解できるもの（　）</td>
+<td style="text-align: center;" data-l="填空答案"><strong>でなければならない</strong></td>
+<td data-l="为什么（一句）">「～でなければならない」＝必须是（义务）</td>
+<td data-l="出处">2-3</td>
 </tr>
 <tr>
-<td style="text-align: center;">17</td>
-<td>小さい子供でも覚え（　）ものです</td>
-<td style="text-align: center;"><strong>やすい</strong></td>
-<td>「～やすい」＝容易…（与 にくい 相对）</td>
-<td>2-3</td>
+<td style="text-align: center;" data-l="#">17</td>
+<td data-l="空前 … 空后">小さい子供でも覚え（　）ものです</td>
+<td style="text-align: center;" data-l="填空答案"><strong>やすい</strong></td>
+<td data-l="为什么（一句）">「～やすい」＝容易…（与 にくい 相对）</td>
+<td data-l="出处">2-3</td>
 </tr>
 <tr>
-<td style="text-align: center;">18</td>
-<td>正座がいいとは思う（　）</td>
-<td style="text-align: center;"><strong>まい</strong></td>
-<td>「～まい」＝否定推量（大概不…吧）</td>
-<td>3-1</td>
+<td style="text-align: center;" data-l="#">18</td>
+<td data-l="空前 … 空后">正座がいいとは思う（　）</td>
+<td style="text-align: center;" data-l="填空答案"><strong>まい</strong></td>
+<td data-l="为什么（一句）">「～まい」＝否定推量（大概不…吧）</td>
+<td data-l="出处">3-1</td>
 </tr>
 <tr>
-<td style="text-align: center;">19</td>
-<td>かりに疲れた老人が立っ（　）、目には映らない</td>
-<td style="text-align: center;"><strong>ても</strong></td>
-<td>「かりに～ても」＝即使…也…</td>
-<td>3-2</td>
+<td style="text-align: center;" data-l="#">19</td>
+<td data-l="空前 … 空后">かりに疲れた老人が立っ（　）、目には映らない</td>
+<td style="text-align: center;" data-l="填空答案"><strong>ても</strong></td>
+<td data-l="为什么（一句）">「かりに～ても」＝即使…也…</td>
+<td data-l="出处">3-2</td>
 </tr>
 <tr>
-<td style="text-align: center;">20</td>
-<td>刑事コロンボはいつも着た（　）である</td>
-<td style="text-align: center;"><strong>まま</strong></td>
-<td>「～たまま」＝保持某状态不变</td>
-<td>3-1</td>
+<td style="text-align: center;" data-l="#">20</td>
+<td data-l="空前 … 空后">刑事コロンボはいつも着た（　）である</td>
+<td style="text-align: center;" data-l="填空答案"><strong>まま</strong></td>
+<td data-l="为什么（一句）">「～たまま」＝保持某状态不变</td>
+<td data-l="出处">3-1</td>
 </tr>
 </tbody>
 </table></div>
@@ -1827,7 +1877,7 @@ footer a{color:var(--navy)}
 <p><strong>20. 着たまま</strong>
 「～たまま」＝保持某状态不变："总是穿着（那件衣服）的样子"。ばかり（光是/刚刚）、よう（像/似乎）、そう（听说/好像）都不表"状态保持"。</p>
 </section><section class="sec deep" id="sec-ch4-3"><h3 id="ch4-3">3.3 若真考 ABCD 四选一：字母对照表</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">题</th>
@@ -1845,21 +1895,21 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><strong>答案</strong></td>
-<td style="text-align: center;">A</td>
-<td style="text-align: center;">A</td>
-<td style="text-align: center;">B</td>
-<td style="text-align: center;">B</td>
-<td style="text-align: center;">A</td>
-<td style="text-align: center;">B</td>
-<td style="text-align: center;">C</td>
-<td style="text-align: center;">D</td>
-<td style="text-align: center;">C</td>
-<td style="text-align: center;">C</td>
+<td style="text-align: center;" data-l="题"><strong>答案</strong></td>
+<td style="text-align: center;" data-l="1">A</td>
+<td style="text-align: center;" data-l="2">A</td>
+<td style="text-align: center;" data-l="3">B</td>
+<td style="text-align: center;" data-l="4">B</td>
+<td style="text-align: center;" data-l="5">A</td>
+<td style="text-align: center;" data-l="6">B</td>
+<td style="text-align: center;" data-l="7">C</td>
+<td style="text-align: center;" data-l="8">D</td>
+<td style="text-align: center;" data-l="9">C</td>
+<td style="text-align: center;" data-l="10">C</td>
 </tr>
 </tbody>
 </table></div>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">题</th>
@@ -1877,17 +1927,17 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><strong>答案</strong></td>
-<td style="text-align: center;">B</td>
-<td style="text-align: center;">A</td>
-<td style="text-align: center;">D</td>
-<td style="text-align: center;">A</td>
-<td style="text-align: center;">D</td>
-<td style="text-align: center;">D</td>
-<td style="text-align: center;">D</td>
-<td style="text-align: center;">B</td>
-<td style="text-align: center;">C</td>
-<td style="text-align: center;">C</td>
+<td style="text-align: center;" data-l="题"><strong>答案</strong></td>
+<td style="text-align: center;" data-l="11">B</td>
+<td style="text-align: center;" data-l="12">A</td>
+<td style="text-align: center;" data-l="13">D</td>
+<td style="text-align: center;" data-l="14">A</td>
+<td style="text-align: center;" data-l="15">D</td>
+<td style="text-align: center;" data-l="16">D</td>
+<td style="text-align: center;" data-l="17">D</td>
+<td style="text-align: center;" data-l="18">B</td>
+<td style="text-align: center;" data-l="19">C</td>
+<td style="text-align: center;" data-l="20">C</td>
 </tr>
 </tbody>
 </table></div>
@@ -1895,7 +1945,7 @@ footer a{color:var(--navy)}
 <p>记忆法（把 20 个字母读成一句）：<strong>AABB AB CDCC ｜ BADA DDDB CC</strong> —— 前三组各 4 个，最后一组 4 个，共 20。考前默两遍就行。</p>
 </blockquote>
 </section><section class="sec deep" id="sec-ch4-4"><h3 id="ch4-4">3.4 20 个空的考点分布（看清它就看清了老师在考什么）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>类型</th>
@@ -1906,35 +1956,35 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>助词（に／によって／週に等）</td>
-<td>1・7・8・15</td>
-<td style="text-align: center;">4</td>
-<td>固定搭配优先于"意思"</td>
+<td data-l="类型">助词（に／によって／週に等）</td>
+<td data-l="题号">1・7・8・15</td>
+<td style="text-align: center;" data-l="数量">4</td>
+<td data-l="复习要点">固定搭配优先于"意思"</td>
 </tr>
 <tr>
-<td>句型（たり／かわりに／のに役立つ／てある／まま／まい／ても／でなければならない／やすい／傍ら）</td>
-<td>2・5・6・9・12・16・17・18・19・20</td>
-<td style="text-align: center;">10</td>
-<td>一半以上是<strong>句型</strong>，不是单词</td>
+<td data-l="类型">句型（たり／かわりに／のに役立つ／てある／まま／まい／ても／でなければならない／やすい／傍ら）</td>
+<td data-l="题号">2・5・6・9・12・16・17・18・19・20</td>
+<td style="text-align: center;" data-l="数量">10</td>
+<td data-l="复习要点">一半以上是<strong>句型</strong>，不是单词</td>
 </tr>
 <tr>
-<td>活用（なくては／ており／使われる／てくれる／見せる）</td>
-<td>4・10・11・14・13</td>
-<td style="text-align: center;">5</td>
-<td>自动词/他动词、授受、被动、书面中顿</td>
+<td data-l="类型">活用（なくては／ており／使われる／てくれる／見せる）</td>
+<td data-l="题号">4・10・11・14・13</td>
+<td style="text-align: center;" data-l="数量">5</td>
+<td data-l="复习要点">自动词/他动词、授受、被动、书面中顿</td>
 </tr>
 <tr>
-<td>副词（常に）</td>
-<td>3</td>
-<td style="text-align: center;">1</td>
-<td>位置固定（放谓语前）</td>
+<td data-l="类型">副词（常に）</td>
+<td data-l="题号">3</td>
+<td style="text-align: center;" data-l="数量">1</td>
+<td data-l="复习要点">位置固定（放谓语前）</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>一句话总结</strong>：第三题的 20 分里，<strong>10 分是句型、5 分是活用、4 分是助词、1 分是副词</strong>。所以"背单词"没用，要背的是<strong>句型和活用</strong>——这也是为什么第 3.2 节我逐题写"为什么"。</p>
 <hr />
 </section><section class="sec deep" id="sec-ch4-5"><h3 id="ch4-5">3.5 二十个答案的接续规则速查（填空写错，多半是接续错）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -1945,130 +1995,130 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>に</td>
-<td><code>N＋に満ちる</code></td>
-<td>可能性に満ちています</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="答案">に</td>
+<td data-l="接续公式"><code>N＋に満ちる</code></td>
+<td data-l="一句例句（都是课文原句或同型">可能性に満ちています</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>たり／たり</td>
-<td><code>Vた形＋り、Vた形＋り＋する</code></td>
-<td>決めたり、進んだりする</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="答案">たり／たり</td>
+<td data-l="接续公式"><code>Vた形＋り、Vた形＋り＋する</code></td>
+<td data-l="一句例句（都是课文原句或同型">決めたり、進んだりする</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>常に</td>
-<td><code>常に＋谓语</code>（放句中是副词位）</td>
-<td>私たちは常に分岐点に立っている</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="答案">常に</td>
+<td data-l="接续公式"><code>常に＋谓语</code>（放句中是副词位）</td>
+<td data-l="一句例句（都是课文原句或同型">私たちは常に分岐点に立っている</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>なくては</td>
-<td><code>Vない形（－い）＋くては＋ならない</code></td>
-<td>選択をしなくてはなりません</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="答案">なくては</td>
+<td data-l="接续公式"><code>Vない形（－い）＋くては＋ならない</code></td>
+<td data-l="一句例句（都是课文原句或同型">選択をしなくてはなりません</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>代わりに</td>
-<td><code>N＋の／V连体形＋代わりに</code></td>
-<td>授業時間数が少ない代わりに</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="答案">代わりに</td>
+<td data-l="接续公式"><code>N＋の／V连体形＋代わりに</code></td>
+<td data-l="一句例句（都是课文原句或同型">授業時間数が少ない代わりに</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>て（ある）</td>
-<td><code>他动词て形＋ある</code></td>
-<td>ポスターが貼ってある</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="答案">て（ある）</td>
+<td data-l="接续公式"><code>他动词て形＋ある</code></td>
+<td data-l="一句例句（都是课文原句或同型">ポスターが貼ってある</td>
 </tr>
 <tr>
-<td style="text-align: center;">7</td>
-<td>週</td>
-<td><code>週に＋数量</code></td>
-<td>週に 4 時間あります</td>
+<td style="text-align: center;" data-l="#">7</td>
+<td data-l="答案">週</td>
+<td data-l="接续公式"><code>週に＋数量</code></td>
+<td data-l="一句例句（都是课文原句或同型">週に 4 時間あります</td>
 </tr>
 <tr>
-<td style="text-align: center;">8</td>
-<td>に</td>
-<td><code>N＋に</code>（惯用：胸に）</td>
-<td>お言葉を胸に</td>
+<td style="text-align: center;" data-l="#">8</td>
+<td data-l="答案">に</td>
+<td data-l="接续公式"><code>N＋に</code>（惯用：胸に）</td>
+<td data-l="一句例句（都是课文原句或同型">お言葉を胸に</td>
 </tr>
 <tr>
-<td style="text-align: center;">9</td>
-<td>傍ら</td>
-<td><code>N＋の／V连体形＋傍ら</code></td>
-<td>勉強の傍ら、アルバイトを</td>
+<td style="text-align: center;" data-l="#">9</td>
+<td data-l="答案">傍ら</td>
+<td data-l="接续公式"><code>N＋の／V连体形＋傍ら</code></td>
+<td data-l="一句例句（都是课文原句或同型">勉強の傍ら、アルバイトを</td>
 </tr>
 <tr>
-<td style="text-align: center;">10</td>
-<td>おり</td>
-<td><code>Vて形＋おり</code>（＝ている 的书面中顿）</td>
-<td>二つとっており</td>
+<td style="text-align: center;" data-l="#">10</td>
+<td data-l="答案">おり</td>
+<td data-l="接续公式"><code>Vて形＋おり</code>（＝ている 的书面中顿）</td>
+<td data-l="一句例句（都是课文原句或同型">二つとっており</td>
 </tr>
 <tr>
-<td style="text-align: center;">11</td>
-<td>くれる</td>
-<td><code>Vて形＋くれる</code>（对方为我方做）</td>
-<td>熱を遮ってくれる</td>
+<td style="text-align: center;" data-l="#">11</td>
+<td data-l="答案">くれる</td>
+<td data-l="接续公式"><code>Vて形＋くれる</code>（对方为我方做）</td>
+<td data-l="一句例句（都是课文原句或同型">熱を遮ってくれる</td>
 </tr>
 <tr>
-<td style="text-align: center;">12</td>
-<td>のに</td>
-<td><code>V连体形＋のに＋役立つ</code></td>
-<td>暖かさを保つのに役立つ</td>
+<td style="text-align: center;" data-l="#">12</td>
+<td data-l="答案">のに</td>
+<td data-l="接续公式"><code>V连体形＋のに＋役立つ</code></td>
+<td data-l="一句例句（都是课文原句或同型">暖かさを保つのに役立つ</td>
 </tr>
 <tr>
-<td style="text-align: center;">13</td>
-<td>見せる</td>
-<td><code>イ形（－い）＋く＋見せる</code>（他动）</td>
-<td>体を小さく見せます</td>
+<td style="text-align: center;" data-l="#">13</td>
+<td data-l="答案">見せる</td>
+<td data-l="接续公式"><code>イ形（－い）＋く＋見せる</code>（他动）</td>
+<td data-l="一句例句（都是课文原句或同型">体を小さく見せます</td>
 </tr>
 <tr>
-<td style="text-align: center;">14</td>
-<td>われ</td>
-<td><code>V受身连用形＋と</code>（使われる＋と）</td>
-<td>暗い色が使われると</td>
+<td style="text-align: center;" data-l="#">14</td>
+<td data-l="答案">われ</td>
+<td data-l="接续公式"><code>V受身连用形＋と</code>（使われる＋と）</td>
+<td data-l="一句例句（都是课文原句或同型">暗い色が使われると</td>
 </tr>
 <tr>
-<td style="text-align: center;">15</td>
-<td>によって</td>
-<td><code>N＋によって</code></td>
-<td>組み合わせによって</td>
+<td style="text-align: center;" data-l="#">15</td>
+<td data-l="答案">によって</td>
+<td data-l="接续公式"><code>N＋によって</code></td>
+<td data-l="一句例句（都是课文原句或同型">組み合わせによって</td>
 </tr>
 <tr>
-<td style="text-align: center;">16</td>
-<td>でなければならない</td>
-<td><code>N／ナ形语干＋でなければならない</code></td>
-<td>理解できるものでなければならない</td>
+<td style="text-align: center;" data-l="#">16</td>
+<td data-l="答案">でなければならない</td>
+<td data-l="接续公式"><code>N／ナ形语干＋でなければならない</code></td>
+<td data-l="一句例句（都是课文原句或同型">理解できるものでなければならない</td>
 </tr>
 <tr>
-<td style="text-align: center;">17</td>
-<td>やすい</td>
-<td><code>Vます形（－ます）＋やすい</code></td>
-<td>覚えやすい</td>
+<td style="text-align: center;" data-l="#">17</td>
+<td data-l="答案">やすい</td>
+<td data-l="接续公式"><code>Vます形（－ます）＋やすい</code></td>
+<td data-l="一句例句（都是课文原句或同型">覚えやすい</td>
 </tr>
 <tr>
-<td style="text-align: center;">18</td>
-<td>まい</td>
-<td><code>V辞書形＋まい</code>（する→するまい／すまい）</td>
-<td>思うまい</td>
+<td style="text-align: center;" data-l="#">18</td>
+<td data-l="答案">まい</td>
+<td data-l="接续公式"><code>V辞書形＋まい</code>（する→するまい／すまい）</td>
+<td data-l="一句例句（都是课文原句或同型">思うまい</td>
 </tr>
 <tr>
-<td style="text-align: center;">19</td>
-<td>ても</td>
-<td><code>Vて形＋も</code>（かりに～ても）</td>
-<td>立っても</td>
+<td style="text-align: center;" data-l="#">19</td>
+<td data-l="答案">ても</td>
+<td data-l="接续公式"><code>Vて形＋も</code>（かりに～ても）</td>
+<td data-l="一句例句（都是课文原句或同型">立っても</td>
 </tr>
 <tr>
-<td style="text-align: center;">20</td>
-<td>まま</td>
-<td><code>Vた形＋まま</code></td>
-<td>着たまま</td>
+<td style="text-align: center;" data-l="#">20</td>
+<td data-l="答案">まま</td>
+<td data-l="接续公式"><code>Vた形＋まま</code></td>
+<td data-l="一句例句（都是课文原句或同型">着たまま</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>看出规律了吗</strong>：20 个空里，<strong>真正要"想意思"的只有 3 个（常に・代わりに・傍ら）</strong>，其余 17 个都是"看接续就知道填什么"——空前是「をし＿＿なりません」→ 只会是 なくては／なければ；空前是「小さく＿＿ます」→ 只会是 見せる／見える系。<strong>所以第三题的正确做法是：先看空前空后，再想意思，不要反过来。</strong></p>
 </section><section class="sec deep" id="sec-ch4-6"><h3 id="ch4-6">3.6 第三题的 5 条保命规则</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2078,36 +2128,36 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td><strong>先看接续，后想意思</strong></td>
-<td>17/20 题可由接续唯一确定，省一半时间</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="规则"><strong>先看接续，后想意思</strong></td>
+<td data-l="为什么">17/20 题可由接续唯一确定，省一半时间</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td><strong>自动词 / 他动词先分清</strong></td>
-<td>見える（自动）vs 見せる（他动）、使われる（被动）——本卷考了 3 处</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="规则"><strong>自动词 / 他动词先分清</strong></td>
+<td data-l="为什么">見える（自动）vs 見せる（他动）、使われる（被动）——本卷考了 3 处</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td><strong>授受动词看谁受益</strong></td>
-<td>てくれる／てあげる／てもらう：本卷第 11 题，衣服"为我们"遮热</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="规则"><strong>授受动词看谁受益</strong></td>
+<td data-l="为什么">てくれる／てあげる／てもらう：本卷第 11 题，衣服"为我们"遮热</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td><strong>「のに vs ので」见到就停 3 秒</strong></td>
-<td>第 12 题是 のに（对…有用），第 11 题的 ので 是因果；这两个在本题和第五题都反复出现</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="规则"><strong>「のに vs ので」见到就停 3 秒</strong></td>
+<td data-l="为什么">第 12 题是 のに（对…有用），第 11 题的 ので 是因果；这两个在本题和第五题都反复出现</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td><strong>不确定时，选"更像课文"的那个</strong></td>
-<td>命题人挖的是课文原句；课文里出现的搭配就是答案（第 4 题的 なくては 就是这样）</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="规则"><strong>不确定时，选"更像课文"的那个</strong></td>
+<td data-l="为什么">命题人挖的是课文原句；课文里出现的搭配就是答案（第 4 题的 なくては 就是这样）</td>
 </tr>
 </tbody>
 </table></div>
 <hr />
 </section><h2 class="chh" id="ch5">第 4 章 第四题｜中译日（6 句 × 5 ＝ 30 分）</h2>
 <section class="sec" id="sec-ch5-1"><h3 id="ch5-1">4.1 判分方式：每句 5 分怎么来的</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>分项</th>
@@ -2117,19 +2167,19 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>句型骨架</strong></td>
-<td style="text-align: center;">2</td>
-<td>题面给的框架（～において／～べき／～のは～ためです…）必须<strong>完整出现</strong>，少一半扣一半</td>
+<td data-l="分项"><strong>句型骨架</strong></td>
+<td style="text-align: center;" data-l="分值">2</td>
+<td data-l="说明">题面给的框架（～において／～べき／～のは～ためです…）必须<strong>完整出现</strong>，少一半扣一半</td>
 </tr>
 <tr>
-<td><strong>单词</strong></td>
-<td style="text-align: center;">2</td>
-<td>中文里的实词（人民大会堂／盛大／欢迎派对…）逐个对上</td>
+<td data-l="分项"><strong>单词</strong></td>
+<td style="text-align: center;" data-l="分值">2</td>
+<td data-l="说明">中文里的实词（人民大会堂／盛大／欢迎派对…）逐个对上</td>
 </tr>
 <tr>
-<td><strong>活用・助词・时态</strong></td>
-<td style="text-align: center;">1</td>
-<td>该被动的被动、该过去时的过去时、助词不错</td>
+<td data-l="分项"><strong>活用・助词・时态</strong></td>
+<td style="text-align: center;" data-l="分值">1</td>
+<td data-l="说明">该被动的被动、该过去时的过去时、助词不错</td>
 </tr>
 </tbody>
 </table></div>
@@ -2143,7 +2193,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p><strong>昨日、人民大会堂において盛大な歓迎パーティーが開かれた。</strong></p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>采分点</th>
@@ -2152,24 +2202,24 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>昨日</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">昨日</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>人民大会堂<strong>において</strong></td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">人民大会堂<strong>において</strong></td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>盛大<strong>な</strong>歓迎パーティー</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">盛大<strong>な</strong>歓迎パーティー</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>開かれた（被动＋过去）</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">開かれた（被动＋过去）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>助词与文体（が／、／句末）</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">助词与文体（が／、／句末）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2182,7 +2232,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p><strong>この計画には検討すべきところがある。</strong></p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>采分点</th>
@@ -2191,20 +2241,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>この計画には</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">この計画には</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>検討<strong>すべき</strong>（する→すべき）</td>
-<td style="text-align: center;">2</td>
+<td data-l="采分点">検討<strong>すべき</strong>（する→すべき）</td>
+<td style="text-align: center;" data-l="分值">2</td>
 </tr>
 <tr>
-<td>ところがある</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">ところがある</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>は／が 助词</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">は／が 助词</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2217,7 +2267,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p><strong>停電したのは、設備が故障したためです。</strong></p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>采分点</th>
@@ -2226,20 +2276,20 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>～のは、～ためです 骨架</td>
-<td style="text-align: center;">2</td>
+<td data-l="采分点">～のは、～ためです 骨架</td>
+<td style="text-align: center;" data-l="分值">2</td>
 </tr>
 <tr>
-<td>停電した（过去）</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">停電した（过去）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>設備<strong>が</strong></td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">設備<strong>が</strong></td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>故障した（过去）</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">故障した（过去）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2252,7 +2302,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p><strong>肺炎は風邪から来ることが多い。</strong></p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>采分点</th>
@@ -2261,24 +2311,24 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>肺炎は</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">肺炎は</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>風邪<strong>から</strong></td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">風邪<strong>から</strong></td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>来る</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">来る</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>～ことが多い（"多"必须译出）</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">～ことが多い（"多"必须译出）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>语法整体</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">语法整体</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2291,7 +2341,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p><strong>手続きは簡単なので、10 分間待てばすむ。</strong></p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>采分点</th>
@@ -2300,16 +2350,16 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>手続きは簡単<strong>なので</strong>（ナ形容词＋な＋ので）</td>
-<td style="text-align: center;">2</td>
+<td data-l="采分点">手続きは簡単<strong>なので</strong>（ナ形容词＋な＋ので）</td>
+<td style="text-align: center;" data-l="分值">2</td>
 </tr>
 <tr>
-<td>10 分間</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">10 分間</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>待て<strong>ば</strong>すむ（ば 假定形）</td>
-<td style="text-align: center;">2</td>
+<td data-l="采分点">待て<strong>ば</strong>すむ（ば 假定形）</td>
+<td style="text-align: center;" data-l="分值">2</td>
 </tr>
 </tbody>
 </table></div>
@@ -2322,7 +2372,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p><strong>あまり時間がないから、急いでほしい。</strong></p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>采分点</th>
@@ -2331,22 +2381,22 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>あまり時間がないから（否定＋原因）</td>
-<td style="text-align: center;">2</td>
+<td data-l="采分点">あまり時間がないから（否定＋原因）</td>
+<td style="text-align: center;" data-l="分值">2</td>
 </tr>
 <tr>
-<td>急いで（て形）</td>
-<td style="text-align: center;">1</td>
+<td data-l="采分点">急いで（て形）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td>ほしい（接て形）</td>
-<td style="text-align: center;">2</td>
+<td data-l="采分点">ほしい（接て形）</td>
+<td style="text-align: center;" data-l="分值">2</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>易错</strong>：① "时间不多"＝<strong>あまり～ない</strong>，"很多"才用 たくさん；② 「急いでほしい」是"希望你快点"，主语是"我"，别写成「急ぎたい」（那是"我想快点"）；③ から 表原因，别用 ので 之外的其它词替换都可，但<strong>から 最自然</strong>。</p>
 </section><section class="sec" id="sec-ch5-3"><h3 id="ch5-3">4.3 六句的骨架速记（考前 60 秒扫一遍）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2357,40 +2407,40 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>～において</td>
-<td>昨天…举办了盛大欢迎派对</td>
-<td>開かれた（被动过去）</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="句型">～において</td>
+<td data-l="中文提示">昨天…举办了盛大欢迎派对</td>
+<td data-l="关键动词形态">開かれた（被动过去）</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>～べき</td>
-<td>这个计划有值得检讨的地方</td>
-<td>すべき</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="句型">～べき</td>
+<td data-l="中文提示">这个计划有值得检讨的地方</td>
+<td data-l="关键动词形态">すべき</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>～のは～ためです</td>
-<td>之所以停电，是因为设备故障</td>
-<td>した＋した</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="句型">～のは～ためです</td>
+<td data-l="中文提示">之所以停电，是因为设备故障</td>
+<td data-l="关键动词形态">した＋した</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>～から来る</td>
-<td>肺炎多由感冒引起</td>
-<td>来ることが多い</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="句型">～から来る</td>
+<td data-l="中文提示">肺炎多由感冒引起</td>
+<td data-l="关键动词形态">来ることが多い</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>～ばすむ</td>
-<td>手续简单，等十分钟就办完</td>
-<td>待てば</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="句型">～ばすむ</td>
+<td data-l="中文提示">手续简单，等十分钟就办完</td>
+<td data-l="关键动词形态">待てば</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>～てほしい</td>
-<td>时间不多，希望你快点</td>
-<td>急いでほしい</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="句型">～てほしい</td>
+<td data-l="中文提示">时间不多，希望你快点</td>
+<td data-l="关键动词形态">急いでほしい</td>
 </tr>
 </tbody>
 </table></div>
@@ -2399,7 +2449,7 @@ footer a{color:var(--navy)}
 <p>老师原话是「考 3 篇リーディング 1 里的新句型，<strong>以『表現と文型』每一项当中的第一句为主</strong>」。
 每课 5 项 × 3 课 ＝ <strong>15 句</strong>。押题卷的 6 句正是其中 6 项；剩下 9 项同样可能被抽到——下面全给。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">课</th>
@@ -2410,100 +2460,100 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">L1</td>
-<td>① ～にせよ、～にせよ</td>
-<td>植物にせよ、動物にせよ、水と空気がなければ、生存できないだろう。</td>
-<td>无论是植物还是动物，没有水和空气都无法生存。</td>
+<td style="text-align: center;" data-l="课">L1</td>
+<td data-l="文型">① ～にせよ、～にせよ</td>
+<td data-l="教材第一句（＝可能出的题源）">植物にせよ、動物にせよ、水と空気がなければ、生存できないだろう。</td>
+<td data-l="中文">无论是植物还是动物，没有水和空气都无法生存。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L1</td>
-<td>② <strong>～において</strong> ★命中</td>
-<td>昨日、人民大会堂において盛大な歓迎パーティーが開かれた。</td>
-<td>昨天在人民大会堂举办了盛大的欢迎派对。</td>
+<td style="text-align: center;" data-l="课">L1</td>
+<td data-l="文型">② <strong>～において</strong> ★命中</td>
+<td data-l="教材第一句（＝可能出的题源）">昨日、人民大会堂において盛大な歓迎パーティーが開かれた。</td>
+<td data-l="中文">昨天在人民大会堂举办了盛大的欢迎派对。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L1</td>
-<td>③ <strong>べき</strong> ★命中</td>
-<td>この計画には検討すべきところがある。</td>
-<td>这个计划有值得检讨的地方。</td>
+<td style="text-align: center;" data-l="课">L1</td>
+<td data-l="文型">③ <strong>べき</strong> ★命中</td>
+<td data-l="教材第一句（＝可能出的题源）">この計画には検討すべきところがある。</td>
+<td data-l="中文">这个计划有值得检讨的地方。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L1</td>
-<td>④ ～ということだ</td>
-<td>学校週休二日制とは、土曜日と日曜日は休みにするということだ。</td>
-<td>学校每周双休制，就是说周六周日休息。</td>
+<td style="text-align: center;" data-l="课">L1</td>
+<td data-l="文型">④ ～ということだ</td>
+<td data-l="教材第一句（＝可能出的题源）">学校週休二日制とは、土曜日と日曜日は休みにするということだ。</td>
+<td data-l="中文">学校每周双休制，就是说周六周日休息。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L1</td>
-<td>⑤ ～における～</td>
-<td>家庭における彼女は非常に優しい母親である。</td>
-<td>在家庭中的她是一位非常温柔的母亲。</td>
+<td style="text-align: center;" data-l="课">L1</td>
+<td data-l="文型">⑤ ～における～</td>
+<td data-l="教材第一句（＝可能出的题源）">家庭における彼女は非常に優しい母親である。</td>
+<td data-l="中文">在家庭中的她是一位非常温柔的母亲。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L2</td>
-<td>① <strong>～(の)は、～ためだ</strong> ★命中</td>
-<td>停電したのは、設備が故障したためです。</td>
-<td>之所以停电，是因为设备故障了。</td>
+<td style="text-align: center;" data-l="课">L2</td>
+<td data-l="文型">① <strong>～(の)は、～ためだ</strong> ★命中</td>
+<td data-l="教材第一句（＝可能出的题源）">停電したのは、設備が故障したためです。</td>
+<td data-l="中文">之所以停电，是因为设备故障了。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L2</td>
-<td>② ～という～</td>
-<td>妹が大学に合格したという知らせを受け取りました。</td>
-<td>收到了妹妹考上大学的消息。</td>
+<td style="text-align: center;" data-l="课">L2</td>
+<td data-l="文型">② ～という～</td>
+<td data-l="教材第一句（＝可能出的题源）">妹が大学に合格したという知らせを受け取りました。</td>
+<td data-l="中文">收到了妹妹考上大学的消息。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L2</td>
-<td>③ ～ように見える</td>
-<td>この石は牛のように見えます。</td>
-<td>这块石头看起来像一头牛。</td>
+<td style="text-align: center;" data-l="课">L2</td>
+<td data-l="文型">③ ～ように見える</td>
+<td data-l="教材第一句（＝可能出的题源）">この石は牛のように見えます。</td>
+<td data-l="中文">这块石头看起来像一头牛。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L2</td>
-<td>④ ～く見せる</td>
-<td>いつもハイヒールを履いて背を高く見せています。</td>
-<td>她总是穿高跟鞋，让自己看起来个子高。</td>
+<td style="text-align: center;" data-l="课">L2</td>
+<td data-l="文型">④ ～く見せる</td>
+<td data-l="教材第一句（＝可能出的题源）">いつもハイヒールを履いて背を高く見せています。</td>
+<td data-l="中文">她总是穿高跟鞋，让自己看起来个子高。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L2</td>
-<td>⑤ <strong>～から来る</strong> ★命中</td>
-<td>肺炎は風邪から来ることが多い。</td>
-<td>肺炎多由感冒引起。</td>
+<td style="text-align: center;" data-l="课">L2</td>
+<td data-l="文型">⑤ <strong>～から来る</strong> ★命中</td>
+<td data-l="教材第一句（＝可能出的题源）">肺炎は風邪から来ることが多い。</td>
+<td data-l="中文">肺炎多由感冒引起。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L3</td>
-<td>① ～とか～とかいう～</td>
-<td>これはできるとか、できないとかいうことではなくて、仕事そのものに対する態度の問題である。</td>
-<td>这不是能做还是不能做的问题，而是对待工作本身的态度问题。</td>
+<td style="text-align: center;" data-l="课">L3</td>
+<td data-l="文型">① ～とか～とかいう～</td>
+<td data-l="教材第一句（＝可能出的题源）">これはできるとか、できないとかいうことではなくて、仕事そのものに対する態度の問題である。</td>
+<td data-l="中文">这不是能做还是不能做的问题，而是对待工作本身的态度问题。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L3</td>
-<td>② まい</td>
-<td>こんな大雪では彼女は来るまい。</td>
-<td>这么大的雪，她大概不会来了吧。</td>
+<td style="text-align: center;" data-l="课">L3</td>
+<td data-l="文型">② まい</td>
+<td data-l="教材第一句（＝可能出的题源）">こんな大雪では彼女は来るまい。</td>
+<td data-l="中文">这么大的雪，她大概不会来了吧。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L3</td>
-<td>③ <strong>～ばすむ</strong> ★命中</td>
-<td>手続きは簡単なので、10 分間待てばすむ。</td>
-<td>手续很简单，等十分钟就办完了。</td>
+<td style="text-align: center;" data-l="课">L3</td>
+<td data-l="文型">③ <strong>～ばすむ</strong> ★命中</td>
+<td data-l="教材第一句（＝可能出的题源）">手続きは簡単なので、10 分間待てばすむ。</td>
+<td data-l="中文">手续很简单，等十分钟就办完了。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L3</td>
-<td>④ ～て(は)かなわない</td>
-<td>あの先生の試験は難しくてかなわない。</td>
-<td>那个老师的考试难死了，真受不了。</td>
+<td style="text-align: center;" data-l="课">L3</td>
+<td data-l="文型">④ ～て(は)かなわない</td>
+<td data-l="教材第一句（＝可能出的题源）">あの先生の試験は難しくてかなわない。</td>
+<td data-l="中文">那个老师的考试难死了，真受不了。</td>
 </tr>
 <tr>
-<td style="text-align: center;">L3</td>
-<td>⑤ <strong>～てほしい</strong> ★命中</td>
-<td>あまり時間がないから、急いでほしい。</td>
-<td>时间不多了，希望你快一点。</td>
+<td style="text-align: center;" data-l="课">L3</td>
+<td data-l="文型">⑤ <strong>～てほしい</strong> ★命中</td>
+<td data-l="教材第一句（＝可能出的题源）">あまり時間がないから、急いでほしい。</td>
+<td data-l="中文">时间不多了，希望你快一点。</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>如果出的是那 9 句备用句，怎么办？</strong>——句子里出现的每一个成分都已在上面这张表里，考场上按"骨架 2＋单词 2＋活用 1"分配即可。例如 L1① 的骨架是「～にせよ、～にせよ」，你要做的只是把「植物／動物／水と空気／生存できない」按顺序塞进去。</p>
 </section><section class="sec" id="sec-ch5-5"><h3 id="ch5-5">4.5 中译日最容易丢的 8 个"活用分"</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>坑</th>
@@ -2514,52 +2564,52 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>する＋べき</td>
-<td>検討するべき ✗（可但次优）</td>
-<td><strong>検討すべき</strong></td>
-<td>サ变＋べき 取 すべき</td>
+<td data-l="坑">する＋べき</td>
+<td data-l="错">検討するべき ✗（可但次优）</td>
+<td data-l="对"><strong>検討すべき</strong></td>
+<td data-l="一句话">サ变＋べき 取 すべき</td>
 </tr>
 <tr>
-<td>ナ形容词＋ので</td>
-<td>簡単だので ✗</td>
-<td><strong>簡単なので</strong></td>
-<td>ナ形・名词接 ので 用 な</td>
+<td data-l="坑">ナ形容词＋ので</td>
+<td data-l="错">簡単だので ✗</td>
+<td data-l="对"><strong>簡単なので</strong></td>
+<td data-l="一句话">ナ形・名词接 ので 用 な</td>
 </tr>
 <tr>
-<td>ば 的接续</td>
-<td>待つば ✗</td>
-<td><strong>待てば</strong></td>
-<td>ば 接假定形</td>
+<td data-l="坑">ば 的接续</td>
+<td data-l="错">待つば ✗</td>
+<td data-l="对"><strong>待てば</strong></td>
+<td data-l="一句话">ば 接假定形</td>
 </tr>
 <tr>
-<td>て 的接续</td>
-<td>急ぐで ✗</td>
-<td><strong>急いで</strong></td>
-<td>五段 ぐ→いで</td>
+<td data-l="坑">て 的接续</td>
+<td data-l="错">急ぐで ✗</td>
+<td data-l="对"><strong>急いで</strong></td>
+<td data-l="一句话">五段 ぐ→いで</td>
 </tr>
 <tr>
-<td>被动</td>
-<td>開いた ✗（"举办"）</td>
-<td><strong>開かれた</strong></td>
-<td>会场做主题用被动</td>
+<td data-l="坑">被动</td>
+<td data-l="错">開いた ✗（"举办"）</td>
+<td data-l="对"><strong>開かれた</strong></td>
+<td data-l="一句话">会场做主题用被动</td>
 </tr>
 <tr>
-<td>主格助词</td>
-<td>設備を故障した ✗</td>
-<td><strong>設備が故障した</strong></td>
-<td>自动词用 が</td>
+<td data-l="坑">主格助词</td>
+<td data-l="错">設備を故障した ✗</td>
+<td data-l="对"><strong>設備が故障した</strong></td>
+<td data-l="一句话">自动词用 が</td>
 </tr>
 <tr>
-<td>否定＋原因</td>
-<td>時間がたくさんない ✗</td>
-<td><strong>あまり時間がない</strong></td>
-<td>程度否定用 あまり～ない</td>
+<td data-l="坑">否定＋原因</td>
+<td data-l="错">時間がたくさんない ✗</td>
+<td data-l="对"><strong>あまり時間がない</strong></td>
+<td data-l="一句话">程度否定用 あまり～ない</td>
 </tr>
 <tr>
-<td>时态</td>
-<td>昨日…開かれる ✗</td>
-<td><strong>開かれた</strong></td>
-<td>句中只要有"昨天"就过去时</td>
+<td data-l="坑">时态</td>
+<td data-l="错">昨日…開かれる ✗</td>
+<td data-l="对"><strong>開かれた</strong></td>
+<td data-l="一句话">句中只要有"昨天"就过去时</td>
 </tr>
 </tbody>
 </table></div>
@@ -2641,7 +2691,7 @@ footer a{color:var(--navy)}
 <li>活用：<code>難しくて</code>（イ形容词て形）</li>
 </ul>
 </section><section class="sec deep" id="sec-ch5-7"><h3 id="ch5-7">4.7 六句的第二译法（同一句可以这样写的另一种，评分一样）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2652,45 +2702,45 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>昨日、人民大会堂において盛大な歓迎パーティーが開かれた。</td>
-<td>…盛大な歓迎パーティーが行われた。</td>
-<td>開かれた／行われた 都可</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="第一译法（推荐）">昨日、人民大会堂において盛大な歓迎パーティーが開かれた。</td>
+<td data-l="第二译法（同样得分）">…盛大な歓迎パーティーが行われた。</td>
+<td data-l="说明">開かれた／行われた 都可</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>この計画には検討すべきところがある。</td>
-<td>この計画は検討すべきところがある。</td>
-<td>には 更贴原句</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="第一译法（推荐）">この計画には検討すべきところがある。</td>
+<td data-l="第二译法（同样得分）">この計画は検討すべきところがある。</td>
+<td data-l="说明">には 更贴原句</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>停電したのは、設備が故障したためです。</td>
-<td>…設備が故障したからです。</td>
-<td>题面若给 ためです 就用它</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="第一译法（推荐）">停電したのは、設備が故障したためです。</td>
+<td data-l="第二译法（同样得分）">…設備が故障したからです。</td>
+<td data-l="说明">题面若给 ためです 就用它</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>肺炎は風邪から来ることが多い。</td>
-<td>肺炎の多くは風邪から来る。</td>
-<td>后者更中文式，但"多"仍在</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="第一译法（推荐）">肺炎は風邪から来ることが多い。</td>
+<td data-l="第二译法（同样得分）">肺炎の多くは風邪から来る。</td>
+<td data-l="说明">后者更中文式，但"多"仍在</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>手続きは簡単なので、10 分間待てばすむ。</td>
-<td>手続きは簡単だ。10 分待てばすむ。</td>
-<td>拆成两句也可以</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="第一译法（推荐）">手続きは簡単なので、10 分間待てばすむ。</td>
+<td data-l="第二译法（同样得分）">手続きは簡単だ。10 分待てばすむ。</td>
+<td data-l="说明">拆成两句也可以</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>あまり時間がないから、急いでほしい。</td>
-<td>時間が少ないので、急いでほしい。</td>
-<td>から／ので 皆可，から 更自然</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="第一译法（推荐）">あまり時間がないから、急いでほしい。</td>
+<td data-l="第二译法（同样得分）">時間が少ないので、急いでほしい。</td>
+<td data-l="说明">から／ので 皆可，から 更自然</td>
 </tr>
 </tbody>
 </table></div>
 </section><section class="sec deep" id="sec-ch5-8"><h3 id="ch5-8">4.8 写不出来时的兜底策略（30 分不要丢成 5 分）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>情况</th>
@@ -2700,24 +2750,24 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>句型会、单词不会</td>
-<td><strong>先把句型骨架写完整</strong>，单词用最简单词顶上（派对＝パーティー、盛大＝立派な）</td>
-<td>骨架 2 分＋活用 1 分</td>
+<td data-l="情况">句型会、单词不会</td>
+<td data-l="怎么办"><strong>先把句型骨架写完整</strong>，单词用最简单词顶上（派对＝パーティー、盛大＝立派な）</td>
+<td data-l="能拿到">骨架 2 分＋活用 1 分</td>
 </tr>
 <tr>
-<td>单词会、句型想不起</td>
-<td>用最普通句型写完整意思（～で～が行われた）</td>
-<td>单词 2 分＋活用 1 分</td>
+<td data-l="情况">单词会、句型想不起</td>
+<td data-l="怎么办">用最普通句型写完整意思（～で～が行われた）</td>
+<td data-l="能拿到">单词 2 分＋活用 1 分</td>
 </tr>
 <tr>
-<td>整句都不会</td>
-<td><strong>至少写出主语和谓语</strong>（この計画は…ある）</td>
-<td>1–2 分</td>
+<td data-l="情况">整句都不会</td>
+<td data-l="怎么办"><strong>至少写出主语和谓语</strong>（この計画は…ある）</td>
+<td data-l="能拿到">1–2 分</td>
 </tr>
 <tr>
-<td>完全空白</td>
-<td>把中文提示里认识的词写成日语单词，单独列出来</td>
-<td>0.5–1 分（老师会给分点）</td>
+<td data-l="情况">完全空白</td>
+<td data-l="怎么办">把中文提示里认识的词写成日语单词，单独列出来</td>
+<td data-l="能拿到">0.5–1 分（老师会给分点）</td>
 </tr>
 </tbody>
 </table></div>
@@ -2744,7 +2794,7 @@ footer a{color:var(--navy)}
 <p>如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。一生中岔路口无数，小的那些早已忘记，但当年为选择认真苦恼过的情形，我至今还记得。选日语学专业、走研究这条路，对我来说都是人生的大岔路口。要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。</p>
 </blockquote>
 <p><strong>五个采分点</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2754,29 +2804,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>年齢を重ねた＝上了年纪；改めて＝再一次／重新</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="采分点">年齢を重ねた＝上了年纪；改めて＝再一次／重新</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>まさに＋なあ＝"真的就是……啊"（断定＋感叹，别拆成两句）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="采分点">まさに＋なあ＝"真的就是……啊"（断定＋感叹，别拆成两句）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>小さな…忘れましたが＝转折"小的忘了，但…"；真剣に悩んだ＝认真苦恼过</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="采分点">小さな…忘れましたが＝转折"小的忘了，但…"；真剣に悩んだ＝认真苦恼过</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>～ときなどは＝把两件事打包当话题"选专业、走研究路，都是…"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="采分点">～ときなどは＝把两件事打包当话题"选专业、走研究路，都是…"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>～ていたら、今日の私はない＝反事实"要是当时…就不会有今天的我了"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="采分点">～ていたら、今日の私はない＝反事实"要是当时…就不会有今天的我了"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2792,7 +2842,7 @@ footer a{color:var(--navy)}
 <p>一闲下来，故乡就不由得浮现在眼前。父母、同学、老师，每一个人都让我无比怀念。我天天盼着寒假能早点开始。</p>
 </blockquote>
 <p><strong>五个采分点</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2802,29 +2852,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>暇な時には＝"一闲下来"（には 含反复感）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="采分点">暇な時には＝"一闲下来"（には 含反复感）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>思い出されます＝自发受身"不由得想起"（不是"被想起"）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="采分点">思い出されます＝自发受身"不由得想起"（不是"被想起"）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>両親も、同級生も、先生も＝三项并列一个不能漏</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="采分点">両親も、同級生も、先生も＝三项并列一个不能漏</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>懐かしい＝"让我怀念"（对象作主语，中文要转成"让人…"）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="采分点">懐かしい＝"让我怀念"（对象作主语，中文要转成"让人…"）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>～てほしい＋と思っています＝"盼着…（一直这么想）"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="采分点">～てほしい＋と思っています＝"盼着…（一直这么想）"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2840,7 +2890,7 @@ footer a{color:var(--navy)}
 <p>话说回来，大家有没有过这样的体会：望着夜空中闪烁的霓虹灯，明明都在同一个位置，红黄两色看着近，青绿两色看着远，心里直觉得不可思议？这是因为，颜色会随色调与明暗的差异分成两种：一种看上去向眼前突出，一种看上去向后退缩。只要善加利用这一特性，甚至能让狭小的房间看起来比实际更宽敞——正因如此，建筑设计师们才在配色上费尽心思、各显其能。</p>
 </blockquote>
 <p><strong>五个采分点</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2850,29 +2900,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>同じ場所にある<strong>のに</strong>＝"明明都在同一个位置（却）"（逆接！）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="采分点">同じ場所にある<strong>のに</strong>＝"明明都在同一个位置（却）"（逆接！）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>赤や黄は近く／青や緑は遠く＝对应关系不能译反</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="采分点">赤や黄は近く／青や緑は遠く＝对应关系不能译反</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>手前へ飛び出して見える／後ろへ引っ込んで＝"看上去向前突出／向后缩"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="采分点">手前へ飛び出して見える／後ろへ引っ込んで＝"看上去向前突出／向后缩"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>～によって…ためです＝"随…差异，因为…"；実際より広く見せる＝"显得比实际更宽敞"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="采分点">～によって…ためです＝"随…差异，因为…"；実際より広く見せる＝"显得比实际更宽敞"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>工夫を凝らす＝"费尽心思／各显其能"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="采分点">工夫を凝らす＝"费尽心思／各显其能"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2888,7 +2938,7 @@ footer a{color:var(--navy)}
 <p>然而，红灯表示"停"、黄灯表示"注意"、绿灯（青灯）表示"行"——这套含义全世界都一样，而且连小孩子都记得住。这是为什么呢？我们看到颜色，心里就会生出各种各样的感受。反过来说就是——颜色具有左右我们情绪的作用。可以说，十字路口的红绿灯，正是这样巧妙地利用了"颜色能对人的心理起作用"这一点。</p>
 </blockquote>
 <p><strong>五个采分点</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2898,29 +2948,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>ところが＝"然而"（不是"话说回来"）；三色含义原样搬、引号保留</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="采分点">ところが＝"然而"（不是"话说回来"）；三色含义原样搬、引号保留</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>万国共通です<strong>し</strong>＝"全世界都一样，而且…"（并列理由）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="采分点">万国共通です<strong>し</strong>＝"全世界都一样，而且…"（并列理由）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>小さい子供<strong>でも</strong>＝"连小孩子都"；～ものです＝"本来就…"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="采分点">小さい子供<strong>でも</strong>＝"连小孩子都"；～ものです＝"本来就…"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>逆にいえば＝"反过来说"；心を左右する＝"左右心理/情绪"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="采分点">逆にいえば＝"反过来说"；心を左右する＝"左右心理/情绪"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>働きかける＝"起作用"；～といえます＝"可以说…"（提到句首）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="采分点">働きかける＝"起作用"；～といえます＝"可以说…"（提到句首）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2936,7 +2986,7 @@ footer a{color:var(--navy)}
 <p>我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。也正因如此，我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。</p>
 </blockquote>
 <p><strong>五个采分点</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2946,29 +2996,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>マンガ家なので＝"因为（我）是漫画家"；好奇心を持つ＝"抱着好奇心"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="采分点">マンガ家なので＝"因为（我）是漫画家"；好奇心を持つ＝"抱着好奇心"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>ちょっとした＝"不经意的"；わずかなしぐさ＝"细微的举止"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="采分点">ちょっとした＝"不经意的"；わずかなしぐさ＝"细微的举止"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>だから～すると＝"因此，一…就…"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="采分点">だから～すると＝"因此，一…就…"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>私に見せる反応＝"对我表现出的反应"（見せる＝表现出）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="采分点">私に見せる反応＝"对我表现出的反应"（見せる＝表现出）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>人よりも敏感に＋感じてしまう＋ようだ＝"比别人更敏感地、不由自主地察觉到"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="采分点">人よりも敏感に＋感じてしまう＋ようだ＝"比别人更敏感地、不由自主地察觉到"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
@@ -2984,7 +3034,7 @@ footer a{color:var(--navy)}
 <p>在都市的电车里，很多人都用书或手机打发时间。有读书的、有听音乐的、有打瞌睡的——打发时间的方式各种各样。我在电车里看书时，有时在到站之前就能把一本书读完。不过，拥挤的电车里没法集中注意力，所以高峰时段我尽量不带书出门。</p>
 </blockquote>
 <p><strong>五个采分点</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -2994,36 +3044,36 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>本や携帯電話で時間を過ごす＝"用书或手机打发时间"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="采分点">本や携帯電話で時間を過ごす＝"用书或手机打发时间"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>…する人、…する人など＝"有…的、有…的等"（不完全列举，"等"不能漏）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="采分点">…する人、…する人など＝"有…的、有…的等"（不完全列举，"等"不能漏）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>～こともある＝"有时（也会）"（不能译成"总是"）；一冊＝"一整本"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="采分点">～こともある＝"有时（也会）"（不能译成"总是"）；一冊＝"一整本"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>ただ＝"不过"；集中できない＝"无法集中（注意力）"（否定必译）</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="采分点">ただ＝"不过"；集中できない＝"无法集中（注意力）"（否定必译）</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>～ないようにしている＝"尽量／有意识地不…"；混雑する時間帯＝"高峰时段"</td>
-<td style="text-align: center;">1</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="采分点">～ないようにしている＝"尽量／有意识地不…"；混雑する時間帯＝"高峰时段"</td>
+<td style="text-align: center;" data-l="分值">1</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>三个易错</strong>：① こと"有时"漏译，意思变成"每次都读完"；② 否定漏译（"不带书"写成"带书"）；③ ようにしている 译成"不能带"（那是禁止，这是习惯）。</p>
 <hr />
 </section><section class="sec" id="sec-ch6-8"><h3 id="ch6-8">5.7 六段共用的"送分动作"（考场上照着做）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>动作</th>
@@ -3033,29 +3083,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>一句一行</td>
-<td>每句独立成句，句号分明</td>
-<td>让阅卷人一眼数出 5 个点</td>
+<td data-l="动作">一句一行</td>
+<td data-l="怎么做">每句独立成句，句号分明</td>
+<td data-l="值多少">让阅卷人一眼数出 5 个点</td>
 </tr>
 <tr>
-<td>信号词先落</td>
-<td>のに→明明却；ので→因为；てしまう→不由得；ものです→本来就；といえます→可以说</td>
-<td>每个 0.5–1 分</td>
+<td data-l="动作">信号词先落</td>
+<td data-l="怎么做">のに→明明却；ので→因为；てしまう→不由得；ものです→本来就；といえます→可以说</td>
+<td data-l="值多少">每个 0.5–1 分</td>
 </tr>
 <tr>
-<td>主语补出来</td>
-<td>日语省略的主语，中文补"我／我们／大家"</td>
-<td>每段 0.5 分左右</td>
+<td data-l="动作">主语补出来</td>
+<td data-l="怎么做">日语省略的主语，中文补"我／我们／大家"</td>
+<td data-l="值多少">每段 0.5 分左右</td>
 </tr>
 <tr>
-<td>数字与否定</td>
-<td>一つも／ない／までに／より 全都要译</td>
-<td>老师明确"不可漏译"</td>
+<td data-l="动作">数字与否定</td>
+<td data-l="怎么做">一つも／ない／までに／より 全都要译</td>
+<td data-l="值多少">老师明确"不可漏译"</td>
 </tr>
 <tr>
-<td>引号保留</td>
-<td>"停""注意""行"</td>
-<td>标点分</td>
+<td data-l="动作">引号保留</td>
+<td data-l="怎么做">"停""注意""行"</td>
+<td data-l="值多少">标点分</td>
 </tr>
 </tbody>
 </table></div>
@@ -3065,7 +3115,7 @@ footer a{color:var(--navy)}
 <p>用法：不要背整段。<strong>看着左边日语句，逼自己说出中间那一列的结构，再看右边落点对不对</strong>。三遍之后，整段就顺了。</p>
 </blockquote>
 <p><strong>第 1 段（1-1）</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>日语句</th>
@@ -3075,39 +3125,39 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>年齢を重ねた今、自分の過去を振り返って見ますと</td>
-<td>年齢を重ねる／振り返る／～ますと（书面顺接）</td>
-<td>如今年纪大了，回顾过去，……</td>
+<td data-l="日语句">年齢を重ねた今、自分の過去を振り返って見ますと</td>
+<td data-l="关键结构">年齢を重ねる／振り返る／～ますと（书面顺接）</td>
+<td data-l="中文落点">如今年纪大了，回顾过去，……</td>
 </tr>
 <tr>
-<td>人生はまさに分岐点の軌跡であるなあと改めて強く感じます</td>
-<td>まさに＝正是／である＋なあ（感叹）／改めて</td>
-<td>我再一次深切地感到：人生真的就是岔路口的轨迹啊</td>
+<td data-l="日语句">人生はまさに分岐点の軌跡であるなあと改めて強く感じます</td>
+<td data-l="关键结构">まさに＝正是／である＋なあ（感叹）／改めて</td>
+<td data-l="中文落点">我再一次深切地感到：人生真的就是岔路口的轨迹啊</td>
 </tr>
 <tr>
-<td>いろいろな分岐点があり、小さな分岐点のことは忘れましたが</td>
-<td>～があり／～は忘れましたが（转折）</td>
-<td>岔路口有很多，小的那些我忘了，但……</td>
+<td data-l="日语句">いろいろな分岐点があり、小さな分岐点のことは忘れましたが</td>
+<td data-l="关键结构">～があり／～は忘れましたが（转折）</td>
+<td data-l="中文落点">岔路口有很多，小的那些我忘了，但……</td>
 </tr>
 <tr>
-<td>真剣に悩んだときのことを思い出します</td>
-<td>真剣に悩む／～たときのこと</td>
-<td>认真苦恼过的情形我还记得</td>
+<td data-l="日语句">真剣に悩んだときのことを思い出します</td>
+<td data-l="关键结构">真剣に悩む／～たときのこと</td>
+<td data-l="中文落点">认真苦恼过的情形我还记得</td>
 </tr>
 <tr>
-<td>日本語学専攻を選択したとき、研究者の道を選んだときなどは</td>
-<td>～ときなどは（打包列举）</td>
-<td>选日语专业、走研究路，这些都……</td>
+<td data-l="日语句">日本語学専攻を選択したとき、研究者の道を選んだときなどは</td>
+<td data-l="关键结构">～ときなどは（打包列举）</td>
+<td data-l="中文落点">选日语专业、走研究路，这些都……</td>
 </tr>
 <tr>
-<td>それぞれの分岐点において別の道を選択していたら、今日の私はないのです</td>
-<td>～ていたら（反事实）／～はない</td>
-<td>要是在每个岔路口选了别的路，就不会有今天的我</td>
+<td data-l="日语句">それぞれの分岐点において別の道を選択していたら、今日の私はないのです</td>
+<td data-l="关键结构">～ていたら（反事实）／～はない</td>
+<td data-l="中文落点">要是在每个岔路口选了别的路，就不会有今天的我</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>第 2 段（1-2）</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>日语句</th>
@@ -3117,24 +3167,24 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>暇な時には故郷が思い出されます</td>
-<td>には／思い出される（自发受身）</td>
-<td>一闲下来，故乡就不由得浮现眼前</td>
+<td data-l="日语句">暇な時には故郷が思い出されます</td>
+<td data-l="关键结构">には／思い出される（自发受身）</td>
+<td data-l="中文落点">一闲下来，故乡就不由得浮现眼前</td>
 </tr>
 <tr>
-<td>両親も、同級生も、先生もみんな懐かしいです</td>
-<td>も～も～も（三项并列）</td>
-<td>父母、同学、老师，人人都让我怀念</td>
+<td data-l="日语句">両親も、同級生も、先生もみんな懐かしいです</td>
+<td data-l="关键结构">も～も～も（三项并列）</td>
+<td data-l="中文落点">父母、同学、老师，人人都让我怀念</td>
 </tr>
 <tr>
-<td>早く冬休みが始まってほしいと思っています</td>
-<td>～てほしい＋と思っている</td>
-<td>我天天盼着寒假早点开始</td>
+<td data-l="日语句">早く冬休みが始まってほしいと思っています</td>
+<td data-l="关键结构">～てほしい＋と思っている</td>
+<td data-l="中文落点">我天天盼着寒假早点开始</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>第 3 段（2-2）</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>日语句</th>
@@ -3144,44 +3194,44 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>夜空に輝くネオンサインを見て</td>
-<td>輝く＋N（连体修饰）</td>
-<td>望着夜空中闪烁的霓虹灯</td>
+<td data-l="日语句">夜空に輝くネオンサインを見て</td>
+<td data-l="关键结构">輝く＋N（连体修饰）</td>
+<td data-l="中文落点">望着夜空中闪烁的霓虹灯</td>
 </tr>
 <tr>
-<td>同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見える</td>
-<td>のに（逆接）／見える（自动）</td>
-<td>明明在同一位置，红黄看着近、青绿看着远</td>
+<td data-l="日语句">同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見える</td>
+<td data-l="关键结构">のに（逆接）／見える（自动）</td>
+<td data-l="中文落点">明明在同一位置，红黄看着近、青绿看着远</td>
 </tr>
 <tr>
-<td>不思議に思ったというような経験はありませんか</td>
-<td>～と思ったような経験はない</td>
-<td>有没有过觉得不可思议的体会</td>
+<td data-l="日语句">不思議に思ったというような経験はありませんか</td>
+<td data-l="关键结构">～と思ったような経験はない</td>
+<td data-l="中文落点">有没有过觉得不可思议的体会</td>
 </tr>
 <tr>
-<td>色合いや明るさの違いによって</td>
-<td>～によって（依据）</td>
-<td>随色调、明暗的差异</td>
+<td data-l="日语句">色合いや明るさの違いによって</td>
+<td data-l="关键结构">～によって（依据）</td>
+<td data-l="中文落点">随色调、明暗的差异</td>
 </tr>
 <tr>
-<td>手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがある</td>
-<td>～て見える／A と B とがある</td>
-<td>有看上去向前凸的、也有向后缩的</td>
+<td data-l="日语句">手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがある</td>
+<td data-l="关键结构">～て見える／A と B とがある</td>
+<td data-l="中文落点">有看上去向前凸的、也有向后缩的</td>
 </tr>
 <tr>
-<td>狭い部屋を実際より広く見せるということもできる</td>
-<td>実際より（比较）／見せる（他动）</td>
-<td>能让小房间显得比实际宽敞</td>
+<td data-l="日语句">狭い部屋を実際より広く見せるということもできる</td>
+<td data-l="关键结构">実際より（比较）／見せる（他动）</td>
+<td data-l="中文落点">能让小房间显得比实际宽敞</td>
 </tr>
 <tr>
-<td>建築設計家などは…工夫を凝らしています</td>
-<td>など／工夫を凝らす</td>
-<td>建筑设计师们在配色上费尽心思</td>
+<td data-l="日语句">建築設計家などは…工夫を凝らしています</td>
+<td data-l="关键结构">など／工夫を凝らす</td>
+<td data-l="中文落点">建筑设计师们在配色上费尽心思</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>第 4 段（2-3）</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>日语句</th>
@@ -3191,39 +3241,39 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>ところが、信号機の赤が「止まれ」…の意味を示すことは、万国共通です</td>
-<td>ところが（转折）／～ことは…です（主题化）</td>
-<td>然而，红灯表示"停"这件事，是全世界共通的</td>
+<td data-l="日语句">ところが、信号機の赤が「止まれ」…の意味を示すことは、万国共通です</td>
+<td data-l="关键结构">ところが（转折）／～ことは…です（主题化）</td>
+<td data-l="中文落点">然而，红灯表示"停"这件事，是全世界共通的</td>
 </tr>
 <tr>
-<td>万国共通ですし、小さい子供でも覚えやすいものです</td>
-<td>～し（并列理由）／でも（连…都）／～ものだ</td>
-<td>全世界一样，而且连小孩都容易记住</td>
+<td data-l="日语句">万国共通ですし、小さい子供でも覚えやすいものです</td>
+<td data-l="关键结构">～し（并列理由）／でも（连…都）／～ものだ</td>
+<td data-l="中文落点">全世界一样，而且连小孩都容易记住</td>
 </tr>
 <tr>
-<td>これはなぜでしょうか</td>
-<td>なぜでしょうか</td>
-<td>这是为什么呢</td>
+<td data-l="日语句">これはなぜでしょうか</td>
+<td data-l="关键结构">なぜでしょうか</td>
+<td data-l="中文落点">这是为什么呢</td>
 </tr>
 <tr>
-<td>私たちは、見た色に対してさまざまな感じを持ちます</td>
-<td>～に対して（对…）</td>
-<td>我们看到颜色会产生各种感受</td>
+<td data-l="日语句">私たちは、見た色に対してさまざまな感じを持ちます</td>
+<td data-l="关键结构">～に対して（对…）</td>
+<td data-l="中文落点">我们看到颜色会产生各种感受</td>
 </tr>
 <tr>
-<td>逆にいえば、色は私たちの心を左右する働きがあるということになります</td>
-<td>逆にいえば／心を左右する／～ということになる</td>
-<td>反过来说，颜色具有左右我们心理的作用</td>
+<td data-l="日语句">逆にいえば、色は私たちの心を左右する働きがあるということになります</td>
+<td data-l="关键结构">逆にいえば／心を左右する／～ということになる</td>
+<td data-l="中文落点">反过来说，颜色具有左右我们心理的作用</td>
 </tr>
 <tr>
-<td>色が人間の心に働きかけるという点を、巧みに利用したものだといえます</td>
-<td>働きかける／巧みに／～といえる</td>
-<td>可以说，它巧妙地利用了"颜色能作用于人心"这一点</td>
+<td data-l="日语句">色が人間の心に働きかけるという点を、巧みに利用したものだといえます</td>
+<td data-l="关键结构">働きかける／巧みに／～といえる</td>
+<td data-l="中文落点">可以说，它巧妙地利用了"颜色能作用于人心"这一点</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>第 5 段（3-1 · P29 第 1 段）</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>日语句</th>
@@ -3233,29 +3283,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>私はマンガ家なので</td>
-<td>～なので（原因）</td>
-<td>因为我是漫画家</td>
+<td data-l="日语句">私はマンガ家なので</td>
+<td data-l="关键结构">～なので（原因）</td>
+<td data-l="中文落点">因为我是漫画家</td>
 </tr>
 <tr>
-<td>人のちょっとした動作や、わずかなしぐさに好奇心を持つ</td>
-<td>ちょっとした／わずかな／～に好奇心を持つ</td>
-<td>对别人不经意的动作、细微的举止抱有好奇心</td>
+<td data-l="日语句">人のちょっとした動作や、わずかなしぐさに好奇心を持つ</td>
+<td data-l="关键结构">ちょっとした／わずかな／～に好奇心を持つ</td>
+<td data-l="中文落点">对别人不经意的动作、细微的举止抱有好奇心</td>
 </tr>
 <tr>
-<td>だから私が外国で失敗をすると、すぐ</td>
-<td>～をすると（一…就）／すぐ</td>
-<td>所以我在国外一出错，马上……</td>
+<td data-l="日语句">だから私が外国で失敗をすると、すぐ</td>
+<td data-l="关键结构">～をすると（一…就）／すぐ</td>
+<td data-l="中文落点">所以我在国外一出错，马上……</td>
 </tr>
 <tr>
-<td>その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ</td>
-<td>私に見せる反応／人よりも／～てしまう／ようだ</td>
-<td>就比别人更敏感地、不由自主地察觉到当地人的反应</td>
+<td data-l="日语句">その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ</td>
+<td data-l="关键结构">私に見せる反応／人よりも／～てしまう／ようだ</td>
+<td data-l="中文落点">就比别人更敏感地、不由自主地察觉到当地人的反应</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>第 6 段（课外）</strong></p>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>日语句</th>
@@ -3265,29 +3315,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている</td>
-<td>～で時間を過ごす</td>
-<td>都市电车里，很多人用书或手机打发时间</td>
+<td data-l="日语句">都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている</td>
+<td data-l="关键结构">～で時間を過ごす</td>
+<td data-l="中文落点">都市电车里，很多人用书或手机打发时间</td>
 </tr>
 <tr>
-<td>読書をする人、音楽を聴く人、居眠りをする人など、過ごし方はさまざまだ</td>
-<td>～する人…など（不完全列举）／さまざまだ</td>
-<td>读书的、听音乐的、打瞌睡的，方式多种多样</td>
+<td data-l="日语句">読書をする人、音楽を聴く人、居眠りをする人など、過ごし方はさまざまだ</td>
+<td data-l="关键结构">～する人…など（不完全列举）／さまざまだ</td>
+<td data-l="中文落点">读书的、听音乐的、打瞌睡的，方式多种多样</td>
 </tr>
 <tr>
-<td>私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある</td>
-<td>～すると／～までに／～こともある</td>
-<td>我在电车里看书，有时到站前就能读完一本</td>
+<td data-l="日语句">私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある</td>
+<td data-l="关键结构">～すると／～までに／～こともある</td>
+<td data-l="中文落点">我在电车里看书，有时到站前就能读完一本</td>
 </tr>
 <tr>
-<td>ただ、混んだ電車では集中できないので</td>
-<td>ただ（转折）／～できない（否定）</td>
-<td>不过，拥挤的电车里没法集中注意力</td>
+<td data-l="日语句">ただ、混んだ電車では集中できないので</td>
+<td data-l="关键结构">ただ（转折）／～できない（否定）</td>
+<td data-l="中文落点">不过，拥挤的电车里没法集中注意力</td>
 </tr>
 <tr>
-<td>混雑する時間帯には本を持ち歩かないようにしている</td>
-<td>～ないようにしている（有意识的习惯）</td>
-<td>所以高峰时段我尽量不带书出门</td>
+<td data-l="日语句">混雑する時間帯には本を持ち歩かないようにしている</td>
+<td data-l="关键结构">～ないようにしている（有意识的习惯）</td>
+<td data-l="中文落点">所以高峰时段我尽量不带书出门</td>
 </tr>
 </tbody>
 </table></div>
@@ -3295,7 +3345,7 @@ footer a{color:var(--navy)}
 <blockquote>
 <p>万一第五题只剩 12 分钟（平均一段 2 分钟），不要平均用力——<strong>每段保住最贵的三句</strong>，剩下的一句能写就写。</p>
 </blockquote>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">段</th>
@@ -3305,40 +3355,40 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>人生真的就是岔路口的轨迹／认真苦恼过的情形我还记得／要是在每个岔路口选了别的路，就不会有今天的我</td>
-<td>3 分</td>
+<td style="text-align: center;" data-l="段">1</td>
+<td data-l="必须保住的三句">人生真的就是岔路口的轨迹／认真苦恼过的情形我还记得／要是在每个岔路口选了别的路，就不会有今天的我</td>
+<td data-l="加起来">3 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>一闲下来故乡就不由得浮现／父母同学老师人人都让我怀念／盼着寒假早点开始</td>
-<td>3 分</td>
+<td style="text-align: center;" data-l="段">2</td>
+<td data-l="必须保住的三句">一闲下来故乡就不由得浮现／父母同学老师人人都让我怀念／盼着寒假早点开始</td>
+<td data-l="加起来">3 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>明明在同一位置，红黄看着近青绿看着远／有向前凸的也有向后缩的／能让小房间显得比实际宽敞</td>
-<td>3 分</td>
+<td style="text-align: center;" data-l="段">3</td>
+<td data-l="必须保住的三句">明明在同一位置，红黄看着近青绿看着远／有向前凸的也有向后缩的／能让小房间显得比实际宽敞</td>
+<td data-l="加起来">3 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>红灯停黄灯注意绿灯行的含义全世界共通／反过来说颜色能左右心理／可以说它巧妙地利用了颜色作用于人心</td>
-<td>3 分</td>
+<td style="text-align: center;" data-l="段">4</td>
+<td data-l="必须保住的三句">红灯停黄灯注意绿灯行的含义全世界共通／反过来说颜色能左右心理／可以说它巧妙地利用了颜色作用于人心</td>
+<td data-l="加起来">3 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>因为我是漫画家／所以我出国一出错马上／就比别人更敏感、不由自主地察觉当地人的反应</td>
-<td>3 分</td>
+<td style="text-align: center;" data-l="段">5</td>
+<td data-l="必须保住的三句">因为我是漫画家／所以我出国一出错马上／就比别人更敏感、不由自主地察觉当地人的反应</td>
+<td data-l="加起来">3 分</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>很多人用书或手机打发时间／有时到站前就能读完一本／高峰时段我尽量不带书出门</td>
-<td>3 分</td>
+<td style="text-align: center;" data-l="段">6</td>
+<td data-l="必须保住的三句">很多人用书或手机打发时间／有时到站前就能读完一本／高峰时段我尽量不带书出门</td>
+<td data-l="加起来">3 分</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>合计 18 分保底</strong>（每段 3 分），其余能补到 25–28 分。这比"每段都写一半、每段都缺采分点"要稳得多。</p>
 </section><section class="sec deep" id="sec-ch6-11"><h3 id="ch6-11">5.10 第五题的"三不写"</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>不写</th>
@@ -3348,26 +3398,26 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>「被想起」「被看」</td>
-<td>日语受身 ≠ 中文被动</td>
-<td>"不由得想起""让人怀念"</td>
+<td data-l="不写">「被想起」「被看」</td>
+<td data-l="原因">日语受身 ≠ 中文被动</td>
+<td data-l="改成">"不由得想起""让人怀念"</td>
 </tr>
 <tr>
-<td>「颜色给我看」</td>
-<td>見せる 有两义（给看／使显得）</td>
-<td>先判断主语是"人"还是"物"</td>
+<td data-l="不写">「颜色给我看」</td>
+<td data-l="原因">見せる 有两义（给看／使显得）</td>
+<td data-l="改成">先判断主语是"人"还是"物"</td>
 </tr>
 <tr>
-<td>「等等」</td>
-<td>など 在中文里常是"之类"，但列举未尽用"等"</td>
-<td>"父母、同学、老师等，人人都…"</td>
+<td data-l="不写">「等等」</td>
+<td data-l="原因">など 在中文里常是"之类"，但列举未尽用"等"</td>
+<td data-l="改成">"父母、同学、老师等，人人都…"</td>
 </tr>
 </tbody>
 </table></div>
 <hr />
 </section><h2 class="chh" id="ch7">第 6 章 第六题｜课外读解（5×2＝10 分）</h2>
 <section class="sec" id="sec-ch7-1"><h3 id="ch7-1">6.1 答案</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">题</th>
@@ -3380,17 +3430,17 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><strong>答案</strong></td>
-<td style="text-align: center;"><strong>A</strong></td>
-<td style="text-align: center;"><strong>B</strong></td>
-<td style="text-align: center;"><strong>C</strong></td>
-<td style="text-align: center;"><strong>B</strong></td>
-<td style="text-align: center;"><strong>C</strong></td>
+<td style="text-align: center;" data-l="题"><strong>答案</strong></td>
+<td style="text-align: center;" data-l="1"><strong>A</strong></td>
+<td style="text-align: center;" data-l="2"><strong>B</strong></td>
+<td style="text-align: center;" data-l="3"><strong>C</strong></td>
+<td style="text-align: center;" data-l="4"><strong>B</strong></td>
+<td style="text-align: center;" data-l="5"><strong>C</strong></td>
 </tr>
 </tbody>
 </table></div>
 </section><section class="sec deep" id="sec-ch7-2"><h3 id="ch7-2">6.2 定位依据（考场怎么找）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">题</th>
@@ -3400,29 +3450,29 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>第 1 段</td>
-<td>「テストの前に読まなければいけない本があると、<strong>義務のように感じて</strong>、途中で読むのをやめてしまう」→ 与"像义务一样"对应</td>
+<td style="text-align: center;" data-l="题">1</td>
+<td data-l="定位">第 1 段</td>
+<td data-l="依据">「テストの前に読まなければいけない本があると、<strong>義務のように感じて</strong>、途中で読むのをやめてしまう」→ 与"像义务一样"对应</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>第 2 段</td>
-<td>「ある先生の『読書は…』という<strong>言葉に触れて</strong>、考え方を変えた」→ 与"契机"对应</td>
+<td style="text-align: center;" data-l="题">2</td>
+<td data-l="定位">第 2 段</td>
+<td data-l="依据">「ある先生の『読書は…』という<strong>言葉に触れて</strong>、考え方を変えた」→ 与"契机"对应</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>第 2–3 段</td>
-<td>读法改变后的具体做法（挑想读的、不必读完）</td>
+<td style="text-align: center;" data-l="题">3</td>
+<td data-l="定位">第 2–3 段</td>
+<td data-l="依据">读法改变后的具体做法（挑想读的、不必读完）</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>第 3 段</td>
-<td>作者主张：读书应是"乐しい"而非"義務"</td>
+<td style="text-align: center;" data-l="题">4</td>
+<td data-l="定位">第 3 段</td>
+<td data-l="依据">作者主张：读书应是"乐しい"而非"義務"</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>全文</td>
-<td>主旨题，注意"作者最想说的"＝不是方法，而是态度</td>
+<td style="text-align: center;" data-l="题">5</td>
+<td data-l="定位">全文</td>
+<td data-l="依据">主旨题，注意"作者最想说的"＝不是方法，而是态度</td>
 </tr>
 </tbody>
 </table></div>
@@ -3432,7 +3482,7 @@ footer a{color:var(--navy)}
 <hr />
 </section><h2 class="chh" id="ch8">第 7 章 考前最后 10 分钟：就背这一页</h2>
 <section class="sec" id="sec-ch8-1"><h3 id="ch8-1">7.1 一、二题（各 5 分）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>一（汉字→假名）</th>
@@ -3441,16 +3491,16 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td><strong>若四选一</strong></td>
-<td>B｜D｜A｜D｜C</td>
+<td data-l="一（汉字→假名）"><strong>若四选一</strong></td>
+<td data-l="けんめい｜あざやか｜はんのう">B｜D｜A｜D｜C</td>
 </tr>
 <tr>
-<td><strong>二（假名→汉字）</strong></td>
-<td>遮る｜満ちる｜憎む｜焦げる｜組む</td>
+<td data-l="一（汉字→假名）"><strong>二（假名→汉字）</strong></td>
+<td data-l="けんめい｜あざやか｜はんのう">遮る｜満ちる｜憎む｜焦げる｜組む</td>
 </tr>
 <tr>
-<td><strong>若四选一</strong></td>
-<td>A｜B｜C｜D｜A</td>
+<td data-l="一（汉字→假名）"><strong>若四选一</strong></td>
+<td data-l="けんめい｜あざやか｜はんのう">A｜B｜C｜D｜A</td>
 </tr>
 </tbody>
 </table></div>
@@ -3462,7 +3512,7 @@ footer a{color:var(--navy)}
 <p><strong>字母版</strong>：A A B B A ｜ B C D C C ｜ B A D A D ｜ D D B C C</p>
 <p><strong>五个最高频</strong>：のに役立つ（不是 ので）｜小さく見せる（不是 見える）｜てある（状态）｜まい（否定推量）｜まま（状态保持）。</p>
 </section><section class="sec" id="sec-ch8-3"><h3 id="ch8-3">7.3 四题（30 分）六句骨架</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>中文关键词</th>
@@ -3471,33 +3521,33 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>人民大会堂／盛大</td>
-<td>～<strong>において</strong>…が開かれた</td>
+<td data-l="中文关键词">人民大会堂／盛大</td>
+<td data-l="你必须写出的骨架">～<strong>において</strong>…が開かれた</td>
 </tr>
 <tr>
-<td>值得检讨</td>
-<td>検討<strong>すべき</strong>ところがある</td>
+<td data-l="中文关键词">值得检讨</td>
+<td data-l="你必须写出的骨架">検討<strong>すべき</strong>ところがある</td>
 </tr>
 <tr>
-<td>之所以…是因为</td>
-<td>～<strong>のは</strong>、～<strong>ためです</strong></td>
+<td data-l="中文关键词">之所以…是因为</td>
+<td data-l="你必须写出的骨架">～<strong>のは</strong>、～<strong>ためです</strong></td>
 </tr>
 <tr>
-<td>多由…引起</td>
-<td>～<strong>から来る</strong>ことが多い</td>
+<td data-l="中文关键词">多由…引起</td>
+<td data-l="你必须写出的骨架">～<strong>から来る</strong>ことが多い</td>
 </tr>
 <tr>
-<td>等十分钟就办完</td>
-<td>待て<strong>ば</strong>すむ</td>
+<td data-l="中文关键词">等十分钟就办完</td>
+<td data-l="你必须写出的骨架">待て<strong>ば</strong>すむ</td>
 </tr>
 <tr>
-<td>希望你快点</td>
-<td>急いで<strong>ほしい</strong></td>
+<td data-l="中文关键词">希望你快点</td>
+<td data-l="你必须写出的骨架">急いで<strong>ほしい</strong></td>
 </tr>
 </tbody>
 </table></div>
 </section><section class="sec" id="sec-ch8-4"><h3 id="ch8-4">7.4 五题（30 分）六段的"一句话灵魂"</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">段</th>
@@ -3506,34 +3556,34 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td><strong>反事实</strong>：要是当时…就不会有今天的我了</td>
+<td style="text-align: center;" data-l="段">1</td>
+<td data-l="一句话记住它考什么"><strong>反事实</strong>：要是当时…就不会有今天的我了</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td><strong>自发受身＋主客</strong>：不由得想起／让我怀念／盼着</td>
+<td style="text-align: center;" data-l="段">2</td>
+<td data-l="一句话记住它考什么"><strong>自发受身＋主客</strong>：不由得想起／让我怀念／盼着</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td><strong>のに 逆接＋見せる</strong>：明明是同一个位置却…／显得更宽敞</td>
+<td style="text-align: center;" data-l="段">3</td>
+<td data-l="一句话记住它考什么"><strong>のに 逆接＋見せる</strong>：明明是同一个位置却…／显得更宽敞</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td><strong>三个归纳语气</strong>：本来就…／也就是说…／可以说…</td>
+<td style="text-align: center;" data-l="段">4</td>
+<td data-l="一句话记住它考什么"><strong>三个归纳语气</strong>：本来就…／也就是说…／可以说…</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td><strong>見せる＝表现出＋てしまう</strong>：对我表现出的反应／不由自主地</td>
+<td style="text-align: center;" data-l="段">5</td>
+<td data-l="一句话记住它考什么"><strong>見せる＝表现出＋てしまう</strong>：对我表现出的反应／不由自主地</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td><strong>こと 有时＋ないようにしている</strong>：有时也能／尽量不带</td>
+<td style="text-align: center;" data-l="段">6</td>
+<td data-l="一句话记住它考什么"><strong>こと 有时＋ないようにしている</strong>：有时也能／尽量不带</td>
 </tr>
 </tbody>
 </table></div>
 <hr />
 </section><h2 class="chh" id="ch9">第 8 章 交卷前的检查清单（2 分钟，逐条打勾）</h2>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -3543,54 +3593,54 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>答题栏／答题卡题号是否<strong>全部填满</strong>（一二三题共 30 个格）</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="检查项">答题栏／答题卡题号是否<strong>全部填满</strong>（一二三题共 30 个格）</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>三题有没有<strong>两个空只填了一个</strong>（第 2 题 たり／たり 是两个空）</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="检查项">三题有没有<strong>两个空只填了一个</strong>（第 2 题 たり／たり 是两个空）</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>四题六句的<strong>句末时态</strong>是否统一、过去时有没有漏</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="检查项">四题六句的<strong>句末时态</strong>是否统一、过去时有没有漏</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>四题里题面给的<strong>句型框架</strong>是否原样出现（没被换成同义词）</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="检查项">四题里题面给的<strong>句型框架</strong>是否原样出现（没被换成同义词）</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>五题每段是否<strong>一句一行</strong>、共 6 段都写了</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="检查项">五题每段是否<strong>一句一行</strong>、共 6 段都写了</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>五题的<strong>否定</strong>（ない／できない／ないように）是否都译出来了</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="检查项">五题的<strong>否定</strong>（ない／できない／ないように）是否都译出来了</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">7</td>
-<td>五题的<strong>比较与程度</strong>（より／よりも／実際より）是否都译出来了</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">7</td>
+<td data-l="检查项">五题的<strong>比较与程度</strong>（より／よりも／実際より）是否都译出来了</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">8</td>
-<td>人名、地名的汉字（人民大会堂／コロンボ／韓国）有没有写错</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">8</td>
+<td data-l="检查项">人名、地名的汉字（人民大会堂／コロンボ／韓国）有没有写错</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">9</td>
-<td>有没有<strong>空白题</strong>——不会的也要写一个最像的答案，不留白</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">9</td>
+<td data-l="检查项">有没有<strong>空白题</strong>——不会的也要写一个最像的答案，不留白</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 <tr>
-<td style="text-align: center;">10</td>
-<td>姓名、学号、班级、学生证是否带齐、写好</td>
-<td style="text-align: center;">☐</td>
+<td style="text-align: center;" data-l="#">10</td>
+<td data-l="检查项">姓名、学号、班级、学生证是否带齐、写好</td>
+<td style="text-align: center;" data-l="打勾">☐</td>
 </tr>
 </tbody>
 </table></div>
@@ -3643,7 +3693,7 @@ footer a{color:var(--navy)}
 </code></pre>
 <hr />
 </section><h2 class="chh" id="ch11">第 10 章 十种"押题变了"的预案（换段、换词、换题型都不慌）</h2>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
@@ -3654,69 +3704,69 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td>第一题换成别的汉字词</td>
-<td>从 1.3 的 26 条里直接读出来；实在不在表内 → 看选项排除"音读训读错配"的那个</td>
-<td>1.3、1.7</td>
+<td style="text-align: center;" data-l="#">1</td>
+<td data-l="变化">第一题换成别的汉字词</td>
+<td data-l="应对">从 1.3 的 26 条里直接读出来；实在不在表内 → 看选项排除"音读训读错配"的那个</td>
+<td data-l="依据在哪">1.3、1.7</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td>第二题换成别的假名词</td>
-<td>先想搭配（熱を＿／ヒザを＿），有搭配就不会写错字</td>
-<td>2.5</td>
+<td style="text-align: center;" data-l="#">2</td>
+<td data-l="变化">第二题换成别的假名词</td>
+<td data-l="应对">先想搭配（熱を＿／ヒザを＿），有搭配就不会写错字</td>
+<td data-l="依据在哪">2.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td>第三题是填空而不是四选一</td>
-<td>按 3.1 直接填；每个词都已给"空前空后"位置</td>
-<td>3.1、3.5</td>
+<td style="text-align: center;" data-l="#">3</td>
+<td data-l="变化">第三题是填空而不是四选一</td>
+<td data-l="应对">按 3.1 直接填；每个词都已给"空前空后"位置</td>
+<td data-l="依据在哪">3.1、3.5</td>
 </tr>
 <tr>
-<td style="text-align: center;">4</td>
-<td>第三题是四选一而不是填空</td>
-<td>用 3.3 字母表：AABB｜ABCDCC｜BADAD｜DDDBCC</td>
-<td>3.3</td>
+<td style="text-align: center;" data-l="#">4</td>
+<td data-l="变化">第三题是四选一而不是填空</td>
+<td data-l="应对">用 3.3 字母表：AABB｜ABCDCC｜BADAD｜DDDBCC</td>
+<td data-l="依据在哪">3.3</td>
 </tr>
 <tr>
-<td style="text-align: center;">5</td>
-<td>第四题换了句子，但仍在「表現と文型」里</td>
-<td>用 4.6 的 9 句拆解；每句都按"骨架2＋成分2＋活用1"分配</td>
-<td>4.6</td>
+<td style="text-align: center;" data-l="#">5</td>
+<td data-l="变化">第四题换了句子，但仍在「表現と文型」里</td>
+<td data-l="应对">用 4.6 的 9 句拆解；每句都按"骨架2＋成分2＋活用1"分配</td>
+<td data-l="依据在哪">4.6</td>
 </tr>
 <tr>
-<td style="text-align: center;">6</td>
-<td>第四题出现完全没见过的句子</td>
-<td>先找中文里的"关键结构词"（值得／之所以／多由／就办完／希望）→ 对应 4.3 的 6 个骨架</td>
-<td>4.3</td>
+<td style="text-align: center;" data-l="#">6</td>
+<td data-l="变化">第四题出现完全没见过的句子</td>
+<td data-l="应对">先找中文里的"关键结构词"（值得／之所以／多由／就办完／希望）→ 对应 4.3 的 6 个骨架</td>
+<td data-l="依据在哪">4.3</td>
 </tr>
 <tr>
-<td style="text-align: center;">7</td>
-<td>第五题换了课文段落</td>
-<td>用 c3《日译中心路》的六件套方法：先切句 → 标信号词 → 定主客 → 落中文</td>
-<td><code>docs/yakuchu.html</code></td>
+<td style="text-align: center;" data-l="#">7</td>
+<td data-l="变化">第五题换了课文段落</td>
+<td data-l="应对">用 c3《日译中心路》的六件套方法：先切句 → 标信号词 → 定主客 → 落中文</td>
+<td data-l="依据在哪"><code>docs/yakuchu.html</code></td>
 </tr>
 <tr>
-<td style="text-align: center;">8</td>
-<td>第五题某段读不懂</td>
-<td>只译<strong>认识的成分</strong>，保住 2–3 个采分点，别空着</td>
-<td>5.9</td>
+<td style="text-align: center;" data-l="#">8</td>
+<td data-l="变化">第五题某段读不懂</td>
+<td data-l="应对">只译<strong>认识的成分</strong>，保住 2–3 个采分点，别空着</td>
+<td data-l="依据在哪">5.9</td>
 </tr>
 <tr>
-<td style="text-align: center;">9</td>
-<td>第六题原文变了</td>
-<td>回原文找题干关键词的同义表达，排除"文中未提"的选项</td>
-<td>6.2</td>
+<td style="text-align: center;" data-l="#">9</td>
+<td data-l="变化">第六题原文变了</td>
+<td data-l="应对">回原文找题干关键词的同义表达，排除"文中未提"的选项</td>
+<td data-l="依据在哪">6.2</td>
 </tr>
 <tr>
-<td style="text-align: center;">10</td>
-<td>时间不够（剩 15 分钟还有两大题）</td>
-<td>先写四题六句（骨架先落），再用 12 分钟按 5.9 保全五题每段 3 分</td>
-<td>0.1、4.8、5.9</td>
+<td style="text-align: center;" data-l="#">10</td>
+<td data-l="变化">时间不够（剩 15 分钟还有两大题）</td>
+<td data-l="应对">先写四题六句（骨架先落），再用 12 分钟按 5.9 保全五题每段 3 分</td>
+<td data-l="依据在哪">0.1、4.8、5.9</td>
 </tr>
 </tbody>
 </table></div>
 <section class="sec deep" id="sec-ch11-1"><h3 id="ch11-1">10.1 90 分钟的真实节奏（按分钟写下来）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>时间</th>
@@ -3725,36 +3775,36 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>0–3′</td>
-<td>通览全卷，先看一眼四、五题的题目（大脑会在后面自动找答案）</td>
+<td data-l="时间">0–3′</td>
+<td data-l="做什么">通览全卷，先看一眼四、五题的题目（大脑会在后面自动找答案）</td>
 </tr>
 <tr>
-<td>3–6′</td>
-<td>一、二题（各 3 分钟以内，不纠结）</td>
+<td data-l="时间">3–6′</td>
+<td data-l="做什么">一、二题（各 3 分钟以内，不纠结）</td>
 </tr>
 <tr>
-<td>6–28′</td>
-<td>三题 20 空（先看接续，后想意思；不会的标记跳过）</td>
+<td data-l="时间">6–28′</td>
+<td data-l="做什么">三题 20 空（先看接续，后想意思；不会的标记跳过）</td>
 </tr>
 <tr>
-<td>28–53′</td>
-<td>四题 6 句（骨架先写，再填词；每句留 4 分钟）</td>
+<td data-l="时间">28–53′</td>
+<td data-l="做什么">四题 6 句（骨架先写，再填词；每句留 4 分钟）</td>
 </tr>
 <tr>
-<td>53–78′</td>
-<td>五题 6 段（每段 4 分钟，先落信号词）</td>
+<td data-l="时间">53–78′</td>
+<td data-l="做什么">五题 6 段（每段 4 分钟，先落信号词）</td>
 </tr>
 <tr>
-<td>78–85′</td>
-<td>六题 5 题（回原文定位）</td>
+<td data-l="时间">78–85′</td>
+<td data-l="做什么">六题 5 题（回原文定位）</td>
 </tr>
 <tr>
-<td>85–88′</td>
-<td>回头补三题空着的、四题没写完的</td>
+<td data-l="时间">85–88′</td>
+<td data-l="做什么">回头补三题空着的、四题没写完的</td>
 </tr>
 <tr>
-<td>88–90′</td>
-<td>按第 8 章清单检查（重点看有没有留白）</td>
+<td data-l="时间">88–90′</td>
+<td data-l="做什么">按第 8 章清单检查（重点看有没有留白）</td>
 </tr>
 </tbody>
 </table></div>
@@ -3775,7 +3825,7 @@ footer a{color:var(--navy)}
 <li><strong>第六题</strong>：原文不在 prep 图里，答案按押题卷同款文章给出，考场以卷面原文为准；记住"回原文找同义表达"的方法比背答案可靠。</li>
 </ol>
 <section class="sec deep" id="sec-ch12-1"><h3 id="ch12-1">配套资料（同一套体系，按需取用）</h3>
-<div class="tw"><table>
+<div class="tw"><table data-cards>
 <thead>
 <tr>
 <th>资料</th>
@@ -3785,24 +3835,24 @@ footer a{color:var(--navy)}
 </thead>
 <tbody>
 <tr>
-<td>《日译中心路 · 老师点名的五段》2 万字 / 48 页</td>
-<td>第五题逐句"为什么这么译"</td>
-<td>网页版 <code>docs/yakuchu.html</code> ／ PDF</td>
+<td data-l="资料">《日译中心路 · 老师点名的五段》2 万字 / 48 页</td>
+<td data-l="用来干什么">第五题逐句"为什么这么译"</td>
+<td data-l="位置">网页版 <code>docs/yakuchu.html</code> ／ PDF</td>
 </tr>
 <tr>
-<td>《题库质量审计》＋智能测验 134 题</td>
-<td>一二三四题自测、查漏</td>
-<td><code>docs/yakuchu.html</code> → 🧪 智能测验</td>
+<td data-l="资料">《题库质量审计》＋智能测验 134 题</td>
+<td data-l="用来干什么">一二三四题自测、查漏</td>
+<td data-l="位置"><code>docs/yakuchu.html</code> → 🧪 智能测验</td>
 </tr>
 <tr>
-<td>《语法考点深度精讲》2 万字 / 51 页</td>
-<td>第三题的语法底子</td>
-<td><code>考试/语法考点深度精讲_20000字.pdf</code></td>
+<td data-l="资料">《语法考点深度精讲》2 万字 / 51 页</td>
+<td data-l="用来干什么">第三题的语法底子</td>
+<td data-l="位置"><code>考试/语法考点深度精讲_20000字.pdf</code></td>
 </tr>
 <tr>
-<td>《期末日语满分全书》4 万字 / 108 页</td>
-<td>兜底：195 句全覆盖</td>
-<td><code>考试/期末日语满分全书_语法+日译中.pdf</code></td>
+<td data-l="资料">《期末日语满分全书》4 万字 / 108 页</td>
+<td data-l="用来干什么">兜底：195 句全覆盖</td>
+<td data-l="位置"><code>考试/期末日语满分全书_语法+日译中.pdf</code></td>
 </tr>
 </tbody>
 </table></div></section>
@@ -3810,7 +3860,7 @@ footer a{color:var(--navy)}
     <footer>
       同体系资料：<a href="yakuchu.html">《日译中心路 · 老师点名五段》＋ 134 题智能测验</a> ·
       <a href="grammar.html">《语法考点深度精讲》</a> ·
-      <a href="index.html">学习总站</a> · <a href="final.html">最终卷全解</a> · <a href="lessons.html">12 节课注解</a><br>
+      <a href="index.html">学习总站</a><br>
       本页由 <code>scripts/build-kaochang-page.py</code> 从 <code>考试/考场速写本_五题全答案.md</code> 生成 ·
       MD 是唯一真源，PDF 是打印版
     </footer>
