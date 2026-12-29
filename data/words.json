@@ -1,0 +1,1619 @@
+{
+  "content_sha": "94800005f1a7890693a4915d83609d7a677bda47",
+  "count": 74,
+  "generated_by": "grad-japanese-l2/scripts/export_words.py",
+  "items": [
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-001",
+      "kanji": [
+        "賢",
+        "明"
+      ],
+      "lemma": "賢明",
+      "lesson": 1,
+      "no": 1,
+      "pitfall": "长音 めい；賢 字形",
+      "reading": "けんめい",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-002",
+      "kanji": [
+        "選",
+        "択"
+      ],
+      "lemma": "選択",
+      "lesson": 1,
+      "no": 2,
+      "pitfall": "无促音无长音（另：選択肢 せんたくし）",
+      "reading": "せんたく",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-003",
+      "kanji": [
+        "満"
+      ],
+      "lemma": "満ちる",
+      "lesson": 1,
+      "no": 3,
+      "pitfall": "満 字形；清音 ち",
+      "reading": "みちる",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "1-1-004",
+      "kanji": [],
+      "lemma": "すべて",
+      "lesson": 1,
+      "no": 4,
+      "pitfall": "课本印假名（全て）",
+      "reading": "すべて",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-005",
+      "kanji": [
+        "進",
+        "学"
+      ],
+      "lemma": "進学",
+      "lesson": 1,
+      "no": 5,
+      "pitfall": "拨音 ん",
+      "reading": "しんがく",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-006",
+      "kanji": [
+        "就",
+        "職"
+      ],
+      "lemma": "就職",
+      "lesson": 1,
+      "no": 6,
+      "pitfall": "长音 しゅう；職 字形",
+      "reading": "しゅうしょく",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-007",
+      "kanji": [
+        "分",
+        "野"
+      ],
+      "lemma": "分野",
+      "lesson": 1,
+      "no": 7,
+      "pitfall": "野 训读 や",
+      "reading": "ぶんや",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-008",
+      "kanji": [
+        "専",
+        "攻"
+      ],
+      "lemma": "専攻",
+      "lesson": 1,
+      "no": 8,
+      "pitfall": "専 字形",
+      "reading": "せんこう",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-009",
+      "kanji": [
+        "業",
+        "種"
+      ],
+      "lemma": "業種",
+      "lesson": 1,
+      "no": 9,
+      "pitfall": "连浊 ぎょう",
+      "reading": "ぎょうしゅ",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": true,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-010",
+      "kanji": [],
+      "lemma": "ら",
+      "lesson": 1,
+      "no": 10,
+      "pitfall": "后缀，只能入三题",
+      "reading": "〜ら",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-011",
+      "kanji": [
+        "分",
+        "岐",
+        "点"
+      ],
+      "lemma": "分岐点",
+      "lesson": 1,
+      "no": 11,
+      "pitfall": "岐 字形；点 音读 てん",
+      "reading": "ぶんきてん",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-012",
+      "kanji": [
+        "連",
+        "続"
+      ],
+      "lemma": "連続",
+      "lesson": 1,
+      "no": 12,
+      "pitfall": "拨音 ん；无促音",
+      "reading": "れんぞく",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-013",
+      "kanji": [
+        "段",
+        "階"
+      ],
+      "lemma": "段階",
+      "lesson": 1,
+      "no": 13,
+      "pitfall": "浊音 だ",
+      "reading": "だんかい",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-014",
+      "kanji": [
+        "常"
+      ],
+      "lemma": "常に",
+      "lesson": 1,
+      "no": 14,
+      "pitfall": "ね な行；常 字形",
+      "reading": "つねに",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-015",
+      "kanji": [
+        "積",
+        "重"
+      ],
+      "lemma": "積み重ね",
+      "lesson": 1,
+      "no": 15,
+      "pitfall": "み/ね 送假名",
+      "reading": "つみかさね",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-016",
+      "kanji": [
+        "知",
+        "合"
+      ],
+      "lemma": "知り合い",
+      "lesson": 1,
+      "no": 16,
+      "pitfall": "送假名 り/い",
+      "reading": "しりあい",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-017",
+      "kanji": [
+        "振",
+        "返"
+      ],
+      "lemma": "振り返る",
+      "lesson": 1,
+      "no": 17,
+      "pitfall": "自他五两用；て形 振り返って",
+      "reading": "ふりかえる",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "1-1-018",
+      "kanji": [],
+      "lemma": "まさに",
+      "lesson": 1,
+      "no": 18,
+      "pitfall": "副词（正に）；多作三题副词空",
+      "reading": "まさに",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-019",
+      "kanji": [
+        "改"
+      ],
+      "lemma": "改めて",
+      "lesson": 1,
+      "no": 19,
+      "pitfall": "改 字形",
+      "reading": "あらためて",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-020",
+      "kanji": [
+        "真",
+        "剣"
+      ],
+      "lemma": "真剣",
+      "lesson": 1,
+      "no": 20,
+      "pitfall": "两个拨音",
+      "reading": "しんけん",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-021",
+      "kanji": [
+        "悩"
+      ],
+      "lemma": "悩む",
+      "lesson": 1,
+      "no": 21,
+      "pitfall": "なやむ≠にくむ",
+      "reading": "なやむ",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": true,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-022",
+      "kanji": [
+        "者"
+      ],
+      "lemma": "者",
+      "lesson": 1,
+      "no": 22,
+      "pitfall": "后缀；音读 しゃ",
+      "reading": "〜しゃ",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-023",
+      "kanji": [
+        "事",
+        "情"
+      ],
+      "lemma": "事情",
+      "lesson": 1,
+      "no": 23,
+      "pitfall": "じ（不是 し）",
+      "reading": "じじょう",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": true,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "1-1-024",
+      "kanji": [],
+      "lemma": "さ",
+      "lesson": 1,
+      "no": 24,
+      "pitfall": "后缀，只能入三题",
+      "reading": "〜さ",
+      "table": "1-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "2-1-001",
+      "kanji": [],
+      "lemma": "もともと",
+      "lesson": 2,
+      "no": 1,
+      "pitfall": "副词",
+      "reading": "もともと",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-002",
+      "kanji": [
+        "防"
+      ],
+      "lemma": "防ぐ",
+      "lesson": 2,
+      "no": 2,
+      "pitfall": "防≠房；ふせ 后画线",
+      "reading": "ふせぐ",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-003",
+      "kanji": [
+        "人",
+        "目"
+      ],
+      "lemma": "人目",
+      "lesson": 2,
+      "no": 3,
+      "pitfall": "と 无浊音；目≠見",
+      "reading": "ひとめ",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": true,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-004",
+      "kanji": [],
+      "lemma": "っぽい",
+      "lesson": 2,
+      "no": 4,
+      "pitfall": "后缀；湿っぽい/黒っぽい",
+      "reading": "〜っぽい",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-005",
+      "kanji": [
+        "落",
+        "着"
+      ],
+      "lemma": "落ち着く",
+      "lesson": 2,
+      "no": 5,
+      "pitfall": "着 字形；つ 清音",
+      "reading": "おちつく",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "2-1-006",
+      "kanji": [],
+      "lemma": "つまり",
+      "lesson": 2,
+      "no": 6,
+      "pitfall": "接续词，只能入三题",
+      "reading": "つまり",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-007",
+      "kanji": [
+        "遮"
+      ],
+      "lemma": "遮る",
+      "lesson": 2,
+      "no": 7,
+      "pitfall": "辶＋庶",
+      "reading": "さえぎる",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-008",
+      "kanji": [
+        "取",
+        "入"
+      ],
+      "lemma": "取り入れる",
+      "lesson": 2,
+      "no": 8,
+      "pitfall": "送假名 り",
+      "reading": "とりいれる",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-009",
+      "kanji": [
+        "保"
+      ],
+      "lemma": "保つ",
+      "lesson": 2,
+      "no": 9,
+      "pitfall": "た 无浊音；て形 保って（促音）",
+      "reading": "たもつ",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-010",
+      "kanji": [
+        "肌"
+      ],
+      "lemma": "肌",
+      "lesson": 2,
+      "no": 10,
+      "pitfall": "だ 浊音；肌≠膚≠皮",
+      "reading": "はだ",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-011",
+      "kanji": [
+        "適"
+      ],
+      "lemma": "適する",
+      "lesson": 2,
+      "no": 11,
+      "pitfall": "適 字形",
+      "reading": "てきする",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-012",
+      "kanji": [
+        "逆"
+      ],
+      "lemma": "逆",
+      "lesson": 2,
+      "no": 12,
+      "pitfall": "逆 字形",
+      "reading": "ぎゃく",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-013",
+      "kanji": [
+        "一",
+        "段"
+      ],
+      "lemma": "一段と",
+      "lesson": 2,
+      "no": 13,
+      "pitfall": "拨音 ん；段 字形",
+      "reading": "いちだんと",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "2-1-014",
+      "kanji": [],
+      "lemma": "くすむ",
+      "lesson": 2,
+      "no": 14,
+      "pitfall": "无汉字（课本假名）",
+      "reading": "くすむ",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-015",
+      "kanji": [
+        "鮮"
+      ],
+      "lemma": "鮮やか",
+      "lesson": 2,
+      "no": 15,
+      "pitfall": "训读 あざ；鮮 字形",
+      "reading": "あざやか",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "2-1-016",
+      "kanji": [],
+      "lemma": "さえる",
+      "lesson": 2,
+      "no": 16,
+      "pitfall": "课本假名（冴える）",
+      "reading": "さえる",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-017",
+      "kanji": [
+        "強"
+      ],
+      "lemma": "強める",
+      "lesson": 2,
+      "no": 17,
+      "pitfall": "他一；強められて見える",
+      "reading": "つよめる",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-018",
+      "kanji": [
+        "膨"
+      ],
+      "lemma": "膨らむ",
+      "lesson": 2,
+      "no": 18,
+      "pitfall": "膨 字形",
+      "reading": "ふくらむ",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-019",
+      "kanji": [
+        "縮"
+      ],
+      "lemma": "縮む",
+      "lesson": 2,
+      "no": 19,
+      "pitfall": "ぢ 表记；縮 字形",
+      "reading": "ちぢむ",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": true,
+        "need_kanji": false
+      },
+      "id": "2-1-020",
+      "kanji": [],
+      "lemma": "ピンク",
+      "lesson": 2,
+      "no": 20,
+      "pitfall": "片假名，不可入一/二题",
+      "reading": "ピンク",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": true,
+        "need_kanji": false
+      },
+      "id": "2-1-021",
+      "kanji": [],
+      "lemma": "クリーム",
+      "lesson": 2,
+      "no": 21,
+      "pitfall": "片假名+长音",
+      "reading": "クリーム",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "2-1-022",
+      "kanji": [
+        "焦"
+      ],
+      "lemma": "焦げる",
+      "lesson": 2,
+      "no": 22,
+      "pitfall": "焦 字形（上四点）；こげ茶色",
+      "reading": "こげる",
+      "table": "2-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "3-1-001",
+      "kanji": [],
+      "lemma": "しぐさ",
+      "lesson": 3,
+      "no": 1,
+      "pitfall": "课本假名（仕種）",
+      "reading": "しぐさ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-002",
+      "kanji": [
+        "反",
+        "応"
+      ],
+      "lemma": "反応",
+      "lesson": 3,
+      "no": 2,
+      "pitfall": "のう≠おう",
+      "reading": "はんのう",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": true,
+        "need_kanji": false
+      },
+      "id": "3-1-003",
+      "kanji": [],
+      "lemma": "スープ",
+      "lesson": 3,
+      "no": 3,
+      "pitfall": "片假名",
+      "reading": "スープ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": true,
+        "need_kanji": false
+      },
+      "id": "3-1-004",
+      "kanji": [],
+      "lemma": "ズルズル",
+      "lesson": 3,
+      "no": 4,
+      "pitfall": "拟声，不可入题",
+      "reading": "ズルズル",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-005",
+      "kanji": [
+        "欧",
+        "米"
+      ],
+      "lemma": "欧米",
+      "lesson": 3,
+      "no": 5,
+      "pitfall": "长音 おう",
+      "reading": "おうべい",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-006",
+      "kanji": [
+        "膳"
+      ],
+      "lemma": "膳",
+      "lesson": 3,
+      "no": 6,
+      "pitfall": "膳 字形；おぜん",
+      "reading": "ぜん",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-007",
+      "kanji": [
+        "食",
+        "器"
+      ],
+      "lemma": "食器",
+      "lesson": 3,
+      "no": 7,
+      "pitfall": "促音 しょっき",
+      "reading": "しょっき",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-008",
+      "kanji": [
+        "碗"
+      ],
+      "lemma": "わん（碗）",
+      "lesson": 3,
+      "no": 8,
+      "pitfall": "碗 字形；おわん",
+      "reading": "わん",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-009",
+      "kanji": [
+        "口",
+        "元"
+      ],
+      "lemma": "口元",
+      "lesson": 3,
+      "no": 9,
+      "pitfall": "元 字形",
+      "reading": "くちもと",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "3-1-010",
+      "kanji": [],
+      "lemma": "すする",
+      "lesson": 3,
+      "no": 10,
+      "pitfall": "课本假名（啜る）",
+      "reading": "すする",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "3-1-011",
+      "kanji": [],
+      "lemma": "しつけ",
+      "lesson": 3,
+      "no": 11,
+      "pitfall": "课本假名（躾）；しつけがなく",
+      "reading": "しつけ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "3-1-012",
+      "kanji": [],
+      "lemma": "ひざ",
+      "lesson": 3,
+      "no": 12,
+      "pitfall": "课本假名（膝）",
+      "reading": "ひざ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-013",
+      "kanji": [
+        "組"
+      ],
+      "lemma": "組む",
+      "lesson": 3,
+      "no": 13,
+      "pitfall": "組 字形；組んで（拨音便 ん）",
+      "reading": "くむ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": true,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-014",
+      "kanji": [
+        "片"
+      ],
+      "lemma": "片〜",
+      "lesson": 3,
+      "no": 14,
+      "pitfall": "前缀；片ひざ",
+      "reading": "かた〜",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": true,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-015",
+      "kanji": [
+        "両"
+      ],
+      "lemma": "両〜",
+      "lesson": 3,
+      "no": 15,
+      "pitfall": "前缀；両ひざ",
+      "reading": "りょう〜",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "3-1-016",
+      "kanji": [],
+      "lemma": "そろえる",
+      "lesson": 3,
+      "no": 16,
+      "pitfall": "课本假名（揃える）",
+      "reading": "そろえる",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-017",
+      "kanji": [
+        "正",
+        "座"
+      ],
+      "lemma": "正座",
+      "lesson": 3,
+      "no": 17,
+      "pitfall": "ざ 浊音",
+      "reading": "せいざ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "3-1-018",
+      "kanji": [],
+      "lemma": "しゃがむ",
+      "lesson": 3,
+      "no": 18,
+      "pitfall": "课本假名",
+      "reading": "しゃがむ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": true
+      },
+      "id": "3-1-019",
+      "kanji": [],
+      "lemma": "つまむ",
+      "lesson": 3,
+      "no": 19,
+      "pitfall": "课本假名（摘まむ）",
+      "reading": "つまむ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": true,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-020",
+      "kanji": [
+        "大"
+      ],
+      "lemma": "大〜",
+      "lesson": 3,
+      "no": 20,
+      "pitfall": "前缀；大皿",
+      "reading": "おお〜",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": true,
+        "has_kanji": false,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-021",
+      "kanji": [
+        "小"
+      ],
+      "lemma": "小〜",
+      "lesson": 3,
+      "no": 21,
+      "pitfall": "前缀；小皿",
+      "reading": "こ〜",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-022",
+      "kanji": [
+        "皿"
+      ],
+      "lemma": "皿",
+      "lesson": 3,
+      "no": 22,
+      "pitfall": "皿 字形",
+      "reading": "さら",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-023",
+      "kanji": [
+        "取",
+        "分"
+      ],
+      "lemma": "取り分ける",
+      "lesson": 3,
+      "no": 23,
+      "pitfall": "送假名 り",
+      "reading": "とりわける",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": true,
+        "need_kanji": false
+      },
+      "id": "3-1-024",
+      "kanji": [],
+      "lemma": "ベタベタ",
+      "lesson": 3,
+      "no": 24,
+      "pitfall": "拟态，不可入题",
+      "reading": "ベタベタ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": false,
+        "q2": false
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": false,
+        "katakana": true,
+        "need_kanji": false
+      },
+      "id": "3-1-025",
+      "kanji": [],
+      "lemma": "テレビドラマ",
+      "lesson": 3,
+      "no": 25,
+      "pitfall": "片假名",
+      "reading": "テレビドラマ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-026",
+      "kanji": [
+        "刑",
+        "事"
+      ],
+      "lemma": "刑事",
+      "lesson": 3,
+      "no": 26,
+      "pitfall": "事 音读 じ",
+      "reading": "けいじ",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-027",
+      "kanji": [
+        "嫌"
+      ],
+      "lemma": "嫌う",
+      "lesson": 3,
+      "no": 27,
+      "pitfall": "女字旁 嫌；嫌いだ 同源",
+      "reading": "きらう",
+      "table": "3-1"
+    },
+    {
+      "exam": {
+        "q1": true,
+        "q2": true
+      },
+      "flags": {
+        "affix": false,
+        "has_kanji": true,
+        "katakana": false,
+        "need_kanji": false
+      },
+      "id": "3-1-028",
+      "kanji": [
+        "憎"
+      ],
+      "lemma": "憎む",
+      "lesson": 3,
+      "no": 28,
+      "pitfall": "憎 字形；与嫌う形近",
+      "reading": "にくむ",
+      "table": "3-1"
+    }
+  ],
+  "schema_version": "1.0"
+}

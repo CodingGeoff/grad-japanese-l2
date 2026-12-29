@@ -1,0 +1,83 @@
+# 语法点同步（v2 · pull-only）—— grad-japanese-l2 侧
+#
+# 修掉 ci/grammar-sync-mirror.yml 的问题：
+#   1. paths 里列了不存在的 `scripts/build-grammar-sync.py` → 触发条件永假；
+#      改为按「真正会被这一步消费的输入」触发。
+#   2. kanji-tool 是 **private** → 无 token 时 raw 一定 404。旧版靠 `|| 无 token 分支`
+#      兜底会静默失败；v2 明确：没有 token 就**跳过并告警**，绝不写半成品。
+#   3. 双写消除：为了让本仓库与对方不撞车，本仓库对这个文件**只读不推**对方。
+name: grammar-sync-mirror
+
+on:
+  repository_dispatch:
+    types: [grammar-updated]
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+    inputs:
+      kj_ref:
+        description: 'kanji-tool 的分支或 tag'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grammar-sync-l2
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 拉取 kanji-tool 的语法导出（private → 必须有 token）
+        env:
+          KJ_TOKEN: ${{ secrets.KANJI_TOOL_TOKEN }}
+          REF: ${{ inputs.kj_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KJ_TOKEN:-}" ]; then
+            echo "::warning title=跳过同步::未配置 KANJI_TOOL_TOKEN（kanji-tool 为 private，匿名取不到），本次不改动任何文件"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          mkdir -p data
+          curl -fsSL --retry 3 --retry-delay 3 \
+            -H "Authorization: Bearer $KJ_TOKEN" \
+            -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/CodingGeoff/kanji-tool/contents/data/grammar_export.json?ref=${REF}" \
+            -o /tmp/grammar_from_kanji_tool.json
+          python3 - <<'PY'
+          import io, json
+          raw = open('/tmp/grammar_from_kanji_tool.json','rb').read()
+          txt = raw.decode('utf-8')
+          assert '\ufffd' not in txt, '含乱码'
+          d = json.loads(txt)
+          pts = d.get('points') or []
+          ids = [p.get('id') for p in pts if isinstance(p, dict)]
+          assert len(ids) == len(set(ids)), '语法点 ID 重复'
+          print('拉到语法点 %d 个' % len(pts))
+          PY
+          cp /tmp/grammar_from_kanji_tool.json data/grammar_from_kanji_tool.json
+
+      - name: 有变化才提交
+        if: ${{ env.SKIP != '1' }}
+        run: |
+          set -euo pipefail
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/grammar_from_kanji_tool.json
+          if git diff --cached --quiet; then
+            echo '::notice::上游导出与本地一致，跳过提交'
+            exit 0
+          fi
+          git commit -m "chore(语法): 同步 kanji-tool 的语法点导出 [skip-sync]"
+          git push

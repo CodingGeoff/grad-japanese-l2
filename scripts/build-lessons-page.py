@@ -101,6 +101,56 @@ INDEX_ITEMS = [
     ('题型演变（四题连词成句→中译日）', '连词成句|中译日', 'paper'),
 ]
 
+CN_NUM = {1:'一',2:'二',3:'三',4:'四',5:'五',6:'六',7:'七',8:'八',9:'九',10:'十',11:'十一',12:'十二'}
+RAW = 'https://raw.githubusercontent.com/CodingGeoff/grad-japanese-l2/main/lecture/final-g1y1/'
+
+
+def mmss(t: int) -> str:
+    return f'{t//60}:{t%60:02d}'
+
+
+CLIPS = {}
+_cf = ROOT / 'docs' / 'audio' / 'clips' / 'index.json'
+if _cf.exists():
+    CLIPS = json.loads(_cf.read_text()).get('clips', {})
+
+
+def audio_url(les, t: int = 0) -> str:
+    """优先给**切好的小片段**（约 270 KB，秒开）；没有片段就给整节录音的 raw 地址。"""
+    from urllib.parse import quote
+    clip = CLIPS.get(f"L{les['no']}@{t}")
+    if clip:
+        return 'audio/clips/' + clip
+    name = f"{les['date']} 第{CN_NUM[les['no']]}次课_slim.mp3"
+    return RAW + quote(name) + (f'#t={t}' if t else '')
+
+
+def seek_html(les, t: int) -> str:
+    """有片段 → 可点小片段；无片段 → 灰掉的时间码（避免误点下载 26 MB 整节录音）"""
+    if f"L{les['no']}@{t}" in CLIPS:
+        return (f'<a class="seek" href="{audio_url(les, t)}" target="_blank" rel="noopener" '
+                f'title="听这一段（小片段）">▶ {mmss(t)}</a>')
+    return f'<span class="seek off" title="这里没有预切片段，用本课整节录音手动定位">{mmss(t)}</span>'
+
+
+
+def first_hits(lessons, pattern: str, limit: int = 4):
+    """某个考点第一次/几次出现在哪节课的第几秒"""
+    out = []
+    for les in lessons:
+        best = None
+        for i, ln in enumerate(les['raw'].split('\n')):
+            if re.search(pattern, ln):
+                t = les['line_t'][i] if i < len(les['line_t']) else 0
+                if t > 0:                 # 优先"正式开讲之后"的位置（跳过目录/速览）
+                    best = t
+                    break
+                best = 0 if best is None else best
+        if best is not None:
+            out.append((les['no'], best))
+    return out[:limit]
+
+
 def lesson_no(s: str) -> int:
     m = re.search(r'[0-9]+', s or '')
     return int(m.group()) if m else 99
@@ -136,9 +186,23 @@ def parse_lesson(path: pathlib.Path):
             t = ln[3:].strip()
             tm = re.search(r'(\d{2}:\d{2}[–\-]\d{2}:\d{2})', t)
             sections.append((tm.group(1) if tm else '', re.sub(r'\d{2}:\d{2}[–\-]\d{2}:\d{2}\s*', '', t)))
+    # 行 → 所属章节时间码
+    timeline = []            # [(start_sec, title)]
+    line_t = []              # 与 lines 等长：每行所属章节的起始秒
+    cur_t = 0
+    for ln in lines:
+        if ln.startswith('## '):
+            tm = re.search(r'(\d{2}):(\d{2}):(\d{2})?', ln) or re.search(r'(\d{2}):(\d{2})', ln)
+            if tm:
+                g = tm.groups()
+                cur_t = (int(g[0])*3600 + int(g[1])*60 + int(g[2])) if (len(g) > 2 and g[2]) else (int(g[0])*60 + int(g[1]))
+            title = re.sub(r'\d{2}:\d{2}(:\d{2})?[–\-]\d{2}:\d{2}(:\d{2})?\s*', '', ln[3:]).strip()
+            timeline.append((cur_t, title))
+        line_t.append(cur_t)
+
     # 考点（格式无关：支持 〔考点〕 / > **〔考点〕** / - **〔考点〕**）
     points, cur_sec, cur_sub = [], '', ''
-    for ln in lines:
+    for idx_ln, ln in enumerate(lines):
         s = ln.strip()
         if '阅读方法' in s and '〔考点〕' in s:
             continue
@@ -150,7 +214,8 @@ def parse_lesson(path: pathlib.Path):
             body = s.split('〔考点〕', 1)[1].strip()
             body = re.sub(r'^[：:\s*`>\-]+', '', body).strip()
             if len(body) >= 4:
-                points.append({'sec': cur_sec, 'sub': cur_sub, 'text': body})
+                t = line_t[idx_ln] if idx_ln < len(line_t) else 0
+                points.append({'sec': cur_sec, 'sub': cur_sub, 'text': body, 't': t})
     # 口述译文（格式无关）
     orals = []
     hist = []
@@ -204,8 +269,11 @@ def parse_lesson(path: pathlib.Path):
                 zh = PUNCT.sub('', cells[1])[:160]
                 if len(zh) >= 6 and any('\u4e00' <= ch <= '\u9fff' for ch in zh):
                     orals.append({'jp': jp, 'cn': zh})
-    return dict(no=cn, date=date, file=path.name, overview=overview,
-                sections=sections, points=points, orals=orals, raw=txt)
+    mp3 = LESSON_DIR.parent / 'lecture' / 'final-g1y1' / f"{date} 第{CN_NUM[cn]}次课_slim.mp3"
+    dur = f'{mp3.stat().st_size * 8 // 40000 // 60} 分钟' if mp3.exists() else '80 分钟'
+    return dict(no=cn, date=date, file=path.name, overview=overview, dur=dur,
+                sections=sections, points=points, orals=orals, raw=txt,
+                timeline=timeline, line_t=line_t)
 
 
 def anchors_for(text: str):
@@ -269,6 +337,19 @@ def build_md(lessons):
     A('|---|---|---|---|')
     for (label, sid), ns in sorted(idx.items(), key=lambda x: (-len(x[1]), x[0][0])):
         A("| " + label + " | `final.html#" + sid + "` | " + '、'.join('第%d次课' % n for n in sorted(ns)) + " | " + str(len(ns)) + " 次 |")
+    A('')
+    A('### 1.1 反向检索：考点 → 第几次课 · 第几分钟')
+    A('')
+    A('> 前面是"从课到考点"，这里反过来：**想攻某个考点，直接跳到老师讲它的那一分钟。**')
+    A('> 带 🎧 的行有切好的 55 秒小片段（`docs/audio/clips/`，约 270 KB，点开即听）；没有片段的用整节录音（`lecture/final-g1y1/`）手动定位。')
+    A('')
+    A('| 考点 | 详细版 | 讲过的位置 | 片段 |')
+    A('|---|---|---|---|')
+    for label, pat, sid in INDEX_ITEMS:
+        hits = first_hits(lessons, pat, limit=5)
+        pos = '；'.join(f'第{n}次 {mmss(t)}' for n, t in hits) or '—'
+        clip = '🎧 ' + CLIPS[f'L{hits[0][0]}@{hits[0][1]}'] if hits and f'L{hits[0][0]}@{hits[0][1]}' in CLIPS else ''
+        A("| " + label + " | `final.html#" + sid + "` | " + pos + " | " + clip + " |")
     A('')
     A('## 2. 十二次课逐课注解')
     A('')
@@ -345,6 +426,7 @@ def build_html(lessons):
     nav.append('<div class="navitem" data-to="idx"><span class="ic">🔎</span><span>考点总索引</span></div>')
     for les in lessons:
         nav.append(f'<div class="navitem" data-to="L{les["no"]}"><span class="ic">📘</span><span>第{les["no"]}次课 · {les["date"][4:6]}/{les["date"][6:]}</span></div>')
+    nav.append('<div class="navitem" data-to="rev"><span class="ic">⏱</span><span>考点 → 课次·分钟</span></div>')
     nav.append('<div class="navitem" data-to="matrix"><span class="ic">🔗</span><span>交叉矩阵</span></div>')
 
     # 概览 + 索引
@@ -377,13 +459,31 @@ def build_html(lessons):
 <div class="tw"><table><thead><tr><th>正卷考点</th><th>详细版</th><th>讲过的课次</th><th>覆盖</th></tr></thead><tbody>{rows}</tbody></table></div>
 </section>"""
 
+    rev_rows = []
+    for label, pat, sid in INDEX_ITEMS:
+        hits = first_hits(lessons, pat, limit=6)
+        cells = ''.join(
+            (f'<a class="seek" href="{audio_url(lessons[n-1], t)}" target="_blank" rel="noopener">'
+             f'第{n}次·{mmss(t)}</a>') if f"L{n}@{t}" in CLIPS else
+            f'<span class="seek off">第{n}次·{mmss(t)}</span>'
+            for n, t in hits)
+        rev_rows.append(f'<tr><td>{html.escape(label)}</td>'
+                        f'<td><a class="deep" href="final.html#{sid}">#{sid}</a></td>'
+                        f'<td>{cells or "<span class=hint>未命中</span>"}</td></tr>')
+    revsec = f'''
+<section class="card" id="rev"><h2><span class="ic">⏱</span>考点 → 课次 · 分钟（点时间直接放录音）</h2>
+<p class="hint">左边是复习课划定的考点，右边是老师**第几次课第几分钟**讲到的位置。点 <span class="seek">▶ 第11次·39:11</span> 会用浏览器打开该课录音并从那一秒开始放。</p>
+<div class="tw"><table><thead><tr><th>考点</th><th>详细版</th><th>讲过的位置（课次 · 时间码）</th></tr></thead><tbody>{''.join(rev_rows)}</tbody></table></div>
+<div class="note"><b>流量提示</b>：录音是 40 kbps 的单声道文件，**每节约 26 MB**；点一次 ≈ 只听一节里的一段（浏览器会先取回开头到播放点）。12 节全听 ≈ 316 MB。手机上只听某段建议点时间码，而不是整节播。</div>
+</section>'''
+
     for les in lessons:
         mm = MAP[les['no']]
         pts = []
         for p in les['points']:
             anc = anchors_for(p['text'])
             chips = ''.join(f'<a class="chip" href="final.html#{a["id"]}">{html.escape(a["label"])}</a>' for a in anc)
-            pts.append(f'<li><span class="sec">{html.escape(clean(p["sub"] or p["sec"], 34))}</span>'
+            pts.append(f'<li>{seek_html(les, p.get("t", 0))}<span class="sec">{html.escape(clean(p["sub"] or p["sec"], 34))}</span>'
                        f'<span class="tx">{md_inline(clean(p["text"]))}</span>{chips}</li>')
         orals = []
         seen = set()
@@ -397,13 +497,15 @@ def build_html(lessons):
             head = ''.join(f'<th>{md_inline(c)}</th>' for c in les['overview'][0])
             ovrows = f'<div class="tw"><table><thead><tr>{head}</tr></thead><tbody>' + ''.join(
                 '<tr>' + ''.join(f'<td>{md_inline(c)}</td>' for c in r) + '</tr>' for r in les['overview'][1:]) + '</tbody></table></div>'
-        secs = ''.join(f'<li><code>{tm}</code> {html.escape(clean(t, 70))}</li>' if tm else f'<li>{html.escape(clean(t, 70))}</li>'
-                       for tm, t in les['sections'] if not t.startswith('目录'))
+        secs = ''.join(
+            f'<li>{seek_html(les, st)}{html.escape(clean(t, 78))}</li>'
+            for st, t in les['timeline'] if not t.startswith('目录'))
         full = md2h(re.sub(r'^## 目录[\s\S]*?(?=^## )', '', les['raw'], flags=re.M))
         cards.append(f"""
 <section class="card" id="L{les['no']}">
 <h2><span class="ic">📘</span>第{les['no']}次课 · {les['date'][:4]}-{les['date'][4:6]}-{les['date'][6:]}　{html.escape(mm['theme'])}</h2>
 <div class="meta">
+  <a class="pill play" href="{audio_url(les)}" target="_blank" rel="noopener">▶ 听本课录音（{les['dur']}）</a>
   <span class="pill">考点注解 {len(les['points'])} 条</span>
   <span class="pill">口述译文 {len(set((o['jp'],o['cn']) for o in les['orals']))} 条</span>
   <span class="pill">对应正卷：{html.escape('／'.join(mm['paper']))}</span>
@@ -451,6 +553,13 @@ details.full .fullbody h3{font-size:14px;border-left:3px solid #e3e8f4}
 details.full .fullbody blockquote.q{font-size:13px}
 table.orals td.jp{color:#33406a;font-size:13px}
 table.orals td.cn b{color:#0b6b4b}
+.seek{display:inline-block;font-size:11px;color:#8a5a00;background:#fff6e5;border:1px solid #ffe0a8;
+border-radius:5px;padding:0 5px;margin-right:6px;text-decoration:none;font-weight:700;white-space:nowrap}
+.seek:hover{background:#ffb01f;color:#fff;border-color:#ffb01f}
+.seek.off{background:#f6f7fb;border-color:#e7eaf3;color:#9aa3b8;font-weight:600}
+.seek.off:hover{background:#f6f7fb;color:#9aa3b8;border-color:#e7eaf3}
+.pill.play{background:#e9f6ee;border-color:#bfe4cd;color:#0b6b4b}
+.pill.play:hover{background:#0b6b4b;color:#fff}
 .note{margin-top:12px;background:#fffaf0;border:1px solid #fbe4b8;border-left:4px solid var(--amber);
 border-radius:0 10px 10px 0;padding:12px 14px;font-size:13.6px;color:#5c4416}
 body[data-mode="1"] .lvl.L2,body[data-mode="1"] .lvl.L3,body[data-mode="1"] details.full{display:none}
@@ -491,7 +600,7 @@ body[data-mode="2"] .lvl.L3{display:block}
         <div class="kpi"><b>{sum(len(set((o['jp'],o['cn']) for o in l['orals'])) for l in lessons)}</b>条老师口述译文</div>
         <div class="kpi"><b>6</b>道正卷大题</div>
       </div></div>
-    {ov}{idxsec}{''.join(cards)}{matrix}
+    {ov}{idxsec}{revsec}{''.join(cards)}{matrix}
   </div>
   <div class="foot">数据源：<code>考试/第 N 次课_YYYYMMDD_完整转写与课本解读.md</code>（12 份）＋期末复习录音点名段＋课本扫描页。
   本页为单文件自包含页面；考点深链指向 <a class="deep" href="final.html">final.html</a> 对应板块。</div>
