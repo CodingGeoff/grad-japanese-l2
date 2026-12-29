@@ -89,7 +89,9 @@ jobs:
 
   notify:
     needs: export
-    if: ${{ needs.export.outputs.changed == 'true' && inputs.notify != false }}
+    # 常规：只有真的变了才发信号；
+    # 手动 dispatch：即使没变化也发一次（用于"链路自检"——验令牌、验对端收不收得到）
+    if: ${{ (needs.export.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') && inputs.notify != false }}
     runs-on: ubuntu-latest
     continue-on-error: true          # 通知失败绝不影响内容仓库的 CI 结论
     steps:
