@@ -95,24 +95,43 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true          # 通知失败绝不影响内容仓库的 CI 结论
     steps:
-      - name: 通知 kanji-tool（PAT / App 令牌二选一）
+      - name: 通知 kanji-tool（PAT 需 contents:write；只读会 403）
         env:
           KJ_TOKEN: ${{ secrets.KANJI_TOOL_TOKEN }}
           SHA: ${{ needs.export.outputs.sha }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           if [ -z "${KJ_TOKEN:-}" ]; then
-            echo '::warning::未配置 KANJI_TOOL_TOKEN，跳过通知（对方 cron 会自愈）'
+            echo "::warning title=跳过通知::未配置 KANJI_TOOL_TOKEN"
+            echo "⚠️ 未配置 KANJI_TOOL_TOKEN，已跳过通知（对方 cron 会对账）" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          code=000
           for i in 1 2 3; do
-            if curl -fsS -X POST \
+            code=$(curl -sS -o /tmp/resp.json -w '%{http_code}' -X POST \
               -H "Authorization: Bearer $KJ_TOKEN" \
               -H "Accept: application/vnd.github+json" \
               https://api.github.com/repos/CodingGeoff/kanji-tool/dispatches \
-              -d "{\"event_type\":\"words-updated\",\"client_payload\":{\"raw_sha\":\"$SHA\",\"source_repo\":\"$GITHUB_REPOSITORY\"}}"; then
-              echo "通知成功（第 $i 次）"; exit 0
-            fi
+              -d "{\"event_type\":\"words-updated\",\"client_payload\":{\"raw_sha\":\"$SHA\",\"source_repo\":\"$GITHUB_REPOSITORY\"}}" || true)
+            echo "第 $i 次：HTTP $code"
+            [ "$code" = "204" ] && break
+            # 403/404 重试没有意义（权限/权限范围问题），直接跳出并给出可执行的诊断
+            case "$code" in
+              403|404) break ;;
+            esac
             sleep $((i*i*2))
           done
-          echo '::warning::通知三次均失败，交由 kanji-tool 的 cron 对账兜底'
+          if [ "$code" = "204" ]; then
+            echo "✅ 已通知 kanji-tool（HTTP 204），它会在几十秒内开始 vocab-sync" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "::warning title=通知失败::HTTP $code（不影响本仓库结论；对方每小时 cron 会对账）"
+          {
+            echo "⚠️ **通知 kanji-tool 失败：HTTP $code**"
+            echo ""
+            echo "影响：不阻塞；kanji-tool 的 cron 会在 ≤1 小时内自愈。"
+            echo ""
+            echo "若是 **403**：\`KANJI_TOOL_TOKEN\` 缺 \`Contents: Read and write\`（fine-grained PAT）。"
+            echo "仅读权限只能拉数据、**不能**发 \`repository_dispatch\`——本条链路需要 write。"
+            echo "响应：\`$(head -c 300 /tmp/resp.json 2>/dev/null)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
