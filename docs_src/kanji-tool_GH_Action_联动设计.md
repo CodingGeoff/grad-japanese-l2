@@ -240,6 +240,25 @@ gh workflow run vocab-sync.yml  -R CodingGeoff/kanji-tool -f dry_run=true
 
 > 这三连败→成功，正是"设计必须真跑一遍"的最好理由：**前两个缺陷在纸面上完全看不出来。**
 
+## 8.6 "内容不能被弄没"：四道 fallback（本轮新增）
+
+用户明确要求：**自动化不许把正常内容搞没**。为此加了四道闸门，全部对"坏输入"做过反面测试。
+
+| # | 闸门 | 位置 | 反面测试结果 |
+| :-- | :-- | :-- | :-- |
+| 1 | **条数下限 70** | `export_words.py check()` | 源表砍到 43 项 → `::error::词条数 43 < 下限 70`，**退出 1，`data/words.json` 一字未动** |
+| 2 | **只增不许减** | `export_words.py --prev data/words.json` | 74 → 73 项 → 拒绝覆盖；确需删词必须显式 `--allow-shrink`（CI 里是手动勾选项） |
+| 3 | **原子写** | 先写 `words.json.tmp` 再 `os.replace` | 进程中途被杀只会留 `.tmp`，不会留半个 JSON |
+| 4 | **失败即回滚** | 每个提交步骤旁边的 `if: failure()` 步骤 | 导出/校验失败 → `git checkout -- data/words.json` + 删 `.tmp`，工作区回到仓库版本 |
+
+额外的三处：
+
+- **rebase 冲突即中止**：`git pull --rebase` 失败 → `git rebase --abort` + `exit 1`，**绝不带着冲突标记继续 push**（早期版本用 `|| true` 吞掉，是隐患）。
+- **下游不退化**：kanji 的 `vocab-sync` 若发现上游条数**少于** `vendor/`，直接红并保持 vendor 不变（上游改坏了不会污染工具侧）。
+- **语法登记表回滚**：kanji 的 `grammar-sync` 在校验失败时把 `data/*.json` 从 `.backup/` 还原并 `git checkout -- data/`。
+
+> 原则：**工具可以红、可以停，但仓库里的内容只能被"更好的版本"替换。**
+
 ## 9. 测试矩阵
 
 | 层次 | 用例 | 期望 |

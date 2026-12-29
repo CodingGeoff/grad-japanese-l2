@@ -84,7 +84,7 @@ jobs:
             for i in 1 2 3; do
               if git push; then echo "push ok (第 $i 次)"; break; fi
               echo "push 被拒，rebase 后重试（第 $i 次）"
-              git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || { echo "::error::rebase 冲突，已中止（本次不推送）"; git rebase --abort 2>/dev/null || true; exit 1; }
               sleep $((i * 3))
               [ "$i" = 3 ] && { echo "::error::push 三次均失败"; exit 1; }
             done

@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -106,6 +107,10 @@ def main(argv=None) -> int:
     ap.add_argument('--out', default='dist/words.json')
     ap.add_argument('--content-sha', default='')
     ap.add_argument('--check-only', action='store_true')
+    ap.add_argument('--prev', default=None,
+                    help='上一版 words.json；若新版条数比它少则拒绝覆盖（防"内容被弄没"）')
+    ap.add_argument('--allow-shrink', action='store_true',
+                    help='确实要删词时才加：允许条数下降')
     a = ap.parse_args(argv)
 
     src = pathlib.Path(a.src)
@@ -127,13 +132,30 @@ def main(argv=None) -> int:
         'count': len(items),
         'items': items,
     }
+    # ── 防丢内容：条数只许增不许减（除非显式 --allow-shrink）─────────────
+    prev = pathlib.Path(a.prev) if a.prev else None
+    if prev and prev.exists() and not a.allow_shrink:
+        try:
+            old = json.loads(prev.read_text(encoding='utf-8'))
+            old_n = int(old.get('count') or len(old.get('items') or []))
+        except Exception as e:
+            print(f'::warning::上一版 words.json 读不了（{e}），跳过条数守卫')
+            old_n = 0
+        if old_n and len(items) < old_n:
+            print(f'::error::新导出 {len(items)} 项 < 上一版 {old_n} 项；'
+                  f'疑似源表被改坏。确认要删词请加 --allow-shrink', file=sys.stderr)
+            return 1
+
     body = json.dumps(doc, ensure_ascii=False, indent=2, sort_keys=True) + '\n'
     digest = hashlib.sha256(body.encode()).hexdigest()
     print(f'items={len(items)} sha256={digest[:16]}')
     if not a.check_only:
         out = pathlib.Path(a.out)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(body, encoding='utf-8')
+        # 原子写：先写 .tmp 再 os.replace —— 中途被杀不会留下半个文件
+        tmp = out.with_suffix(out.suffix + '.tmp')
+        tmp.write_text(body, encoding='utf-8')
+        os.replace(tmp, out)
         print(f'-> {out} ({len(body.encode())} bytes)')
     return 0
 

@@ -19,6 +19,10 @@ on:
         description: '是否通知 kanji-tool'
         type: boolean
         default: true
+      allow_shrink:
+        description: '确实要删词时才勾：允许条数比上一版少'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -43,13 +47,26 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 导出（带自检）
+      - name: 导出（带自检 + 防丢内容守卫 + 原子写）
         run: |
           set -euo pipefail
+          # --prev：新版条数若少于仓库里的上一版，直接拒绝（防止源表被改坏后把词池覆盖掉）
+          extra=""
+          if [ "${{ inputs.allow_shrink }}" = "true" ]; then extra="--allow-shrink"; fi
           python3 scripts/export_words.py \
             --src 考试/_final/words_table.md \
             --out data/words.json \
-            --content-sha "$GITHUB_SHA"
+            --prev data/words.json \
+            --content-sha "$GITHUB_SHA" $extra
+
+      - name: 失败即回滚（绝不让半成品留在工作区）
+        if: failure()
+        run: |
+          set -uo pipefail
+          echo "::warning::导出/校验失败，回滚 data/words.json 到仓库版本"
+          git checkout -- data/words.json 2>/dev/null || true
+          rm -f data/words.json.tmp
+          git status --porcelain || true
 
       - name: 反向校验（用下游同一套规则自检，避免"导出了但下游不认"）
         run: |
@@ -73,7 +90,7 @@ jobs:
           for i in 1 2 3; do
             if git push; then echo "push ok (第 $i 次)"; break; fi
             echo "push 被拒，rebase 后重试（第 $i 次）"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || { echo "::error::rebase 冲突，已中止（本次不推送）"; git rebase --abort 2>/dev/null || true; exit 1; }
             sleep $((i * 3))
             [ "$i" = 3 ] && { echo "::error::push 三次均失败"; exit 1; }
           done
