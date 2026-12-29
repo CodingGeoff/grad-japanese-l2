@@ -101,6 +101,20 @@ def timeline_05():
     return dict(id='05', name='05 分级变速（★推荐）', total=round(cur, 1), segs=segs)
 
 
+def timeline_06():
+    import build_sprint_pack as sprint
+    segs = []
+    cur = 0.0
+    for key, part, s, e, lv, label in paced.SEGMENTS:
+        spd = sprint.SPEED[lv]
+        d = (e - s) / spd
+        segs.append(dict(t0=round(cur, 1), t1=round(cur + d, 1),
+                         lesson=lesson_name(key, part), src=f'{mmss(s)}–{mmss(e)}',
+                         level=lv, speed=spd, label=label))
+        cur += d
+    return dict(id='06', name='06 全速冲刺（1.5/1.6/1.8×）', total=round(cur, 1), segs=segs)
+
+
 CSS = r"""
 :root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--ink:#1f2633;--muted:#667085;--line:#e6e8ef;
  --navy:#141a2e;--navy2:#1e2742;--accent:#4668e8;--accent-soft:#eef2ff;--A:#137a45;--B:#a85a00;--C:#5c6672}
@@ -171,7 +185,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 
 
 def main():
-    data = [timeline_05(), timeline_04(), timeline_03()]
+    data = [timeline_06(), timeline_05(), timeline_04(), timeline_03()]
     payload = json.dumps(data, ensure_ascii=False)
     doc = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -249,7 +263,9 @@ function renderTabs(){{
   $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{{ idx=+b.dataset.i; renderTabs(); renderTimeline(); renderSearch(); setTime(0); }});
   $('duration').textContent = `总时长 ${{fmt(audio().total)}}（${{audio().segs.length}} 个已标注考点段）`;
   const id=audio().id;
-  $('legend').innerHTML = (id==='05')
+  $('legend').innerHTML = (id==='06')
+    ? `<span><i style="background:var(--A)"></i>A 重点·1.50×</span><span><i style="background:var(--B)"></i>B 次重点·1.60×</span><span><i style="background:var(--C)"></i>C 基础/次要·1.80×</span>`
+    : (id==='05')
     ? `<span><i style="background:var(--A)"></i>A 重点·原速</span><span><i style="background:var(--B)"></i>B 次重点·1.15×</span><span><i style="background:var(--C)"></i>C 基础·1.35×</span>`
     : (id==='04')
     ? `<span><i style="background:var(--A)"></i>考点段·全原速</span>`
