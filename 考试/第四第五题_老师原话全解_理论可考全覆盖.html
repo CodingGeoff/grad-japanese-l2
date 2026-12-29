@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第四题·第五题 老师上课原话全解 · 理论可考全覆盖</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f5f6fa; --card:#ffffff; --ink:#1f2633; --muted:#667085; --line:#e6e8ef;
+  --navy:#141a2e; --navy2:#1e2742; --accent:#4668e8; --accent-soft:#eef2ff;
+  --why:#2b52b0; --ans:#137a45; --exp:#a85a00; --gold:#c99a3a;
+  --side-w:310px; --top-h:58px;
+}
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#11151f; --card:#1a2030; --ink:#e5e9f2; --muted:#9aa4b8; --line:#2c3448;
+  --navy:#0c1018; --navy2:#141a28; --accent:#7c9bff; --accent-soft:#1d2740;
+  --why:#93b0ff; --ans:#5fd49a; --exp:#f0b566; --gold:#e0b45e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top-h) + 14px)}
+body{font-family:"Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.app{display:flex;min-height:100vh}
+
+/* ---------- 侧栏 ---------- */
+.sidebar{width:var(--side-w);background:linear-gradient(180deg,var(--navy),var(--navy2));
+  color:#cdd4e6;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:40;
+  border-right:1px solid rgba(255,255,255,.06)}
+.brand{padding:20px 20px 15px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand h1{font-size:16px;color:#fff;font-weight:700;line-height:1.45;letter-spacing:.3px}
+.brand .sub{font-size:11.5px;color:#8b95b4;margin-top:6px;line-height:1.5}
+.brand .stats{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.brand .stats span{font-size:10.5px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);
+  padding:2px 8px;border-radius:99px;color:#c8d1ea}
+.nav-tools{padding:11px 14px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-tools input{width:100%;padding:8px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07);color:#fff;font-size:13px;outline:none}
+.nav-tools input::placeholder{color:#8b95b4}
+.nav-tools input:focus{border-color:#7c9bff;background:rgba(255,255,255,.11)}
+.nav-scroll{flex:1;overflow-y:auto;padding:10px 10px 26px;scrollbar-width:thin}
+.nav-scroll::-webkit-scrollbar{width:6px}
+.nav-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px}
+.toc a{display:block;color:#bcc5dd;text-decoration:none;padding:6px 10px;border-radius:8px;
+  font-size:13px;line-height:1.45;margin:1px 0;transition:.15s;border-left:2px solid transparent}
+.toc a:hover{background:rgba(255,255,255,.07);color:#fff}
+.toc a.active{background:rgba(124,155,255,.2);color:#fff;border-left-color:#7c9bff;font-weight:600}
+.toc a.lv1{font-weight:700;color:#fff;margin-top:8px;font-size:13.5px;
+  background:rgba(255,255,255,.05);padding:8px 10px}
+.toc a.lv1:first-child{margin-top:0}
+.toc a.lv2{padding-left:20px;font-size:12.8px;color:#aeb9d6}
+.toc a.lv3{padding-left:32px;font-size:12.2px;color:#8f9bbd}
+.toc a.hide{display:none}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;top:0;left:var(--side-w);right:0;height:var(--top-h);z-index:30;
+  background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 22px}
+.topbar .crumb{font-size:13px;color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;
+  padding:6px 12px;font-size:12.5px;cursor:pointer;transition:.15s;font-family:inherit;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);color:#fff}
+.progress{position:fixed;top:0;left:var(--side-w);right:0;height:3px;z-index:35;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#8aa2ff);transition:width .1s}
+.menu-btn{display:none}
+
+/* ---------- 主内容 ---------- */
+main{margin-left:var(--side-w);padding:calc(var(--top-h) + 24px) 36px 80px;flex:1;min-width:0}
+.wrap{max-width:920px;margin:0 auto}
+.content{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:30px 38px 46px;box-shadow:0 2px 18px rgba(20,26,46,.04)}
+.content h1{font-size:23px;line-height:1.4;color:var(--navy);margin:34px 0 14px;
+  padding:12px 16px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;
+  scroll-margin-top:calc(var(--top-h) + 14px)}
+html[data-theme="dark"] .content h1{color:#e9eeff}
+.content h1:first-child{margin-top:0}
+.content h2{font-size:18px;color:#fff;background:linear-gradient(90deg,var(--navy),var(--navy2));
+  padding:9px 15px;border-radius:8px;margin:26px 0 14px;scroll-margin-top:calc(var(--top-h) + 14px)}
+.content h3{font-size:15.8px;color:var(--ink);margin:20px 0 10px;padding:8px 14px;
+  background:color-mix(in srgb,var(--accent-soft) 65%,var(--card));
+  border:1px solid var(--line);border-left:3.5px solid var(--gold);border-radius:8px;
+  scroll-margin-top:calc(var(--top-h) + 14px);font-weight:700}
+.content p{margin:0 0 11px;text-align:justify}
+.content ul,.content ol{margin:0 0 12px;padding-left:24px}
+.content li{margin:0 0 6px}
+.content li::marker{color:var(--accent)}
+.content strong{color:#c0392b;font-weight:700}
+html[data-theme="dark"] .content strong{color:#ff8f80}
+.content code{font-family:"Noto Sans Mono CJK SC",Consolas,monospace;font-size:.9em;
+  background:color-mix(in srgb,var(--accent-soft) 80%,var(--card));padding:1px 5px;border-radius:4px;
+  color:var(--why);border:1px solid var(--line)}
+.content blockquote{margin:12px 0;padding:11px 16px;background:color-mix(in srgb,var(--accent-soft) 55%,var(--card));
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;color:var(--ink);font-size:14.2px}
+.content blockquote p{margin:0 0 6px}
+.content blockquote p:last-child{margin-bottom:0}
+.content hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.content table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13.2px;line-height:1.55}
+.content th,.content td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+.content th{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.content tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.content a{color:var(--accent);text-decoration:none}
+.content a:hover{text-decoration:underline}
+.table-scroll{overflow-x:auto;margin:0}
+mark{background:#ffe58a;color:#201a00;border-radius:2px;padding:0 1px}
+html[data-theme="dark"] mark{background:#7a5c00;color:#fff}
+
+/* 三件套列表项卡片化 */
+.li-why,.li-ans,.li-exp,.li-q{list-style:none;margin-left:-24px;padding:9px 14px;border-radius:8px;margin-bottom:7px;
+  border:1px solid var(--line)}
+.li-why{background:color-mix(in srgb,#eef3ff 55%,var(--card));border-left:3px solid var(--why)}
+.li-ans{background:color-mix(in srgb,#eaf7ef 55%,var(--card));border-left:3px solid var(--ans)}
+.li-exp{background:color-mix(in srgb,#fff5e8 55%,var(--card));border-left:3px solid var(--exp)}
+.li-q{background:color-mix(in srgb,#f2f0ff 55%,var(--card));border-left:3px solid #6b4fd0}
+html[data-theme="dark"] .li-why{background:rgba(43,82,176,.14)}
+html[data-theme="dark"] .li-ans{background:rgba(19,122,69,.14)}
+html[data-theme="dark"] .li-exp{background:rgba(168,90,0,.14)}
+html[data-theme="dark"] .li-q{background:rgba(107,79,208,.14)}
+
+/* 回到顶部 */
+.to-top{position:fixed;right:26px;bottom:26px;width:42px;height:42px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;font-size:19px;cursor:pointer;z-index:25;
+  box-shadow:0 4px 14px rgba(70,104,232,.35);opacity:0;pointer-events:none;transition:.2s}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{filter:brightness(1.08)}
+
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s;box-shadow:4px 0 24px rgba(0,0,0,.3)}
+  .sidebar.open{transform:translateX(0)}
+  .topbar,.progress{left:0}
+  main{margin-left:0;padding:calc(var(--top-h) + 16px) 14px 60px}
+  .menu-btn{display:inline-block}
+  .content{padding:20px 18px 34px}
+  .content h1{font-size:19px}
+  .content h2{font-size:16px}
+  .content h3{font-size:14.5px}
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:35;display:none}
+  .backdrop.show{display:block}
+}
+@media print{
+  .sidebar,.topbar,.progress,.to-top,.backdrop{display:none!important}
+  main{margin:0;padding:0}
+  .content{border:0;box-shadow:none;padding:0}
+}
+
+/* ===== 三件套语义高亮 ===== */
+.q-card { position: relative; }
+.tag { display:inline-block; font-size:.78em; font-weight:700; padding:.08em .5em;
+  border-radius:4px; margin-right:.4em; vertical-align:baseline; letter-spacing:.02em; }
+.t-why  { background:#eef3ff; color:#2b52b0; border:1px solid #c9d8ff; }
+.t-ans  { background:#eaf7ef; color:#137a45; border:1px solid #bfe6cf; }
+.t-exp  { background:#fff5e8; color:#a85a00; border:1px solid #f6d8ad; }
+.t-q    { background:#f2f0ff; color:#5b3fc4; border:1px solid #dcd4ff; }
+.t-pick { background:#fdeef0; color:#b4233b; border:1px solid #f6ccd3; }
+.grade { display:inline-block; font-size:.74em; font-weight:700; padding:.06em .45em;
+  border-radius:99px; vertical-align:middle; }
+.g-A { background:#e6f5ec; color:#137a45; }
+.g-B { background:#fff3e0; color:#a85a00; }
+.g-C { background:#eceff3; color:#5c6672; }
+
+.t-say  { background:#fff2e0; color:#a85a00; border:1px solid #f6d8ad; }
+.t-talk { background:#eef7ff; color:#1d6fa5; border:1px solid #c6e3f7; }
+.li-say,.li-talk{list-style:none;margin-left:-24px;padding:9px 14px;border-radius:8px;margin-bottom:7px;border:1px solid var(--line)}
+.li-say{background:color-mix(in srgb,#fff5e8 70%,var(--card));border-left:3px solid var(--exp)}
+.li-talk{background:color-mix(in srgb,#eaf4ff 70%,var(--card));border-left:3px solid #2b8cc9}
+html[data-theme="dark"] .li-say{background:rgba(168,90,0,.16)}
+html[data-theme="dark"] .li-talk{background:rgba(43,140,201,.16)}
+</style></head><body>
+<div class="progress"><i id="prog"></i></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <h1>第四题·第五题<br>老师上课原话全解 · 理论可考全覆盖</h1>
+    <div class="sub">以老师 12 次课＋复习课亲口表述为据 · 逐句还原课堂讲解</div>
+    <div class="stats"><span>第四题 15 句母本</span><span>第五题 8 篇逐段</span><span>逐题详解 21</span><span>翻译评分实训</span></div>
+  </div>
+  <div class="nav-tools"><input id="navSearch" placeholder="筛选目录…"></div>
+  <nav class="nav-scroll"><div class="toc"><a class="lv1" href="#第四题-第五题-老师上课原话全解-理论可考全覆盖">第四题·第五题 老师上课原话全解 · 理论可考全覆盖</a>
+<a class="lv2" href="#目录">目录</a>
+<a class="lv1" href="#0-总纲-老师怎么出题-怎么给分-原话">0. 总纲：老师怎么出题、怎么给分（原话）</a>
+<a class="lv2" href="#0-1-题型与分值-老师亲口交代">0.1 题型与分值（老师亲口交代）</a>
+<a class="lv2" href="#0-2-第四题总纲-默写-遵守原文-提前告诉你">0.2 第四题总纲：默写、遵守原文、提前告诉你</a>
+<a class="lv2" href="#0-3-第五题总纲-老师逐段点名-所有译文都瞄一眼">0.3 第五题总纲：老师逐段点名 + 所有译文都瞄一眼</a>
+<a class="lv2" href="#0-4-理论可考-怎么分层">0.4 「理论可考」怎么分层</a>
+<a class="lv1" href="#第一部分-第四题-中译日-15-句母本全覆盖">第一部分　第四题 中译日（15 句母本全覆盖）</a>
+<a class="lv2" href="#4-0-命题逻辑与考场五步法">4.0 命题逻辑与考场五步法</a>
+<a class="lv2" href="#4-1-复习课点名的正卷-6-句-77-44-80-15">4.1 复习课点名的正卷 6 句（77:44–80:15）</a>
+<a class="lv3" href="#四-1-において-A-复习课点名">四-1 〔～において〕〔A·复习课点名〕</a>
+<a class="lv3" href="#四-2-べき-A-复习课点名">四-2 〔～べき〕〔A·复习课点名〕</a>
+<a class="lv3" href="#四-3-の-は-ためだ-A-复习课点名">四-3 〔～（の）は、～ためだ〕〔A·复习课点名〕</a>
+<a class="lv3" href="#四-4-から来る-A-复习课点名">四-4 〔～から来る〕〔A·复习课点名〕</a>
+<a class="lv3" href="#四-5-ばすむ-A-复习课点名">四-5 〔～ばすむ〕〔A·复习课点名〕</a>
+<a class="lv3" href="#四-6-てほしい-A-复习课点名">四-6 〔～てほしい〕〔A·复习课点名〕</a>
+<a class="lv2" href="#4-2-其余-9-句母本-理论可考-老师同样专讲">4.2 其余 9 句母本（理论可考，老师同样专讲）</a>
+<a class="lv3" href="#四-7-にせよ-にせよ-A-母本">四-7 〔～にせよ～にせよ〕〔A·母本〕</a>
+<a class="lv3" href="#四-8-ということだ-A-母本">四-8 〔～ということだ〕〔A·母本〕</a>
+<a class="lv3" href="#四-9-における-A-母本">四-9 〔～における～〕〔A·母本〕</a>
+<a class="lv3" href="#四-10-という-A-母本">四-10 〔～という～〕〔A·母本〕</a>
+<a class="lv3" href="#四-11-ように見える-く見える-A-母本">四-11 〔～ように見える／～く見える〕〔A·母本〕</a>
+<a class="lv3" href="#四-12-く見せる-A-母本">四-12 〔～く見せる〕〔A·母本〕</a>
+<a class="lv3" href="#四-13-とか-とかいう-A-母本">四-13 〔～とか～とかいう～〕〔A·母本〕</a>
+<a class="lv3" href="#四-14-まい-A-母本">四-14 〔まい〕〔A·母本〕</a>
+<a class="lv3" href="#四-15-て-は-かなわない-A-母本">四-15 〔～て(は)かなわない〕〔A·母本〕</a>
+<a class="lv2" href="#4-3-复习课易错字逐字清单">4.3 复习课易错字逐字清单</a>
+<a class="lv2" href="#4-4-变形出法与-遵守原文-铁律">4.4 变形出法与「遵守原文」铁律</a>
+<a class="lv1" href="#第二部分-第五题-日译中-8-篇课文理论可考段落全覆盖">第二部分　第五题 日译中（8 篇课文理论可考段落全覆盖）</a>
+<a class="lv2" href="#5-0-命题逻辑与五步翻译法">5.0 命题逻辑与五步翻译法</a>
+<a class="lv2" href="#5-1-老师点名的正卷-5-段-课外-1-段">5.1 老师点名的正卷 5 段＋课外 1 段</a>
+<a class="lv3" href="#五-1-1-1-賢明な選択-p2-年齢を重ねた今-段-A-81-10-点名">五-1　1-1《賢明な選択》p2「年齢を重ねた今…」段〔A·81:10 点名〕</a>
+<a class="lv3" href="#五-2-1-2-高校の恩師への手紙-p12-A-82-50-点名">五-2　1-2《高校の恩師への手紙》p12〔A·82:50 点名〕</a>
+<a class="lv3" href="#五-3-2-1-衣服と色-p16-17-つまり-段-A-80-10-点名">五-3　2-1《衣服と色》p16–17「つまり…」段〔A·80:10 点名〕</a>
+<a class="lv3" href="#五-4-2-3-信号と色-p26-第-2-3-段-A-82-10-点名">五-4　2-3《信号と色》p26 第 2、3 段〔A·82:10 点名〕</a>
+<a class="lv3" href="#五-5-3-1-習慣とマナー-p29-第-1-段-A-81-35-点名">五-5　3-1《習慣とマナー》p29 第 1 段〔A·81:35 点名〕</a>
+<a class="lv3" href="#五-6-课外段-N3-程度-与-習慣・マナー・日本社会-呼应-B-C-老师未点">五-6　课外段（N3 程度，与「習慣・マナー・日本社会」呼应）〔B/C·老师未点〕</a>
+<a class="lv2" href="#5-2-老师亲自主持的-翻译评分实训">5.2 ★老师亲自主持的「翻译评分实训」</a>
+<a class="lv3" href="#①-第七次课-5-1-32-28-34-52-2-1-感觉层面-实际效果段">① 第七次课 §5.1（32:28–34:52）· 2-1 感觉层面＋实际效果段</a>
+<a class="lv3" href="#②-第八次课-10-50-15-56-45-2-2-前进色-后退色段">② 第八次课 §10（50:15–56:45）· 2-2 前进色／后退色段</a>
+<a class="lv3" href="#③-第八次课-7-9-11-2-2-湿っぽく段-设问段-工夫を凝らす段">③ 第八次课 §7／§9／§11 · 2-2 湿っぽく段 / 设问段 / 工夫を凝らす段</a>
+<a class="lv2" href="#5-3-其余高信号段-理论可考-逐篇逐段">5.3 其余高信号段（理论可考，逐篇逐段）</a>
+<a class="lv3" href="#1-1-賢明な選択-p2-若さ段-同页第-2-段-第四次课-9-日译中点名-若さ-段">1-1《賢明な選択》p2 若さ段（同页第 2 段，第四次课 §9「★日译中点名『若さ』段」）</a>
+<a class="lv3" href="#1-1-第-1-4-段-p1-2-第四次课-2-7">1-1 第 1–4 段（p1–2，第四次课 §2–§7）</a>
+<a class="lv3" href="#1-2-高校の恩師への手紙-p11-书信主体-第五次课-2-5-五题备选-B">1-2《高校の恩師への手紙》p11 书信主体（第五次课 §2–§5；五题备选 B）</a>
+<a class="lv3" href="#1-3-日本からのメール-p13-14-第五次课-9-11-五题备选-E-老师未点日译中">1-3《日本からのメール》p13–14（第五次课 §9–§11；五题备选 E，老师未点日译中）</a>
+<a class="lv3" href="#2-1-衣服と色-其余段-第七次课-2-3-8-12">2-1《衣服と色》其余段（第七次课 §2、§3、§8–§12）</a>
+<a class="lv3" href="#2-2-部屋と色-p23-24-其余段-第八次课-3-6-8-9-11">2-2《部屋と色》p23–24 其余段（第八次课 §3–§6、§8、§9、§11）</a>
+<a class="lv3" href="#2-3-信号と色-其余段-第八次课-13-14-第九次课-1-3-6-8">2-3《信号と色》其余段（第八次课 §13–§14、第九次课 §1–§3、§6–§8）</a>
+<a class="lv3" href="#3-1-習慣とマナー-p29-30-其余段-第十一次课-3-12-第十二次课-3">3-1《習慣とマナー》p29–30 其余段（第十一次课 §3–§12、第十二次课 §3）</a>
+<a class="lv3" href="#3-2-透明な殻-p37-末段-复习课开场-01-00-04-00-第十二次课-18-五题备选-D">3-2《透明な殻》p37 末段（复习课开场 01:00–04:00＋第十二次课 §18；五题备选 D）</a>
+<a class="lv3" href="#3-2-其余段-第十二次课-5-17-20-2">3-2 其余段（第十二次课 §5–§17、§20.2）</a>
+<a class="lv2" href="#5-4-课外段-老师未点-练方法不押内容">5.4 课外段（老师未点，练方法不押内容）</a>
+<a class="lv1" href="#附录-老师原话出处索引-易错速查-诚实边界">附录　老师原话出处索引 · 易错速查 · 诚实边界</a>
+<a class="lv2" href="#A-老师原话出处索引">A. 老师原话出处索引</a>
+<a class="lv2" href="#B-易错字-扣分点速查">B. 易错字 / 扣分点速查</a>
+<a class="lv2" href="#C-诚实边界与口径差异">C. 诚实边界与口径差异</a></div></nav>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<header class="topbar">
+  <button class="btn menu-btn" id="menuBtn">☰ 目录</button>
+  <div class="crumb" id="crumb">第四五题老师原话全解</div>
+  <input class="btn" id="searchInput" placeholder="全文搜索…（回车跳下一处）" style="width:220px">
+  <button class="btn" id="searchBtn">查找</button>
+  <button class="btn" id="themeBtn">🌙 深色</button>
+  <button class="btn primary" id="printBtn">打印 / 存 PDF</button>
+</header>
+<main><div class="wrap"><article class="content"><h1 id="第四题-第五题-老师上课原话全解-理论可考全覆盖">第四题·第五题 老师上课原话全解 · 理论可考全覆盖</h1>
+<blockquote>
+<p><strong>这一份和已有定稿的分工</strong>：<code>复习课最终定稿_逐题为什么出+完整答案+老师完整解释.md</code> 是「全卷 41 题＋逐题三件套」的<strong>总卷</strong>；本册专攻分值最重、最易失分的<strong>第四题（中译日 30 分）与第五题（日译中 30 分）</strong>，把<strong>老师上课亲口讲的话</strong>尽量原样搬进来，而不是替老师改写成「标准答案腔」。</p>
+<p><strong>覆盖范围</strong>：不只复习课点名的 6 句＋5 段，而是把<strong>理论上可能考到的全部</strong>逐一解析——第四题＝课本 3 篇「表現と文型」<strong>全部 15 项第一句</strong>＋变形出法；第五题＝<strong>8 篇课文</strong>所有老师逐词讲过的段落＋翻译评分实训＋课外段。</p>
+<p><strong>证据口径</strong>：<code>〔老师原话〕</code> <code>〔老师口述译文〕</code> 为课堂转写中老师亲口表述（附时间码／课次出处）；<code>〔采分点〕</code> <code>〔三个坑〕</code> 为据老师评分实训与考点归纳的整理，均标明来源。凡老师未讲的，明确写「老师未点／未见专讲」，不臆造。</p>
+</blockquote>
+<hr/>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#0-总纲-老师怎么出题-怎么给分-原话">0. 总纲：老师怎么出题、怎么给分（原话）</a></li>
+<li><a href="#第一部分-第四题-中译日-15-句母本全覆盖">第一部分　第四题 中译日（15 句母本全覆盖）</a></li>
+<li><a href="#4-0-命题逻辑与考场五步法">4.0 命题逻辑与考场五步法</a></li>
+<li><a href="#4-1-复习课点名的正卷-6-句-77-44-80-15">4.1 复习课点名的正卷 6 句（77:44–80:15）</a></li>
+<li><a href="#4-2-其余-9-句母本-理论可考-老师同样专讲">4.2 其余 9 句母本（理论可考，老师同样专讲）</a></li>
+<li><a href="#4-3-复习课易错字逐字清单">4.3 复习课易错字逐字清单</a></li>
+<li><a href="#4-4-变形出法与-遵守原文-铁律">4.4 变形出法与「遵守原文」铁律</a></li>
+<li><a href="#第二部分-第五题-日译中-8-篇课文理论可考段落全覆盖">第二部分　第五题 日译中（8 篇课文理论可考段落全覆盖）</a></li>
+<li><a href="#5-0-命题逻辑与五步翻译法">5.0 命题逻辑与五步翻译法</a></li>
+<li><a href="#5-1-老师点名的正卷-5-段-课外-1-段">5.1 老师点名的正卷 5 段＋课外 1 段</a></li>
+<li><a href="#5-2-老师亲自主持的-翻译评分实训">5.2 ★老师亲自主持的「翻译评分实训」</a></li>
+<li><a href="#5-3-其余高信号段-理论可考-逐篇逐段">5.3 其余高信号段（理论可考，逐篇逐段）</a></li>
+<li><a href="#5-4-课外段-老师未点-练方法不押内容">5.4 课外段（老师未点，练方法不押内容）</a></li>
+<li><a href="#附录-老师原话出处索引-易错速查-诚实边界">附录　老师原话出处索引 · 易错速查 · 诚实边界</a></li>
+</ul>
+<hr/>
+<h1 id="0-总纲-老师怎么出题-怎么给分-原话">0. 总纲：老师怎么出题、怎么给分（原话）</h1>
+<h2 id="0-1-题型与分值-老师亲口交代">0.1 题型与分值（老师亲口交代）</h2>
+<blockquote>
+<p>〔老师原话·第一次课 §1.3，10:00–16:56〕「<strong>第四大题</strong>是连词成句，已经写了：三篇课文阅读文一里面的新句型，有个标记『<strong>表現と文型</strong>』——表现就是表达的意思。它在哪里？第一课每一课都有表，就是『表現と文型』，在<strong>第六页</strong>……<strong>每一项的</strong>第一句为主**。」</p>
+<p>〔老师原话·第一次课 §1.3〕「从题型上看它是连词成句，主要看你阅读理解时，把这些句子的单词打乱顺序，能否准确判断<strong>修饰和被修饰的关系</strong>、还有句子含义的衔接。我们班现在三个同学都是推免，基础相对不能说非常雄厚，我暂时把大家界定为基础一般般，为了期末能全部拿到分数，<strong>建议大家默写</strong>——你只背一背再去写仍然是错的；基础好、理解力棒的，稍微看一看、能正确打出来就行。」</p>
+<p>〔老师原话·第一次课 §5.2，53:30–58:53〕「看第四页『言葉の使い方』，一般先讲它，再讲<strong>第六页「表現と文型」</strong>。哪个更重要？肯定是后者重要，它<strong>以每一项的第一句为主</strong>，所以每次每项的第一句基本要全部拿下。」</p>
+</blockquote>
+<p><strong>分值</strong>：第四题 6 句 × 5 分＝30 分；第五题 6 段 × 5 分＝30 分（每段 5 个采分点，一点 1 分，中文错别字也扣）。</p>
+<h2 id="0-2-第四题总纲-默写-遵守原文-提前告诉你">0.2 第四题总纲：默写、遵守原文、提前告诉你</h2>
+<blockquote>
+<p>〔老师原话·第三次课 §6.2，50:40–56:46〕「考试已经说了：<strong>连词成句以『表現と文型』每一项当中的第一句为准</strong>（以群里发的、最后审定的版本为准，不要以我课上这份为准）。」</p>
+<p>〔老师原话·第三次课 §6.2〕「现在说是<strong>连词成句</strong>，但<strong>不等于只应付考试就不管了</strong>……如果题型是<strong>翻译成日语</strong>——以前出现过：大家背也背得出，但一真正写句子就『缺胳膊短腿』。所以<strong>最好把它默写</strong>，考前把每一项第一句默写一下；复习课老师明确告诉你『这个句子是锁定的』，那就<strong>一定要默写</strong>，一五一十写清楚，不要错漏——它总共五分，还把句型给你，结果有的同学连句型都抄错。所以<strong>句型要抄对、写对</strong>。」</p>
+<p>〔老师原话·第三次课 §6.2〕「<strong>最后总结办法：考前默写（把每项第一句的正确句子默写下来），确保写在卷子上的是对的、不丢分。为什么不能丢分？我之前讲的 75 分是及格分数。</strong>」</p>
+<p>〔老师原话·第八次课 §8，30:34–40:48〕「那首先我们在答题的时候呢，第一要求就是说『<strong>你要遵守原文</strong>』：原本就用 <code>に</code> 呢，那你肯定要选 <code>に</code>。」</p>
+<p>〔老师原话·第十二次课 §3.3，10:34–11:07〕「<strong>但今年他们就明确了，因为在题型里面就说好，它只是考教材里面现成的句子</strong>。大家就把这个句子直接理解透，到时候它出现的话，你就选择正确就可以了。」</p>
+</blockquote>
+<h2 id="0-3-第五题总纲-老师逐段点名-所有译文都瞄一眼">0.3 第五题总纲：老师逐段点名 + 所有译文都瞄一眼</h2>
+<blockquote>
+<p>〔老师原话·复习课 80:10–83:15，抢救校正〕「有一个<strong>つまり</strong>那一段……第二课吧……这是 <strong>16 页</strong>这一部分……这个翻译你翻到位，<strong>从つまり到后面的这个位置</strong>……反正都是<strong>一整段</strong>，你都稍微要注意一下」／「<strong>第二页的中间那一段</strong>，〔年齢を重ねた今…〕这一段，<strong>挺长的哦</strong>」／「<strong>二十九页</strong>……<strong>第一段</strong>这个地方呢，<strong>考得很密集</strong>，但是呢，大家还是<strong>仔细看一下</strong>，〔<strong>私はマンガ家なので</strong>…〕这一段、第一段」／「接下来就是<strong>信号機</strong>……<strong>26 页的第二段</strong>这里，还有<strong>第三段稍微也看一眼</strong>，就是<strong>第三段你自己也要理解</strong>，明白吗？」／「最后呢就是 <strong>12 页</strong>，这一段，它<strong>既可以考选择题，也可以考翻译题</strong>，就是<strong>很密集</strong>的这个地方，清楚吗？反正在你<strong>所有的译文都去瞄一眼</strong>」</p>
+<p>〔老师原话·复习课 §3.11，85:29–85:37〕「还有<strong>写错字的也有</strong>，那你就<strong>不要把中国汉字也写错了</strong>，这样呢就比较确保，清楚了吗？」</p>
+</blockquote>
+<h2 id="0-4-理论可考-怎么分层">0.4 「理论可考」怎么分层</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>第四题</th>
+<th>第五题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>老师点名锁定</strong></td>
+<td>复习课 77:44–80:15 逐句点名 6 句（§4.1）</td>
+<td>复习课 80:10–83:15 逐段点名 5 段（§5.1 五-1～五-5）</td>
+</tr>
+<tr>
+<td><strong>同批母本／同篇高信号</strong></td>
+<td>其余 9 项「表現と文型」第一句（§4.2），老师均逐句专讲</td>
+<td>8 篇课文老师逐词讲过的其余段落（§5.3）＋翻译评分实训段（§5.2）</td>
+</tr>
+<tr>
+<td><strong>方法兜底</strong></td>
+<td>变形出法＋「遵守原文」（§4.4）</td>
+<td>课外 1 段，老师未点，只练五步翻译法（§5.4）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>一句话记住老师的话：<strong>「每一项的第一句为主」＋「所有的译文都去瞄一眼」</strong>——所以本册把 15 句母本、8 篇课文逐段全部摆出来，逐句用老师上课的话讲透。</p>
+</blockquote>
+<hr/>
+<h1 id="第一部分-第四题-中译日-15-句母本全覆盖">第一部分　第四题 中译日（15 句母本全覆盖）</h1>
+<h2 id="4-0-命题逻辑与考场五步法">4.0 命题逻辑与考场五步法</h2>
+<p><strong>命题逻辑</strong>：老师 77:44 前后「每一项第一句为主」＝<strong>只考课本「表現と文型」每项的例句</strong>，答案就是<strong>课本例句</strong>，不必自己创作；题面还会把文型给你（如「〔～において〕」），所以<strong>文型本身不许换</strong>（用「～で」代替「～において」＝0 分）。老师 22:29 的「遵守原文」在第四题就是「<strong>遵守指定文型＋默写写对汉字</strong>」。</p>
+<blockquote>
+<p>〔整理·中译日五步法，据 <code>期末日语满分全书</code> §6.3〕①<strong>圈句型</strong>：题面给的「句型：～」先写草稿，<strong>必用，不许换</strong>；②<strong>切成分</strong>：按「时间／地点／主语／宾语／谓语」切开，一一对上日语语序，<strong>谓语一定在最后</strong>；③<strong>定活用</strong>：现在还是过去、肯定还是否定、です・ます 体还是普通体（看题面例句）；④<strong>查助词</strong>：に／を／が／で／と 一格一格核对；⑤<strong>回读</strong>：默念一遍，查「动词变形到位／助词没漏／时态对不对」。</p>
+</blockquote>
+<h2 id="4-1-复习课点名的正卷-6-句-77-44-80-15">4.1 复习课点名的正卷 6 句（77:44–80:15）</h2>
+<blockquote>
+<p>这 6 句是老师在复习课 §3.9 逐句念出、并点名易错字的<strong>默写锁定句</strong>，即正卷答案。</p>
+</blockquote>
+<h3 id="四-1-において-A-复习课点名">四-1 〔～において〕〔A·复习课点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>昨天在人民大会堂举办了盛大的欢迎派对。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>昨日、人民大会堂において盛大な歓迎パーティーが開かれた。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第三次课 §7，61:39–69:43〕「第二个句型 <code>～において</code> 和刚学的 <code>～における</code> 有什么不同？它们都表示<strong>宏大背景、主要用于论文</strong>。从形式体会：<code>において</code> 是 <code>て</code> 形，<strong>可以中顿、不能直接修饰名词</strong>；要修饰名词用 <strong><code>における</code></strong>，中间断句用 <strong><code>において</code></strong>。」</p>
+<p>〔老师原话·第三次课 §7.1〕「<code>～において</code> 接在<strong>场所、时代、状况</strong>名词后，表达事情发生／状态存在时的背景……『某件事情发生、或某种状况存在』的背景，就用 <code>～において</code> 表达（很深的书面语）。」</p>
+<p>〔老师原话·复习课 77:50–78:23〕「第六页……也就是说你们背的时候，我们<strong>默写用写对来</strong>，就是〔<strong>開かれた</strong>〕把它写对来。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「昨天在人民大会堂举行了盛大的欢迎宴会。」</li>
+<li><span class="tag t-pick">采分点</span>昨日／人民大会堂<strong>において</strong>（不许换 で）／盛大<strong>な</strong>歓迎パーティー（ナ形连体用 な）／<strong>開かれた</strong>（受身＋过去，送假名 かれた）／助词与文体。</li>
+<li><strong>易错坑</strong>：「開」送假名写错；用「～で」代替 において 不得分；「昨日に」多余。老师点名默写就为「開かれた」写对。</li>
+</ul>
+<h3 id="四-2-べき-A-复习课点名">四-2 〔～べき〕〔A·复习课点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>这个计划有值得讨论的地方。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>この計画には検討すべきところがある。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第三次课 §5.2，36:26–46:02〕「<code>べき</code> 就在<strong>第六页第三个句型</strong>：<strong>文语助动词『べし』的连体形</strong>。什么叫连体形？连接名词的形式，修饰名词时用它，所以 <code>べき</code> <strong>可直接修饰名词</strong>。<code>～べき＋名词</code> 或 <code>～べきだ</code> 表示 <code>～しなければならない</code>（必须）／<code>～するのが当然だ</code>（理所当然）／<code>～するのがよい</code>（最好）……含义比较确定，看到 <code>べき</code> 直接译『<strong>应该…</strong>』就行。否定／禁止用 <strong><code>～べきではない</code></strong>。」</p>
+<p>〔老师原话·第三次课 §5.2〕「接在<strong>动词终止形</strong>后；<code>する</code> 有两种形式 <strong><code>するべき</code></strong> 和 <strong><code>すべき</code></strong> 都可用。看例句 <code>この計画には検討すべきところがある</code>：<code>ところ</code> 是名词，<code>検討すべき</code> 直接修饰它，因为 <code>べき</code> 是连体形。『这个计划里有<strong>应该商榷的地方</strong>』。」</p>
+<p>〔老师原话·复习课 78:26–78:46〕「然后像第二个，第六页的第二个，这个句子〔この<strong>計画</strong>には<strong>検討すべき</strong>ところがある〕，这是很确定的，其实你去把它默写了，到时候去翻译就好了，因为<strong>它提前上次告诉你了嘛</strong>……像〔<strong>計画</strong>〕这个<strong>汉字</strong>你们不要写错了，明白吗？」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「这个计划里有应该商榷的地方。」</li>
+<li><span class="tag t-pick">采分点</span>この計画<strong>には</strong>／検討<strong>すべき</strong>（2 分）／ところがある／は・が。</li>
+<li><strong>易错坑</strong>：「計画」汉字写错（老师点名）；「検討するべき」在教材体优先「検討すべき」；「ところ」不能换成「もの」；丢「ところがある」。</li>
+</ul>
+<h3 id="四-3-の-は-ためだ-A-复习课点名">四-3 〔～（の）は、～ためだ〕〔A·复习课点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>之所以停电，是因为设备发生了故障。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>停電したのは、設備が故障したためです。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第六次课 §9，43:14–46:22〕「这个文型 <code>〜(の)は〜ためだ</code> 跟以前学的 <code>〜のは〜からだ</code>（之所以…）相近，<strong>偏书面</strong>，<code>ため</code> 相当于<strong>形式体言（名词性）</strong>。接续：前面用<strong>简体</strong>（把句子变成名词），<code>〜ため</code> 前<strong>名词／な形容词用 <code>な＋ため</code></strong>，<strong>动词／い形容词普通形＋ため</strong>；大家首先要<strong>确定用简体</strong>。它表示<strong>客观、直接的原因</strong>，多用于说明文、议论文、新闻报道，不能用于主观推测或借口（对比 <code>〜からだ</code> 可用于主观原因／口语）。」</p>
+<p>〔老师原话·第六次课 §9〕「第一个『<strong>停電したのは</strong>、設備が故障した<strong>ためです</strong>』——『<strong>之所以停电了，是因为设备故障了</strong>』，<code>停電した／故障した</code> 都用<strong>过去式</strong>（已经停电、设备已故障）。」</p>
+<p>〔老师原话·复习课 78:47–79:15〕「然后我们来看第二个，哪些地方不要写错：〔<strong>停電したのは</strong>〕……〔<strong>設備</strong>〕这些汉字你都要写对来。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「之所以停电，是因为设备故障了。」</li>
+<li><span class="tag t-pick">采分点</span>停電し<strong>たのは</strong>（过去式）／設備<strong>が</strong>／故障し<strong>たためです</strong>（过去式）／～のは～ため 框架。</li>
+<li><strong>易错坑</strong>：「停電／設備／故障」汉字（老师点名）；两处「了」都要用过去 <code>た</code>；题给「ためです」，换成「～からです」扣框架分。</li>
+</ul>
+<h3 id="四-4-から来る-A-复习课点名">四-4 〔～から来る〕〔A·复习课点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>肺炎多由感冒引起。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>肺炎は風邪から来ることが多い。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第六次课 §13，15:14–18:44〕「最后看 22 页的 <code>〜から来る</code>：<strong>接在名词后面，表达『起因』（＝『由…而来』）</strong>。第一个句子『<strong>肺炎は風邪から来ることが多い</strong>』＝肺炎多由感冒引起。第二个『<strong>今度の不景気は消費の低下から来たといわれている</strong>』——<code>来た</code> 是过去，『据说这次经济不景气是由消费下降导致的』；后面 <strong><code>〜といわれている</code></strong>：原来『这样说』→『被（人们）普遍这样说』→<strong>『据说』</strong>，是<strong>被动＋ている</strong>固定下来的常态句型。」</p>
+<p>〔老师原话·复习课 §3.9「课本落点」〕「『肺炎は風邪から』→ <strong>印刷页 22（＝PDF 32）</strong> 2-1 表現と文型 <strong>5. 〜から来る</strong> 例句「<strong>肺炎は風邪から来る</strong>ことが多い」。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「肺炎多由感冒引起。」</li>
+<li><span class="tag t-pick">采分点</span>肺炎は／風邪<strong>から</strong>／来る／ことが多い（放句末，「多…」）／整体。</li>
+<li><strong>易错坑</strong>：「肺炎（はいえん）」「風邪（かぜ）」汉字；用「風邪によって起こる」意思对但文型错不得分；一般真理用现在时，不写「風邪から来た」。</li>
+</ul>
+<h3 id="四-5-ばすむ-A-复习课点名">四-5 〔～ばすむ〕〔A·复习课点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>手续很简单，等十分钟就办完了。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>手続きは簡単なので、10 分間待てばすむ。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第十次课 §8，50:09–62:52〕「第三个句型是 <code>〜ばすむ</code>：这个 <code>ば</code> 的话大家就知道，它要用<strong>假定</strong>……如果这些事情成立的话，后面有一个 <code>すむ</code>，就表达<strong>圆满解决、解决问题、告一段落</strong>。那连下来就是：<strong>假定的条件（事情、事项）成立的话，就能解决问题</strong>。」</p>
+<p>〔老师原话·第十次课 §8〕「<strong>为什么要有个 <code>ば</code>？因为它是接动词、不是接简体，它接的是假定形（ば形）</strong>……五段动词是<strong>え段＋ば</strong>（<code>待つ→待てば</code>）；二类（一段）动词呢就是<strong>去る＋れば</strong>（<code>見れば／食べれば</code>）；三类动词呢就是 <code>すれば</code>，或者是 <code>くれば</code>。」</p>
+<p>〔老师原话·复习课 78:47–79:56〕「那个<strong>手续的『続』字</strong>你不要写错了」「〔<strong>簡単</strong>〕这个也是，『<strong>単</strong>』字不要写错了。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「手续很简单，等十分钟就办完了。」</li>
+<li><span class="tag t-pick">采分点</span>手続きは簡単<strong>なので</strong>（2 分）／10 分間／待て<strong>ば</strong>すむ（2 分）。</li>
+<li><strong>易错坑</strong>：「手続き」的「<strong>続</strong>」「簡単」的「<strong>単</strong>」字（老师两处点名）；「待つば」错，须「<strong>待てば</strong>」（て形＋ば）；时间量用「10 分間」不用「10 分を」；「待てば終わる」丢了「すむ」采分点。</li>
+</ul>
+<h3 id="四-6-てほしい-A-复习课点名">四-6 〔～てほしい〕〔A·复习课点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>时间不多了，希望你快点。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>あまり時間がないから、急いでほしい。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第五次课 §6.1，25:09–34:05（提前全解）〕「注意这个地方是 <strong><code>〜てほしい</code></strong> 的句型……大家可以看到 35 页：<strong>接在动词连用形（て形）后面</strong>，表达<strong>两种情况</strong>：<strong>第一种</strong>：<strong>自我以外的人</strong>，<code>人に対する希望や要求を表す</code>＝表达<strong>对别人（自己以外的人）的希望和要求</strong>……<strong>第二种</strong>：<strong>希望某种事态（发生／持续）</strong>。」</p>
+<p>〔老师原话·第十次课 §10，70:03–74:08〕「35 页这边的 <code>〜てほしい</code> 之前讲过了，大家还记得吧：<strong>上对下，希望我们的情况按照你的思路</strong>……那一般面对面（讲）的话，就是<strong>希望你（做）……</strong>」「比如说 <code>あまり時間がないから、急いでほしい</code>——<strong>希望你快一点</strong>」</p>
+<p>〔老师原话·复习课 79:43–79:56〕「〔<strong>急いでほしい</strong>〕，这个〔<strong>で</strong>〕是有<strong>浊音</strong>，〔急いでほしい〕。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「时间不多了，希望你快一点。」</li>
+<li><span class="tag t-pick">采分点</span>あまり～ない（「不太…」）／から／<strong>急いで</strong>（い 音便＋浊音 で）／<strong>てほしい</strong>（2 分）。</li>
+<li><strong>易错坑</strong>：「急いで」的「<strong>で 有浊音</strong>」（老师点名）；「急いでください」是请求不是「希望」，文型错；「急ぎたい」成「我想快」；「急ぐほしい」接续错，必须 て 形。</li>
+</ul>
+<h2 id="4-2-其余-9-句母本-理论可考-老师同样专讲">4.2 其余 9 句母本（理论可考，老师同样专讲）</h2>
+<blockquote>
+<p>老师 77:44 前后「<strong>每一项第一句为主</strong>」＋第三次课 §6.2「<strong>考前把每一项第一句默写一下</strong>」覆盖全部 15 项。这 9 句复习课虽未逐句点名，但<strong>每一句老师都在正课逐词讲过</strong>，理论可考，同配「答案＋老师原话＋口述译文＋易错」。</p>
+</blockquote>
+<h3 id="四-7-にせよ-にせよ-A-母本">四-7 〔～にせよ～にせよ〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>无论是植物还是动物，没有水与空气就无法生存。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>植物にせよ、動物にせよ、水と空気がなければ、生存できないだろう。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第三次课 §6，46:02–61:39〕「现在正式来看『表現と文型』第一个句型 <code>～にせよ、～にせよ</code>，<strong>非常书面语</strong>。解释：<strong>举出对立的两个东西、或同种类的两个东西，表示『无论哪一种情况都…』</strong>，是 <code>～にしても、～にしても</code> 的<strong>改まった（更正式）说法</strong>，多接体言或动词连体形。」「<code>植物／動物</code> 都是名词（体言），『植物也好、动物也好』……<code>だろう</code>＝大概。『<strong>不论植物还是动物，如果没有水和空气，大概都无法生存吧</strong>』。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「不论植物还是动物，没有水和空气大概都无法生存吧。」</li>
+<li><span class="tag t-pick">采分点</span>植物にせよ／動物にせよ／水と空気が<strong>なければ</strong>／生存<strong>できない</strong>／<strong>だろう</strong>（推量）。</li>
+<li><strong>易错坑</strong>：「非常书面语」；<code>にせよ</code> 前接体言或动词连体形（<code>進学することにせよ</code>）；「だろう」推量不能丢。</li>
+</ul>
+<h3 id="四-8-ということだ-A-母本">四-8 〔～ということだ〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>所谓学校周休二日制，就是把周六和周日定为休息日。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>学校週休二日制とは、土曜日と日曜日は休みにするということだ。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第三次课 §8，69:43–76:38〕「<code>～ということだ</code>：语词的含义或事情的解释，直接 <code>という</code> 就可以认为是<strong>用于定义时的说法</strong>……<code>～と（は）</code> 常和 <code>ということだ</code> 呼应，<code>～とは</code> 译『<strong>所谓…</strong>』。」「这里有 <code>～にする</code> 句型：<strong>名词／な形容词＋にする、い形容词＋くする</strong>，表示『人为把…设定／定为…』……为什么 <code>土曜日と日曜日は</code> 后面 <code>に</code> 前的 <code>を</code> 不见了？因为说话人把『周六周日』特别作为<strong>话题</strong>，用 <code>は</code> 提主题，所以 <code>〜を休みにする</code> 变成 <code>〜は休みにする</code>。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「所谓学校双休制，就是把周六和周日定为休息日。」</li>
+<li><span class="tag t-pick">采分点</span><strong>～とは</strong>／土曜日と日曜日<strong>は</strong>／休み<strong>にする</strong>／<strong>ということだ</strong>（定义）。</li>
+<li><strong>易错坑</strong>：「～とは…ということだ」呼应缺一不可；「は」提主题，不是「を」。</li>
+</ul>
+<h3 id="四-9-における-A-母本">四-9 〔～における～〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>在家庭中的她，是一位非常温柔的母亲。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>家庭における彼女は非常に優しい母親である。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第三次课 §2.2，09:39–13:55〕「<code>～における</code> 是一个<strong>非常严肃、多用于时间空间跨度非常大、话题严肃</strong>的书面表述。我们平时用 <code>～に（いる）</code>，<strong>在这里绝对不能用 <code>に</code>，必须用 <code>～における</code></strong>……表示『某件事情、某个状态、某个人存在时的<strong>背景</strong>』，非常<strong>宏观</strong>，不是细微具体的。」「第一个句子 <code>家庭における彼女は非常に優しい母親である</code>：如果这里用 <code>家庭に</code> 就很怪，那只是具体说『她待在家里』；现在要表达的是<strong>宏观背景</strong>，所以用 <code>家庭における</code>……『<strong>在家庭（这个背景）中的她</strong>，是非常温柔的母亲』。<code>に</code> 没有这个功能，<code>における</code> 才有，这是正规话题、论文表述用的。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「在家庭（这个背景）中的她，是一位非常温柔的母亲。」</li>
+<li><span class="tag t-pick">采分点</span>家庭<strong>における</strong>彼女（连体修饰）／非常に優しい／母親<strong>である</strong>（书面断定）。</li>
+<li><strong>易错坑</strong>：与 <code>～において</code> 分工——「<code>において</code> 是 <code>て</code> 形，可以中顿、<strong>不能直接修饰名词</strong>；要修饰名词用 <code>における</code>」；「绝对不能用 <code>に</code>」。</li>
+</ul>
+<h3 id="四-10-という-A-母本">四-10 〔～という～〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>收到了妹妹考上大学的消息。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>妹が大学に合格したという知らせを受け取りました。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第三次课 §1.1，00:00–08:07（提前调讲）〕「二十一页这个可以认为是一种结构，也可以认为是一个句型：<strong>一个句子／结构 ＋ という ＋ 名词</strong>，用这种形式来<strong>表述名词的内容</strong>，也就是<strong>定义、介绍、解释说明</strong>这个名词的内容。」</p>
+<p>〔老师原话·第三次课 §1.2〕「<code>受け取りました</code> 是实实在在『收到、接到、拿到』，跟 <code>もらう</code> 不一样……收到什么 <code>知らせ</code>（通知书）？<code>という</code> 前面就是 <code>知らせ</code> 的内容——『妹妹考上大学的通知』。<code>妹が</code> 是 <code>という</code> 里面解释部分的动作主体，不是主句主语，所以它后面用 <code>が</code> 不用 <code>は</code>。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「收到了妹妹考上大学的通知。」</li>
+<li><span class="tag t-pick">采分点</span>妹<strong>が</strong>／大学に合格した／<strong>という</strong>知らせ／<strong>受け取りました</strong>。</li>
+<li><strong>易错坑</strong>：「妹<strong>が</strong>」不是「は」（是 <code>という</code> 内部的动作主体）；<code>受け取る</code> ≠ <code>もらう</code>；「前面是完整简体句＋という＋名词」。</li>
+</ul>
+<h3 id="四-11-ように見える-く見える-A-母本">四-11 〔～ように見える／～く見える〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>这块石头看起来像牛。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>この石は牛のように見えます。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第六次课 §6，21:39–33:47〕「首先 <code>見える</code> <strong>是自动词</strong>，原始助词是 <code>が</code>……而 <strong><code>見られる</code> 是可能态</strong>，表示『（有条件地）能够看到』，两者不要混。现在这里是 <strong><code>何に見えます</code></strong>（不是 <code>が</code>）——『看上去像什么』。」「<strong>第一种 <code>〜ように見える</code></strong>：<code>よう</code> 原来意思是『像』，前面接名词要用 <strong><code>の＋ように</code></strong>（<code>牛のように見えます</code>『这块石头看上去<strong>像一头牛</strong>』，实际不是牛，是<strong>比喻式的视觉判断</strong>）。如果把 <code>の</code> 去掉、直接 <code>牛に見えます</code>，『像的含义就不明确了』。」</p>
+<p>〔老师原话·第六次课 §6〕「<strong>第二种 <code>〜く／に見える</code></strong>：<strong>い形容词词干＋く、な形容词词干＋に＋見える</strong>，直接陈述外观给人的感觉——『<strong>若く見える</strong>』（显得年轻……老师强调『为什么要讲「显」？就是看起来给我的感觉』）、『<strong>小さく見える</strong>』……这里 <code>若く</code> 是形容词连用形（<code>く</code>），<strong>当它有对应的名词／形容词时，前面的主语用 <code>は</code></strong>。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「这块石头看上去像一头牛。」</li>
+<li><span class="tag t-pick">采分点</span>この石<strong>は</strong>／牛<strong>の</strong>ように／<strong>見えます</strong>（自动词）。</li>
+<li><strong>易错坑</strong>：名词接 <code>ように</code> 要加「の」（牛<strong>の</strong>ように）；「見える（自动词）」≠「見られる（可能态）」；「縮んで見える」译「显瘦」不译「缩小」。</li>
+</ul>
+<h3 id="四-12-く見せる-A-母本">四-12 〔～く見せる〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>她总穿高跟鞋，让个子显得高。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>いつもハイヒールを履いて背を高く見せています。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第六次课 §12，P2 03:25–15:08〕「<code>〜く見せる</code> 表达的意思是『<strong>人にそう感じさせる</strong>（让对方产生那样的感觉）』——为什么用 <code>見せる</code>？因为 <code>見せる</code> 是『<strong>让对方看</strong>』，这里就<strong>有造假／人为成分</strong>了：它<strong>欠缺真实性</strong>，或是为了<strong>达到某种效果故意这样做让人家觉得</strong>。对比 <code>見える</code>（自动词，自然呈现、真实性高）：<code>見せる</code>（他动词，主动展示、真实性略低）。」</p>
+<p>〔老师原话·第六次课 §12〕「『<strong>いつもハイヒールを履いて背を高く見せています</strong>』：原型 <code>履く</code>『她总穿高跟鞋』，但不是 <code>女</code> 本身高，是 <strong><code>背を高く見せる</code></strong>——<code>背を</code>（把个子）＋<code>高く</code>（い形→く）＋<code>見せる</code>（让别人看），『<strong>让别人看起来她的个子显得高</strong>』；所以她到底高不高？不一定。<strong>这个 <code>見せる</code> 有造假成分在内</strong>。」</p>
+<p>〔老师原话·第六次课 §12·考试预警〕「最关键的助词对比：<strong>『この部屋はきれいに見える』（主语用 <code>は</code>＋<code>に見える</code>）＝客观上看上去干净；『この部屋をきれいに見せる』（宾语用 <code>を</code>＋<code>に見せる</code>）＝特意布置让它显得干净</strong>……<strong>之前就考过这道题</strong>……像这种助词大家就要能辨别出来**。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「她总穿高跟鞋，让自己看起来个子高。」</li>
+<li><span class="tag t-pick">采分点</span>いつもハイヒールを履いて／<strong>背を</strong>／<strong>高く見せています</strong>（他动，を＋く＋見せる）。</li>
+<li><strong>易错坑</strong>：<code>見せる</code> 前用「を」，<code>見える</code> 前用「は／に」——老师点名「之前就考过」；「高く」是 い 形连用形，不是「高い」。</li>
+</ul>
+<h3 id="四-13-とか-とかいう-A-母本">四-13 〔～とか～とかいう～〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>这不是能做或不能做的问题，而是对待工作本身的态度的问题。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>これはできるとか、できないとかいうことではなくて、仕事そのものに対する態度の問題である。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第十次课 §6，24:03–40:40〕「一般来说，<code>〜とか〜とかいう</code> 就是一种<strong>举例的表达</strong>……接在<strong>名词、形容词</strong>后面，还有接在（简体句）后面……接下来那个 <code>〜という</code>，就<strong>接受这些内容</strong>：<strong>完全相反、正反（正反对立）的内容，或者各种各样的变化</strong>——不管是正的还是反的，都接受进来……」</p>
+<p>〔老师原话·第十次课 §6〕「第一个例句里面就是 <code>できるとか、できないとか</code>——<strong>动词的简体</strong>，你看 <code>できる</code>、否定 <code>できない</code>，是不是就呈现了我们刚刚见到的<strong>一正一反</strong>？……<strong>这并不是会还是不会的事情</strong>，会和不会都包括进来了。而是什么呢？最后他的结论是 <code>仕事そのものに対する態度の問題</code>：<strong>对于工作它本身的态度的问题</strong>（<code>〜に対して</code>＝对于，<code>そのもの</code>＝其本身）。所以<strong>这并不是能做还是不能做的问题，而是对待工作本身的态度问题</strong>。」</p>
+<p>〔老师原话·第十次课 §6〕「<code>〜とか〜とかいう</code> <strong>没有『说』的意思，它就是一个句型</strong>。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「这并不是能做还是不能做的问题，而是对待工作本身的态度问题。」</li>
+<li><span class="tag t-pick">采分点</span>できる<strong>とか</strong>／できない<strong>とかいうこと</strong>／～<strong>ではなくて</strong>／仕事そのもの<strong>に対する</strong>態度の問題<strong>である</strong>。</li>
+<li><strong>易错坑</strong>：「一正一反」都要收进来；「いう」在此无「说」义；「这个地方肯定要加一个（形式）名词『这件事』」（こと）；动词不能直接接「〜とか」，须用简体或ナ形词干。</li>
+</ul>
+<h3 id="四-14-まい-A-母本">四-14 〔まい〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>这么大的雪，她大概不会来了吧。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>こんな大雪では彼女は来るまい。</strong></li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第十次课 §7，40:40–50:09〕「（接下来这个 <code>まい</code>）一个是表达<strong>否定的推量</strong>，一个是表达<strong>否定的意志</strong>。那什么叫推量啊？推量就是『ないだろう』（大概不…吧）……还有非常确定的<strong>意志、决心</strong>……简单地说，第一是否定的<strong>推量</strong>，第二是否定的<strong>意志</strong>……（语气不确定、推测的时候）……用 <code>まい</code> 的时候他就用 <code>まい</code>，就知道了。」</p>
+<p>〔老师原话·第十次课 §7·考试预警〕「<strong>五段动词可以直接加 <code>まい</code></strong>……<strong>一段动词和サ变动词可以用未然形来接</strong>……还有就是 <strong><code>ありますまい</code> 再记一下</strong>……<strong>非常重要的书面语，所以接续的话一定要注意</strong>……<strong>所以第六个句子这里（<code>来るまい</code>）会要考接续</strong>。」</p>
+<p>〔老师原话·第十二次课 §3.5，14:53–15:19〕「这一课里面，大家复习的时候要多注意一下 <strong><code>思うまい</code></strong>——这个 <strong><code>まい</code></strong> 这个形式一定要掌握。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「这么大的雪，她大概不会来了吧。」</li>
+<li><span class="tag t-pick">采分点</span>こんな大雪<strong>では</strong>／彼女は／<strong>来るまい</strong>（五段终止形＋まい，否定推量）。</li>
+<li><strong>易错坑</strong>：接续是考点（老师说「<code>来るまい</code> 会要考接续」）：五段＋终止形，一段／サ变＋未然形，<code>ます→ますまい</code>（ありますまい）；「まい」是书面语，别写成「ないだろう」丢文型。</li>
+</ul>
+<h3 id="四-15-て-は-かなわない-A-母本">四-15 〔～て(は)かなわない〕〔A·母本〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">题目</span>那位老师的考试太难，实在受不了。</li>
+<li class="li-ans"><span class="tag t-ans">完整答案</span><strong>あの先生の試験は難しくてかなわない。</strong>（加「は」作「難しくてはかなわない」亦可，老师建议加）</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第十次课 §9，62:52–70:03〕「……<strong>就是没有办法忍受的、没办法忍受那个状态</strong>，每一个无法忍耐的那件事情；然后表达那种 <strong><code>耐えられない</code></strong>、那种 <strong><code>困ってしまう</code></strong>、那种受不了的状态。」</p>
+<p>〔老师原话·第十次课 §9·考试预警〕「<code>〜てはかなわない</code>：<code>は</code> 可以加，也可以不加；<strong>但一句里面这个 <code>は</code> 很可能（被）挖空打错号</strong>……<strong>还有一条就是古代国语是要音便的</strong>：接在形容词 <code>くて</code> 后面，<strong>因为有 <code>は</code>，所以就算是接在形容词后面，你这个形容词也是要改成 <code>くては</code> 的形式</strong>……<strong>第一个句子里面它是 <code>難しくて</code>、把 <code>は</code> 去掉了，但是建议大家最好加上</strong>——为什么呢？<strong>加上了 <code>は</code> 的话呢，呼应这个否定</strong>（<code>かなわない</code>）……<strong>所以挖 <code>は</code> 加分几率高、是接续考点</strong>。（译文）那个老师的考试<strong>太难了、真受不了</strong>……因为它有一种 <code>耐えられない</code>、<code>困ってしまう</code> 的感觉——不及格好不好？你开心了？肯定不开心了，知道吗。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「那个老师的考试太难了，真受不了。」</li>
+<li><span class="tag t-pick">采分点</span>あの先生の試験は／<strong>難しくて(は)</strong>／<strong>かなわない</strong>。</li>
+<li><strong>易错坑</strong>：「は」是高频挖空点（老师「建议最好加上」呼应否定）；「熱（ねつ）」是发烧，说高温天气要用「暑い（あつい）」；「死にてはかなわない」不合逻辑，不是所有动词都能套。</li>
+</ul>
+<h2 id="4-3-复习课易错字逐字清单">4.3 复习课易错字逐字清单</h2>
+<blockquote>
+<p>〔老师原话·复习课 §3.9，77:44–80:15〕逐句抄录，老师亲口点名的「不要写错」全部在此：</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>时间码</th>
+<th>老师逐字原话</th>
+<th>对应句／易错字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总起</td>
+<td>「只是要提醒大家一下，就是你们在写的时候，有些地方就不要写错。」</td>
+<td>全 6 句</td>
+</tr>
+<tr>
+<td>77:50–78:23</td>
+<td>「我们<strong>默写用写对来</strong>，就是〔<strong>開かれた</strong>〕把它写对来」</td>
+<td>四-1　<strong>開かれた</strong>（送假名）</td>
+</tr>
+<tr>
+<td>78:26–78:46</td>
+<td>「〔この<strong>計画</strong>には<strong>検討すべき</strong>ところがある〕……<strong>它提前上次告诉你了嘛</strong>……像〔<strong>計画</strong>〕这个<strong>汉字</strong>你们不要写错了」</td>
+<td>四-2　<strong>計画／検討すべき</strong></td>
+</tr>
+<tr>
+<td>78:47–79:15</td>
+<td>「〔<strong>停電したのは</strong>〕……〔<strong>設備</strong>〕这些汉字你都要写对来，那个<strong>手续的『続』字</strong>你不要写错了」</td>
+<td>四-3 <strong>停電／設備／故障</strong>；四-5 <strong>手続きの続</strong></td>
+</tr>
+<tr>
+<td>79:43–79:56</td>
+<td>「〔<strong>簡単</strong>〕这个也是，『<strong>単</strong>』字不要写错了；……〔<strong>急いでほしい</strong>〕，这个〔<strong>で</strong>〕是有<strong>浊音</strong>」</td>
+<td>四-5 <strong>簡単の単</strong>；四-6 <strong>急いで（で浊音）</strong></td>
+</tr>
+<tr>
+<td>§3.11 85:29–85:37</td>
+<td>「<strong>不要把中国汉字也写错了</strong>，这样呢就比较确保」</td>
+<td>日译中中文错别字</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>一句话</strong>：<code>開かれた／計画／検討すべき／停電／設備／故障／手続き（続）／簡単（単）／待てばすむ／急いで（で 浊音）</code>——这 10 处是老师拍着桌子点名的，写错直接扣分。</p>
+</blockquote>
+<h2 id="4-4-变形出法与-遵守原文-铁律">4.4 变形出法与「遵守原文」铁律</h2>
+<blockquote>
+<p>老师「每一项第一句为主」锁定的是<strong>第一句</strong>，但同一文型换内容词即成新题。变形只换<strong>内容词</strong>，<strong>文型本身绝不能换</strong>。</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>变形</th>
+<th>做法</th>
+<th>例题（〔～において〕）</th>
+<th>答案要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>换地点／场合</td>
+<td>人・地・领域换掉</td>
+<td>明天在东京举行国际会议。〔～において〕</td>
+<td>明日、東京において国際会議が開かれる。</td>
+</tr>
+<tr>
+<td>换时态／语体</td>
+<td>过去→现在、书面→口语</td>
+<td>现在在那所学校，日语被认真地教着。〔～において〕</td>
+<td>その学校において、日本語が熱心に教えられている。</td>
+</tr>
+<tr>
+<td>换后件动词</td>
+<td>開かれた→行われる／生まれる</td>
+<td>他的研究在这个领域很有名。〔～における〕</td>
+<td>彼の研究はこの分野における…</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>〔老师原话·第八次课 §8〕「<strong>你要遵守原文</strong>：原本就用 <code>に</code> 呢，那你肯定要选 <code>に</code>」——在第四题＝<strong>题给文型必须照用</strong>，用「～で」代替「～において」、用「～からです」代替「～ためです」、用「～てください」代替「～てほしい」均不得分。</p>
+</blockquote>
+<hr/>
+<h1 id="第二部分-第五题-日译中-8-篇课文理论可考段落全覆盖">第二部分　第五题 日译中（8 篇课文理论可考段落全覆盖）</h1>
+<h2 id="5-0-命题逻辑与五步翻译法">5.0 命题逻辑与五步翻译法</h2>
+<p><strong>命题逻辑</strong>：老师 80:15–83:30 逐段点名 5 段（「这个翻译你翻到位」「<strong>所有的译文都去瞄一眼</strong>」「十二页这一段，<strong>既可以考选择题，也可以考翻译题</strong>」），第 6 段课外未点。<strong>采分</strong>：每段 5 分＝5 个采分点（一点 1 分），中文错别字也扣（85:29「不要把中国汉字也写错了」）。</p>
+<blockquote>
+<p>〔老师原话·第四次课 §2–§7 贯穿的方法〕「<strong>第一时间找基本结构</strong>」「<strong>长句抽骨法（去修饰、提主干）</strong>」——老师在课堂上每翻一个长句，都是先把「〜は…だ／〜のは…ためだ／〜てしまうようだ」这样的<strong>骨架</strong>拎出来，再往里填修饰、补时态语态、润色中文。这就是考场上的五步翻译法：</p>
+<p>①<strong>圈谓语、提主干</strong>（去修饰，找「谁＋做什么／是什么」）；②<strong>补主语、断句</strong>（日语常省主语，按文脉补「我／人们」）；③<strong>切块</strong>（把长定语、并重结构切开来译）；④<strong>识别信号词</strong>（のは…ため／てしまう／ようだ／のに／ばかり／ものでなければ 等，逐条落地）；⑤<strong>重组中文</strong>（按中文语序调整，补「着／了／不由得／替我们／似乎」等语气词）。</p>
+</blockquote>
+<h2 id="5-1-老师点名的正卷-5-段-课外-1-段">5.1 老师点名的正卷 5 段＋课外 1 段</h2>
+<blockquote>
+<p>以下 5 段是复习课 80:10–83:15 老师逐段念出范围的<strong>正卷</strong>，第 6 段按官方题型「课文 5 段＋课外 1 段」自拟，老师未点。</p>
+</blockquote>
+<h3 id="五-1-1-1-賢明な選択-p2-年齢を重ねた今-段-A-81-10-点名">五-1　1-1《賢明な選択》p2「年齢を重ねた今…」段〔A·81:10 点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">原文</span>「年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。いろいろな分岐点があり、小さな分岐点のことは忘れましたが、真剣に悩んだときのことを思い出します。日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした。それぞれの分岐点において別の道を選択していたら、今日の私はないのです。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第四次课 §8，60:10–76:38〕「<code>年齢を重ねた今</code>『年岁渐长的如今』，<code>振り返って見ますと</code>：<code>振り返る</code> 是<strong>他动词</strong>，用 <code>〜て見る</code>（回头看）＋<code>〜と</code>（『一回头看，就…』的条件／发现）。<code>人生はまさに分岐点の軌跡であるなあと改めて強く感じます</code>：<strong>基本结构是 <code>人生は…軌跡である</code>（判断句＋である体）</strong>，<code>まさに</code>『正是』，<code>なあ</code> 是感叹，<code>〜と</code> 引用感受的内容『（我）再次强烈地感到：人生正是分歧点的轨迹啊』。」</p>
+<p>〔老师原话·第四次课 §8〕「<code>小さな分岐点のことは忘れましたが、真剣に悩んだときのことを思い出します</code>：<code>〜は</code> 对比（小的忘了，但认真烦恼过的记得）。<code>日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした</code>：<strong><code>〜とき</code> 后加 <code>は</code> 是『体言＋は』结构</strong>……『这些是大的分歧点』。」</p>
+<p>〔老师原话·第四次课 §8〕「<code>それぞれの分岐点において別の道を選択していたら、今日の私はないのです</code>：<strong><code>〜ていたら</code>＝假定『如果（当时）选了别的路』（<code>〜ている</code>＋<code>たら</code>）</strong>，<code>今日の私はないのです</code>＝『就没有今天的我了』（<code>ないのです</code>＝<code>〜のです</code> 强调说明）。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「<strong>再次强烈地感到：人生正是分歧点的轨迹啊</strong>」／「如果在每个分歧点选了别的路，<strong>就没有今天的我了</strong>。」</li>
+<li class="li-ans"><span class="tag t-ans">满分译文</span>如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。一生中岔路口无数，小的那些我早已忘记，但当年为选择认真苦恼过的情形，至今还记得。选择日语学专业、选择走研究这条路，对我来说都是人生的大岔路口。要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。</li>
+<li><span class="tag t-pick">采分点</span>①年齢を重ねた今＝如今年纪大了 ②まさに…であるなあ＝「真的就是…啊」（断定＋感叹，别拆）③改めて＝再一次 ④〜ときなどは＝把「选专业」「走研究路」打包＋真剣に悩んだ＝认真苦恼过 ⑤〜ていたら、今日の私はない＝反事实「要是当时…就不会有今天的我了」。</li>
+<li><span class="tag t-pick">三个坑</span>①「なあ」丢了语气分没了；②反事实句缺「要是当时…了」；③「分岐点」译「分歧点／岔路口」而非「十字路口」。</li>
+</ul>
+<h3 id="五-2-1-2-高校の恩師への手紙-p12-A-82-50-点名">五-2　1-2《高校の恩師への手紙》p12〔A·82:50 点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">原文</span>「暇な時には故郷が思い出されます。両親も、同級生も、先生もみんな懐かしいです。早く冬休みが始まってほしいと思っています。特に先生には３年間ずっと日本語を教えていただいて、今の私の勉学の基礎を作っていただいたことを思い、感謝の気持ちでいっぱいです。大学では、先生のお言葉を胸に、より高い目標を目指して頑張ろうと思います。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第五次课 §6，23:10–34:05〕「『暇な時には<strong>故郷が思い出されます</strong>』：日语变成 <code>思い出されます</code>，<strong>相当于用被动的形式来表示『自发』</strong>。<code>れる／られる</code> 这个形式主要有<strong>四个用法</strong>：①<strong>被动</strong>，②<strong>尊敬</strong>，③<strong>自发</strong>，④<strong>可能</strong>（还有一个 <code>させられる</code>＝使役被动）。<strong>他这里只是『自发』</strong>：<code>omoidasu</code> → <code>omoidasaremasu</code>＝<strong>『不由得想起故乡』</strong>。」</p>
+<p>〔老师原话·第五次课 §6〕「『<strong>両親も、同級生も、先生も</strong>みんな懐かしいです』：如果把 <code>も</code> 拿掉，原始语句就是并列主语（父母、同班同学、老师都很想念）；加 <code>も</code> 是逐项列举强调，『父母也好、同学也好、老师也好，都很怀念』。」</p>
+<p>〔老师原话·第五次课 §7.1〕「<strong>但如果对方是年长、长辈、上级，或需要尊敬的伟大的人，就要客气一点，把 <code>〜てもらう</code> 改成 <code>〜ていただく</code>（谦让语）</strong>——这里『先生に教えて<strong>いただく</strong>』，老师是尊敬的人……汉译可说『<strong>赵老师三年来一直教我日语</strong>』。」「<code>感謝の気持ちで</code> 的 <code>で</code> 是固定说法（『我因为这份感谢的情感』），<code>いっぱいです</code>＝<strong>充满</strong>，所以翻成『<strong>充满感谢之情</strong>』『满怀感激』。」</p>
+<p>〔老师原话·第五次课 §7.3〕「『大学では、<strong>先生のお言葉を胸に</strong>、<strong>より</strong>高い目標を目指して<strong>頑張ろうと思います</strong>』：<code>〜（よ）うと思う</code> 是非常明确的<strong>意志／下决心</strong>句型……<strong>这里的 <code>より</code> 作副词用，是『更加』（<code>より高い</code>＝更高），不是『比』的意思</strong>！所以是『<strong>朝着更高的目标努力</strong>』。」「前面 <code>先生のお言葉を胸に</code> 也是一个 <strong><code>〜を胸に（して）</code></strong> 的结构：『把老师您的赠言<strong>放在心上／记在心里</strong>』……<strong>特意把 <code>して</code> 去掉</strong>，因为这种表述<strong>非常简洁</strong>，属书面雅致用法。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「空闲的时候，就不由得想起故乡。父母也好，同班同学也好，老师也好，都很怀念。特别盼着寒假能早一点开始。」「尤其是想到赵老师三年来一直教我日语、为我打下了如今学业的基础，我心中满是感激。……在大学里，我会把老师的教诲铭记在心，朝着更高的目标努力。」</li>
+<li class="li-ans"><span class="tag t-ans">满分译文</span>一闲下来，故乡就不由得浮现在眼前。父母、同学、老师，每一个人都让我无比怀念。我盼着寒假能早点开始。尤其想到老师三年来一直教我日语、为我如今做学问打下了基础，我心里就充满了感谢。在大学里，我会把老师的话记在心里，朝着更高的目标努力。</li>
+<li><span class="tag t-pick">采分点</span>①思い出されます＝自发受身「不由得浮现」（不是「被想起」）②両親も、同級生も、先生も 三项并列一个不漏＋懐かしい＝「让我怀念」（主客转换）③〜てほしい＋と思っています＝「盼着…」④教えていただいて／作っていただいた＝承蒙…（授受）＋感謝の気持ちでいっぱい ⑤お言葉を胸に＝记在心里＋頑張ろう＝（我）要努力（意向）。</li>
+<li><span class="tag t-pick">三个坑</span>①「故乡被想起来」语法通、中文不通；②「父母同学老师都很怀念」主客颠倒；③「より高い」译成「比…高」错，是「更高」。</li>
+</ul>
+<h3 id="五-3-2-1-衣服と色-p16-17-つまり-段-A-80-10-点名">五-3　2-1《衣服と色》p16–17「つまり…」段〔A·80:10 点名〕</h3>
+<blockquote>
+<p><strong>录音复核口径</strong>：老师说「有一个<strong>つまり</strong>那一段……第二课吧……这是 <strong>16 页</strong>这一部分……这个翻译你翻到位，<strong>从つまり到后面的这个位置</strong>……反正都是<strong>一整段</strong>」。实物课本 p16 第 10 行正是「<strong>つまり</strong>、白や明るい色の衣服は…」起句，跨至 p17「…暖かさを保つのに役立つのです」。核心是「<strong>黒っぽい＝偏黑</strong>」，不是「湿っぽく＝潮湿」（后者在 2-2 p24，是老师 53:57 讲的语法点）。</p>
+</blockquote>
+<ul>
+<li class="li-q"><span class="tag t-q">原文</span>「つまり、白や明るい色の衣服は、外からの熱を遮ってくれるので、着ていて涼しく、反対に、黒っぽい色の衣服は、熱を吸いやすく、外の熱を取り入れるので、暖かさを保つのに役立つのです。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第七次课 §6，35:00–43:29〕「<code>つまり</code> 加以说明（说明现状／原因），与 <code>ため</code> 呼应；<code>〜ので</code> 表客观原因。『白色/浅色衣服，因为……，穿着就凉爽；相反，偏黑色衣服……』，仍是清晰对比。」</p>
+<p>〔老师原话·第七次课 §6·★感恩语感〕「<code>外からの熱を遮ってくれる</code>：本来用 <code>遮る</code> 就行了，为什么用 <strong><code>遮ってくれる</code></strong>？<code>〜てくれる</code> 在这里起什么作用？——<strong>从衣服的功能上说，是『（衣服）为我们遮挡来自外界的热量』，比单用 <code>遮る</code> 更带感恩、突出的语感</strong>，强调『衣服<strong>为我们</strong>做了这件事』。老师发挥：「日本人的情绪／情谅里有<strong>万物有灵、万物为我所用、要感恩</strong>的意识，所以如果带着这种语感来表述，多数会选 <code>〜てくれる</code>；如果只是客观陈述，用 <code>遮る</code> 即可。」」</p>
+<p>〔老师原话·第七次课 §6·★〜のに役立つ〕「<code>暖かさを保つのに役立つのです</code>：<code>保つ</code> 后接 <code>〜のに役立つ</code>（有助于…、对…有用），<strong>因为 <code>役立つ</code> 要直接接 <code>に</code>，所以先用形式体言 <code>の</code> 把 <code>保つ</code> 名词化</strong>→<code>保つ**の**に役立つ</code>。老师辨析两种形式：<strong><code>役立つ（やくだつ）</code> 的『立』有浊音（だつ），<code>役に立つ（やくにたつ）</code> 的『立』无浊音（たつ）</strong>，两种形式都可以，但 <code>役立つ</code> 更书面。最后 <code>〜のです</code> 解释说明，与 <code>つまり</code> 呼应。」</p>
+<p>〔老师原话·第七次课 §4·考试预警〕「<code>反対に</code> 之后没直接说『黑色』，而是 <strong><code>黒っぽい色</code>＝偏黑色</strong>：<code>黒い</code> 保留『黑』的含义，加上本课句型 <strong><code>名词＋っぽい</code></strong>（<code>黒</code>＋<code>っぽい</code>）。<strong>以前考过把 <code>黒っぽい</code> 空出来选正确形式的题——有的同学直接填名词 <code>黒</code> 就以为可以，其实要注意 <code>っぽい</code> 的接续</strong>。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「也就是说，白色和明亮颜色的衣服能为我们遮挡来自外部的热量，穿着凉爽；相反，偏黑色的衣服容易吸热，把外界的热量吸收进来，有助于保暖。」</li>
+<li class="li-ans"><span class="tag t-ans">满分译文</span>也就是说，白色和明亮颜色的衣服能替我们挡住来自外界的热量，穿起来凉爽；相反，偏黑（深色）的衣服容易吸热，把外界的热量吸收进来，有助于保暖。</li>
+<li><span class="tag t-pick">采分点</span>①<strong>つまり</strong>＝也就是说／总之 ②白や明るい色の衣服は外からの熱を<strong>遮ってくれる</strong>＝替我们挡住外界热量（てくれる 授受受益语感）③着ていて<strong>涼しく</strong>＝穿起来凉爽 ④<strong>黒っぽい</strong>色の衣服＝<strong>偏黑</strong>（不是「黑色」）⑤熱を吸い<strong>やすい</strong>＋外の熱を<strong>取り入れる</strong>＝容易吸热、把外界热量吸收进来 ⑥<strong>暖かさを保つのに役立つのです</strong>＝有助于保暖（〜のに役立つ）。</li>
+<li><span class="tag t-pick">三个坑</span>①「黒っぽい」写成「黑色」丢「偏」字（老师评分实训明确扣分）；②「遮ってくれる」漏「替我们」受益语感；③「〜のに役立つ」译成「为了保暖」或漏「有助于」。</li>
+</ul>
+<h3 id="五-4-2-3-信号と色-p26-第-2-3-段-A-82-10-点名">五-4　2-3《信号と色》p26 第 2、3 段〔A·82:10 点名〕</h3>
+<blockquote>
+<p><strong>段落口径</strong>：按实物课本 p26 自然段——第 1 段「まず、信号機は…」、<strong>第 2 段「さらに、色の中でも…黄・だいだい…」</strong>、<strong>第 3 段「次に、色は…それだけでは…誰にでも…」</strong>、第 4 段「ところが…」、第 5 段「私たちは…」、第 6 段「交差点の信号機は…」。老师 82:10「<strong>26 页的第二段这里，还有第三段稍微也看一眼，就是第三段你自己也要理解</strong>」点的正是<strong>第 2、3 段</strong>。
+<strong>原文异文说明</strong>：实物课本 <code>textbooks/…/L02-R3_shingou-to-iro.md</code> 第 2 段作「注意を引き付ける<strong>色です</strong>」，老师第九次课 §4 口述中出现「<strong>働きをします</strong>」，既有定稿据实物课本作「働きをします」。两处并存，答题按卷面原文即可，译意相同（「有吸引注意的作用／是能吸引注意的颜色」）。</p>
+</blockquote>
+<ul>
+<li class="li-q"><span class="tag t-q">原文</span>·第 2 段：「さらに、色の中でも、背景の色を黒にした場合、黄・だいだいが、最も遠くから見分けられる色です。また、赤や緑は、青や紫などよりもよく目立ち、注意を引き付ける色です〔働きをします〕。ですから、これらの色は、信号機ばかりでなく、他の標識にもよく使われています。」</li>
+<li class="li-q"><span class="tag t-q">原文</span>·第 3 段：「次に、色は、絵や文字のように、それだけでは何の意味も表しません。色を標識に使うとすれば、その色がどのような意味を示すのかが、誰にでも理解できるものでなければなりません。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第九次课 §4，20:52–29:30〕「你看 <code>色の中でも</code>……就是<strong>即便是在颜色当中</strong>……他用『・』（中黑点），为什么用这个？这里面说明<strong>黄色、橙色不是别的颜色，正是黄色和橙色</strong>。」「前面是不是一个经典的 <strong><code>〜を〜にする</code></strong> 的结构？……<strong>把背景的颜色把它弄成或者调成黑色的时候</strong>……这个 <code>した</code> <strong>不是完整的那种过去的含意，而是一个相当于 <code>している</code> 表示常态的含意</strong>……」「<code>最も（もっとも）</code>……<strong>从最远的地方就能 <code>見分けられる</code></strong>，对，刚刚是 <code>見分けられています</code> 对吧，被辨认出来的那个色。你看 <code>見分ける</code> 变成 <code>見分けられる</code>，变被动态。」「这里有一个句型 <strong><code>よりも</code></strong>，<strong>比蓝色呀、紫色呀等等</strong>，更加能注目、更醒目。它有什么功能？<code>働きをします</code>，就是它发挥这样的功能……<strong>注意要引起注意</strong>。」「为什么是 <code>にも</code> 呢？就是后面它是『<strong>被用于</strong>什么地方』，就用 <code>に</code>，反复点『用 <code>に</code>』……也被用于（其他标识）。」</p>
+<p>〔老师原话·第九次课 §5，29:30–36:58〕「<code>それだけでは</code> 就是『本身』，『何の意味も表しません』——所以跟 <code>も</code> 再跟否定，那种<strong>全面否定</strong>，不表示任何意思。」「以前有同学提出来，说老师我没有用 <code>〜とすれば</code>，我把 <code>〜とすれば</code> 改成 <code>〜と</code> 也行吗？<strong>那样改也行</strong>，为什么呢？因为就显得<strong>没那么严谨</strong>……它用比较正规的 <strong><code>〜とすれば</code> 效果会好很多</strong>。」「为什么用 <code>でも</code> 前面加了一个 <code>に</code> 呢？也就是说<strong>作者在这里侧重说『对于谁、不管对于任何人来说都是能够理解的』</strong>，所以这个地方他选择把 <code>に</code> 放上来，清楚了吗？」「<code>ものでなければなりません</code>……是<strong>一个判断句的变化而来的</strong>（ものです＋なければなりません）。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「再者，即便在颜色当中，把背景色调成黑色的情况下，黄色、橙色是最远就能被辨认出来的颜色。」「另外，红色和绿色比蓝色、紫色等更醒目，是能吸引人们注意的颜色。」「因此，这些颜色不光用于红绿灯，也被广泛用于其他标识。」「把颜色用于标识的话，那个颜色到底表示什么意思，必须是对任何人来说都能理解的东西。」</li>
+<li class="li-ans"><span class="tag t-ans">满分译文</span>·第 2 段：再者，在颜色当中，如果背景色设为黑色，黄色和橙色是从最远处就能辨认出来的颜色。另外，红色和绿色比蓝色、紫色等更醒目，能吸引人的注意。因此，这些颜色不仅用在红绿灯上，也常被用于其他标识。</li>
+<li class="li-ans"><span class="tag t-ans">满分译文</span>·第 3 段：其次，颜色不像图画和文字那样，单凭它本身不表示任何意义。如果要把颜色用作标识，那么这种颜色表示什么含义，就必须是任何人都能理解的。</li>
+<li><span class="tag t-pick">采分点</span>（第 2 段）：①背景の色を黒にした場合＝如果背景设为黑色 ②<strong>黄・だいだい＝黄、橙（だいだい 别漏译）</strong>③最も遠くから見分けられる＝从最远就能辨认（見分けられる 受身＋最も）④赤や緑は青や紫などよりもよく目立ち＝红绿比蓝紫更醒目 ⑤注意を引き付ける色です／働きをします＝有吸引注意的作用 ⑥信号機ばかりでなく…にも＝不仅用于红绿灯，也用于其他标识。</li>
+<li><span class="tag t-pick">采分点</span>（第 3 段）：①それだけでは何の意味も表しません＝单凭它本身什么意义都不表达（それ＝色，全部否定）②色を標識に使うとすれば＝如果要把颜色用作标识（〜とすれば，遵守原文）③どのような意味を示すのか＝表示什么含义 ④誰にでも理解できる<strong>ものでなければなりません</strong>＝必须是任何人都能理解的（誰に anyone＋ものでなければならない）。</li>
+<li><span class="tag t-pick">三个坑</span>①「だいだい（橙）」漏译或误作「黄色い」；②「それだけでは」的「それ」指「色」不是「絵や文字」；③「ものでなければなりません」的「必须」不能丢。</li>
+</ul>
+<h3 id="五-5-3-1-習慣とマナー-p29-第-1-段-A-81-35-点名">五-5　3-1《習慣とマナー》p29 第 1 段〔A·81:35 点名〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">原文</span>「私はマンガ家なので、人のちょっとした動作や、わずかなしぐさに好奇心を持つ。だから私が外国で失敗をすると、すぐ、その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ。」</li>
+<li><strong>老师怎么讲（原话·逐词逐句，第十一次课 §2，04:02–13:24）</strong>：<blockquote>
+<p>〔老师原话〕「第一个半句呢就是一个『なので』，对吧，是<strong>客观原因</strong>；第二个半句实际上就是一个名词后面加一个『好奇心（を持つ）』……有一个『〜に好奇心を持つ』……因为我是漫画家。」</p>
+<p>〔老师原话〕「『しぐさ』是什么意思呢？『举止和行为』这个单词……然后呢，跟『しぐさ』类似的一个说明的单词，前面的『動作（どうさ）』……（『ちょっとした』）就相当于『ちょっとする』；对于『ちょっとする』这个单词，后面有一个『わずか』，而且它是な形容词（形容动词）。……所以『ちょっとする』和『わずか』这两个单词是不同的词性，一个是动词、一个是形容词，但是它含义接近，说明作者对表达、书上面呢还挺有讲究的，对吧。」</p>
+<p>〔老师原话·第 1 句口译〕「因为我是漫画家，所以呢对这些人的那种……（『ちょっとした』）是一点点，对吧，对那些小小的一点点的、细微的一些动作，还有『しぐさ』，还有那种非常不起眼的（举止），就有好奇心。」</p>
+<p>〔老师原话·「その国の人々が私に見せる反応を」〕「发现它其实最核心的（主干）就是『反応を』……那个国家的人们『その国の人々が私に見せる』——<strong>展示给我的、或者让我看见的他们的反应</strong>……所以他就是『私に見せる』，让我看到了他们的反应。接下来呢，『反応』后面有一个『を』……后面动词是什么？『感じる』，就是『反応を感じる』。」</p>
+<p>〔老师原话·「人よりも敏感に感じてしまうようだ」〕「而且它套了一个句型『感じてしまう』。那『感じてしまう』的感觉是什么？肯定不是（单纯）全部感受……感受之后这种感觉不怎么好，有些（不舒服）、有遗憾、懊悔，就是觉得不舒服的感觉。但是他们又说了『〜ようだ』，『感じてしまうようだ』——『ようだ』就是『似乎／好像』，而且它偏主观的色彩……在『感じてしまう』前面有一个结构，就是『敏感（びんかん）』，这个是二类形容词、形容动词，『敏感に』做副词用、修饰动词……就是『非常敏感地感受到』……所以这个句子里面其实它有最基本结构就是『私は反応を感じてしまう』，这是基本结构，然后再加了一个句型『ようだ』。」</p>
+<p>〔老师原话·老师点名可考位置〕「可以考 <code>私に</code> 的「に」，也可以考 <code>私に見せる</code> 这个动词。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「因为我是漫画家，所以对人们不经意的动作、细微的举止抱有好奇心。」「所以，一旦我在外国做错了什么，就会比别人更敏感地、不由得感受到那个国家的人向我投来的反应（似乎总是如此）。」</li>
+<li class="li-ans"><span class="tag t-ans">满分译文</span>我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。也正因如此，我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。</li>
+<li><span class="tag t-pick">采分点</span>①マンガ家なので＝因为（我）是漫画家 ②ちょっとした動作＝不经意的动作＋わずかなしぐさ＝细微的举止（两个都译出）③〜に好奇心を持つ＝对…抱有好奇心 ④だから〜すると＝因此，一…就…＋私に見せる反応＝对我<strong>表现出</strong>的反应 ⑤人よりも敏感に＋感じてしまう＋ようだ＝比别人更敏感地／不由自主地／似乎。</li>
+<li><span class="tag t-pick">三个坑</span>①ちょっとした 译「一点点」、しぐさ 译「姿势」；②<strong>見せる 译「给看」</strong>（本段最大陷阱，是「向我投来／表现出的反应」）；③てしまう／ようだ 两个语气全丢。</li>
+</ul>
+<h3 id="五-6-课外段-N3-程度-与-習慣・マナー・日本社会-呼应-B-C-老师未点">五-6　课外段（N3 程度，与「習慣・マナー・日本社会」呼应）〔B/C·老师未点〕</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">原文</span>「電車の中で、私はよく外国からの留学生に話しかけられる。最初は道を尋ねるだけなのだが、話しているうちに、彼らは決まって「日本の電車は静かすぎる」と言う。確かに、車内で大きな声で話す人は少ない。ただ、静かであることは、冷たいということではない。私はいつも、小さい声で「おはようございます」と言ってくれる車掌さんの声に、その街の優しさを感じている。」</li>
+<li class="li-why"><span class="tag t-why">为什么出这题</span><strong>老师未点名</strong>；官方题型为「课文 5 段＋课外 1 段」，此段仅按主题与 N3 难度自拟，用于练「五步翻译法」，<strong>不押内容</strong>。</li>
+<li class="li-ans"><span class="tag t-ans">满分译文</span>在电车里，我常被外国留学生搭话。起初他们只是问路，可聊着聊着，总会说"日本的电车太安静了"。的确，车厢里大声讲话的人很少。不过，安静并不等于冷漠。我总是从列车员低声说的那句"早上好"里，感受到这座城市的温柔。</li>
+<li class="li-talk"><span class="tag t-talk">老师式解析</span>（套五步法）：圈谓语→补主语→切块→识别信号词→重组；信号词（話しかけられる／だけなのだが／決まって／ただ／～ことは～ことではない／てくれる）逐条落地。采分点：①話しかけられる＝（我）常被搭话 ②最初は～だけなのだが＝起初只是…而已（转折）③決まって＝总是＋静か<strong>すぎる</strong>＝太安静 ④ただ／～ことは、～ことではない＝不过；A 并不等于 B ⑤〜てくれる車掌さんの声に優しさを感じている＝从（为我而）…的列车员声音里感受到温柔。</li>
+</ul>
+<h2 id="5-2-老师亲自主持的-翻译评分实训">5.2 ★老师亲自主持的「翻译评分实训」</h2>
+<blockquote>
+<p>这一节是<strong>全册最值钱的部分</strong>：老师把往年真题的翻译段抄上黑板，让学生扮阅卷老师逐条扣分，亲口定下「哪些地方不给满分」。第四、五题所有「三个坑」都源于此。</p>
+</blockquote>
+<h3 id="①-第七次课-5-1-32-28-34-52-2-1-感觉层面-实际效果段">① 第七次课 §5.1（32:28–34:52）· 2-1 感觉层面＋实际效果段</h3>
+<ul>
+<li><strong>对应原文</strong>：「これは、明るい色が涼しさ・さわやかさを感じさせ、黒っぽい色が暖かさや落ち着きを感じさせるという感じの上からの効果と、実際に、白や明るい色が暑さを防ぎ、黒っぽい色が寒さを防ぐという効果があるためです。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔考试预警·老师原话〕「现在你们验证一下：假设这是<strong>以前考试卷子上的翻译题</strong>，让你把这一段翻成汉语，你是阅卷老师，<strong>给不给满分？哪些地方要扣分？</strong>」老师逐条点出：
+1. <strong>「黑色」≠「偏黑色」</strong>：<code>黒っぽい色</code> 全部写成『黑色』要扣分——是<strong>偏黑／发黑</strong>，不是纯黑（出现两处，各扣）。
+2. <strong>「防暑／防寒」≠「阻隔」</strong>：<code>暑さを防ぎ／寒さを防ぐ</code> 不是『阻隔』，是<strong>『防暑／防寒』</strong>（<code>防ぐ</code> 语境义）。
+3. <strong><code>感じさせる</code> 的译法</strong>：完全译成『给／让』或『给（人）』不够好，<strong>应该是『让人感受到』</strong>。
+4. <strong>标点的精确对应</strong>：<code>涼しさ・さわやかさ</code> 用 <code>・</code>（中黑点）与 <code>暖かさや落ち着き</code> 用 <code>や</code>——译成『清爽<strong>和</strong>凉爽』尚可，但<strong>更多／更精确是『或者』这种含义</strong>，答题要精确。
+5. 老师结语：「以前有同学说『很完美，怎么过了？』……本来我觉得九十几分，<strong>就因为这些被扣成八十几分</strong>。下次我还拿翻译体的版本抄上来，你们自己看答题时有哪些细节要注意。」</p>
+<p>〔老师原话·长句抽骨〕「这个句子很长，先提基本结构：<strong><code>これは…ためです</code></strong>（这是因为…）……先找最重要断句『<strong>这是因为有这样的效果</strong>』，再找次重要断句——<strong>一方面是『来自感觉层面上的效果』（<code>〜という感じの上からの効果</code>），另一方面是『防暑防寒的实际效果』（<code>〜という効果</code>）</strong>。这个 <code>〜という</code> 就是解释 <code>感じ</code> 和 <code>効果</code> 的具体内容。」</p>
+<p>〔老师原话・使役与简体衔接〕「为什么用 <strong><code>感じさせる</code>（使役）</strong>？＝『<strong>让人感受到</strong>』，显示颜色的效果。」「<strong>为什么这里用 <code>防ぐ</code>（简体）？因为要跟 <code>〜という効果</code> 衔接，定语／引用内容用简体</strong>。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「这是因为，浅色让人感受到凉爽与清爽、偏黑色让人感受到温暖与沉稳，这是感觉层面上的效果；而且实际上，白色和浅色能防暑、偏黑色能防寒，有这样的效果。」</li>
+</ul>
+<h3 id="②-第八次课-10-50-15-56-45-2-2-前进色-后退色段">② 第八次课 §10（50:15–56:45）· 2-2 前进色／后退色段</h3>
+<ul>
+<li><strong>对应原文</strong>：「これは、色には、色合いや明るさの違いによって、手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔考试预警·老师原话〕「具体的含义我们读解了，你要翻译的话，总得要翻译成汉语、表达清楚的这种形式吧。所以这个句子大家注意，如果要翻译题出这个句子的话，就一定翻清楚。还有呢，如果你实在觉得我能够理解、但是翻不清楚的话，<strong>你就借用教师用书上的翻译，就照它的原文把它翻过来</strong>：『这是因为，由于颜色，或者根据颜色色调或者亮度的不同，有两种颜色……有看上去贴近我们的这种颜色，和看上去远离我们的颜色』，它翻译成『有的……有的……』也算不错，清楚了吗？」</p>
+<p>〔老师原话·不扣分／最保险〕「如果考试的时候，原文（教师用书）上面翻的是『有的颜色怎么样，有的颜色怎么样』，译文是这样，<strong>它不会扣分</strong>。所以最保险的做法就是：你借用它的译文，因为所有平行班的老师改卷的时候都不会扣分，也就是大家都可以认可。」</p>
+<p>〔老师原话·自己执意翻〕「但是如果你自己要执意的话，那你就要翻译成为：『根据颜色色调、亮度的不同，有两种颜色，一种是什么、另一种是什么——一种是看起来显得贴近我们，一种看起来是显得远离我们』，可以了吧。」</p>
+<p>〔老师原话·見える 接续复习〕「这个动词跟 <code>見える</code> 连，你就要用 <code>て見える</code> 了，对吧。形容词的话那就是 <code>〜く見える</code> 或者 <code>〜ように見える</code>；那现在的动词呢，就要用 <code>て見える</code> 了。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>〔教师用书〕「这是因为，根据颜色色调或亮度的不同，有的颜色看起来贴近我们，有的颜色看起来远离我们。」</li>
+</ul>
+<h3 id="③-第八次课-7-9-11-2-2-湿っぽく段-设问段-工夫を凝らす段">③ 第八次课 §7／§9／§11 · 2-2 湿っぽく段 / 设问段 / 工夫を凝らす段</h3>
+<blockquote>
+<p>〔老师原话·§7 湿っぽく〕「<code>湿っぽい</code> 是什么意思？就是偏湿的。然后 <code>湿っぽい</code> 还是一个形容词，所以把它的『い』变成『く』，再加 <code>なる</code>，就是『就会变得偏湿漉漉的那种感觉』……又是暗色，那一般（心情）就不明朗……会压抑，那压抑通常（就）显得阴郁，对吧……<strong>汉语我们都说主动的表述，就是『如果使用深色，则会变得显得阴郁，或者是阴暗、或者阴湿』</strong>，『阴郁』可以改成『阴湿』——『阴』就是黑暗，『湿』的意思……在这个单词（<code>湿っぽい</code>）里面。」「那我也不能把话说满，所以叫一个 <code>でしょう</code>，可以吧。」</p>
+<p>〔老师原话·§9 设问段〕「翻译题，大家一定要把它的那个意思翻清楚」——「各位在看到夜空闪烁的霓虹（灯），虽然在相同的地方，但是<strong>红色和黄色看起来显得近，蓝色和绿色看起来显得远</strong>，所以就觉得不可思议——大家难道没有这样的经历（体验）吗？」（红黄→近、青绿→远，不能译反）</p>
+<p>〔老师原话·§11 工夫を凝らす〕「这个单词大家要特别注意，这个名词 <code>工夫</code> 只有一个读音……<code>工夫を凝らす</code>，就是想好的方法和手段，那就是『<strong>下功夫、费尽心思</strong>』。」「<code>実際より</code> 是『比实际』，<code>広く</code> 是 <code>広い</code> 的 <code>く</code> 作副词用，『看起来比实际更显得大、更显得宽』。」</p>
+</blockquote>
+<h2 id="5-3-其余高信号段-理论可考-逐篇逐段">5.3 其余高信号段（理论可考，逐篇逐段）</h2>
+<blockquote>
+<p>老师复习课 82:50「<strong>所有的译文都去瞄一眼</strong>」——下列段落均在正课逐词讲过、配有老师口述译文，理论上都可能被抽，逐篇列出「原文＋满分译文＋老师原话要点＋采分点」。</p>
+</blockquote>
+<h3 id="1-1-賢明な選択-p2-若さ段-同页第-2-段-第四次课-9-日译中点名-若さ-段">1-1《賢明な選択》p2 若さ段（同页第 2 段，第四次课 §9「★日译中点名『若さ』段」）</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">原文</span>「分岐点における選択肢の中には、家庭の事情や資金の関係などで不可能に近いものもあるでしょう。しかし、それをも可能にするのが若さです。青年期は一番元気の出るときであり、元気を出さなければならないときです。若さには、不可能を可能に変えさせてしまう力があります。与謝野晶子は、「『若さ』の前に不可能もなければ陰影もない、それは一切を明るくする太陽である」と言っています。大きな目標に向かって果敢にチャレンジしてください。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第四次课 §9，76:38–83:07〕「<code>分岐点における選択肢の中には</code>：<strong><code>〜における</code></strong>（第三次课重点，连体修饰名词）『在分歧点（这个背景）上的选项之中』。」「<code>しかし、それをも可能にするのが若さです</code>：<strong><code>〜のが〜です</code> 强调句型</strong>……『<strong>把（那不可能的）变成可能的，正是青春（若さ）</strong>』；<code>も</code> 表『连那样（接近不可能）的也能』。」「为什么用 <strong><code>〜と言っています</code></strong> 而不是 <code>〜と言いました</code>？因为这是<strong>名言（一直被引用）</strong>，用 <code>〜ている</code> 表『（至今仍）这么说／流传』；用引号是<strong>直接引语</strong>。」「引语里 <code>『若さ』の前に不可能もなければ陰影もない</code>：<strong><code>〜もなければ〜もない</code></strong> 并列否定『既没有不可能，也没有阴影』；<code>それは一切を明るくする太陽である</code>＝判断句『那是把一切照亮的太阳』。」「<code>大きな目標に向かって果敢にチャレンジしてください</code>：<code>〜に向かって</code>『朝着…』……『请朝着远大的目标果敢地发起挑战』。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「在分歧点上的各种选项中，也有因家庭情况、资金关系等<strong>接近不可能</strong>的选项吧。然而，<strong>把那种（不可能）变成可能的，正是青春</strong>。青年期既是最能焕发活力的时候，也是必须焕发活力的时候。青春拥有一种<strong>能把不可能变成可能的力量</strong>。与谢野晶子说：『在「青春」面前，既没有不可能，也没有阴霾，它是把一切照亮的太阳。』请朝着远大的目标，果敢地发起挑战吧。」</li>
+<li><span class="tag t-pick">采分点</span>①〜における（连体修饰）②〜のが〜です 强调句＋も ③〜もなければ〜もない 并列否定 ④〜と言っています（名言流传）⑤〜に向かって／果敢に（ナ形作副词）。老师说「本段几乎囊括第 1 课全部核心知识点，是日译中押题密度最高的一段」。</li>
+</ul>
+<h3 id="1-1-第-1-4-段-p1-2-第四次课-2-7">1-1 第 1–4 段（p1–2，第四次课 §2–§7）</h3>
+<blockquote>
+<p>〔老师原话·第四次课 §2–§7〕「<code>〜に満ちている</code> 的 <code>に</code>」「<code>〜ことになる</code> 拆／合皆可」「<code>〜にせよ〜にせよ</code>」「<code>〜のです</code> 主要功能＝加以说明、解释、说明现状」「<code>〜となる</code> 更有『暂时性／假设性／阶段性结论』的语感——翻译时两者都不用硬译出区别」「长句抽骨法（去修饰、提主干）」。
+- <strong>核心句＋口译</strong>：「若い皆さんの人生は、可能性に満ちています」→「年轻朋友们的人生，<strong>充满着</strong>可能性」（老师第一次课 §6 强调须带「着」以体现「～ている」状态）；「人生は分岐点の連続です」→「人生是分歧点的连续」；「私たちは常に分岐点に立っているのです」→「我们总是站在分歧点上（<code>のです</code> 说明）」；「気づかないような小さな選択の積み重ねが…卒業時の結果となるのです」→「那些不易察觉的细小选择的累积……成为毕业时的结果」。</p>
+</blockquote>
+<h3 id="1-2-高校の恩師への手紙-p11-书信主体-第五次课-2-5-五题备选-B">1-2《高校の恩師への手紙》p11 书信主体（第五次课 §2–§5；五题备选 B）</h3>
+<ul>
+<li><strong>原文节选</strong>：「専攻科目の授業時間数が少ない代わりに、さまざまな選択科目があって、自分の興味のある分野を学ぶことができます。……学生食堂の前の掲示板には、いろいろな講義のポスターが貼ってあります。…一応、書道部に入っています。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第五次课 §3〕「『専攻科目の授業時間数が少ない<strong>代わりに</strong>……』：这个句子有几个断句，先要把句型挑出来——<strong><code>〜代わりに</code></strong>，这其实是 <strong>N2 的语法</strong>：对应前面的情况，<strong>相反／以之为代价出现后面的情况</strong>，翻译时可以用具体情况来翻。」〔口述译文〕「专业课的授课时数虽少，但取而代之的是有各种各样的选修课，现在已经能够学习自己感兴趣的领域了。」</p>
+<p>〔老师原话·第五次课 §4〕「<strong><code>〜ております</code> 是一种谦虚的说法</strong>，就相当于 <code>〜ています</code>」「<strong><code>〜てある</code> 的含义更侧重人为的因素，或者事先做好事情摆在那里的状态</strong>」「<code>一応</code>＝先、姑且」「<code>入っている</code>…表面上意思是『进了』，但实际上表示『我已加入、保持成员这个状态』」〔口述译文〕「学生食堂前的告示板上，总是贴着各种讲座的海报。社团活动也很热闹。（我）姑且先加入了书法部。」</p>
+</blockquote>
+</li>
+<li><span class="tag t-pick">采分点</span>〜代わりに（补偿转折）／〜てあります（他动＋てある，人为贴好）／週に４時間（频率基准）／一応／〜ております（谦让）。</li>
+</ul>
+<h3 id="1-3-日本からのメール-p13-14-第五次课-9-11-五题备选-E-老师未点日译中">1-3《日本からのメール》p13–14（第五次课 §9–§11；五题备选 E，老师未点日译中）</h3>
+<ul>
+<li><strong>原文节选</strong>：「勉強の傍ら、アルバイトをしています。……アパートの部屋代と食費は親の仕送りに頼っていますが、小遣いは自分で稼がなければなりません。……しかし、演習は二つとっており、来月は私の発表番です。……今日メールを送ったのは、日本語を勉強している中国の大学生と友達になりたいと思ったからです。メル友になれたらとてもうれしいです。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·第五次课 §10〕「『<strong>勉強の傍ら</strong>、アルバイトをしています』…『<strong>親の仕送りに頼っていますが</strong>』——公寓房租和伙食费<strong>依赖父母寄来的生活费</strong>…<strong><code>が</code> 是转折</strong>；『<strong>小遣いは自分で稼がなければなりません</strong>』——<strong>零花钱必须自己打工挣</strong>…」「『<strong>しかし、演習は二つとっており</strong>』：<code>〜ており</code> 是<strong>书面语中顿</strong>（＝<code>〜ていて</code>），『<strong>演習选了两门，并且</strong>……』」</p>
+<p>〔老师原话·第五次课 §11〕「关键句型 <strong><code>〜たら（〜ば）と思っています</code></strong>：……<strong>假定形「〜たら／〜ば」后面接「（いいなと）思う」的省略</strong>，『如果这样的话就太好了／我就希望这样能够做到』。」「『<strong>今日メールを送ったのは</strong>…友達になりたいと思った<strong>からです</strong>』：标准的 <strong><code>〜のは〜からです</code></strong>（之所以…是因为…）」「『<strong>メル友になれたらとてもうれしいです</strong>』：<code>メル友</code> 就是<strong>『文通』</strong>（笔友／网友）……<code>〜になれたら〜うれしい</code>＝<strong>一旦能成为（这样的笔友），我就太开心了</strong>。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「一边学习一边打工。私立大学学费高，公寓的房租和伙食费靠父母接济，但零花钱必须自己挣。这周开始了秋季学期，讲课负担不算太重，但我选了两门研讨课，下个月轮到我发表……」「今天之所以发这封邮件，是因为想和正在学日语的中国大学生交朋友。……如果能成为笔友，我会非常高兴。」</li>
+<li><span class="tag t-pick">采分点</span>〜の傍ら／〜に頼る／〜ており（书面中顿）／<strong>二つとっており</strong>（「二つ」强调「每次都有人错」）／〜たら…と思う／〜のは〜からです／メル友＝文通。</li>
+</ul>
+<h3 id="2-1-衣服と色-其余段-第七次课-2-3-8-12">2-1《衣服と色》其余段（第七次课 §2、§3、§8–§12）</h3>
+<ul>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>（逐段）：</li>
+<li>第 1 段：「我们人类之所以穿衣服，原本是为了防暑御寒、保护身体不受伤、不被旁人目光打量（遮羞）」（<code>〜のは〜ためだ</code> 实景，老师「<code>人目から身を守る</code> 翻译成『遮羞』我认为也是可行的」）。</li>
+<li>第 1 段后半：「但是到了今天，装饰自身这一功能也变得非常重要。那么，在衣服的这些功能中，颜色究竟发挥着什么样的作用呢？」（老师「<strong>为什么加「という」</strong>…加了 <code>という</code>，实际上影射了前面…」）。</li>
+<li>第 3 段：「其次，在装饰身体这一衣服功能中，颜色的作用变得更加重要了。每个人的肤色、发色各不相同，体格也有高矮胖瘦之别。因此，了解各自身体的特征，选择适合这些特征的颜色，就变得很重要。」</li>
+<li>第 3 段举例：「例如，肤色偏黑的人穿亮色衣服，会显得肤色更黑；反之肤色白的人穿暗色衣服，看上去会显得更白。肤色暗沉的人若穿上鲜艳的颜色，肤色会愈发暗沉，显得没精神。」</li>
+<li>第 3 段原因：「这是因为，把亮色与暗色、暗沉色与鲜艳色并排放在一起看时，两种颜色的差异会被视觉强化（凸显）出来，这是颜色本身的性质。」（<code>〜から来ています</code>＋<code>強められて見える</code>「被动＋て＋見える，只能用て形」）</li>
+<li>第 4 段：「另外，根据明度不同，颜色还分为看起来显膨胀的颜色和看起来显收缩的颜色。一般来说，穿白、粉、奶油色等明亮颜色会显得身材丰满，而黑、深棕、巧克力色等深色衣服会让身材显得纤细。」（<code>体が大きく見え（が・見える）vs 体を小さく見せます（を・見せる）</code>；「『縮んで見える』不能译成『缩小』，是『显瘦』」）</li>
+<li>结尾段：「如上所述，颜色给人们带来各种各样的感受，并在生活中发挥作用。」</li>
+</ul>
+<h3 id="2-2-部屋と色-p23-24-其余段-第八次课-3-6-8-9-11">2-2《部屋と色》p23–24 其余段（第八次课 §3–§6、§8、§9、§11）</h3>
+<ul>
+<li><strong>第 1 段</strong>：「一般来说，一栋房子里面会分成几个房间，分别作为客厅、卧室、餐厅、书房等，用途基本是固定的。近来，人们开始考虑根据用途的不同，分别选择房间墙壁、隔扇、家具等的颜色。也就是说，这是为了发挥颜色的作用，让房间住起来更舒适。」（老师「<strong>答题第一要求就是『遵守原文』：原本就用 <code>に</code>，你肯定要选 <code>に</code>；但从用的角度来说，还是用 <code>に</code> 比 <code>で</code> 好</strong>」）</li>
+<li><strong>第 2 段后半</strong>：「对于书房，适合使用让人感觉明亮安静的浅绿色、浅蓝色；对于儿童房，则适合让人心情活泼明快的粉色、亮黄色等颜色。」（静かさを感じさせる／気持ちを快活にさせる）</li>
+<li><strong>第 3 段设问段</strong>：「话说回来，大家有没有过这样的经历：看着夜空中闪烁的霓虹灯，明明在同一个位置，红色、黄色看起来近，青色、绿色看起来远，觉得不可思议？」（<code>同じ場所にあるのに</code> 逆接、<code>近く見え／遠く見える</code> 必带「看起来显得」、<code>〜ませんか</code> 否定疑问＝肯定）</li>
+<li><strong>第 4 段工夫段</strong>：「如果巧妙利用颜色的这个特性，甚至可以让狭窄的房间看起来比实际更宽敞，因此建筑设计师们在颜色搭配上想各种办法、下各种功夫。」（<code>狭い部屋を実際より広く見せる</code>／<code>工夫を凝らす</code>）</li>
+</ul>
+<h3 id="2-3-信号と色-其余段-第八次课-13-14-第九次课-1-3-6-8">2-3《信号と色》其余段（第八次课 §13–§14、第九次课 §1–§3、§6–§8）</h3>
+<ul>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>（逐段）：</li>
+<li>「道路上有很多标识……其中最重要的就是十字路口等地的红绿灯，是保护人们安全所不可或缺的设施。」（<code>なくてはならない</code>）</li>
+<li>「然而，其他标识都是用图案或文字表示，红绿灯却使用红、黄、绿（青）三种颜色。为什么会用这三种颜色呢？」（<code>〜のに</code> 转折；<strong>「青信号＝绿灯」，中文不译「蓝灯」</strong>，老师第九次课 §14 特别点）</li>
+<li>「首先，红绿灯和其他标识不同，必须能从很远的地方立刻辨认出来。而且据说，同样大小的标识，颜色与图画文字相比，从五倍、十倍以上的远处就能够（清晰）分辨。」（<code>見分けがつく</code> 的 <code>つく</code> 是自动词，「不用费很大功夫、不用费很大劲」）</li>
+<li>「然而，信号灯的红色表示『停』、黄色表示『注意』、绿色（青）表示『行』，这是全世界通用的，而且连小孩子都容易记住。」（<code>万国共通</code>／<code>小さい子供でも覚えやすいものです</code> 的「ものです」表事物本来性质）</li>
+<li>「我们对看到的颜色有各种各样的感受。反过来说，颜色也就具有左右我们心灵的功能。特别是红色、绿色等颜色，我们受到它们这种功能的影响更强。一看到红色，就会心情烦躁，或是感到危险。而看到绿色，相反心情就会平静下来，感到安宁／舒畅。」</li>
+<li>「（可以说）十字路口的红绿灯，就是巧妙利用了『颜色作用于人的心理』这一点。」（<code>働きかけるという点を巧みに利用した</code>／<code>〜ということになります</code> 表总结）</li>
+</ul>
+<h3 id="3-1-習慣とマナー-p29-30-其余段-第十一次课-3-12-第十二次课-3">3-1《習慣とマナー》p29–30 其余段（第十一次课 §3–§12、第十二次课 §3）</h3>
+<ul>
+<li><strong>老师口述译文＋考试预警（逐段）</strong>：</li>
+<li>第 2 段（饮食声音）：「母亲看到孩子稀溜稀溜地抽（吸）鼻涕，就拿（着）纸巾过来了。」「（从前）坐在榻榻米上，用矮桌吃饭，食器离嘴远，就把碗端到嘴边，养成了吸着吃的习惯。」「这并不存在哪一方文化高、哪一方文化低（孰高孰低）的问题，只不过是各国的习惯和礼仪不一样罢了。」（<code>音を立てる</code> vs <code>音が立ってしまう</code>）</li>
+<li>第 3 段（坐姿）：「用椅子和桌子吃饭是 1960 年前后的事……（那时）还没有（相应）教养，也有人翘着腿吃。」「<strong><code>正座がいいとは思うまい</code>〔要背〕</strong>」（<code>まい</code>＝否定推量）</li>
+<li>第 4 段（摸小孩头／回教用餐）：「蹲在道路上……」（<code>しゃがんだりする</code> で vs に）；「用右手捏取，只有从大盆往小盘分取用的勺子用左手……会被露出厌烦的神色。」（<code>すすめたり・握手をしたり・物を渡したりすれば</code>／<code>右手でつまむ</code>）</li>
+<li>第 5 段（不速之客）：「<strong><code>着たまま</code>〔常考〕</strong>」——穿着鞋进屋会被嫌弃；「在玄关外……」（着たまま＝状态不变）</li>
+<li>第 6 段★（老师「考过最多／一定要背」）：「<strong><code>知っていればすむことなのに、知らないために嫌われたり、憎まれてはかなわない</code></strong>」〔老师原话·第十一次课 §11〕「<strong>大家一定要背……这个地方考过……考得最多的是 <code>嫌われたり</code> 这个结构</strong>」〔口述译文〕「明明只要提前了解就能避免的事，却因为不知道而遭人嫌弃、甚至被人憎恨得受不了。」（<code>〜ばすむ</code>／<code>〜なのに</code>／<code>〜たり</code>／<code>〜てはかなわない</code> 四考点叠一句）</li>
+<li>末段（第十二次课 §3）：「我之前用彩色插画和简短文字写了《ドタンバのマナー》，<strong>如今正是（<code>今こそ</code>）</strong>希望它能推出各国语言译本、帮到在日外国人的时候。另外，我还希望<strong>将来有一天（<code>いつの日か</code>）</strong>，能把《世界的习惯与礼仪》也用漫画的形式画出来。」〔老师考试预警〕「<strong>这是一个考点</strong>」（<code>今こそ</code> 的 <code>こそ</code>）、「<strong>这个 <code>よう</code> 也是经常考的</strong>」（<code>お役に立つよう</code>）。</li>
+</ul>
+<h3 id="3-2-透明な殻-p37-末段-复习课开场-01-00-04-00-第十二次课-18-五题备选-D">3-2《透明な殻》p37 末段（复习课开场 01:00–04:00＋第十二次课 §18；五题备选 D）</h3>
+<ul>
+<li class="li-q"><span class="tag t-q">原文</span>「人目ばかりを気にしなければならない社会は、むろん息苦しい。といって、人目にあまる振る舞いが横行する世の中も、もう少し何とかしたいと思う。」</li>
+<li class="li-say"><span class="tag t-say">老师怎么讲（原话）</span><blockquote>
+<p>〔老师原话·期末复习音频 §3.1，01:00–04:00〕「〔人目にあまる〕Hitome ni Amaru，这个呢是一个短语，就是人家的眼睛里面多余出来的。〔あまる〕……<strong>就是『别人眼睛里都多余出来了』，那就是看不下去了、令人看不下去</strong>。」「〔人目にあまる〕它是一个<strong>动词原形（连体形）</strong>的结构，所以它直接修饰后面的〔振る舞い〕，就是『行为』。」「然后大家要注意，〔世の中〕后面有一个<strong>「も」</strong>……它这个 <strong>も 实际上就对应的是后面的动词</strong>〔何とかしたい〕……所以从另外一个角度来说，这个〔も〕就相当于把<strong>宾格助词「を」替换掉</strong>（「世の中<strong>を</strong>何とかしたい」→「世の中<strong>も</strong>何とかしたい」），表示『这个世道也想想办法改一改』。」</p>
+<p>〔老师原话·第十二次课 §18，77:11–80:14〕「<code>人目**ばかり**</code>——<code>ばかり</code> 是「<strong>只、一味</strong>」，……加了 <code>ばかり</code> 就是「<strong>一个劲地、总是只在意别人的看法</strong>」。再加一个句型 <code>〜**なければならない**</code>（不得不／必须）：「<strong>必须一个劲只在意别人眼光的社会</strong>」，<code>むろん息苦しい</code>（理所当然令人喘不过气）。」「后面 <strong><code>といって</code></strong>（话虽如此，转折）……<strong><code>も</code> 相当于替代了他动词 <code>する</code> 的宾格 <code>を</code></strong>……再看 <code>もう少し何とかしたい**と思う**</code>——注意它用的是 <code>〜と思う</code>，<strong>不是 <code>〜と思っています</code>／<code>思っている</code></strong>，是「非常中肯、非常确定地希望」……就是「<strong>在人的眼睛里都多余出来的（＝令人看不下去的）行为横行、充斥的世道</strong>」。」</p>
+</blockquote>
+</li>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>「一个必须时时在意别人眼光的社会，当然让人喘不过气。但话虽如此，对于旁若无人、令人看不下去的行为充斥于世的这个世道，我还是希望多少能想办法改善一下。」</li>
+<li><span class="tag t-pick">采分点</span>①人目ばかりを気にする（只一味在意别人眼光）②〜なければならない ③むろん ④息苦しい ⑤といって＝话虽如此 ⑥<strong>人目にあまる</strong>＝目に余る＝令人看不下去（連体修饰 振る舞い）⑦横行する ⑧<strong>世の中も＝「も」替代宾格「を」</strong>（本课独家高频考点）⑨〜と思う（中肯确定愿望）⑩何とかしたい。</li>
+</ul>
+<h3 id="3-2-其余段-第十二次课-5-17-20-2">3-2 其余段（第十二次课 §5–§17、§20.2）</h3>
+<ul>
+<li class="li-talk"><span class="tag t-talk">老师口述译文</span>（逐段）：「上午东京山手线电车上。座位几乎坐满了，站着的乘客稀稀落落。」（体言止め／简体省略）；「这时，坐在我斜对面的年轻女性，从便利店袋子里拿出便当和罐装茶，悠然自得地吃了起来。」（<code>悠々と</code>）；「那副样子简直就像待在自家茶间里一样自在。」（<code>あたかも…がごとし</code> 文语比喻）；「当然，男性这种例子也很多……每个人都封闭在透明外壳里，切断和外界的接触。就算在坐着的他或她面前站着疲惫的老人，他们也视若无睹，所以连座位也不让。」；「直到不久前，我觉得日本一直有这些说法：『人言可畏』『避人耳目』『顾忌旁人』『偷偷摸摸』……而且一直有这样一种风气，告诫人们：引人注目、太过显眼、被人看见，都会招来闲话。」（<code>人目がうるさい／忍ぶ／はばかる／盗む</code>）。</li>
+</ul>
+<h2 id="5-4-课外段-老师未点-练方法不押内容">5.4 课外段（老师未点，练方法不押内容）</h2>
+<blockquote>
+<p>老师复习课未给课外段范围，官方题型固定「课文 5 段＋课外 1 段」。课外段<strong>押不中原文</strong>，只练 §5.0 的五步翻译法（第一遍先提主干、识别信号词），不背内容。凡遇课外，尤其注意：受身（〜られる）、自发（思い出されます）、使役（〜させる）、授受（〜てくれる／いただく）、语气（〜てしまう／ようだ／でしょう）、逆接（のに／といって／ただ）、形式名词（の／こと／もの）这七类信号词——它们正是老师在 8 篇课文里反复带学生练的。</p>
+</blockquote>
+<hr/>
+<h1 id="附录-老师原话出处索引-易错速查-诚实边界">附录　老师原话出处索引 · 易错速查 · 诚实边界</h1>
+<h2 id="A-老师原话出处索引">A. 老师原话出处索引</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>课次／文件</th>
+<th>与第四、五题直接相关的原话位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次课 §1.3／§5.2／§6</td>
+<td>第四题「每一项第一句为主」「建议默写」；「言葉の使い方」口述译文</td>
+</tr>
+<tr>
+<td>第三次课 §1／§2.2／§5.2／§6／§7／§8</td>
+<td>第 1 课「表現と文型」5 项全解（〜という〜／〜における／べき／にせよ／において／ということだ）</td>
+</tr>
+<tr>
+<td>第四次课 §2–§9／§11</td>
+<td>1-1 逐句＋★若さ段＋五-1「年齢を重ねた今」段</td>
+</tr>
+<tr>
+<td>第五次课 §2–§8／§9–§11</td>
+<td>五-2「p12 书信」＋1-2 p11＋1-3 メール；<code>〜てほしい</code> 提前全解</td>
+</tr>
+<tr>
+<td>第六次课 §6／§9／§10／§12／§13</td>
+<td>第 2 课「表現と文型」5 项全解（見える／見せる／〜のは〜ためだ／〜という〜／〜から来る）</td>
+</tr>
+<tr>
+<td>第七次课 §2／§4／§5.1／§6／§8–§12／§13</td>
+<td>五-3「つまり…」段＋★翻译评分实训（偏黑／防暑防寒／让人感受到／・与や）＋2-1 全文口译</td>
+</tr>
+<tr>
+<td>第八次课 §3–§11／§13–§14／§16</td>
+<td>2-2 全段（湿っぽく／设问／工夫を凝らす＋★翻译评分实训）＋2-3 前段</td>
+</tr>
+<tr>
+<td>第九次课 §1–§8／§14／§16</td>
+<td>五-4「p26 第 2、3 段」＋2-3 全文口译＋青信号＝绿灯</td>
+</tr>
+<tr>
+<td>第十次课 §6／§7／§8／§9／§10</td>
+<td>第 3 课「表現と文型」5 项全解（とか…いう／まい／ばすむ／てはかなわない／てほしい）</td>
+</tr>
+<tr>
+<td>第十一次课 §2／§3–§12／§14</td>
+<td>五-5「3-1 第 1 段」逐词＋3-1 全段口译＋「考过最多」预警</td>
+</tr>
+<tr>
+<td>第十二次课 §3／§5–§18／§20.2</td>
+<td>3-1 末段＋3-2《透明な殻》全段（「人目にあまる」「も 替换 を」）</td>
+</tr>
+<tr>
+<td>期末复习音频 §3.1／§3.9／§3.10／§3.11</td>
+<td>3-2 末段开场精讲；第四题易错字逐字；第五题逐段点名原话；中文错别字提醒</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="B-易错字-扣分点速查">B. 易错字 / 扣分点速查</h2>
+<p><strong>第四题老师点名易错字</strong>：<code>開かれた</code>（送假名）／<code>計画</code>／<code>検討すべき</code>／<code>停電したのは</code>／<code>設備</code>／<code>故障</code>／<code>手続き（続）</code>／<code>簡単（単）</code>／<code>待てばすむ</code>／<code>急いで（で 浊音）</code>。</p>
+<p><strong>第五题老师评分实训扣分点</strong>：
+- 「黒っぽい」→ 必须「<strong>偏黑／发黑</strong>」，写「黑色」扣分（第七次课 §5.1 出现两处各扣）
+- 「暑さを防ぎ／寒さを防ぐ」→「<strong>防暑／防寒</strong>」，不是「阻隔」
+- 「感じさせる」→「<strong>让人感受到</strong>」，不是「给／让」
+- 「涼しさ・さわやかさ」用「・」vs「暖かさや落ち着き」用「や」→ 更精确是「<strong>或者</strong>」义
+- 「近く見え／遠く見える」→ 必带「<strong>看起来显得</strong>」，红黄近／青绿远不能译反（第八次课 §9）
+- 「湿っぽい」→「<strong>阴湿／阴郁</strong>」；「でしょう」→「<strong>不把话说满</strong>」（第八次课 §7）
+- 「だいだい」→「<strong>橙</strong>」别漏译；「ものでなければなりません」→「<strong>必须</strong>」不能丢（第九次课 §4／§5）
+- 「見せる」→「<strong>表现出／投来</strong>」不是「给看」；「てしまう／ようだ」两个语气别丢（第十一次课 §2）
+- 「世の中<strong>も</strong>」→「も」替代宾格「を」，「<strong>这个世道也…</strong>」（期末复习音频 §3.1／第十二次课 §18）
+- 中文错别字也扣（复习课 §3.11）</p>
+<h2 id="C-诚实边界与口径差异">C. 诚实边界与口径差异</h2>
+<ol>
+<li><strong>80:10 点名段落</strong>：权威口径＝<strong>2-1 p16–17「つまり…黒っぽい」段（五-3）</strong>。旧稿（<code>第五题日译中_为什么是这六段_老师原话逐段核对.md</code>、<code>第七次课</code> §15.3、<code>第八次课</code> §7、<code>期末复习音频</code> §3.10 抢救注记）曾误判为 2-2 p24「湿っぽく」段；p24 湿っぽく段是老师 <strong>53:57</strong> 讲的语法点，见 §5.2③／§5.3 2-2，保留作高信号备选。</li>
+<li><strong>「若さ段」指代</strong>：第四次课 §9 把 p2 第 2 段（「分岐点における選択肢…若さ…」）称「若さ段」，而权威五-1 与 81:10 原话〔年齢を重ねた今…〕指向 p2 第 1 段。两段均已完整列出老师原话（§5.1 五-1 与 §5.3 1-1 若さ段），避免遗漏。</li>
+<li><strong>2-3 p26「注意を引き付ける」句尾</strong>：实物课本作「色です」，老师第九次课 §4 口述出现「働きをします」，既有定稿据实物课本作「働きをします」。本册并列保留，译意相同，答题按卷面原文即可。</li>
+<li><strong>老师未点／未见专讲</strong>：1-2 书信称呼与落款无逐句口译；1-3、3-2 未被点名日译中，无「翻译评分实训」专讲；五-6 课外段为按官方题型自拟，老师全程未提及；<code>〜とか〜とか vs 〜やら〜やら／〜だの〜だの</code> 近义辨析未见老师原话（属教材／归纳补充）。</li>
+<li><strong>资料性质</strong>：课堂转写中的 <code>〔老师原话〕</code> <code>〔老师口述译文〕</code> 为老师课堂口吻；<code>〔采分点〕</code> <code>〔三个坑〕</code> <code>〔满分译文〕</code> 为据老师评分实训与考点的整理，不冒充老师原话。</li>
+</ol>
+<blockquote>
+<p><strong>最后一句老师的话，贴在桌上</strong>：「<strong>默写用写对来</strong>」「<strong>遵守原文</strong>」「<strong>所有的译文都去瞄一眼</strong>」「<strong>不要把中国汉字也写错了</strong>」。</p>
+</blockquote></article></div></main>
+<button class="to-top" id="toTop" title="回到顶部">↑</button>
+<script>
+const html=document.documentElement;
+const tocLinks=[...document.querySelectorAll('.toc a')];
+const heads=[...document.querySelectorAll('.content h1,.content h2,.content h3')];
+const crumb=document.getElementById('crumb');
+const prog=document.getElementById('prog');
+const toTop=document.getElementById('toTop');
+const side=document.getElementById('sidebar');
+const backdrop=document.getElementById('backdrop');
+
+// 主题
+const themeBtn=document.getElementById('themeBtn');
+function setTheme(t){html.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'☀ 浅色':'🌙 深色';
+  try{localStorage.setItem('finaldoc-theme',t)}catch(e){}}
+setTheme((()=>{try{return localStorage.getItem('finaldoc-theme')||'light'}catch(e){return 'light'}})());
+themeBtn.onclick=()=>setTheme(html.getAttribute('data-theme')==='dark'?'light':'dark');
+
+// 目录点击
+tocLinks.forEach(a=>a.onclick=()=>{closeSide();});
+function closeSide(){side.classList.remove('open');backdrop.classList.remove('show');}
+document.getElementById('menuBtn').onclick=()=>{side.classList.add('open');backdrop.classList.add('show');};
+backdrop.onclick=closeSide;
+
+// 目录搜索
+const navSearch=document.getElementById('navSearch');
+navSearch.oninput=()=>{
+  const q=navSearch.value.trim().toLowerCase();
+  tocLinks.forEach(a=>{
+    const t=a.textContent.toLowerCase();
+    a.classList.toggle('hide', q!=='' && !t.includes(q));
+  });
+};
+
+// 正文搜索高亮
+const searchInput=document.getElementById('searchInput');
+let hits=[],hitIdx=-1;
+function clearMarks(){document.querySelectorAll('.content mark').forEach(m=>{m.replaceWith(document.createTextNode(m.textContent))});}
+function doSearch(){
+  clearMarks();hits=[];hitIdx=-1;
+  const q=searchInput.value.trim();
+  if(q.length<1)return;
+  const walker=document.createTreeWalker(document.querySelector('.content'),NodeFilter.SHOW_TEXT,{
+    acceptNode:n=>{const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+      if(['MARK','SCRIPT','STYLE'].includes(p.tagName))return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.toLowerCase().includes(q.toLowerCase())?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}
+  });
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    const txt=n.nodeValue,low=txt.toLowerCase(),ql=q.toLowerCase();
+    let i=0,frag=document.createDocumentFragment(),last=0;
+    while((i=low.indexOf(ql,i))!==-1){
+      frag.appendChild(document.createTextNode(txt.slice(last,i)));
+      const m=document.createElement('mark');m.textContent=txt.slice(i,i+q.length);frag.appendChild(m);
+      last=i+q.length;i+=q.length;
+    }
+    frag.appendChild(document.createTextNode(txt.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+  hits=[...document.querySelectorAll('.content mark')];
+}
+function nextHit(){if(!hits.length)return;hitIdx=(hitIdx+1)%hits.length;
+  hits.forEach((m,i)=>m.style.outline=i===hitIdx?'2px solid #ff9f1c':'none');
+  hits[hitIdx].scrollIntoView({behavior:'smooth',block:'center'});}
+searchInput.addEventListener('input',doSearch);
+searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nextHit();}});
+document.getElementById('searchBtn').onclick=nextHit;
+
+// 滚动高亮 + 进度
+function onScroll(){
+  const st=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?st/h*100:0)+'%';
+  toTop.classList.toggle('show',st>400);
+  let cur=heads[0];
+  for(const el of heads){if(el.getBoundingClientRect().top<=130)cur=el;else break;}
+  if(cur){
+    tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur.id));
+    crumb.textContent=cur.textContent.trim();
+    const act=document.querySelector('.toc a.active');
+    if(act){const ns=document.querySelector('.nav-scroll');
+      const r=act.getBoundingClientRect(),nr=ns.getBoundingClientRect();
+      if(r.top<nr.top+20||r.bottom>nr.bottom-20)act.scrollIntoView({block:'center'});}
+  }
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+document.getElementById('printBtn').onclick=()=>window.print();
+</script>
+</body></html>
