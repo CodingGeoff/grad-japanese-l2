@@ -67,10 +67,8 @@ jobs:
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             echo "::notice::words.json 无变化"
           else
-            git commit -m "chore(词池): 导出 data/words.json（schema v1）
-
-源表：考试/_final/words_table.md
-条数：$(python3 -c 'import json;print(json.load(open("data/words.json"))["count"])')"
+            git commit -m "chore(词池): 导出 data/words.json（schema v1）" \
+                       -m "源表：考试/_final/words_table.md；条数 $(python3 -c 'import json;print(json.load(open("data/words.json"))["count"])')"
             git push
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi

@@ -40,6 +40,8 @@
 | 5 | **令牌方向搞反** | kanji 侧对 l2 有"无 token 兜底"（其实 l2 是 public，本来就不需要）；l2 侧对 kanji 也有"无 token 兜底"（kanji 是 private，匿名一定 404，`curl -f` 直接失败） | 一有 token 缺失就静默失败/半失败，没人知道同步停了 |
 | 6 | **落盘前不校验** | l2 mirror 直接 `curl -o data/grammar_from_kanji_tool.json` | 半成品/错误内容可能直接入库 |
 | 7 | **没有对账** | 两个 cron（03:17 / 04:41）互不知情，也没有"落后多远"的判据 | 信号丢了没人发现；出问题后只能靠人肉盯 |
+| 8 | **不装依赖** | 模板里没有 `pip install -r requirements.txt`；而 `tools_gen_grammar_points.py` 依赖 `fugashi` | **实测第一次跑就是 `ModuleNotFoundError: No module named 'fugashi'`**（run 52454667012） |
+| 9 | **按错误路径找上游** | 上游文件若被平铺到临时目录，工具按 `<repo>/考试/…`、`<repo>/docs/…` 相对路径找会失败 | 必须先还原上游目录结构（v2 已按真实路径落地） |
 
 ---
 
@@ -219,6 +221,17 @@ gh workflow run vocab-sync.yml  -R CodingGeoff/kanji-tool -f dry_run=true
 ③ 无令牌时 mirror 告警但不改文件 ④ 同 sha 连跑两次第二次 skip ⑤ 断网演练：删掉 `vendor/` 后上游失败 → 工作流红而不是悄悄用旧数据。
 
 ---
+
+## 8.5 本次**真跑过**的证据（不是设想）
+
+| 运行 | 结果 | 说明 |
+| :-- | :-- | :-- |
+| kanji-tool `vocab-sync`（workflow_dispatch, dry_run=true） | ✅ success · run `52454525077` | 目标 sha `22ed5941…` → raw 取到 `data/words.json` → 校验 `OK schema=1.0 count=74` → 与 vendor 字节一致 → `::notice:: 跳过同步` |
+| kanji-tool `grammar-sync` 第 1 次 | ❌ `ModuleNotFoundError: fugashi` | 暴露缺陷 #8 → 补 `pip install` 步骤 |
+| kanji-tool `grammar-sync` 第 2 次 | ❌ 上游文件路径不对 | 暴露缺陷 #9 → 改为按真实路径下载到 `.l2/考试/…`、`.l2/docs/…` + 生成失败自动回滚 |
+| kanji-tool `grammar-sync` 第 3 次 | ✅ success · run `52454827785` | 拉取 3 个上游文件 → 生成登记表 → 校验通过（无变化故未提交） |
+
+> 这三连败→成功，正是"设计必须真跑一遍"的最好理由：**前两个缺陷在纸面上完全看不出来。**
 
 ## 9. 测试矩阵
 
