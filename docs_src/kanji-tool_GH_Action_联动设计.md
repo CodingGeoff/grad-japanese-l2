@@ -237,6 +237,8 @@ gh workflow run vocab-sync.yml  -R CodingGeoff/kanji-tool -f dry_run=true
 | kanji-tool `grammar-sync` 第 3 次 | ✅ success · run `52454827785` | 拉取 3 个上游文件 → 生成登记表 → 校验通过（无变化故未提交） |
 | l2 `grammar-sync-mirror`（配好 `KANJI_TOOL_TOKEN` 后） | ✅ success · run `52457167269` | **证明令牌方向正确**：读 private 仓 `data/grammar_export.json`（199,344 B）→ 提交 `d824484` |
 | l2 `export-words` 同期并行跑 | ❌ 被 mirror 抢了 push | 暴露缺陷 #10 → 全部提交步骤加重试 |
+| l2 `export-words`（令牌补 write 后） | ✅ success · notify 步骤 **HTTP 204** · run `52458566389` | 令牌方向/权限最终确认 |
+| kanji `vocab-sync` | ✅ **由 `repository_dispatch` 触发** · run `52458678799` | 目标 sha `f79a35f` → `OK schema=1.0 count=74` → 防退化守卫 `vendor=74 → 上游=74` → 与 vendor 一致，跳过提交（不造空提交） |
 
 > 这三连败→成功，正是"设计必须真跑一遍"的最好理由：**前两个缺陷在纸面上完全看不出来。**
 
@@ -294,6 +296,7 @@ gh workflow run vocab-sync.yml  -R CodingGeoff/kanji-tool -f dry_run=true
 | 风险 | 概率 | 影响 | 缓解 |
 | :-- | :--: | :--: | :-- |
 | 教材内容外泄 | 中 | **高** | l2 已是 public（**现状即风险**）：`docs/` 站点已公开、录音 raw 可匿名下载；建议 README 标注用途、`robots.txt` 全禁；若要收紧，改为 private + Pro Pages |
+| **令牌只读导致 dispatch 403** | 已发生 | 低 | 已确认需要 `Contents: Read and write`；只读时链路降级为"每小时 cron"，且 run 里会有显式 403 诊断 |
 | 令牌泄露 | 低 | 高 | fine-grained + 90 天轮换 + 不落日志 |
 | 词池脏数据 | 中 | 中 | 两侧同规则校验 + 下限断言 |
 | 定时任务堆积 | 低 | 低 | cron 合并、按 sha 幂等早退 |
