@@ -47,6 +47,9 @@ lecture/final-g1y1/20261204 第十次课.mp3
 lecture/final-g1y1/20261211 第十一次课.mp3
 lecture/final-g1y1/20261218 第十二次课.mp3
 
+# 逐字稿抽取的中间数据（可由 scripts/extract_verbatim.py 重新生成）
+scripts/_verbatim.json
+
 # 考前听觉复习包：>100MB 音频本地生成，不入库；可由脚本重跑得到
 考试/考前36小时_听觉复习包/03_老师上课原声全集_12次课+复习课_完整拼接.mp3
 考试/考前36小时_听觉复习包/04_考点讲解精华_去闲聊去噪声.mp3
