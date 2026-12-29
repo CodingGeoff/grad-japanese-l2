@@ -1,0 +1,7113 @@
+{
+ "meta": {
+  "generated_by": "tools_export_grammar.py",
+  "from_repo": "CodingGeoff/kanji-tool",
+  "registry_version": "tools_gen_grammar_points.py",
+  "point_count": 209,
+  "quiz_count": 134,
+  "only_here_count": 165,
+  "note": "全局 ID 与 grammar_points.json 一致；alt_ids 是另一库的编号，可直接对账。"
+ },
+ "points": [
+  {
+   "id": "G-0001",
+   "key": "うちに",
+   "names": [
+    "〜うちに（時間帯）"
+   ],
+   "level": "N3",
+   "meaning": "趁着〜的时候（错过就来不及）",
+   "essence": "趁着〜的时候（错过就来不及）",
+   "structure": "辞書形/ている + うちに",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0002",
+   "key": "おかげでせいで",
+   "names": [
+    "〜おかげで／せいで（因果）"
+   ],
+   "level": "N2",
+   "meaning": "おかげで=多亏〜（好结果）；せいで=都怪〜（坏结果）",
+   "essence": "おかげで=多亏〜（好结果）；せいで=都怪〜（坏结果）",
+   "structure": "連体形 + おかげで/せいで",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0003",
+   "key": "おになる",
+   "names": [
+    "〜お〜になる（尊敬）"
+   ],
+   "level": "N3",
+   "meaning": "尊敬语句型，抬高动作执行者",
+   "essence": "尊敬语句型，抬高动作执行者",
+   "structure": "お + 連用形 + になる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0004",
+   "key": "お役に立つ",
+   "names": [
+    "お役に立つ",
+    "お役に立つよう",
+    "在日外国人のお役に立つよう",
+    "お役に立つよう（下线「立つ」）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "役に立つ＝有用",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G8"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0005",
+   "key": "かどうか",
+   "names": [
+    "〜かどうか（不確定）"
+   ],
+   "level": "N3",
+   "meaning": "是否〜（嵌入疑问）",
+   "essence": "是否〜（嵌入疑问）",
+   "structure": "終止形 + かどうか",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0006",
+   "key": "かねない",
+   "names": [
+    "〜かねない（危険性）"
+   ],
+   "level": "N2",
+   "meaning": "很可能（发生坏事）",
+   "essence": "很可能（发生坏事）",
+   "structure": "連用形 + かねない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0007",
+   "key": "かねる",
+   "names": [
+    "〜かねる（困難）"
+   ],
+   "level": "N2",
+   "meaning": "难以〜、碍难〜（委婉拒绝）",
+   "essence": "难以〜、碍难〜（委婉拒绝）",
+   "structure": "連用形 + かねる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0008",
+   "key": "かのように",
+   "names": [
+    "〜かのように（比況強調）"
+   ],
+   "level": "N1",
+   "meaning": "仿佛〜似的（实际并非如此）",
+   "essence": "仿佛〜似的（实际并非如此）",
+   "structure": "終止形 + かのように",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0009",
+   "key": "かもしれない",
+   "names": [
+    "〜かもしれない（推測）"
+   ],
+   "level": "N4",
+   "meaning": "也许、说不定，把握程度较低",
+   "essence": "也许、说不定，把握程度较低",
+   "structure": "〜 + かもしれない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0010",
+   "key": "かわりに",
+   "names": [
+    "〜わりに（比例不一致）",
+    "～かわりに",
+    "少ない代わりに",
+    "専攻科目の授業時間数が少ない代わりに",
+    "少ない代わりに（波浪＋△が）"
+   ],
+   "level": "N2",
+   "meaning": "与〜（的程度）不相称地",
+   "essence": "与〜（的程度）不相称地",
+   "structure": "連体形 + わりに",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "C3"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0011",
+   "key": "があるいる",
+   "names": [
+    "〜がある／いる（存在文）"
+   ],
+   "level": "N5",
+   "meaning": "表示存在：无生命用ある，有生命用いる",
+   "essence": "表示存在：无生命用ある，有生命用いる",
+   "structure": "名詞 + が + ある/いる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0012",
+   "key": "がたい",
+   "names": [
+    "〜がたい（困難）"
+   ],
+   "level": "N2",
+   "meaning": "难以〜（心理上几乎不可能：信じがたい）",
+   "essence": "难以〜（心理上几乎不可能：信じがたい）",
+   "structure": "連用形 + がたい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0013",
+   "key": "がち",
+   "names": [
+    "〜がち（頻度傾向）"
+   ],
+   "level": "N2",
+   "meaning": "容易〜、常常〜（多用于不好的倾向）：忘れがち",
+   "essence": "容易〜、常常〜（多用于不好的倾向）：忘れがち",
+   "structure": "名詞/連用形 + がち",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0014",
+   "key": "がほしい",
+   "names": [
+    "〜がほしい（願望）"
+   ],
+   "level": "N5",
+   "meaning": "想要某物「想要〜」（第一人称愿望）",
+   "essence": "想要某物「想要〜」（第一人称愿望）",
+   "structure": "名詞 + がほしい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0015",
+   "key": "がるたがる",
+   "names": [
+    "〜がる／たがる（第三者感情）"
+   ],
+   "level": "N3",
+   "meaning": "第三人称的感情/愿望外显：欲しがる=（他）想要",
+   "essence": "第三人称的感情/愿望外显：欲しがる=（他）想要",
+   "structure": "形容詞語幹 + がる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0016",
+   "key": "ことにする",
+   "names": [
+    "〜ことにする（決心）"
+   ],
+   "level": "N3",
+   "meaning": "自己决定做某事",
+   "essence": "自己决定做某事",
+   "structure": "辞書形 + ことにする",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0017",
+   "key": "ことになる",
+   "names": [
+    "〜ことになる（決定・結果）"
+   ],
+   "level": "N3",
+   "meaning": "（非本人意志地）被决定为〜/结果成为〜",
+   "essence": "（非本人意志地）被决定为〜/结果成为〜",
+   "structure": "辞書形 + ことになる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0018",
+   "key": "ごとくごとき",
+   "names": [
+    "〜ごとく／ごとき（比況）"
+   ],
+   "level": "N1",
+   "meaning": "如〜一般（文语比喻）",
+   "essence": "如〜一般（文语比喻）",
+   "structure": "名詞の + ごとく",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0019",
+   "key": "ざるを得ない",
+   "names": [
+    "〜ざるを得ない（不可避）"
+   ],
+   "level": "N2",
+   "meaning": "不得不〜（无奈而为）",
+   "essence": "不得不〜（无奈而为）",
+   "structure": "未然形 + ざるを得ない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0020",
+   "key": "し",
+   "names": [
+    "〜し（並列理由）"
+   ],
+   "level": "N4",
+   "meaning": "并列列举理由「既〜又〜」",
+   "essence": "并列列举理由「既〜又〜」",
+   "structure": "終止形 + し",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0021",
+   "key": "じゃ",
+   "names": [
+    "〜じゃ（ではの口語形）",
+    "じゃ（ではの口語形）"
+   ],
+   "level": "N4",
+   "meaning": "「では」的口语缩约：一筋縄じゃいかない＝寻常手段行不通；後接ない即じゃない「不是～」",
+   "essence": "「では」的口语缩约：一筋縄じゃいかない＝寻常手段行不通；後接ない即じゃない「不是～」",
+   "structure": "名詞 + じゃ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0022",
+   "key": "じゃない",
+   "names": [
+    "〜じゃない（口語否定）"
+   ],
+   "level": "N5",
+   "meaning": "ではない的口语缩约「不是〜」；句尾升调也可表确认「不是〜吗？」",
+   "essence": "ではない的口语缩约「不是〜」；句尾升调也可表确认「不是〜吗？」",
+   "structure": "名詞/形容動詞 + じゃない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0023",
+   "key": "すぎる",
+   "names": [
+    "〜すぎる（過度）"
+   ],
+   "level": "N4",
+   "meaning": "程度过头「太〜」",
+   "essence": "程度过头「太〜」",
+   "structure": "連用形 + すぎる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0024",
+   "key": "ずに",
+   "names": [
+    "〜ずに（否定状態）"
+   ],
+   "level": "N3",
+   "meaning": "不做〜而〜（＝ないで的书面形）",
+   "essence": "不做〜而〜（＝ないで的书面形）",
+   "structure": "未然形 + ずに",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0025",
+   "key": "ずにはいられない",
+   "names": [
+    "〜ずにはいられない（禁不住）"
+   ],
+   "level": "N1",
+   "meaning": "忍不住要〜、不〜就受不了",
+   "essence": "忍不住要〜、不〜就受不了",
+   "structure": "未然形 + ずにはいられない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0026",
+   "key": "そう",
+   "names": [
+    "〜そうだ（様態）",
+    "〜そうだ（伝聞）"
+   ],
+   "level": "N4",
+   "meaning": "看样子快要/好像〜（视觉判断）",
+   "essence": "看样子快要/好像〜（视觉判断）",
+   "structure": "連用形 + そうだ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0027",
+   "key": "たい",
+   "names": [
+    "〜たい（願望）",
+    "～たい",
+    "友達になりたい",
+    "友達になりたい（波浪＝愿望）"
+   ],
+   "level": "N5",
+   "meaning": "说话人想做某事「想〜」",
+   "essence": "说话人想做某事「想〜」",
+   "structure": "動詞連用形 + たい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D9"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0028",
+   "key": "たことがある",
+   "names": [
+    "〜たことがある（経験）"
+   ],
+   "level": "N4",
+   "meaning": "曾经有过某种经历",
+   "essence": "曾经有过某种经历",
+   "structure": "た形 + ことがある",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0029",
+   "key": "たばかり",
+   "names": [
+    "〜たばかり（直後）"
+   ],
+   "level": "N3",
+   "meaning": "刚刚做完〜（时间上离得很近）",
+   "essence": "刚刚做完〜（时间上离得很近）",
+   "structure": "た形 + ばかり",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0030",
+   "key": "たびに",
+   "names": [
+    "〜たびに（反復）"
+   ],
+   "level": "N2",
+   "meaning": "每当〜就〜",
+   "essence": "每当〜就〜",
+   "structure": "辞書形/名詞の + たびに",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0031",
+   "key": "たまま",
+   "names": [
+    "〜まま（放任）",
+    "～たまま",
+    "着たままである",
+    "いつも着たままである",
+    "いつも着たままである（下线）"
+   ],
+   "level": "N3",
+   "meaning": "保持某状态不变地〜",
+   "essence": "保持某状态不变地〜",
+   "structure": "た形/名詞の + まま",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G7"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0032",
+   "key": "ために",
+   "names": [
+    "〜ために（目的・原因）",
+    "～ために",
+    "嫌われたり憎まれては",
+    "知っていればすむことなのに、知らないために嫌われたり",
+    "知らないために嫌われたり（下线＋注「嫌われる」）",
+    "知っていればすむことなのに"
+   ],
+   "level": "N3",
+   "meaning": "为了〜（目的）；接过去形则表原因",
+   "essence": "为了〜（目的）；接过去形则表原因",
+   "structure": "辞書形/名詞の + ために",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G6"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0033",
+   "key": "たりたり",
+   "names": [
+    "〜たり〜たり（列挙）"
+   ],
+   "level": "N4",
+   "meaning": "列举代表性动作「又〜又〜」",
+   "essence": "列举代表性动作「又〜又〜」",
+   "structure": "た形 + り",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0034",
+   "key": "だった",
+   "names": [
+    "〜だった（断定の過去）"
+   ],
+   "level": "N5",
+   "meaning": "断定「是～」的过去式「（当时）是～」：64歳だった＝（那时）64岁；後接たら表「如果当初是～的话」",
+   "essence": "断定「是～」的过去式「（当时）是～」：64歳だった＝（那时）64岁；後接たら表「如果当初是～的话」",
+   "structure": "名詞/ナ形容詞 + だった／だったら",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0035",
+   "key": "だらけ",
+   "names": [
+    "〜だらけ（充満）"
+   ],
+   "level": "N2",
+   "meaning": "满是〜（负面）：泥だらけ、間違いだらけ",
+   "essence": "满是〜（负面）：泥だらけ、間違いだらけ",
+   "structure": "名詞 + だらけ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0036",
+   "key": "っぱなし",
+   "names": [
+    "〜っぱなし（放置）"
+   ],
+   "level": "N2",
+   "meaning": "一直保持〜的状态（該做后续却没做）：開けっぱなし",
+   "essence": "一直保持〜的状态（該做后续却没做）：開けっぱなし",
+   "structure": "連用形 + っぱなし",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0037",
+   "key": "っぽい",
+   "names": [
+    "〜っぽい（傾向）"
+   ],
+   "level": "N2",
+   "meaning": "有〜的感觉、动不动就〜：子供っぽい=孩子气",
+   "essence": "有〜的感觉、动不动就〜：子供っぽい=孩子气",
+   "structure": "名詞/連用形 + っぽい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0038",
+   "key": "つつ",
+   "names": [
+    "〜つつ（同時・逆接）"
+   ],
+   "level": "N2",
+   "meaning": "书面语：一边〜一边〜；つつも=虽然〜却〜",
+   "essence": "书面语：一边〜一边〜；つつも=虽然〜却〜",
+   "structure": "連用形 + つつ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0039",
+   "key": "つつある",
+   "names": [
+    "〜つつある（進行）"
+   ],
+   "level": "N2",
+   "meaning": "书面语：正在逐渐〜（变化进行中）",
+   "essence": "书面语：正在逐渐〜（变化进行中）",
+   "structure": "連用形 + つつある",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0040",
+   "key": "てある",
+   "names": [
+    "〜てある（結果状態）",
+    "～てある",
+    "貼ってあります",
+    "いつも様々な講座のポスターが貼ってあります",
+    "ポスターが貼ってあります（波浪＋注「状態・他動詞」）"
+   ],
+   "level": "N4",
+   "meaning": "有人为地做好了某事、其结果留存着",
+   "essence": "有人为地做好了某事、其结果留存着",
+   "structure": "て形 + ある",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D3"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0041",
+   "key": "ていくてくる",
+   "names": [
+    "〜ていく／てくる（方向・変化）"
+   ],
+   "level": "N4",
+   "meaning": "动作伴随空间移动，或状态朝将来/朝现在推移",
+   "essence": "动作伴随空间移动，或状态朝将来/朝现在推移",
+   "structure": "て形 + いく/くる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0042",
+   "key": "ている",
+   "names": [
+    "〜ている（進行・状態）"
+   ],
+   "level": "N4",
+   "meaning": "动作正在进行，或动作结果的状态持续",
+   "essence": "动作正在进行，或动作结果的状态持续",
+   "structure": "て形 + いる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0043",
+   "key": "ておく",
+   "names": [
+    "〜ておく（準備）"
+   ],
+   "level": "N4",
+   "meaning": "事先做好准备，或让状态保持原样",
+   "essence": "事先做好准备，或让状态保持原样",
+   "structure": "て形 + おく",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0044",
+   "key": "てください",
+   "names": [
+    "〜てください（依頼）"
+   ],
+   "level": "N5",
+   "meaning": "请求对方做某事「请〜」",
+   "essence": "请求对方做某事「请〜」",
+   "structure": "て形 + ください",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0045",
+   "key": "てくれる",
+   "names": [
+    "〜てあげる／てくれる／てもらう（授受）",
+    "～てくれる",
+    "遮ってくれる",
+    "冬を越えてくれる",
+    "（熱を）遮ってくれる（波浪＋△を）"
+   ],
+   "level": "N4",
+   "meaning": "行为的恩惠方向：あげる我为人、くれる人为我、もらう我请人",
+   "essence": "行为的恩惠方向：あげる我为人、くれる人为我、もらう我请人",
+   "structure": "て形 + 授受動詞",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "E2"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0046",
+   "key": "てしまう",
+   "names": [
+    "〜てしまう（完了・遺憾）"
+   ],
+   "level": "N4",
+   "meaning": "动作彻底完成；常带「不小心/遗憾」的语气",
+   "essence": "动作彻底完成；常带「不小心/遗憾」的语气",
+   "structure": "て形 + しまう",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0047",
+   "key": "てはいけない",
+   "names": [
+    "〜てはいけない（禁止）"
+   ],
+   "level": "N4",
+   "meaning": "不允许做某事",
+   "essence": "不允许做某事",
+   "structure": "て形 + は + いけない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0048",
+   "key": "てほしい",
+   "names": [
+    "〜てほしい（願望）"
+   ],
+   "level": "N3",
+   "meaning": "希望别人做某事",
+   "essence": "希望别人做某事",
+   "structure": "て形 + ほしい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0049",
+   "key": "てみる",
+   "names": [
+    "〜てみる（嘗試）"
+   ],
+   "level": "N4",
+   "meaning": "尝试做一下看看结果",
+   "essence": "尝试做一下看看结果",
+   "structure": "て形 + みる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0050",
+   "key": "てもいい",
+   "names": [
+    "〜てもいい（許可）"
+   ],
+   "level": "N4",
+   "meaning": "可以做某事，表示许可",
+   "essence": "可以做某事，表示许可",
+   "structure": "て形 + も + いい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0051",
+   "key": "である",
+   "names": [
+    "〜である（断定の書面語）"
+   ],
+   "level": "N4",
+   "meaning": "だ・です的书面语断定「是～」，文章、新闻、演讲常用：重要なことである＝是重要的事；であり＝并且是（中顿形）",
+   "essence": "だ・です的书面语断定「是～」，文章、新闻、演讲常用：重要なことである＝是重要的事；であり＝并且是（中顿形）",
+   "structure": "名詞 + である／であり／であった／であろう",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0052",
+   "key": "でしょう",
+   "names": [
+    "〜でしょう（推量）"
+   ],
+   "level": "N5",
+   "meaning": "表示推测「大概〜吧」，也可用于委婉确认",
+   "essence": "表示推测「大概〜吧」，也可用于委婉确认",
+   "structure": "〜 + でしょう",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0053",
+   "key": "です",
+   "names": [
+    "〜です（丁寧体）"
+   ],
+   "level": "N5",
+   "meaning": "判断句的礼貌形式「是〜」",
+   "essence": "判断句的礼貌形式「是〜」",
+   "structure": "名詞/形容詞 + です",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0054",
+   "key": "ではないではなく",
+   "names": [
+    "〜ではない／ではなく（否定断定）"
+   ],
+   "level": "N4",
+   "meaning": "断定的否定「不是～」（じゃない的普通书面形）：夢ではない＝不是梦；ではなく常用来转折修正「并非～而是」",
+   "essence": "断定的否定「不是～」（じゃない的普通书面形）：夢ではない＝不是梦；ではなく常用来转折修正「并非～而是」",
+   "structure": "名詞 + ではない／ではなく",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0055",
+   "key": "と",
+   "names": [
+    "～と",
+    "同級生と友達になる",
+    "先輩も親切で、同級生とすぐ友達になって",
+    "先輩も親切で、同級生とすぐ友達に（波浪＋△）",
+    "使われると",
+    "暗い色が使われると湿っぽくなり",
+    "暗い色が使われると（受身＋假定）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "と＝共同行动的对手方",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "C2",
+    "F2"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0056",
+   "key": "という点を",
+   "names": [
+    "～という点を",
+    "という点を利用",
+    "色が人間の心に働きかけるという点を",
+    "働きかけるという点を（下线＋波浪）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "という点＝这一点",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "F6"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0057",
+   "key": "ところだ",
+   "names": [
+    "〜ところだ（局面）"
+   ],
+   "level": "N3",
+   "meaning": "正要〜/正在〜/刚刚〜，表示动作所处阶段",
+   "essence": "正要〜/正在〜/刚刚〜，表示动作所处阶段",
+   "structure": "辞書形/ている/た形 + ところ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0058",
+   "key": "として",
+   "names": [
+    "〜として（資格）"
+   ],
+   "level": "N3",
+   "meaning": "作为〜（身份/资格/立场）",
+   "essence": "作为〜（身份/资格/立场）",
+   "structure": "名詞 + として",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0059",
+   "key": "な",
+   "names": [
+    "〜な（ナ形容詞の連体修飾）"
+   ],
+   "level": "N5",
+   "meaning": "「〜的」：ナ形容詞（形容動詞）修饰后面的名词——静かな町＝安静的小镇、マイペースな馬＝我行我素的马、大切なこと＝重要的事",
+   "essence": "「〜的」：ナ形容詞（形容動詞）修饰后面的名词——静かな町＝安静的小镇、マイペースな馬＝我行我素的马、大切なこと＝重要的事",
+   "structure": "ナ形容詞語幹 + な + 名詞",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0060",
+   "key": "ないでください",
+   "names": [
+    "〜ないでください"
+   ],
+   "level": "N5",
+   "meaning": "请求对方不要做某事",
+   "essence": "请求对方不要做某事",
+   "structure": "ない形 + でください",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0061",
+   "key": "ないでなくて",
+   "names": [
+    "〜ないで／なくて（否定接续）"
+   ],
+   "level": "N5",
+   "meaning": "以否定状态做后项，或表否定原因",
+   "essence": "以否定状态做后项，或表否定原因",
+   "structure": "ない形 + で/なくて",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0062",
+   "key": "ないわけではない",
+   "names": [
+    "～もなければ～もない",
+    "不可能もなければ陰影もない",
+    "若者の前に不可能もなければ陰影もない"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "も〜もない＝全面否定",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "B8"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0063",
+   "key": "ながら",
+   "names": [
+    "〜ながら（同時）"
+   ],
+   "level": "N4",
+   "meaning": "一边〜一边〜；也可表转折（N2用法）",
+   "essence": "一边〜一边〜；也可表转折（N2用法）",
+   "structure": "連用形 + ながら",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0064",
+   "key": "なければならない",
+   "names": [
+    "〜なければならない（義務）"
+   ],
+   "level": "N4",
+   "meaning": "必须做「不〜不行」",
+   "essence": "必须做「不〜不行」",
+   "structure": "なければ + ならない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0065",
+   "key": "に",
+   "names": [
+    "〜に（ナ形容詞の副詞用法）",
+    "に",
+    "人々に伝える",
+    "人々に伝える（下线＝授与对象に）"
+   ],
+   "level": "N5",
+   "meaning": "副词化「～地」修饰用言：静かに待つ＝静静地等、上手に話す＝说得好；こんなに／そんなに表程度「这么／那么」；句尾可表感叹（かわいそうに＝真可怜）",
+   "essence": "副词化「～地」修饰用言：静かに待つ＝静静地等、上手に話す＝说得好；こんなに／そんなに表程度「这么／那么」；句尾可表感叹（かわいそうに＝真可怜）",
+   "structure": "ナ形容詞語幹 + に",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "F3"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0066",
+   "key": "において",
+   "names": [
+    "〜における／において（場面）",
+    "～において",
+    "今現在においても",
+    "今現在においても → 「にあたる」×",
+    "今現在においても（× 判「にあたる」为误）"
+   ],
+   "level": "N2",
+   "meaning": "在〜（领域/场合）：における修饰名词、において修饰句子，均为书面语",
+   "essence": "在〜（领域/场合）：における修饰名词、において修饰句子，均为书面语",
+   "structure": "名詞 + における/において",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "B4"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0067",
+   "key": "について",
+   "names": [
+    "〜について（対象）"
+   ],
+   "level": "N3",
+   "meaning": "关于〜、就〜（进行说明讨论）",
+   "essence": "关于〜、就〜（进行说明讨论）",
+   "structure": "名詞 + について",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0068",
+   "key": "にとって",
+   "names": [
+    "〜にとって（立場）"
+   ],
+   "level": "N3",
+   "meaning": "对〜来说（从其立场评价）",
+   "essence": "对〜来说（从其立场评价）",
+   "structure": "名詞 + にとって",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0069",
+   "key": "になるくなる",
+   "names": [
+    "〜になる／くなる（変化）"
+   ],
+   "level": "N5",
+   "meaning": "状态变化「变得〜」",
+   "essence": "状态变化「变得〜」",
+   "structure": "名詞に/形容詞く + なる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0070",
+   "key": "にもかかわらず",
+   "names": [
+    "〜にもかかわらず（逆接）"
+   ],
+   "level": "N2",
+   "meaning": "尽管〜却〜（书面强转折）",
+   "essence": "尽管〜却〜（书面强转折）",
+   "structure": "〜 + にもかかわらず",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0071",
+   "key": "によって",
+   "names": [
+    "〜によって／による（手段・原因・依拠）",
+    "～によって",
+    "利用すれば",
+    "色の組み合わせによって、人々に印象を与えています",
+    "色の組み合わせによって（波浪＋△によって）"
+   ],
+   "level": "N3",
+   "meaning": "由〜/根据〜/因〜而异，被动句中标动作主体",
+   "essence": "由〜/根据〜/因〜而异，被动句中标动作主体",
+   "structure": "名詞 + によって",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "F4"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0072",
+   "key": "に対して",
+   "names": [
+    "〜に対して（対象・対比）"
+   ],
+   "level": "N3",
+   "meaning": "对〜（态度动作的指向）；也表对比",
+   "essence": "对〜（态度动作的指向）；也表对比",
+   "structure": "名詞 + に対して",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0073",
+   "key": "に違いない",
+   "names": [
+    "〜に違いない（確信）"
+   ],
+   "level": "N2",
+   "meaning": "一定是〜（强烈确信）",
+   "essence": "一定是〜（强烈确信）",
+   "structure": "〜 + に違いない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0074",
+   "key": "に関して",
+   "names": [
+    "〜に関して（関連）"
+   ],
+   "level": "N2",
+   "meaning": "关于〜（比について更书面）",
+   "essence": "关于〜（比について更书面）",
+   "structure": "名詞 + に関して",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0075",
+   "key": "のあまり",
+   "names": [
+    "〜のあまり（極度）"
+   ],
+   "level": "N2",
+   "meaning": "因过度〜而…：嬉しさのあまり泣いた",
+   "essence": "因过度〜而…：嬉しさのあまり泣いた",
+   "structure": "名詞の + あまり",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0076",
+   "key": "ので",
+   "names": [
+    "〜ので（原因）"
+   ],
+   "level": "N4",
+   "meaning": "客观陈述原因，比から委婉",
+   "essence": "客观陈述原因，比から委婉",
+   "structure": "連体形 + ので",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0077",
+   "key": "のに",
+   "names": [
+    "〜のに（逆接）"
+   ],
+   "level": "N4",
+   "meaning": "明明〜却〜，含意外/不满",
+   "essence": "明明〜却〜，含意外/不满",
+   "structure": "連体形 + のに",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0078",
+   "key": "のみならず",
+   "names": [
+    "〜のみならず（累加）"
+   ],
+   "level": "N1",
+   "meaning": "不仅〜而且〜（书面）",
+   "essence": "不仅〜而且〜（书面）",
+   "structure": "〜 + のみならず",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0079",
+   "key": "はずだ",
+   "names": [
+    "〜はずだ（確信）"
+   ],
+   "level": "N3",
+   "meaning": "按道理应该〜（有依据的确信）",
+   "essence": "按道理应该〜（有依据的确信）",
+   "structure": "連体形 + はずだ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0080",
+   "key": "ばかり",
+   "names": [
+    "〜ばかり（限定・直後）"
+   ],
+   "level": "N3",
+   "meaning": "净是〜、光〜；たばかり=刚刚做完",
+   "essence": "净是〜、光〜；たばかり=刚刚做完",
+   "structure": "名詞/て形 + ばかり",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0081",
+   "key": "ばほど",
+   "names": [
+    "〜ば〜ほど（比例）"
+   ],
+   "level": "N3",
+   "meaning": "越〜越〜",
+   "essence": "越〜越〜",
+   "structure": "仮定形ば + 連体形 + ほど",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0082",
+   "key": "べきだ",
+   "names": [
+    "〜べきだ（当然）"
+   ],
+   "level": "N2",
+   "meaning": "理应〜（责任义务上的应当）",
+   "essence": "理应〜（责任义务上的应当）",
+   "structure": "辞書形 + べきだ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0083",
+   "key": "ほうがいい",
+   "names": [
+    "〜ほうがいい（忠告）"
+   ],
+   "level": "N3",
+   "meaning": "建议「最好〜」",
+   "essence": "建议「最好〜」",
+   "structure": "た形/ない形 + ほうがいい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0084",
+   "key": "まい",
+   "names": [
+    "〜まい（否定推量・意志）"
+   ],
+   "level": "N2",
+   "meaning": "大概不会〜吧；绝不〜（书面）",
+   "essence": "大概不会〜吧；绝不〜（书面）",
+   "structure": "辞書形 + まい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0085",
+   "key": "まさに",
+   "names": [
+    "まさに",
+    "まさに分岐点の軌跡",
+    "人生はまさに分岐点の軌跡であるな",
+    "まさに分岐点の軌跡（双下线「まさに」）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "まさに＝正是、的确",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "B10"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0086",
+   "key": "ましょう",
+   "names": [
+    "〜ましょう（劝诱）"
+   ],
+   "level": "N5",
+   "meaning": "提议一起做某事「〜吧」",
+   "essence": "提议一起做某事「〜吧」",
+   "structure": "動詞連用形 + ましょう",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0087",
+   "key": "ます",
+   "names": [
+    "〜ます（丁寧体）"
+   ],
+   "level": "N5",
+   "meaning": "礼貌体句尾，对听话人表示客气",
+   "essence": "礼貌体句尾，对听话人表示客气",
+   "structure": "動詞連用形 + ます",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0088",
+   "key": "ません",
+   "names": [
+    "〜ません（丁寧否定）"
+   ],
+   "level": "N5",
+   "meaning": "礼貌体的否定「不〜」",
+   "essence": "礼貌体的否定「不〜」",
+   "structure": "動詞連用形 + ません",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0089",
+   "key": "まみれ",
+   "names": [
+    "〜まみれ（付着）"
+   ],
+   "level": "N1",
+   "meaning": "沾满〜：血まみれ、汗まみれ",
+   "essence": "沾满〜：血まみれ、汗まみれ",
+   "structure": "名詞 + まみれ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0090",
+   "key": "ものか",
+   "names": [
+    "〜ものか（反語）"
+   ],
+   "level": "N2",
+   "meaning": "强烈否定「才不会〜呢！」",
+   "essence": "强烈否定「才不会〜呢！」",
+   "structure": "連体形 + ものか",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0091",
+   "key": "ものだ",
+   "names": [
+    "〜ものだ（本性・感慨）",
+    "～ものです",
+    "覚えやすい",
+    "2-3 万国共通で、小さい子供でも覚えやすいものです",
+    "覚えやすい（下线＋注「一番右」）"
+   ],
+   "level": "N2",
+   "meaning": "事物本来如此/感慨「真是〜啊」/回忆「过去常〜」",
+   "essence": "事物本来如此/感慨「真是〜啊」/回忆「过去常〜」",
+   "structure": "連体形 + ものだ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "F5"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0092",
+   "key": "ものの",
+   "names": [
+    "〜ものの（逆接）",
+    "～ものの",
+    "思うまい／思うものの",
+    "正座がいいとは思うものの／思うまい",
+    "正座がいいとは思うまい／思うものの（下线＋注）"
+   ],
+   "level": "N2",
+   "meaning": "虽然〜但是〜（书面转折）",
+   "essence": "虽然〜但是〜（书面转折）",
+   "structure": "連体形 + ものの",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G5"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0093",
+   "key": "やすいにくい",
+   "names": [
+    "〜やすい／にくい"
+   ],
+   "level": "N4",
+   "meaning": "容易〜/难以〜",
+   "essence": "容易〜/难以〜",
+   "structure": "連用形 + やすい/にくい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0094",
+   "key": "ゆえに",
+   "names": [
+    "〜ゆえに（原因）"
+   ],
+   "level": "N1",
+   "meaning": "因〜之故（文语因果）",
+   "essence": "因〜之故（文语因果）",
+   "structure": "名詞/連体形 + ゆえに",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0095",
+   "key": "ようだみたいだ",
+   "names": [
+    "〜ようだ／みたいだ（比況・推定）"
+   ],
+   "level": "N3",
+   "meaning": "好像〜（根据观察的推断或比喻）",
+   "essence": "好像〜（根据观察的推断或比喻）",
+   "structure": "連体形 + ようだ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0096",
+   "key": "ようとする",
+   "names": [
+    "〜ようとする（意志・寸前）"
+   ],
+   "level": "N3",
+   "meaning": "试图做〜/正要做〜的关头",
+   "essence": "试图做〜/正要做〜的关头",
+   "structure": "意向形 + とする",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0097",
+   "key": "ように",
+   "names": [
+    "〜ように（目的・引用）"
+   ],
+   "level": "N3",
+   "meaning": "为了能〜（无意志动词的目的）；也用于转述请求",
+   "essence": "为了能〜（无意志动词的目的）；也用于转述请求",
+   "structure": "辞書形/ない形 + ように",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0098",
+   "key": "ようになる",
+   "names": [
+    "〜ようになる（変化）"
+   ],
+   "level": "N3",
+   "meaning": "从不能/不做变得能/做，能力或习惯的转变",
+   "essence": "从不能/不做变得能/做，能力或习惯的转变",
+   "structure": "辞書形/ない形 + ようになる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0099",
+   "key": "らしい",
+   "names": [
+    "〜らしい（推定・典型）"
+   ],
+   "level": "N3",
+   "meaning": "据说/看来〜（有依据的推断），接名词也可表「典型的〜」",
+   "essence": "据说/看来〜（有依据的推断），接名词也可表「典型的〜」",
+   "structure": "〜 + らしい",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0100",
+   "key": "わけだわけではない",
+   "names": [
+    "〜わけだ／わけではない"
+   ],
+   "level": "N3",
+   "meaning": "也就是说〜（合乎逻辑的结论）；わけではない=并非〜",
+   "essence": "也就是说〜（合乎逻辑的结论）；わけではない=并非〜",
+   "structure": "連体形 + わけだ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0101",
+   "key": "わけにはいかない",
+   "names": [
+    "〜わけにはいかない（不可）"
+   ],
+   "level": "N2",
+   "meaning": "（道义/情理上）不能〜",
+   "essence": "（道义/情理上）不能〜",
+   "structure": "連体形 + わけにはいかない",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0102",
+   "key": "を問わず",
+   "names": [
+    "〜を問わず（無関係）"
+   ],
+   "level": "N1",
+   "meaning": "不论〜（都一样）",
+   "essence": "不论〜（都一样）",
+   "structure": "名詞 + を問わず",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0103",
+   "key": "を通じてを通して",
+   "names": [
+    "〜を通じて／を通して（媒介）"
+   ],
+   "level": "N2",
+   "meaning": "通过〜（媒介手段）；贯穿整个〜（时间）",
+   "essence": "通过〜（媒介手段）；贯穿整个〜（时间）",
+   "structure": "名詞 + を通じて",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0104",
+   "key": "んですのです",
+   "names": [
+    "〜んです／のです（説明）"
+   ],
+   "level": "N4",
+   "meaning": "对状况加以说明、强调理由",
+   "essence": "对状况加以说明、强调理由",
+   "structure": "連体形 + んです",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0105",
+   "key": "んばかり",
+   "names": [
+    "〜んばかり（寸前の様子）"
+   ],
+   "level": "N1",
+   "meaning": "简直要〜似的：言わんばかり=简直像要说出来一样",
+   "essence": "简直要〜似的：言わんばかり=简直像要说出来一样",
+   "structure": "未然形 + んばかり",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0106",
+   "key": "ヒザを組む",
+   "names": [
+    "ヒザを組む",
+    "ヒザを組んで食べる",
+    "ヒザを組んで食べる（下线）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "を＝惯用句的宾语",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G4"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0107",
+   "key": "一切を明るくする",
+   "names": [
+    "一切を明るくする",
+    "それは一切を明るくする太陽です",
+    "一切を明るくする太陽（波浪）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "イ形容词く＋する＝他动化",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "B9"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0108",
+   "key": "並列助詞「や」",
+   "names": [
+    "並列助詞「や」"
+   ],
+   "level": "N5",
+   "meaning": "不完全列举「〜啦〜啦之类」",
+   "essence": "不完全列举「〜啦〜啦之类」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0109",
+   "key": "人目につく",
+   "names": [
+    "人目につく",
+    "人目についたり",
+    "人目についたり（下线＝慣用句＋たり）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "人目につく＝显眼",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G10"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0110",
+   "key": "会話ができる",
+   "names": [
+    "〜ことができる（可能）",
+    "会話ができる",
+    "会話ができて",
+    "初めて本当の日本人と日本語で会話ができて",
+    "会話ができて（可能＋て形）"
+   ],
+   "level": "N4",
+   "meaning": "能够做某事（能力或条件允许）",
+   "essence": "能够做某事（能力或条件允许）",
+   "structure": "辞書形 + ことができる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D2"
+   ],
+   "origin": [
+    "kanji-tool",
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0111",
+   "key": "使役「せるさせる」",
+   "names": [
+    "使役「せる／させる」"
+   ],
+   "level": "N4",
+   "meaning": "让/叫某人做某事",
+   "essence": "让/叫某人做某事",
+   "structure": "未然形 + せる/させる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0112",
+   "key": "係助詞「こそ」",
+   "names": [
+    "係助詞「こそ」"
+   ],
+   "level": "N3",
+   "meaning": "强调「正是〜」",
+   "essence": "强调「正是〜」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0113",
+   "key": "係助詞「は」",
+   "names": [
+    "係助詞「は」"
+   ],
+   "level": "N5",
+   "meaning": "提示主题「说到〜」；否定句中表对比",
+   "essence": "提示主题「说到〜」；否定句中表对比",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0114",
+   "key": "係助詞「も」",
+   "names": [
+    "係助詞「も」"
+   ],
+   "level": "N5",
+   "meaning": "类同「也」；接数量词表「多达〜」",
+   "essence": "类同「也」；接数量词表「多达〜」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0115",
+   "key": "信じる",
+   "names": [
+    "信じる",
+    "信じて（五段て形）",
+    "信じる（信じて）"
+   ],
+   "level": "△",
+   "meaning": "",
+   "essence": "活用",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D10"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0116",
+   "key": "分岐点に立つ",
+   "names": [
+    "分岐点に立つ",
+    "常に分岐点に立つ",
+    "常に分岐点に立っている",
+    "常に分岐点に立っている（方框「常に」＋△に）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "常に＝经常、总是",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "B5"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0117",
+   "key": "副助詞「か」",
+   "names": [
+    "副助詞「か」"
+   ],
+   "level": "N5",
+   "meaning": "疑问；不确定「〜或〜」「某个〜」",
+   "essence": "疑问；不确定「〜或〜」「某个〜」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0118",
+   "key": "副助詞「きり」",
+   "names": [
+    "副助詞「きり」"
+   ],
+   "level": "N2",
+   "meaning": "仅限「只〜」；たきり=自从〜就（一直没）",
+   "essence": "仅限「只〜」；たきり=自从〜就（一直没）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0119",
+   "key": "副助詞「くらい」",
+   "names": [
+    "副助詞「くらい」"
+   ],
+   "level": "N3",
+   "meaning": "大约程度；轻视「至少〜」",
+   "essence": "大约程度；轻视「至少〜」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0120",
+   "key": "副助詞「ぐらい」",
+   "names": [
+    "副助詞「ぐらい」"
+   ],
+   "level": "N3",
+   "meaning": "大约程度（くらい的浊化形）",
+   "essence": "大约程度（くらい的浊化形）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0121",
+   "key": "副助詞「さえ」",
+   "names": [
+    "副助詞「さえ」"
+   ],
+   "level": "N3",
+   "meaning": "极端例「连〜都」；さえ〜ば=只要〜就",
+   "essence": "极端例「连〜都」；さえ〜ば=只要〜就",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0122",
+   "key": "副助詞「しか」",
+   "names": [
+    "副助詞「しか」"
+   ],
+   "level": "N4",
+   "meaning": "与否定连用「只〜」（除此之外都不）",
+   "essence": "与否定连用「只〜」（除此之外都不）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0123",
+   "key": "副助詞「すら」",
+   "names": [
+    "副助詞「すら」"
+   ],
+   "level": "N1",
+   "meaning": "书面极端例「连〜都」（＝さえ的文语）",
+   "essence": "书面极端例「连〜都」（＝さえ的文语）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0124",
+   "key": "副助詞「ずつ」",
+   "names": [
+    "副助詞「ずつ」"
+   ],
+   "level": "N4",
+   "meaning": "等量分配「每〜、各〜」：少しずつ=一点一点地",
+   "essence": "等量分配「每〜、各〜」：少しずつ=一点一点地",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0125",
+   "key": "副助詞「だけ」",
+   "names": [
+    "副助詞「だけ」"
+   ],
+   "level": "N4",
+   "meaning": "限定「只有〜」",
+   "essence": "限定「只有〜」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0126",
+   "key": "副助詞「だの」",
+   "names": [
+    "副助詞「だの」"
+   ],
+   "level": "N1",
+   "meaning": "不满地列举「什么〜啦〜啦」",
+   "essence": "不满地列举「什么〜啦〜啦」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0127",
+   "key": "副助詞「でも」",
+   "names": [
+    "副助詞「でも」"
+   ],
+   "level": "N4",
+   "meaning": "举例「〜什么的」；极端例「就连〜也」",
+   "essence": "举例「〜什么的」；极端例「就连〜也」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0128",
+   "key": "副助詞「など」",
+   "names": [
+    "副助詞「など」"
+   ],
+   "level": "N4",
+   "meaning": "例举「〜之类」；带轻蔑时读なんか",
+   "essence": "例举「〜之类」；带轻蔑时读なんか",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0129",
+   "key": "副助詞「なり」",
+   "names": [
+    "副助詞「なり」"
+   ],
+   "level": "N1",
+   "meaning": "〜之类；一〜立刻（するなり）",
+   "essence": "〜之类；一〜立刻（するなり）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0130",
+   "key": "副助詞「なんか」",
+   "names": [
+    "副助詞「なんか」"
+   ],
+   "level": "N3",
+   "meaning": "例举带轻视「〜之类的」：お金なんかいらない",
+   "essence": "例举带轻视「〜之类的」：お金なんかいらない",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0131",
+   "key": "副助詞「なんて」",
+   "names": [
+    "副助詞「なんて」"
+   ],
+   "level": "N3",
+   "meaning": "意外/轻蔑「〜什么的、居然〜」：泣くなんて=竟然哭了",
+   "essence": "意外/轻蔑「〜什么的、居然〜」：泣くなんて=竟然哭了",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0132",
+   "key": "副助詞「なんと」",
+   "names": [
+    "副助詞「なんと」"
+   ],
+   "level": "N3",
+   "meaning": "感叹「多么〜！」；なんとも+否定=什么也（说不上）：なんともいえない",
+   "essence": "感叹「多么〜！」；なんとも+否定=什么也（说不上）：なんともいえない",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0133",
+   "key": "副助詞「のみ」",
+   "names": [
+    "副助詞「のみ」"
+   ],
+   "level": "N1",
+   "meaning": "书面限定「仅〜」（＝だけ的文语）",
+   "essence": "书面限定「仅〜」（＝だけ的文语）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0134",
+   "key": "副助詞「ばかり」",
+   "names": [
+    "副助詞「ばかり」"
+   ],
+   "level": "N3",
+   "meaning": "净是、光是；刚刚（たばかり）",
+   "essence": "净是、光是；刚刚（たばかり）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0135",
+   "key": "副助詞「ほど」",
+   "names": [
+    "副助詞「ほど」"
+   ],
+   "level": "N3",
+   "meaning": "程度「〜到…的程度」；越〜越〜",
+   "essence": "程度「〜到…的程度」；越〜越〜",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0136",
+   "key": "副助詞「まで」",
+   "names": [
+    "副助詞「まで」"
+   ],
+   "level": "N5",
+   "meaning": "终点「到〜为止」；表意外程度「甚至〜」",
+   "essence": "终点「到〜为止」；表意外程度「甚至〜」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0137",
+   "key": "副助詞「やら」",
+   "names": [
+    "副助詞「やら」"
+   ],
+   "level": "N1",
+   "meaning": "不确定列举「〜啦〜啦（真够呛）」",
+   "essence": "不确定列举「〜啦〜啦（真够呛）」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0138",
+   "key": "助詞「の」",
+   "names": [
+    "助詞「の」"
+   ],
+   "level": "N5",
+   "meaning": "所属修饰「〜的」；准体（代替名词）；句尾表疑问/解释",
+   "essence": "所属修饰「〜的」；准体（代替名词）；句尾表疑问/解释",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0139",
+   "key": "動詞て形",
+   "names": [
+    "動詞て形（接続）"
+   ],
+   "level": "N5",
+   "meaning": "て形是动词的万能连接形：①动作先后（食べて寝る=吃完就睡）②方式手段（歩いて行く=走着去）③原因（聞いて安心した=听了就放心了）。句中若有ている/てしまう等句型，て会归入那些条目，这里是纯连接用法",
+   "essence": "て形是动词的万能连接形：①动作先后（食べて寝る=吃完就睡）②方式手段（歩いて行く=走着去）③原因（聞いて安心した=听了就放心了）。句中若有ている/てしまう等句型，て会归入那些条目，这里是纯连接用法",
+   "structure": "動詞連用形 + て",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0140",
+   "key": "受身可能尊敬「れるられる」",
+   "names": [
+    "受身・可能・尊敬「れる／られる」"
+   ],
+   "level": "N4",
+   "meaning": "被动「被〜」、可能「能〜」或尊敬，三者同形，需按句意区分（本工具已在注音层标注歧义）",
+   "essence": "被动「被〜」、可能「能〜」或尊敬，三者同形，需按句意区分（本工具已在注音层标注歧义）",
+   "structure": "未然形 + れる/られる",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0141",
+   "key": "口語「って」",
+   "names": [
+    "口語「って」（引用・主題）"
+   ],
+   "level": "N3",
+   "meaning": "口语万能助词：引用「〜と」（降るって言った）；提起话题「〜は」（トムって誰？）",
+   "essence": "口语万能助词：引用「〜と」（降るって言った）；提起话题「〜は」（トムって誰？）",
+   "structure": "〜 + って",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0142",
+   "key": "命令形",
+   "names": [
+    "命令形"
+   ],
+   "level": "N4",
+   "meaning": "直接命令的语气，多见于男性口语、标语、字幕",
+   "essence": "直接命令的语气，多见于男性口语、标语、字幕",
+   "structure": "動詞命令形",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0143",
+   "key": "強められて見える",
+   "names": [
+    "強められて見える",
+    "明るい色と暗い色…を並べて見たとき…強められて見える ×",
+    "並べて見たとき／強められて見える ×（易错）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "受身＋て見える",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "E4"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0144",
+   "key": "心がける",
+   "names": [
+    "心がける（读音）",
+    "②心がける（こころがける）",
+    "心がける（こころがける）注音"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "词汇题",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "C1"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0145",
+   "key": "意向形",
+   "names": [
+    "意向形（〜う／よう）"
+   ],
+   "level": "N4",
+   "meaning": "表示意志「打算〜」或劝诱「〜吧」",
+   "essence": "表示意志「打算〜」或劝诱「〜吧」",
+   "structure": "動詞意志推量形",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0146",
+   "key": "授業をとる",
+   "names": [
+    "授業をとる",
+    "二つとっており",
+    "演習は二つとっており",
+    "演習は二つとっており（波浪＋注）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "ており＝ている的书面中顿",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D12"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0147",
+   "key": "接続助詞「が」",
+   "names": [
+    "接続助詞「が」"
+   ],
+   "level": "N4",
+   "meaning": "句中转折「〜但是」；也作铺垫引出下文",
+   "essence": "句中转折「〜但是」；也作铺垫引出下文",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0148",
+   "key": "接続助詞「けど」",
+   "names": [
+    "接続助詞「けど」"
+   ],
+   "level": "N5",
+   "meaning": "口语转折「不过〜」；也用于缓和语气",
+   "essence": "口语转折「不过〜」；也用于缓和语气",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0149",
+   "key": "接続助詞「けれど」",
+   "names": [
+    "接続助詞「けれど」"
+   ],
+   "level": "N5",
+   "meaning": "转折「虽然〜但是」，けど为口语缩略",
+   "essence": "转折「虽然〜但是」，けど为口语缩略",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0150",
+   "key": "接続助詞「たって」",
+   "names": [
+    "接続助詞「たって」"
+   ],
+   "level": "N2",
+   "meaning": "口语「即使〜也」（=ても）：泣いたって無駄だ",
+   "essence": "口语「即使〜也」（=ても）：泣いたって無駄だ",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0151",
+   "key": "接続助詞「つつ」",
+   "names": [
+    "接続助詞「つつ」"
+   ],
+   "level": "N2",
+   "meaning": "一边〜；つつも=虽然〜却",
+   "essence": "一边〜；つつも=虽然〜却",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0152",
+   "key": "接続助詞「て」",
+   "names": [
+    "接続助詞「て」"
+   ],
+   "level": "N5",
+   "meaning": "动词て形的连接：动作先后（食べて寝る）、方式（歩いて行く）、原因（聞いて安心した）",
+   "essence": "动词て形的连接：动作先后（食べて寝る）、方式（歩いて行く）、原因（聞いて安心した）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0153",
+   "key": "接続助詞「ものの」",
+   "names": [
+    "接続助詞「ものの」"
+   ],
+   "level": "N2",
+   "meaning": "虽然〜但是（书面）",
+   "essence": "虽然〜但是（书面）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0154",
+   "key": "接続助詞「ものを」",
+   "names": [
+    "接続助詞「ものを」"
+   ],
+   "level": "N1",
+   "meaning": "不满/惋惜的转折「明明〜却…」（书面）",
+   "essence": "不满/惋惜的转折「明明〜却…」（书面）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0155",
+   "key": "接続助詞終助詞「とも」",
+   "names": [
+    "接続助詞/終助詞「とも」"
+   ],
+   "level": "N2",
+   "meaning": "句尾=强烈肯定「当然〜！」（いいとも）；接終止形=即使〜也（文语，何があろうとも）",
+   "essence": "句尾=强烈肯定「当然〜！」（いいとも）；接終止形=即使〜也（文语，何があろうとも）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0156",
+   "key": "敬語動詞",
+   "names": [
+    "敬語動詞（尊敬・謙譲）"
+   ],
+   "level": "N3",
+   "meaning": "敬语专用动词：いらっしゃる/おっしゃる=尊敬对方，いたす/伺う/申す=谦逊自己",
+   "essence": "敬语专用动词：いらっしゃる/おっしゃる=尊敬对方，いたす/伺う/申す=谦逊自己",
+   "structure": "特殊敬語動詞",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0157",
+   "key": "文語否定「ぬん」",
+   "names": [
+    "文語否定「ぬ／ん」"
+   ],
+   "level": "N2",
+   "meaning": "文语否定，相当于ない，字幕中常见（知らぬ、わからん）",
+   "essence": "文语否定，相当于ない，字幕中常见（知らぬ、わからん）",
+   "structure": "未然形 + ぬ",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0158",
+   "key": "条件「たら」",
+   "names": [
+    "条件「たら」"
+   ],
+   "level": "N4",
+   "meaning": "假定条件，也可表「〜之后（发现）」",
+   "essence": "假定条件，也可表「〜之后（发现）」",
+   "structure": "た形 + ら",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0159",
+   "key": "条件「と」",
+   "names": [
+    "条件「と」"
+   ],
+   "level": "N4",
+   "meaning": "恒常条件「一〜就〜」，表必然结果",
+   "essence": "恒常条件「一〜就〜」，表必然结果",
+   "structure": "終止形 + と",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0160",
+   "key": "条件「なら」",
+   "names": [
+    "条件「なら」"
+   ],
+   "level": "N4",
+   "meaning": "以对方话题为前提的条件「要是〜的话」",
+   "essence": "以对方话题为前提的条件「要是〜的话」",
+   "structure": "〜 + なら",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0161",
+   "key": "条件「ば」",
+   "names": [
+    "条件「ば」"
+   ],
+   "level": "N4",
+   "meaning": "一般条件「如果〜就〜」，侧重逻辑关系",
+   "essence": "一般条件「如果〜就〜」，侧重逻辑关系",
+   "structure": "仮定形 + ば",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0162",
+   "key": "格助詞「が」",
+   "names": [
+    "格助詞「が」"
+   ],
+   "level": "N5",
+   "meaning": "标记主语；疑问词作主语、新信息、能力/好恶对象必用が",
+   "essence": "标记主语；疑问词作主语、新信息、能力/好恶对象必用が",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0163",
+   "key": "格助詞「で」",
+   "names": [
+    "格助詞「で」"
+   ],
+   "level": "N5",
+   "meaning": "动作发生场所、手段工具、原因、范围",
+   "essence": "动作发生场所、手段工具、原因、范围",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0164",
+   "key": "格助詞「と」",
+   "names": [
+    "格助詞「と」"
+   ],
+   "level": "N5",
+   "meaning": "共同动作对象「和〜」；引用内容；并列",
+   "essence": "共同动作对象「和〜」；引用内容；并列",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0165",
+   "key": "格助詞「に」",
+   "names": [
+    "格助詞「に」"
+   ],
+   "level": "N5",
+   "meaning": "存在地点、时间点、到达点、动作对象等，核心是「定点」",
+   "essence": "存在地点、时间点、到达点、动作对象等，核心是「定点」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0166",
+   "key": "格助詞「にて」",
+   "names": [
+    "格助詞「にて」"
+   ],
+   "level": "N2",
+   "meaning": "书面语的で：场所/手段（会場にて=在会场）",
+   "essence": "书面语的で：场所/手段（会場にて=在会场）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0167",
+   "key": "格助詞「へ」",
+   "names": [
+    "格助詞「へ」"
+   ],
+   "level": "N5",
+   "meaning": "移动方向「往〜」，比に更强调方向本身",
+   "essence": "移动方向「往〜」，比に更强调方向本身",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0168",
+   "key": "格助詞「より」",
+   "names": [
+    "格助詞「より」"
+   ],
+   "level": "N5",
+   "meaning": "比较基准「比〜」；书面语的起点",
+   "essence": "比较基准「比〜」；书面语的起点",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0169",
+   "key": "格助詞「を」",
+   "names": [
+    "格助詞「を」"
+   ],
+   "level": "N5",
+   "meaning": "标记他动词的宾语；移动动词的经过点（空を飛ぶ）",
+   "essence": "标记他动词的宾语；移动动词的经过点（空を飛ぶ）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0170",
+   "key": "格助詞接続助詞「から」",
+   "names": [
+    "格助詞/接続助詞「から」"
+   ],
+   "level": "N5",
+   "meaning": "起点「从〜」；接句尾表主观原因「因为〜」",
+   "essence": "起点「从〜」；接句尾表主观原因「因为〜」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0171",
+   "key": "気味",
+   "names": [
+    "〜気味（気配）"
+   ],
+   "level": "N2",
+   "meaning": "略有〜的样子：風邪気味=有点感冒",
+   "essence": "略有〜的样子：風邪気味=有点感冒",
+   "structure": "名詞/連用形 + 気味",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0172",
+   "key": "満ちる",
+   "names": [
+    "満ちる",
+    "可能性に満ちています",
+    "可能性に満ちています（波浪＋△に）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "に＝状态的对象（固定搭配）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "B1"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0173",
+   "key": "疑問詞+でも",
+   "names": [
+    "疑問詞+でも（全面肯定）"
+   ],
+   "level": "N4",
+   "meaning": "疑问词+でも表示全面肯定「无论〜都」：何でも=什么都、誰でも=谁都、どこでも=哪里都、いつでも=何时都。此处的で并非格助词",
+   "essence": "疑问词+でも表示全面肯定「无论〜都」：何でも=什么都、誰でも=谁都、どこでも=哪里都、いつでも=何时都。此处的で并非格助词",
+   "structure": "何/誰/どこ/いつ + でも",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0174",
+   "key": "疑問詞+も+否定",
+   "names": [
+    "疑問詞+も+否定（全面否定）"
+   ],
+   "level": "N5",
+   "meaning": "疑问词+も后接否定表示全面否定「什么都不〜/谁都不〜」：何も食べない、誰もいない",
+   "essence": "疑问词+も后接否定表示全面否定「什么都不〜/谁都不〜」：何も食べない、誰もいない",
+   "structure": "何も/誰も + 否定",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0175",
+   "key": "終助詞「い」",
+   "names": [
+    "終助詞「い」"
+   ],
+   "level": "N4",
+   "meaning": "口语随意语气，接在かい/だい后：元気かい",
+   "essence": "口语随意语气，接在かい/だい后：元気かい",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0176",
+   "key": "終助詞「かしら」",
+   "names": [
+    "終助詞「かしら」"
+   ],
+   "level": "N3",
+   "meaning": "（多为女性）自言自语的疑问「〜吗、〜呢」",
+   "essence": "（多为女性）自言自语的疑问「〜吗、〜呢」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0177",
+   "key": "終助詞「さ」",
+   "names": [
+    "終助詞「さ」"
+   ],
+   "level": "N3",
+   "meaning": "随意的断定语气，口语",
+   "essence": "随意的断定语气，口语",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0178",
+   "key": "終助詞「ぜ」",
+   "names": [
+    "終助詞「ぜ」"
+   ],
+   "level": "N2",
+   "meaning": "男性用语，随意的强调，动漫字幕常见",
+   "essence": "男性用语，随意的强调，动漫字幕常见",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0179",
+   "key": "終助詞「ぞ」",
+   "names": [
+    "終助詞「ぞ」"
+   ],
+   "level": "N2",
+   "meaning": "男性用语，强烈提醒「〜啊！」，字幕高频",
+   "essence": "男性用语，强烈提醒「〜啊！」，字幕高频",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0180",
+   "key": "終助詞「っけ」",
+   "names": [
+    "終助詞「っけ」"
+   ],
+   "level": "N3",
+   "meaning": "回忆确认「来着？」：何だっけ=是什么来着",
+   "essence": "回忆确认「来着？」：何だっけ=是什么来着",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0181",
+   "key": "終助詞「ってば」",
+   "names": [
+    "終助詞「ってば」"
+   ],
+   "level": "N2",
+   "meaning": "不耐烦地强调「都说了〜！」",
+   "essence": "不耐烦地强调「都说了〜！」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0182",
+   "key": "終助詞「な」",
+   "names": [
+    "終助詞「な」"
+   ],
+   "level": "N4",
+   "meaning": "感叹自语「〜啊」；接辞书形表禁止「别〜」",
+   "essence": "感叹自语「〜啊」；接辞书形表禁止「别〜」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0183",
+   "key": "終助詞「ね」",
+   "names": [
+    "終助詞「ね」"
+   ],
+   "level": "N5",
+   "meaning": "寻求认同「〜对吧」，缓和语气",
+   "essence": "寻求认同「〜对吧」，缓和语气",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0184",
+   "key": "終助詞「もん」",
+   "names": [
+    "終助詞「もん」"
+   ],
+   "level": "N3",
+   "meaning": "口语撒娇式理由「因为〜嘛」（=もの）",
+   "essence": "口语撒娇式理由「因为〜嘛」（=もの）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0185",
+   "key": "終助詞「よ」",
+   "names": [
+    "終助詞「よ」"
+   ],
+   "level": "N5",
+   "meaning": "告知对方新信息「〜哦」",
+   "essence": "告知对方新信息「〜哦」",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0186",
+   "key": "終助詞「わ」",
+   "names": [
+    "終助詞「わ」"
+   ],
+   "level": "N3",
+   "meaning": "女性用语的感叹；关西腔中男女通用",
+   "essence": "女性用语的感叹；关西腔中男女通用",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0187",
+   "key": "縮約形ちゃうじゃう",
+   "names": [
+    "縮約形〜ちゃう／じゃう"
+   ],
+   "level": "N3",
+   "meaning": "口语缩约：彻底做完/不小心做了。食べちゃった＝食べてしまった，字幕最高频缩约之一",
+   "essence": "口语缩约：彻底做完/不小心做了。食べちゃった＝食べてしまった，字幕最高频缩约之一",
+   "structure": "て形 + ちゃう（=てしまう）",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0188",
+   "key": "縮約形てるてた",
+   "names": [
+    "縮約形〜てる／てた（ている）"
+   ],
+   "level": "N4",
+   "meaning": "口语中ている的い经常脱落：言ってる＝言っている、言ってた＝言っていた，字幕极高频",
+   "essence": "口语中ている的い经常脱落：言ってる＝言っている、言ってた＝言っていた，字幕极高频",
+   "structure": "て形 + る/た（い脱落）",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0189",
+   "key": "縮約形とく",
+   "names": [
+    "縮約形〜とく"
+   ],
+   "level": "N3",
+   "meaning": "口语缩约：事先做好。やっとく＝やっておく",
+   "essence": "口语缩约：事先做好。やっとく＝やっておく",
+   "structure": "連用形 + とく（=ておく）",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0190",
+   "key": "縮約形なきゃ",
+   "names": [
+    "縮約形〜なきゃ"
+   ],
+   "level": "N3",
+   "meaning": "口语缩约：不〜（不行）。行かなきゃ＝行かなければ（ならない），后半常省略",
+   "essence": "口语缩约：不〜（不行）。行かなきゃ＝行かなければ（ならない），后半常省略",
+   "structure": "ない仮定形融合（=なければ）",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0191",
+   "key": "縮約形なくちゃ",
+   "names": [
+    "縮約形〜なくちゃ"
+   ],
+   "level": "N3",
+   "meaning": "口语缩约：必须〜。食べなくちゃ＝食べなくては（いけない）",
+   "essence": "口语缩约：必须〜。食べなくちゃ＝食べなくては（いけない）",
+   "structure": "なく + ちゃ（=なくては）",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [],
+   "origin": [
+    "kanji-tool"
+   ]
+  },
+  {
+   "id": "G-0192",
+   "key": "習慣がつく",
+   "names": [
+    "習慣がつく",
+    "習慣がついた",
+    "吸う習慣がついて",
+    "吸う習慣がついた（下线＋注「さる・着た」）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "つく＝（习惯）养成",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G3"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0193",
+   "key": "見える見せる",
+   "names": [
+    "見える／見せる",
+    "黒っぽい",
+    "黒っぽい色の衣服は：名詞／一見黒っぽく見える：動詞",
+    "黒っぽい（名詞）／黒っぽく見える（動詞）词性辨析"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "っぽい＝带…色彩（イ形容词活用）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "E3"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0194",
+   "key": "見せる",
+   "names": [
+    "見せる",
+    "体を小さく見せます",
+    "体を小さく見せます（下线＋注「が・見えます」）",
+    "私に見せる反応",
+    "その国の人びとが私に見せる反応を",
+    "私に見せる反応（下线「見せる」）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "見せる＝他动（使显得）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "E5",
+    "G1"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0195",
+   "key": "近く遠く見える",
+   "names": [
+    "近く／遠く見える",
+    "青緑 → 遠く見える／赤黄 → 近く見える",
+    "青緑→遠く見える／赤黄→近く見える（颜色对照）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "形容词连用形＋見える",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G11"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0196",
+   "key": "週に＋数量",
+   "names": [
+    "週に＋数量",
+    "週に 4 時間",
+    "日本語の授業は週に4時間あります",
+    "週に 4 時間あります（波浪「週に」）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "に＝频率的基准单位",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D1"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0197",
+   "key": "音が立つ",
+   "names": [
+    "音が立つ",
+    "音が立ってしまう",
+    "音が立ってしまう（下线）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "てしまう＝非本意的结果",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G2"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0198",
+   "key": "頑張ろうと思う",
+   "names": [
+    "頑張ろうと思う",
+    "頑張ろうと思います",
+    "頑張ろうと思います（下线＝意向形＋と思う）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "意向形＝意志",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D5"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0199",
+   "key": "～たらと思っています",
+   "names": [
+    "～たらと思っています",
+    "留学できたら",
+    "いつか中国の大学に留学できたら",
+    "いつか中国の大学に留学できたら（波浪）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "たら＝实现后的愿望",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D8"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0200",
+   "key": "～たり～たりしております",
+   "names": [
+    "～たり～たりしております",
+    "過ごしております",
+    "インターネットカフェで過ごしたりしております",
+    "過ごしたりしております（△インターネットから）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "ております＝ている的谦让",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "C4"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0201",
+   "key": "～でなければなりません",
+   "names": [
+    "～でなければなりません",
+    "見分けられなければ",
+    "誰にでも理解できるものでなければなりません",
+    "でなければなりません（双下线＋△誰に）",
+    "でなければなりません"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "受身＋义务",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "F7"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0202",
+   "key": "～と思う",
+   "names": [
+    "～と思う",
+    "これ(?)と思う",
+    "（これ）と思う（下线）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "引用・思考",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "G9"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0203",
+   "key": "～なくてはなりません",
+   "names": [
+    "～なくてはなりません",
+    "しなくてはなりません",
+    "賢明な選択をしなくてはなりません",
+    "しなくてはなりません（波浪）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "义务（口语体）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "B6"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0204",
+   "key": "～に就職する",
+   "names": [
+    "～に就職する",
+    "に就職した",
+    "～に就職した"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "求职目标用に",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D7"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0205",
+   "key": "～に頼る",
+   "names": [
+    "～に頼る",
+    "仕送りに頼っています",
+    "仕送りに頼っています（△に）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "に＝依赖的对象",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D11"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0206",
+   "key": "～のに役立つ",
+   "names": [
+    "～のに役立つ",
+    "保つのに役立つ",
+    "暖かさを保つのに役立つのです",
+    "保つのに役立つのです（下线＋注「有作用」）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "の＝形式名词，に＝用途（不是逆接）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "E6"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0207",
+   "key": "～の中で",
+   "names": [
+    "～の中で",
+    "働きの中で",
+    "2-1 これらの衣服の働きの中で",
+    "これらの衣服の働きの中で（方框＋下线「中で」）"
+   ],
+   "level": "◎",
+   "meaning": "",
+   "essence": "の中で＝范围之中",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "E1"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0208",
+   "key": "～の傍ら",
+   "names": [
+    "～の傍ら",
+    "勉強の傍ら",
+    "13 勉強の傍ら（かたわら）",
+    "勉強の傍ら（下线＋注）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "傍ら＝一边…一边（兼顾）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D6"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  },
+  {
+   "id": "G-0209",
+   "key": "～を胸に",
+   "names": [
+    "～を胸に",
+    "お言葉を胸に",
+    "先生のお言葉を胸に",
+    "お言葉を胸に（下线）"
+   ],
+   "level": "★",
+   "meaning": "",
+   "essence": "を〜に＝惯用格（把…当作…）",
+   "structure": "",
+   "connect": "",
+   "swap": "",
+   "colloc": "",
+   "alt_ids": [
+    "D4"
+   ],
+   "origin": [
+    "grad-japanese-l2"
+   ]
+  }
+ ],
+ "only_here": [
+  {
+   "id": "G-0001",
+   "key": "うちに",
+   "names": [
+    "〜うちに（時間帯）"
+   ],
+   "level": "N3",
+   "essence": "趁着〜的时候（错过就来不及）"
+  },
+  {
+   "id": "G-0002",
+   "key": "おかげでせいで",
+   "names": [
+    "〜おかげで／せいで（因果）"
+   ],
+   "level": "N2",
+   "essence": "おかげで=多亏〜（好结果）；せいで=都怪〜（坏结果）"
+  },
+  {
+   "id": "G-0003",
+   "key": "おになる",
+   "names": [
+    "〜お〜になる（尊敬）"
+   ],
+   "level": "N3",
+   "essence": "尊敬语句型，抬高动作执行者"
+  },
+  {
+   "id": "G-0005",
+   "key": "かどうか",
+   "names": [
+    "〜かどうか（不確定）"
+   ],
+   "level": "N3",
+   "essence": "是否〜（嵌入疑问）"
+  },
+  {
+   "id": "G-0006",
+   "key": "かねない",
+   "names": [
+    "〜かねない（危険性）"
+   ],
+   "level": "N2",
+   "essence": "很可能（发生坏事）"
+  },
+  {
+   "id": "G-0007",
+   "key": "かねる",
+   "names": [
+    "〜かねる（困難）"
+   ],
+   "level": "N2",
+   "essence": "难以〜、碍难〜（委婉拒绝）"
+  },
+  {
+   "id": "G-0008",
+   "key": "かのように",
+   "names": [
+    "〜かのように（比況強調）"
+   ],
+   "level": "N1",
+   "essence": "仿佛〜似的（实际并非如此）"
+  },
+  {
+   "id": "G-0009",
+   "key": "かもしれない",
+   "names": [
+    "〜かもしれない（推測）"
+   ],
+   "level": "N4",
+   "essence": "也许、说不定，把握程度较低"
+  },
+  {
+   "id": "G-0011",
+   "key": "があるいる",
+   "names": [
+    "〜がある／いる（存在文）"
+   ],
+   "level": "N5",
+   "essence": "表示存在：无生命用ある，有生命用いる"
+  },
+  {
+   "id": "G-0012",
+   "key": "がたい",
+   "names": [
+    "〜がたい（困難）"
+   ],
+   "level": "N2",
+   "essence": "难以〜（心理上几乎不可能：信じがたい）"
+  },
+  {
+   "id": "G-0013",
+   "key": "がち",
+   "names": [
+    "〜がち（頻度傾向）"
+   ],
+   "level": "N2",
+   "essence": "容易〜、常常〜（多用于不好的倾向）：忘れがち"
+  },
+  {
+   "id": "G-0014",
+   "key": "がほしい",
+   "names": [
+    "〜がほしい（願望）"
+   ],
+   "level": "N5",
+   "essence": "想要某物「想要〜」（第一人称愿望）"
+  },
+  {
+   "id": "G-0015",
+   "key": "がるたがる",
+   "names": [
+    "〜がる／たがる（第三者感情）"
+   ],
+   "level": "N3",
+   "essence": "第三人称的感情/愿望外显：欲しがる=（他）想要"
+  },
+  {
+   "id": "G-0016",
+   "key": "ことにする",
+   "names": [
+    "〜ことにする（決心）"
+   ],
+   "level": "N3",
+   "essence": "自己决定做某事"
+  },
+  {
+   "id": "G-0017",
+   "key": "ことになる",
+   "names": [
+    "〜ことになる（決定・結果）"
+   ],
+   "level": "N3",
+   "essence": "（非本人意志地）被决定为〜/结果成为〜"
+  },
+  {
+   "id": "G-0018",
+   "key": "ごとくごとき",
+   "names": [
+    "〜ごとく／ごとき（比況）"
+   ],
+   "level": "N1",
+   "essence": "如〜一般（文语比喻）"
+  },
+  {
+   "id": "G-0019",
+   "key": "ざるを得ない",
+   "names": [
+    "〜ざるを得ない（不可避）"
+   ],
+   "level": "N2",
+   "essence": "不得不〜（无奈而为）"
+  },
+  {
+   "id": "G-0020",
+   "key": "し",
+   "names": [
+    "〜し（並列理由）"
+   ],
+   "level": "N4",
+   "essence": "并列列举理由「既〜又〜」"
+  },
+  {
+   "id": "G-0021",
+   "key": "じゃ",
+   "names": [
+    "〜じゃ（ではの口語形）",
+    "じゃ（ではの口語形）"
+   ],
+   "level": "N4",
+   "essence": "「では」的口语缩约：一筋縄じゃいかない＝寻常手段行不通；後接ない即じゃない「不是～」"
+  },
+  {
+   "id": "G-0022",
+   "key": "じゃない",
+   "names": [
+    "〜じゃない（口語否定）"
+   ],
+   "level": "N5",
+   "essence": "ではない的口语缩约「不是〜」；句尾升调也可表确认「不是〜吗？」"
+  },
+  {
+   "id": "G-0023",
+   "key": "すぎる",
+   "names": [
+    "〜すぎる（過度）"
+   ],
+   "level": "N4",
+   "essence": "程度过头「太〜」"
+  },
+  {
+   "id": "G-0024",
+   "key": "ずに",
+   "names": [
+    "〜ずに（否定状態）"
+   ],
+   "level": "N3",
+   "essence": "不做〜而〜（＝ないで的书面形）"
+  },
+  {
+   "id": "G-0025",
+   "key": "ずにはいられない",
+   "names": [
+    "〜ずにはいられない（禁不住）"
+   ],
+   "level": "N1",
+   "essence": "忍不住要〜、不〜就受不了"
+  },
+  {
+   "id": "G-0026",
+   "key": "そう",
+   "names": [
+    "〜そうだ（様態）",
+    "〜そうだ（伝聞）"
+   ],
+   "level": "N4",
+   "essence": "看样子快要/好像〜（视觉判断）"
+  },
+  {
+   "id": "G-0028",
+   "key": "たことがある",
+   "names": [
+    "〜たことがある（経験）"
+   ],
+   "level": "N4",
+   "essence": "曾经有过某种经历"
+  },
+  {
+   "id": "G-0029",
+   "key": "たばかり",
+   "names": [
+    "〜たばかり（直後）"
+   ],
+   "level": "N3",
+   "essence": "刚刚做完〜（时间上离得很近）"
+  },
+  {
+   "id": "G-0030",
+   "key": "たびに",
+   "names": [
+    "〜たびに（反復）"
+   ],
+   "level": "N2",
+   "essence": "每当〜就〜"
+  },
+  {
+   "id": "G-0033",
+   "key": "たりたり",
+   "names": [
+    "〜たり〜たり（列挙）"
+   ],
+   "level": "N4",
+   "essence": "列举代表性动作「又〜又〜」"
+  },
+  {
+   "id": "G-0034",
+   "key": "だった",
+   "names": [
+    "〜だった（断定の過去）"
+   ],
+   "level": "N5",
+   "essence": "断定「是～」的过去式「（当时）是～」：64歳だった＝（那时）64岁；後接たら表「如果当初是～的话」"
+  },
+  {
+   "id": "G-0035",
+   "key": "だらけ",
+   "names": [
+    "〜だらけ（充満）"
+   ],
+   "level": "N2",
+   "essence": "满是〜（负面）：泥だらけ、間違いだらけ"
+  },
+  {
+   "id": "G-0036",
+   "key": "っぱなし",
+   "names": [
+    "〜っぱなし（放置）"
+   ],
+   "level": "N2",
+   "essence": "一直保持〜的状态（該做后续却没做）：開けっぱなし"
+  },
+  {
+   "id": "G-0037",
+   "key": "っぽい",
+   "names": [
+    "〜っぽい（傾向）"
+   ],
+   "level": "N2",
+   "essence": "有〜的感觉、动不动就〜：子供っぽい=孩子气"
+  },
+  {
+   "id": "G-0038",
+   "key": "つつ",
+   "names": [
+    "〜つつ（同時・逆接）"
+   ],
+   "level": "N2",
+   "essence": "书面语：一边〜一边〜；つつも=虽然〜却〜"
+  },
+  {
+   "id": "G-0039",
+   "key": "つつある",
+   "names": [
+    "〜つつある（進行）"
+   ],
+   "level": "N2",
+   "essence": "书面语：正在逐渐〜（变化进行中）"
+  },
+  {
+   "id": "G-0041",
+   "key": "ていくてくる",
+   "names": [
+    "〜ていく／てくる（方向・変化）"
+   ],
+   "level": "N4",
+   "essence": "动作伴随空间移动，或状态朝将来/朝现在推移"
+  },
+  {
+   "id": "G-0042",
+   "key": "ている",
+   "names": [
+    "〜ている（進行・状態）"
+   ],
+   "level": "N4",
+   "essence": "动作正在进行，或动作结果的状态持续"
+  },
+  {
+   "id": "G-0043",
+   "key": "ておく",
+   "names": [
+    "〜ておく（準備）"
+   ],
+   "level": "N4",
+   "essence": "事先做好准备，或让状态保持原样"
+  },
+  {
+   "id": "G-0044",
+   "key": "てください",
+   "names": [
+    "〜てください（依頼）"
+   ],
+   "level": "N5",
+   "essence": "请求对方做某事「请〜」"
+  },
+  {
+   "id": "G-0046",
+   "key": "てしまう",
+   "names": [
+    "〜てしまう（完了・遺憾）"
+   ],
+   "level": "N4",
+   "essence": "动作彻底完成；常带「不小心/遗憾」的语气"
+  },
+  {
+   "id": "G-0047",
+   "key": "てはいけない",
+   "names": [
+    "〜てはいけない（禁止）"
+   ],
+   "level": "N4",
+   "essence": "不允许做某事"
+  },
+  {
+   "id": "G-0048",
+   "key": "てほしい",
+   "names": [
+    "〜てほしい（願望）"
+   ],
+   "level": "N3",
+   "essence": "希望别人做某事"
+  },
+  {
+   "id": "G-0049",
+   "key": "てみる",
+   "names": [
+    "〜てみる（嘗試）"
+   ],
+   "level": "N4",
+   "essence": "尝试做一下看看结果"
+  },
+  {
+   "id": "G-0050",
+   "key": "てもいい",
+   "names": [
+    "〜てもいい（許可）"
+   ],
+   "level": "N4",
+   "essence": "可以做某事，表示许可"
+  },
+  {
+   "id": "G-0051",
+   "key": "である",
+   "names": [
+    "〜である（断定の書面語）"
+   ],
+   "level": "N4",
+   "essence": "だ・です的书面语断定「是～」，文章、新闻、演讲常用：重要なことである＝是重要的事；であり＝并且是（中顿形）"
+  },
+  {
+   "id": "G-0052",
+   "key": "でしょう",
+   "names": [
+    "〜でしょう（推量）"
+   ],
+   "level": "N5",
+   "essence": "表示推测「大概〜吧」，也可用于委婉确认"
+  },
+  {
+   "id": "G-0053",
+   "key": "です",
+   "names": [
+    "〜です（丁寧体）"
+   ],
+   "level": "N5",
+   "essence": "判断句的礼貌形式「是〜」"
+  },
+  {
+   "id": "G-0054",
+   "key": "ではないではなく",
+   "names": [
+    "〜ではない／ではなく（否定断定）"
+   ],
+   "level": "N4",
+   "essence": "断定的否定「不是～」（じゃない的普通书面形）：夢ではない＝不是梦；ではなく常用来转折修正「并非～而是」"
+  },
+  {
+   "id": "G-0057",
+   "key": "ところだ",
+   "names": [
+    "〜ところだ（局面）"
+   ],
+   "level": "N3",
+   "essence": "正要〜/正在〜/刚刚〜，表示动作所处阶段"
+  },
+  {
+   "id": "G-0058",
+   "key": "として",
+   "names": [
+    "〜として（資格）"
+   ],
+   "level": "N3",
+   "essence": "作为〜（身份/资格/立场）"
+  },
+  {
+   "id": "G-0059",
+   "key": "な",
+   "names": [
+    "〜な（ナ形容詞の連体修飾）"
+   ],
+   "level": "N5",
+   "essence": "「〜的」：ナ形容詞（形容動詞）修饰后面的名词——静かな町＝安静的小镇、マイペースな馬＝我行我素的马、大切なこと＝重要的事"
+  },
+  {
+   "id": "G-0060",
+   "key": "ないでください",
+   "names": [
+    "〜ないでください"
+   ],
+   "level": "N5",
+   "essence": "请求对方不要做某事"
+  },
+  {
+   "id": "G-0061",
+   "key": "ないでなくて",
+   "names": [
+    "〜ないで／なくて（否定接续）"
+   ],
+   "level": "N5",
+   "essence": "以否定状态做后项，或表否定原因"
+  },
+  {
+   "id": "G-0063",
+   "key": "ながら",
+   "names": [
+    "〜ながら（同時）"
+   ],
+   "level": "N4",
+   "essence": "一边〜一边〜；也可表转折（N2用法）"
+  },
+  {
+   "id": "G-0064",
+   "key": "なければならない",
+   "names": [
+    "〜なければならない（義務）"
+   ],
+   "level": "N4",
+   "essence": "必须做「不〜不行」"
+  },
+  {
+   "id": "G-0067",
+   "key": "について",
+   "names": [
+    "〜について（対象）"
+   ],
+   "level": "N3",
+   "essence": "关于〜、就〜（进行说明讨论）"
+  },
+  {
+   "id": "G-0068",
+   "key": "にとって",
+   "names": [
+    "〜にとって（立場）"
+   ],
+   "level": "N3",
+   "essence": "对〜来说（从其立场评价）"
+  },
+  {
+   "id": "G-0069",
+   "key": "になるくなる",
+   "names": [
+    "〜になる／くなる（変化）"
+   ],
+   "level": "N5",
+   "essence": "状态变化「变得〜」"
+  },
+  {
+   "id": "G-0070",
+   "key": "にもかかわらず",
+   "names": [
+    "〜にもかかわらず（逆接）"
+   ],
+   "level": "N2",
+   "essence": "尽管〜却〜（书面强转折）"
+  },
+  {
+   "id": "G-0072",
+   "key": "に対して",
+   "names": [
+    "〜に対して（対象・対比）"
+   ],
+   "level": "N3",
+   "essence": "对〜（态度动作的指向）；也表对比"
+  },
+  {
+   "id": "G-0073",
+   "key": "に違いない",
+   "names": [
+    "〜に違いない（確信）"
+   ],
+   "level": "N2",
+   "essence": "一定是〜（强烈确信）"
+  },
+  {
+   "id": "G-0074",
+   "key": "に関して",
+   "names": [
+    "〜に関して（関連）"
+   ],
+   "level": "N2",
+   "essence": "关于〜（比について更书面）"
+  },
+  {
+   "id": "G-0075",
+   "key": "のあまり",
+   "names": [
+    "〜のあまり（極度）"
+   ],
+   "level": "N2",
+   "essence": "因过度〜而…：嬉しさのあまり泣いた"
+  },
+  {
+   "id": "G-0076",
+   "key": "ので",
+   "names": [
+    "〜ので（原因）"
+   ],
+   "level": "N4",
+   "essence": "客观陈述原因，比から委婉"
+  },
+  {
+   "id": "G-0077",
+   "key": "のに",
+   "names": [
+    "〜のに（逆接）"
+   ],
+   "level": "N4",
+   "essence": "明明〜却〜，含意外/不满"
+  },
+  {
+   "id": "G-0078",
+   "key": "のみならず",
+   "names": [
+    "〜のみならず（累加）"
+   ],
+   "level": "N1",
+   "essence": "不仅〜而且〜（书面）"
+  },
+  {
+   "id": "G-0079",
+   "key": "はずだ",
+   "names": [
+    "〜はずだ（確信）"
+   ],
+   "level": "N3",
+   "essence": "按道理应该〜（有依据的确信）"
+  },
+  {
+   "id": "G-0080",
+   "key": "ばかり",
+   "names": [
+    "〜ばかり（限定・直後）"
+   ],
+   "level": "N3",
+   "essence": "净是〜、光〜；たばかり=刚刚做完"
+  },
+  {
+   "id": "G-0081",
+   "key": "ばほど",
+   "names": [
+    "〜ば〜ほど（比例）"
+   ],
+   "level": "N3",
+   "essence": "越〜越〜"
+  },
+  {
+   "id": "G-0082",
+   "key": "べきだ",
+   "names": [
+    "〜べきだ（当然）"
+   ],
+   "level": "N2",
+   "essence": "理应〜（责任义务上的应当）"
+  },
+  {
+   "id": "G-0083",
+   "key": "ほうがいい",
+   "names": [
+    "〜ほうがいい（忠告）"
+   ],
+   "level": "N3",
+   "essence": "建议「最好〜」"
+  },
+  {
+   "id": "G-0084",
+   "key": "まい",
+   "names": [
+    "〜まい（否定推量・意志）"
+   ],
+   "level": "N2",
+   "essence": "大概不会〜吧；绝不〜（书面）"
+  },
+  {
+   "id": "G-0086",
+   "key": "ましょう",
+   "names": [
+    "〜ましょう（劝诱）"
+   ],
+   "level": "N5",
+   "essence": "提议一起做某事「〜吧」"
+  },
+  {
+   "id": "G-0087",
+   "key": "ます",
+   "names": [
+    "〜ます（丁寧体）"
+   ],
+   "level": "N5",
+   "essence": "礼貌体句尾，对听话人表示客气"
+  },
+  {
+   "id": "G-0088",
+   "key": "ません",
+   "names": [
+    "〜ません（丁寧否定）"
+   ],
+   "level": "N5",
+   "essence": "礼貌体的否定「不〜」"
+  },
+  {
+   "id": "G-0089",
+   "key": "まみれ",
+   "names": [
+    "〜まみれ（付着）"
+   ],
+   "level": "N1",
+   "essence": "沾满〜：血まみれ、汗まみれ"
+  },
+  {
+   "id": "G-0090",
+   "key": "ものか",
+   "names": [
+    "〜ものか（反語）"
+   ],
+   "level": "N2",
+   "essence": "强烈否定「才不会〜呢！」"
+  },
+  {
+   "id": "G-0093",
+   "key": "やすいにくい",
+   "names": [
+    "〜やすい／にくい"
+   ],
+   "level": "N4",
+   "essence": "容易〜/难以〜"
+  },
+  {
+   "id": "G-0094",
+   "key": "ゆえに",
+   "names": [
+    "〜ゆえに（原因）"
+   ],
+   "level": "N1",
+   "essence": "因〜之故（文语因果）"
+  },
+  {
+   "id": "G-0095",
+   "key": "ようだみたいだ",
+   "names": [
+    "〜ようだ／みたいだ（比況・推定）"
+   ],
+   "level": "N3",
+   "essence": "好像〜（根据观察的推断或比喻）"
+  },
+  {
+   "id": "G-0096",
+   "key": "ようとする",
+   "names": [
+    "〜ようとする（意志・寸前）"
+   ],
+   "level": "N3",
+   "essence": "试图做〜/正要做〜的关头"
+  },
+  {
+   "id": "G-0097",
+   "key": "ように",
+   "names": [
+    "〜ように（目的・引用）"
+   ],
+   "level": "N3",
+   "essence": "为了能〜（无意志动词的目的）；也用于转述请求"
+  },
+  {
+   "id": "G-0098",
+   "key": "ようになる",
+   "names": [
+    "〜ようになる（変化）"
+   ],
+   "level": "N3",
+   "essence": "从不能/不做变得能/做，能力或习惯的转变"
+  },
+  {
+   "id": "G-0099",
+   "key": "らしい",
+   "names": [
+    "〜らしい（推定・典型）"
+   ],
+   "level": "N3",
+   "essence": "据说/看来〜（有依据的推断），接名词也可表「典型的〜」"
+  },
+  {
+   "id": "G-0100",
+   "key": "わけだわけではない",
+   "names": [
+    "〜わけだ／わけではない"
+   ],
+   "level": "N3",
+   "essence": "也就是说〜（合乎逻辑的结论）；わけではない=并非〜"
+  },
+  {
+   "id": "G-0101",
+   "key": "わけにはいかない",
+   "names": [
+    "〜わけにはいかない（不可）"
+   ],
+   "level": "N2",
+   "essence": "（道义/情理上）不能〜"
+  },
+  {
+   "id": "G-0102",
+   "key": "を問わず",
+   "names": [
+    "〜を問わず（無関係）"
+   ],
+   "level": "N1",
+   "essence": "不论〜（都一样）"
+  },
+  {
+   "id": "G-0103",
+   "key": "を通じてを通して",
+   "names": [
+    "〜を通じて／を通して（媒介）"
+   ],
+   "level": "N2",
+   "essence": "通过〜（媒介手段）；贯穿整个〜（时间）"
+  },
+  {
+   "id": "G-0104",
+   "key": "んですのです",
+   "names": [
+    "〜んです／のです（説明）"
+   ],
+   "level": "N4",
+   "essence": "对状况加以说明、强调理由"
+  },
+  {
+   "id": "G-0105",
+   "key": "んばかり",
+   "names": [
+    "〜んばかり（寸前の様子）"
+   ],
+   "level": "N1",
+   "essence": "简直要〜似的：言わんばかり=简直像要说出来一样"
+  },
+  {
+   "id": "G-0108",
+   "key": "並列助詞「や」",
+   "names": [
+    "並列助詞「や」"
+   ],
+   "level": "N5",
+   "essence": "不完全列举「〜啦〜啦之类」"
+  },
+  {
+   "id": "G-0111",
+   "key": "使役「せるさせる」",
+   "names": [
+    "使役「せる／させる」"
+   ],
+   "level": "N4",
+   "essence": "让/叫某人做某事"
+  },
+  {
+   "id": "G-0112",
+   "key": "係助詞「こそ」",
+   "names": [
+    "係助詞「こそ」"
+   ],
+   "level": "N3",
+   "essence": "强调「正是〜」"
+  },
+  {
+   "id": "G-0113",
+   "key": "係助詞「は」",
+   "names": [
+    "係助詞「は」"
+   ],
+   "level": "N5",
+   "essence": "提示主题「说到〜」；否定句中表对比"
+  },
+  {
+   "id": "G-0114",
+   "key": "係助詞「も」",
+   "names": [
+    "係助詞「も」"
+   ],
+   "level": "N5",
+   "essence": "类同「也」；接数量词表「多达〜」"
+  },
+  {
+   "id": "G-0117",
+   "key": "副助詞「か」",
+   "names": [
+    "副助詞「か」"
+   ],
+   "level": "N5",
+   "essence": "疑问；不确定「〜或〜」「某个〜」"
+  },
+  {
+   "id": "G-0118",
+   "key": "副助詞「きり」",
+   "names": [
+    "副助詞「きり」"
+   ],
+   "level": "N2",
+   "essence": "仅限「只〜」；たきり=自从〜就（一直没）"
+  },
+  {
+   "id": "G-0119",
+   "key": "副助詞「くらい」",
+   "names": [
+    "副助詞「くらい」"
+   ],
+   "level": "N3",
+   "essence": "大约程度；轻视「至少〜」"
+  },
+  {
+   "id": "G-0120",
+   "key": "副助詞「ぐらい」",
+   "names": [
+    "副助詞「ぐらい」"
+   ],
+   "level": "N3",
+   "essence": "大约程度（くらい的浊化形）"
+  },
+  {
+   "id": "G-0121",
+   "key": "副助詞「さえ」",
+   "names": [
+    "副助詞「さえ」"
+   ],
+   "level": "N3",
+   "essence": "极端例「连〜都」；さえ〜ば=只要〜就"
+  },
+  {
+   "id": "G-0122",
+   "key": "副助詞「しか」",
+   "names": [
+    "副助詞「しか」"
+   ],
+   "level": "N4",
+   "essence": "与否定连用「只〜」（除此之外都不）"
+  },
+  {
+   "id": "G-0123",
+   "key": "副助詞「すら」",
+   "names": [
+    "副助詞「すら」"
+   ],
+   "level": "N1",
+   "essence": "书面极端例「连〜都」（＝さえ的文语）"
+  },
+  {
+   "id": "G-0124",
+   "key": "副助詞「ずつ」",
+   "names": [
+    "副助詞「ずつ」"
+   ],
+   "level": "N4",
+   "essence": "等量分配「每〜、各〜」：少しずつ=一点一点地"
+  },
+  {
+   "id": "G-0125",
+   "key": "副助詞「だけ」",
+   "names": [
+    "副助詞「だけ」"
+   ],
+   "level": "N4",
+   "essence": "限定「只有〜」"
+  },
+  {
+   "id": "G-0126",
+   "key": "副助詞「だの」",
+   "names": [
+    "副助詞「だの」"
+   ],
+   "level": "N1",
+   "essence": "不满地列举「什么〜啦〜啦」"
+  },
+  {
+   "id": "G-0127",
+   "key": "副助詞「でも」",
+   "names": [
+    "副助詞「でも」"
+   ],
+   "level": "N4",
+   "essence": "举例「〜什么的」；极端例「就连〜也」"
+  },
+  {
+   "id": "G-0128",
+   "key": "副助詞「など」",
+   "names": [
+    "副助詞「など」"
+   ],
+   "level": "N4",
+   "essence": "例举「〜之类」；带轻蔑时读なんか"
+  },
+  {
+   "id": "G-0129",
+   "key": "副助詞「なり」",
+   "names": [
+    "副助詞「なり」"
+   ],
+   "level": "N1",
+   "essence": "〜之类；一〜立刻（するなり）"
+  },
+  {
+   "id": "G-0130",
+   "key": "副助詞「なんか」",
+   "names": [
+    "副助詞「なんか」"
+   ],
+   "level": "N3",
+   "essence": "例举带轻视「〜之类的」：お金なんかいらない"
+  },
+  {
+   "id": "G-0131",
+   "key": "副助詞「なんて」",
+   "names": [
+    "副助詞「なんて」"
+   ],
+   "level": "N3",
+   "essence": "意外/轻蔑「〜什么的、居然〜」：泣くなんて=竟然哭了"
+  },
+  {
+   "id": "G-0132",
+   "key": "副助詞「なんと」",
+   "names": [
+    "副助詞「なんと」"
+   ],
+   "level": "N3",
+   "essence": "感叹「多么〜！」；なんとも+否定=什么也（说不上）：なんともいえない"
+  },
+  {
+   "id": "G-0133",
+   "key": "副助詞「のみ」",
+   "names": [
+    "副助詞「のみ」"
+   ],
+   "level": "N1",
+   "essence": "书面限定「仅〜」（＝だけ的文语）"
+  },
+  {
+   "id": "G-0134",
+   "key": "副助詞「ばかり」",
+   "names": [
+    "副助詞「ばかり」"
+   ],
+   "level": "N3",
+   "essence": "净是、光是；刚刚（たばかり）"
+  },
+  {
+   "id": "G-0135",
+   "key": "副助詞「ほど」",
+   "names": [
+    "副助詞「ほど」"
+   ],
+   "level": "N3",
+   "essence": "程度「〜到…的程度」；越〜越〜"
+  },
+  {
+   "id": "G-0136",
+   "key": "副助詞「まで」",
+   "names": [
+    "副助詞「まで」"
+   ],
+   "level": "N5",
+   "essence": "终点「到〜为止」；表意外程度「甚至〜」"
+  },
+  {
+   "id": "G-0137",
+   "key": "副助詞「やら」",
+   "names": [
+    "副助詞「やら」"
+   ],
+   "level": "N1",
+   "essence": "不确定列举「〜啦〜啦（真够呛）」"
+  },
+  {
+   "id": "G-0138",
+   "key": "助詞「の」",
+   "names": [
+    "助詞「の」"
+   ],
+   "level": "N5",
+   "essence": "所属修饰「〜的」；准体（代替名词）；句尾表疑问/解释"
+  },
+  {
+   "id": "G-0139",
+   "key": "動詞て形",
+   "names": [
+    "動詞て形（接続）"
+   ],
+   "level": "N5",
+   "essence": "て形是动词的万能连接形：①动作先后（食べて寝る=吃完就睡）②方式手段（歩いて行く=走着去）③原因（聞いて安心した=听了就放心了）。句中若有ている/てしまう等句型，て会归入那些条目，这里是纯连接用法"
+  },
+  {
+   "id": "G-0140",
+   "key": "受身可能尊敬「れるられる」",
+   "names": [
+    "受身・可能・尊敬「れる／られる」"
+   ],
+   "level": "N4",
+   "essence": "被动「被〜」、可能「能〜」或尊敬，三者同形，需按句意区分（本工具已在注音层标注歧义）"
+  },
+  {
+   "id": "G-0141",
+   "key": "口語「って」",
+   "names": [
+    "口語「って」（引用・主題）"
+   ],
+   "level": "N3",
+   "essence": "口语万能助词：引用「〜と」（降るって言った）；提起话题「〜は」（トムって誰？）"
+  },
+  {
+   "id": "G-0142",
+   "key": "命令形",
+   "names": [
+    "命令形"
+   ],
+   "level": "N4",
+   "essence": "直接命令的语气，多见于男性口语、标语、字幕"
+  },
+  {
+   "id": "G-0145",
+   "key": "意向形",
+   "names": [
+    "意向形（〜う／よう）"
+   ],
+   "level": "N4",
+   "essence": "表示意志「打算〜」或劝诱「〜吧」"
+  },
+  {
+   "id": "G-0147",
+   "key": "接続助詞「が」",
+   "names": [
+    "接続助詞「が」"
+   ],
+   "level": "N4",
+   "essence": "句中转折「〜但是」；也作铺垫引出下文"
+  },
+  {
+   "id": "G-0148",
+   "key": "接続助詞「けど」",
+   "names": [
+    "接続助詞「けど」"
+   ],
+   "level": "N5",
+   "essence": "口语转折「不过〜」；也用于缓和语气"
+  },
+  {
+   "id": "G-0149",
+   "key": "接続助詞「けれど」",
+   "names": [
+    "接続助詞「けれど」"
+   ],
+   "level": "N5",
+   "essence": "转折「虽然〜但是」，けど为口语缩略"
+  },
+  {
+   "id": "G-0150",
+   "key": "接続助詞「たって」",
+   "names": [
+    "接続助詞「たって」"
+   ],
+   "level": "N2",
+   "essence": "口语「即使〜也」（=ても）：泣いたって無駄だ"
+  },
+  {
+   "id": "G-0151",
+   "key": "接続助詞「つつ」",
+   "names": [
+    "接続助詞「つつ」"
+   ],
+   "level": "N2",
+   "essence": "一边〜；つつも=虽然〜却"
+  },
+  {
+   "id": "G-0152",
+   "key": "接続助詞「て」",
+   "names": [
+    "接続助詞「て」"
+   ],
+   "level": "N5",
+   "essence": "动词て形的连接：动作先后（食べて寝る）、方式（歩いて行く）、原因（聞いて安心した）"
+  },
+  {
+   "id": "G-0153",
+   "key": "接続助詞「ものの」",
+   "names": [
+    "接続助詞「ものの」"
+   ],
+   "level": "N2",
+   "essence": "虽然〜但是（书面）"
+  },
+  {
+   "id": "G-0154",
+   "key": "接続助詞「ものを」",
+   "names": [
+    "接続助詞「ものを」"
+   ],
+   "level": "N1",
+   "essence": "不满/惋惜的转折「明明〜却…」（书面）"
+  },
+  {
+   "id": "G-0155",
+   "key": "接続助詞終助詞「とも」",
+   "names": [
+    "接続助詞/終助詞「とも」"
+   ],
+   "level": "N2",
+   "essence": "句尾=强烈肯定「当然〜！」（いいとも）；接終止形=即使〜也（文语，何があろうとも）"
+  },
+  {
+   "id": "G-0156",
+   "key": "敬語動詞",
+   "names": [
+    "敬語動詞（尊敬・謙譲）"
+   ],
+   "level": "N3",
+   "essence": "敬语专用动词：いらっしゃる/おっしゃる=尊敬对方，いたす/伺う/申す=谦逊自己"
+  },
+  {
+   "id": "G-0157",
+   "key": "文語否定「ぬん」",
+   "names": [
+    "文語否定「ぬ／ん」"
+   ],
+   "level": "N2",
+   "essence": "文语否定，相当于ない，字幕中常见（知らぬ、わからん）"
+  },
+  {
+   "id": "G-0158",
+   "key": "条件「たら」",
+   "names": [
+    "条件「たら」"
+   ],
+   "level": "N4",
+   "essence": "假定条件，也可表「〜之后（发现）」"
+  },
+  {
+   "id": "G-0159",
+   "key": "条件「と」",
+   "names": [
+    "条件「と」"
+   ],
+   "level": "N4",
+   "essence": "恒常条件「一〜就〜」，表必然结果"
+  },
+  {
+   "id": "G-0160",
+   "key": "条件「なら」",
+   "names": [
+    "条件「なら」"
+   ],
+   "level": "N4",
+   "essence": "以对方话题为前提的条件「要是〜的话」"
+  },
+  {
+   "id": "G-0161",
+   "key": "条件「ば」",
+   "names": [
+    "条件「ば」"
+   ],
+   "level": "N4",
+   "essence": "一般条件「如果〜就〜」，侧重逻辑关系"
+  },
+  {
+   "id": "G-0162",
+   "key": "格助詞「が」",
+   "names": [
+    "格助詞「が」"
+   ],
+   "level": "N5",
+   "essence": "标记主语；疑问词作主语、新信息、能力/好恶对象必用が"
+  },
+  {
+   "id": "G-0163",
+   "key": "格助詞「で」",
+   "names": [
+    "格助詞「で」"
+   ],
+   "level": "N5",
+   "essence": "动作发生场所、手段工具、原因、范围"
+  },
+  {
+   "id": "G-0164",
+   "key": "格助詞「と」",
+   "names": [
+    "格助詞「と」"
+   ],
+   "level": "N5",
+   "essence": "共同动作对象「和〜」；引用内容；并列"
+  },
+  {
+   "id": "G-0165",
+   "key": "格助詞「に」",
+   "names": [
+    "格助詞「に」"
+   ],
+   "level": "N5",
+   "essence": "存在地点、时间点、到达点、动作对象等，核心是「定点」"
+  },
+  {
+   "id": "G-0166",
+   "key": "格助詞「にて」",
+   "names": [
+    "格助詞「にて」"
+   ],
+   "level": "N2",
+   "essence": "书面语的で：场所/手段（会場にて=在会场）"
+  },
+  {
+   "id": "G-0167",
+   "key": "格助詞「へ」",
+   "names": [
+    "格助詞「へ」"
+   ],
+   "level": "N5",
+   "essence": "移动方向「往〜」，比に更强调方向本身"
+  },
+  {
+   "id": "G-0168",
+   "key": "格助詞「より」",
+   "names": [
+    "格助詞「より」"
+   ],
+   "level": "N5",
+   "essence": "比较基准「比〜」；书面语的起点"
+  },
+  {
+   "id": "G-0169",
+   "key": "格助詞「を」",
+   "names": [
+    "格助詞「を」"
+   ],
+   "level": "N5",
+   "essence": "标记他动词的宾语；移动动词的经过点（空を飛ぶ）"
+  },
+  {
+   "id": "G-0170",
+   "key": "格助詞接続助詞「から」",
+   "names": [
+    "格助詞/接続助詞「から」"
+   ],
+   "level": "N5",
+   "essence": "起点「从〜」；接句尾表主观原因「因为〜」"
+  },
+  {
+   "id": "G-0171",
+   "key": "気味",
+   "names": [
+    "〜気味（気配）"
+   ],
+   "level": "N2",
+   "essence": "略有〜的样子：風邪気味=有点感冒"
+  },
+  {
+   "id": "G-0173",
+   "key": "疑問詞+でも",
+   "names": [
+    "疑問詞+でも（全面肯定）"
+   ],
+   "level": "N4",
+   "essence": "疑问词+でも表示全面肯定「无论〜都」：何でも=什么都、誰でも=谁都、どこでも=哪里都、いつでも=何时都。此处的で并非格助词"
+  },
+  {
+   "id": "G-0174",
+   "key": "疑問詞+も+否定",
+   "names": [
+    "疑問詞+も+否定（全面否定）"
+   ],
+   "level": "N5",
+   "essence": "疑问词+も后接否定表示全面否定「什么都不〜/谁都不〜」：何も食べない、誰もいない"
+  },
+  {
+   "id": "G-0175",
+   "key": "終助詞「い」",
+   "names": [
+    "終助詞「い」"
+   ],
+   "level": "N4",
+   "essence": "口语随意语气，接在かい/だい后：元気かい"
+  },
+  {
+   "id": "G-0176",
+   "key": "終助詞「かしら」",
+   "names": [
+    "終助詞「かしら」"
+   ],
+   "level": "N3",
+   "essence": "（多为女性）自言自语的疑问「〜吗、〜呢」"
+  },
+  {
+   "id": "G-0177",
+   "key": "終助詞「さ」",
+   "names": [
+    "終助詞「さ」"
+   ],
+   "level": "N3",
+   "essence": "随意的断定语气，口语"
+  },
+  {
+   "id": "G-0178",
+   "key": "終助詞「ぜ」",
+   "names": [
+    "終助詞「ぜ」"
+   ],
+   "level": "N2",
+   "essence": "男性用语，随意的强调，动漫字幕常见"
+  },
+  {
+   "id": "G-0179",
+   "key": "終助詞「ぞ」",
+   "names": [
+    "終助詞「ぞ」"
+   ],
+   "level": "N2",
+   "essence": "男性用语，强烈提醒「〜啊！」，字幕高频"
+  },
+  {
+   "id": "G-0180",
+   "key": "終助詞「っけ」",
+   "names": [
+    "終助詞「っけ」"
+   ],
+   "level": "N3",
+   "essence": "回忆确认「来着？」：何だっけ=是什么来着"
+  },
+  {
+   "id": "G-0181",
+   "key": "終助詞「ってば」",
+   "names": [
+    "終助詞「ってば」"
+   ],
+   "level": "N2",
+   "essence": "不耐烦地强调「都说了〜！」"
+  },
+  {
+   "id": "G-0182",
+   "key": "終助詞「な」",
+   "names": [
+    "終助詞「な」"
+   ],
+   "level": "N4",
+   "essence": "感叹自语「〜啊」；接辞书形表禁止「别〜」"
+  },
+  {
+   "id": "G-0183",
+   "key": "終助詞「ね」",
+   "names": [
+    "終助詞「ね」"
+   ],
+   "level": "N5",
+   "essence": "寻求认同「〜对吧」，缓和语气"
+  },
+  {
+   "id": "G-0184",
+   "key": "終助詞「もん」",
+   "names": [
+    "終助詞「もん」"
+   ],
+   "level": "N3",
+   "essence": "口语撒娇式理由「因为〜嘛」（=もの）"
+  },
+  {
+   "id": "G-0185",
+   "key": "終助詞「よ」",
+   "names": [
+    "終助詞「よ」"
+   ],
+   "level": "N5",
+   "essence": "告知对方新信息「〜哦」"
+  },
+  {
+   "id": "G-0186",
+   "key": "終助詞「わ」",
+   "names": [
+    "終助詞「わ」"
+   ],
+   "level": "N3",
+   "essence": "女性用语的感叹；关西腔中男女通用"
+  },
+  {
+   "id": "G-0187",
+   "key": "縮約形ちゃうじゃう",
+   "names": [
+    "縮約形〜ちゃう／じゃう"
+   ],
+   "level": "N3",
+   "essence": "口语缩约：彻底做完/不小心做了。食べちゃった＝食べてしまった，字幕最高频缩约之一"
+  },
+  {
+   "id": "G-0188",
+   "key": "縮約形てるてた",
+   "names": [
+    "縮約形〜てる／てた（ている）"
+   ],
+   "level": "N4",
+   "essence": "口语中ている的い经常脱落：言ってる＝言っている、言ってた＝言っていた，字幕极高频"
+  },
+  {
+   "id": "G-0189",
+   "key": "縮約形とく",
+   "names": [
+    "縮約形〜とく"
+   ],
+   "level": "N3",
+   "essence": "口语缩约：事先做好。やっとく＝やっておく"
+  },
+  {
+   "id": "G-0190",
+   "key": "縮約形なきゃ",
+   "names": [
+    "縮約形〜なきゃ"
+   ],
+   "level": "N3",
+   "essence": "口语缩约：不〜（不行）。行かなきゃ＝行かなければ（ならない），后半常省略"
+  },
+  {
+   "id": "G-0191",
+   "key": "縮約形なくちゃ",
+   "names": [
+    "縮約形〜なくちゃ"
+   ],
+   "level": "N3",
+   "essence": "口语缩约：必须〜。食べなくちゃ＝食べなくては（いけない）"
+  }
+ ],
+ "quiz": [
+  {
+   "kind": "错译排雷",
+   "tag": "五-1",
+   "stem": "年齢を重ねた今",
+   "opts": [
+    "如今年纪大了",
+    "年龄不断增加",
+    "年龄重叠的现在"
+   ],
+   "ans": 0,
+   "exp": "✅ 如今年纪大了　｜　「年齢を重ねる」是惯用句＝上了年纪。前一个照字面硬译不成中文，后一个只译出“增加”、丢了“到了这个年纪”的时间立场。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-1",
+   "stem": "振り返って見ますと",
+   "opts": [
+    "回头看看的话",
+    "回顾起来",
+    "试着回头看一看"
+   ],
+   "ans": 1,
+   "exp": "✅ 回顾起来　｜　「〜て見る」不是“试着做”，这里是“（回顾）起来”的契机用法；“回头看看”是身体动作，与“回顾人生”不同。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-1",
+   "stem": "まさに…軌跡である",
+   "opts": [
+    "的确是一条轨道",
+    "正是…的轨迹",
+    "真的就是…连成的轨迹"
+   ],
+   "ans": 2,
+   "exp": "✅ 真的就是…连成的轨迹　｜　「まさに」＝正是/真的就是；“的的”堆叠会让中文失去语气。补“连成的”让抽象名词动起来；“轨道”是铁轨，比喻错。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-1",
+   "stem": "改めて強く感じます",
+   "opts": [
+    "再一次深切地感到",
+    "改了强烈地感到",
+    "重新改成强烈的感觉"
+   ],
+   "ans": 0,
+   "exp": "✅ 再一次深切地感到　｜　「改めて」＝重新、再一次，和“改”无关；「強く」修饰“感到”的程度，不是“改成”。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-1",
+   "stem": "真剣に悩んだときのこと",
+   "opts": [
+    "认真烦恼的现在",
+    "认真苦恼过的那时候的情形",
+    "认真烦恼的事情"
+   ],
+   "ans": 1,
+   "exp": "✅ 认真苦恼过的那时候的情形　｜　漏「とき」就丢一个信息点（采分）；“现在”更是把时态译反。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-1",
+   "stem": "〜ときなどは、大きな分岐点でした",
+   "opts": [
+    "的时候等，是大的分岔点",
+    "这些时候等等，是一个很大的分歧点",
+    "选专业、走研究路，都是人生大岔路口"
+   ],
+   "ans": 2,
+   "exp": "✅ 选专业、走研究路，都是人生大岔路口　｜　「などは」是把前面两件事打包当话题，不是“等是”；「分岐点」统一译“岔路口”，不要换成“分歧点”。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-1",
+   "stem": "〜ていたら、今日の私はない",
+   "opts": [
+    "要是当时选了别的路，就不会有今天的我了",
+    "如果选了别的路，没有今天的我",
+    "过去的某个岔路口，我选择了别的道路"
+   ],
+   "ans": 0,
+   "exp": "✅ 要是当时选了别的路，就不会有今天的我了　｜　反事实假设的中文必须带“要是当时…就不会…了”；后一句整体改写了原意（把假设当成事实）。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-1",
+   "stem": "別の道",
+   "opts": [
+    "不要的道路",
+    "另一条路",
+    "别的道路"
+   ],
+   "ans": 1,
+   "exp": "✅ 另一条路　｜　“别”在中文里可读成“不要”，歧义；「別の」＝另外的、另一条。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-2",
+   "stem": "故郷が思い出されます",
+   "opts": [
+    "我很想念故乡",
+    "故乡被想起来",
+    "不由得想起故乡"
+   ],
+   "ans": 2,
+   "exp": "✅ 不由得想起故乡　｜　自发受身要译出“不由得／自然而然地”；“被想起来”是日语中文，“我很想念”丢掉了自发感（本句最大采分点）。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-2",
+   "stem": "暇な時には",
+   "opts": [
+    "一闲下来",
+    "在闲的时间里",
+    "空闲的时候"
+   ],
+   "ans": 0,
+   "exp": "✅ 一闲下来　｜　「には」比「は」多一层“每当…”的反复感；“空闲的时候”通顺但丢了这层反复。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-2",
+   "stem": "両親も、同級生も、先生もみんな懐かしい",
+   "opts": [
+    "父母、同学、老师也都很怀念",
+    "都让我无比怀念",
+    "父母、同学、老师都很怀念故乡"
+   ],
+   "ans": 1,
+   "exp": "✅ 都让我无比怀念　｜　情感形容词的主语是“对象”，中文要改成“让我…”；后一句还替原文补了宾语“故乡”，属于加译过度。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-2",
+   "stem": "早く冬休みが始まってほしい",
+   "opts": [
+    "想早点让寒假开始",
+    "希望寒假能早点结束",
+    "盼着寒假早点开始"
+   ],
+   "ans": 2,
+   "exp": "✅ 盼着寒假早点开始　｜　「てほしい」是希望“事态”发生，不是我“让”它发生；后一句把“开始”译反。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-2",
+   "stem": "と思っています",
+   "opts": [
+    "一直这么盼着",
+    "我认为",
+    "我打算这样想"
+   ],
+   "ans": 0,
+   "exp": "✅ 一直这么盼着　｜　「思っている」是持续的心理状态；「と思う」才是“我认为”。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-2",
+   "stem": "みんな",
+   "opts": [
+    "大家",
+    "全都／每一个人",
+    "各位"
+   ],
+   "ans": 1,
+   "exp": "✅ 全都／每一个人　｜　“大家”在中文里指“在场的人”，原文指的是前面那三类人；“各位”是称呼语。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "同じ場所にあるのに",
+   "opts": [
+    "既然在同一个地方",
+    "因为在同一个地方",
+    "明明都在同一个位置（却）"
+   ],
+   "ans": 2,
+   "exp": "✅ 明明都在同一个位置（却）　｜　「のに」是逆接（明明…却），译成“因为”就把逻辑译反了；“既然”是前提推断，也不是逆接。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "近く見え",
+   "opts": [
+    "看起来近",
+    "很近",
+    "在近处也能看得见"
+   ],
+   "ans": 0,
+   "exp": "✅ 看起来近　｜　「見える」＝显得、看起来，不是“能看见”；“很近”漏了“看起来”这层主观判断。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "遠く見えるので",
+   "opts": [
+    "因为远处看得见",
+    "看着远，所以",
+    "因为能看得很远"
+   ],
+   "ans": 1,
+   "exp": "✅ 看着远，所以　｜　「遠く見える」＝看着远；“能看得很远”是视力，属于典型误读。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "不思議に思ったというような経験はありませんか",
+   "opts": [
+    "觉得不可思议这样的经验没有吗",
+    "你不觉得这是不可思议的经历吗",
+    "有没有过这样的体会：…觉得不可思议？"
+   ],
+   "ans": 2,
+   "exp": "✅ 有没有过这样的体会：…觉得不可思议？　｜　主干是“有没有过…”，要提到前面；后一句把设问改成反问，语气变了。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "色合いや明るさ",
+   "opts": [
+    "色调与明暗",
+    "色彩相合的样子",
+    "颜色的相合和明亮"
+   ],
+   "ans": 0,
+   "exp": "✅ 色调与明暗　｜　「色合い」＝色调，「明るさ」＝明亮程度（明暗）；拆字硬译不成词。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "違いによって",
+   "opts": [
+    "因为不同",
+    "随……的差异",
+    "被不同"
+   ],
+   "ans": 1,
+   "exp": "✅ 随……的差异　｜　「によって」＝根据、随；“被不同”不成句，“因为不同”丢掉了“随差异而分成两种”的对应关系。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "手前の方へ飛び出して見える",
+   "opts": [
+    "向前面跳出来看",
+    "向手边飞出去能看见",
+    "看上去向眼前突出"
+   ],
+   "ans": 2,
+   "exp": "✅ 看上去向眼前突出　｜　复合动词「飛び出す」＝突出；“手前”是“眼前/这一侧”，不是“手边”。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "後ろの方へ引っ込んで見える",
+   "opts": [
+    "看上去向后退缩",
+    "在后面缩着看得见",
+    "向后缩进去看"
+   ],
+   "ans": 0,
+   "exp": "✅ 看上去向后退缩　｜　「引っ込む」＝后退、缩进；「見える」要译成“看上去”。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "実際より広く見せる",
+   "opts": [
+    "比实际宽地给看",
+    "显得比实际更宽敞",
+    "让人看到实际更宽"
+   ],
+   "ans": 1,
+   "exp": "✅ 显得比实际更宽敞　｜　「見せる」第三副面孔前两位：①使显得 ②表现出。这里用①；“让人看到”是②的误用，语义跑偏。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-3",
+   "stem": "工夫を凝らしています",
+   "opts": [
+    "凝聚着功夫",
+    "集中着办法",
+    "费尽心思、各显其能"
+   ],
+   "ans": 2,
+   "exp": "✅ 费尽心思、各显其能　｜　惯用句不能拆字：“工夫を凝らす”＝下功夫、想尽办法。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "ところが",
+   "opts": [
+    "然而",
+    "顺便说一下",
+    "话说回来"
+   ],
+   "ans": 0,
+   "exp": "✅ 然而　｜　「ところが」是逆接“然而”；“话说回来”是「ところで」，只差一个假名。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "「止まれ」「進め」",
+   "opts": [
+    "停下来，请前进",
+    "“停”“行”（保留引号）",
+    "停止、前进（不加引号）"
+   ],
+   "ans": 1,
+   "exp": "✅ “停”“行”（保留引号）　｜　引号是引用标志，删掉等于改写原文；标点也是采分点，而且译文要保持交通标志的简短。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "万国共通ですし",
+   "opts": [
+    "是万国共通",
+    "是世界共通的",
+    "全世界都一样，而且"
+   ],
+   "ans": 2,
+   "exp": "✅ 全世界都一样，而且　｜　「し」表示并列理由，中文用“而且／再说”落地；“是万国共通”是照搬汉字词。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "小さい子供でも",
+   "opts": [
+    "连小孩子都",
+    "即使小孩子",
+    "小孩子也"
+   ],
+   "ans": 0,
+   "exp": "✅ 连小孩子都　｜　「でも」＝极端例示“连…都”；“即使…也”需要后文配合，这里没有让步关系。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "覚えやすいものです",
+   "opts": [
+    "是容易记的东西",
+    "本来就容易记住",
+    "应该是容易记住的东西吧"
+   ],
+   "ans": 1,
+   "exp": "✅ 本来就容易记住　｜　句末「ものです」＝本性、理所当然；“东西”是误读为名词，「吧」是推量语气，都不对。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "見た色に対して",
+   "opts": [
+    "与看到的颜色相反",
+    "看到颜色后反应相反",
+    "对看到的颜色"
+   ],
+   "ans": 2,
+   "exp": "✅ 对看到的颜色　｜　「に対して」在此是对象（对…），不是“相反”；“相反”是下一句「逆にいえば」才出现。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "心を左右する",
+   "opts": [
+    "左右心理",
+    "使心左右",
+    "在心里左右摇摆"
+   ],
+   "ans": 0,
+   "exp": "✅ 左右心理　｜　中文“左右”是及物动词，直接“左右＋对象”；“在心里左右摇摆”把词义理解成了动作。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "〜ということになります",
+   "opts": [
+    "会变成这样的事",
+    "也就是说……",
+    "会变成…这件事"
+   ],
+   "ans": 1,
+   "exp": "✅ 也就是说……　｜　「ということになる」是归纳句式＝也就是说，不是“变成”。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "働きかける",
+   "opts": [
+    "开始工作",
+    "努力工作",
+    "起作用、施加影响"
+   ],
+   "ans": 2,
+   "exp": "✅ 起作用、施加影响　｜　复合动词「働き＋かける」＝对…施加作用；“开始工作”是把「かける」当成「かける＝开始」。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-4",
+   "stem": "巧みに利用したものだといえます",
+   "opts": [
+    "可以说正是巧妙利用了……",
+    "据说巧妙地利用了…",
+    "巧妙地利用了的东西"
+   ],
+   "ans": 0,
+   "exp": "✅ 可以说正是巧妙利用了……　｜　「といえます」＝可以说，中文要提句首；「ものだ」是“正是…这件事”，不能译成“东西”。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-5",
+   "stem": "ちょっとした動作",
+   "opts": [
+    "一点点动作",
+    "不经意的动作",
+    "稍微的动作"
+   ],
+   "ans": 1,
+   "exp": "✅ 不经意的动作　｜　连体词「ちょっとした」带评价义＝不经意的、小小的；“一点点”是量，不是评价。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-5",
+   "stem": "わずかなしぐさ",
+   "opts": [
+    "很少的姿势",
+    "微小的姿势",
+    "细微的举止"
+   ],
+   "ans": 2,
+   "exp": "✅ 细微的举止　｜　「しぐさ」＝举止、举动（带神态），不是「姿勢」（姿势）。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-5",
+   "stem": "外国で失敗をすると",
+   "opts": [
+    "在国外一出错",
+    "在国外考试不及格时",
+    "在国外失败的时候"
+   ],
+   "ans": 0,
+   "exp": "✅ 在国外一出错　｜　此处的「失敗」指礼仪上的失礼、出错，不是“考试失败”；「と」＝一…就。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-5",
+   "stem": "私に見せる反応",
+   "opts": [
+    "给我看的反应",
+    "对我表现出的反应",
+    "让我看见的反应"
+   ],
+   "ans": 1,
+   "exp": "✅ 对我表现出的反应　｜　「見せる」第二副面孔＝表现出（反应、态度）；“给我看”是把抽象名词当实物。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-5",
+   "stem": "敏感に感じてしまうようだ",
+   "opts": [
+    "敏感地感到好像",
+    "好像很敏感地感觉到了",
+    "就不由自主地、比别人更敏感地察觉到"
+   ],
+   "ans": 2,
+   "exp": "✅ 就不由自主地、比别人更敏感地察觉到　｜　「てしまう」＝不由自主；「ようだ」是委婉断定（“好像/似乎”要弱化，不能整句都是“好像”）；还要保留「人よりも」的比较。"
+  },
+  {
+   "kind": "错译排雷",
+   "tag": "五-5",
+   "stem": "混雑する時間帯には本を持ち歩かないようにしている",
+   "opts": [
+    "高峰时段我尽量不带书出门",
+    "在拥挤的时间段不带书",
+    "在拥挤时段不带书出门"
+   ],
+   "ans": 0,
+   "exp": "✅ 高峰时段我尽量不带书出门　｜　「ようにしている」＝有意保持某种做法，要译出“尽量／有意识地”；「時間帯」＝时段（高峰）。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：年齢を重ねる",
+   "stem": "「年齢を重ねる」最恰当的中文是？",
+   "opts": [
+    "年龄加起来",
+    "上了年纪",
+    "年龄重叠"
+   ],
+   "ans": 1,
+   "exp": "出现段：五-1。惯用句，指“到了一定年纪”，不是把年龄叠起来。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：改めて",
+   "stem": "「改めて」最恰当的中文是？",
+   "opts": [
+    "终于、好不容易",
+    "改过来、改为",
+    "再一次、重新"
+   ],
+   "ans": 2,
+   "exp": "五-1。「改」是汉字借形，与中文“改”无关。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：思い出される",
+   "stem": "「思い出される」最恰当的中文是？",
+   "opts": [
+    "不由得想起",
+    "努力地回忆",
+    "被想起来了"
+   ],
+   "ans": 0,
+   "exp": "五-2。自发受身，没有“被谁”；也不是主动去回忆。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：懐かしい",
+   "stem": "「懐かしい」最恰当的中文是？",
+   "opts": [
+    "（他们）很怀念",
+    "令人怀念",
+    "很惋惜"
+   ],
+   "ans": 1,
+   "exp": "五-2。情感的主体是说话人，对象作主语 → 中文“让人怀念”。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：見える",
+   "stem": "「見える」最恰当的中文是？",
+   "opts": [
+    "能看清楚",
+    "看得见远处",
+    "看起来、显得"
+   ],
+   "ans": 2,
+   "exp": "五-3。此处是“显得”，不是视力上的“能看见”。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：見せる",
+   "stem": "「見せる」最恰当的中文是？",
+   "opts": [
+    "使显得／表现出",
+    "给看（只此一义）",
+    "让人看（只此一义）"
+   ],
+   "ans": 0,
+   "exp": "五-3／五-5。三副面孔：使显得（体を小さく）／表现出（反応を）／出示（切符を）。只记“给看”必然译错两处。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：働きかける",
+   "stem": "「働きかける」最恰当的中文是？",
+   "opts": [
+    "开始干活、动工",
+    "起作用、施加影响",
+    "努力工作起来"
+   ],
+   "ans": 1,
+   "exp": "五-4。对心理施加作用，不是“开始工作”。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：左右する",
+   "stem": "「左右する」最恰当的中文是？",
+   "opts": [
+    "左和右",
+    "左右（位置）",
+    "左右、支配"
+   ],
+   "ans": 2,
+   "exp": "五-4。中文“左右”作动词＝影响、支配。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：ちょっとした",
+   "stem": "「ちょっとした」最恰当的中文是？",
+   "opts": [
+    "不经意的、小小的",
+    "有一点点（量小）",
+    "稍微一点的"
+   ],
+   "ans": 0,
+   "exp": "五-5。连体词，带评价色彩。"
+  },
+  {
+   "kind": "高危词",
+   "tag": "词：失敗をする",
+   "stem": "「失敗をする」最恰当的中文是？",
+   "opts": [
+    "彻底地失败",
+    "出错、失礼",
+    "考试不及格"
+   ],
+   "ans": 1,
+   "exp": "五-5。指礼仪上的失手，不是学业失败。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：見せる",
+   "stem": "「見せる」在「体を小さく見せる」里是什么意思？",
+   "opts": [
+    "表现出",
+    "出示给人看",
+    "使显得（小）"
+   ],
+   "ans": 2,
+   "exp": "「〜く見せる」＝使显得；这里是设计师让体型显小。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：見せる",
+   "stem": "「見せる」在「相手に反応を見せる」里是什么意思？",
+   "opts": [
+    "表现出（反应）",
+    "出示给人看",
+    "使显得"
+   ],
+   "ans": 0,
+   "exp": "「反応／態度／興味を見せる」＝表现出。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：見せる",
+   "stem": "「見せる」在「駅員に切符を見せる」里是什么意思？",
+   "opts": [
+    "表现出",
+    "出示给人看",
+    "使显得"
+   ],
+   "ans": 1,
+   "exp": "具体物件＋に＝出示；这里的“看”才是字面义。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：思い出す",
+   "stem": "「思い出す」在「昔のことを思い出す」里是什么意思？",
+   "opts": [
+    "不由得想起",
+    "让人想起",
+    "（主动）想起"
+   ],
+   "ans": 2,
+   "exp": "他动词，主语主动回忆。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：思い出す",
+   "stem": "「思い出す」在「故郷が思い出される」里是什么意思？",
+   "opts": [
+    "不由得想起（自发）",
+    "让人想起",
+    "（主动）想起"
+   ],
+   "ans": 0,
+   "exp": "受身＋自发：主语是“故乡”，不是“我”。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：思い出す",
+   "stem": "「思い出す」在「子供のころを思い出させる」里是什么意思？",
+   "opts": [
+    "不由得想起",
+    "让人想起",
+    "（主动）想起"
+   ],
+   "ans": 1,
+   "exp": "使役＝让别人想起，主语另有人在。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：感じる",
+   "stem": "「感じる」在「不安を感じる」里是什么意思？",
+   "opts": [
+    "使人感到（不安）",
+    "不由得感到（不安）",
+    "自己感到（不安）"
+   ],
+   "ans": 2,
+   "exp": "单纯的他动词。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：感じる",
+   "stem": "「感じる」在「人に不安を感じさせる」里是什么意思？",
+   "opts": [
+    "使人感到（不安）",
+    "自己感到（不安）",
+    "不由得感到（不安）"
+   ],
+   "ans": 0,
+   "exp": "「させる」＝使役，主体变成“让人”。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：感じる",
+   "stem": "「感じる」在「つい不安を感じてしまう」里是什么意思？",
+   "opts": [
+    "自己感到（不安）",
+    "不由得感到（不安）",
+    "使人感到（不安）"
+   ],
+   "ans": 1,
+   "exp": "「てしまう」＝不由自主、控制不住。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：もの",
+   "stem": "「もの」在「利用したもの」里是什么意思？",
+   "opts": [
+    "本来就是",
+    "虽然",
+    "东西／做法（名词）"
+   ],
+   "ans": 2,
+   "exp": "实义名词，指前文提到的那件事、那个做法。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：もの",
+   "stem": "「もの」在「覚えやすいものです」里是什么意思？",
+   "opts": [
+    "本来就是（本性）",
+    "东西／做法",
+    "虽然"
+   ],
+   "ans": 0,
+   "exp": "句末「ものです」＝本来就如此。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：もの",
+   "stem": "「もの」在「行きたいものの、時間がない」里是什么意思？",
+   "opts": [
+    "东西／做法",
+    "虽然（＝ものの）",
+    "本来就是"
+   ],
+   "ans": 1,
+   "exp": "「ものの」＝逆接“虽然”，这是另一个语法点，别混。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：こと",
+   "stem": "「こと」在「行ったことがある」里是什么意思？",
+   "opts": [
+    "也就是说",
+    "不必",
+    "有过（经历）"
+   ],
+   "ans": 2,
+   "exp": "「〜たことがある」＝经历过。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：こと",
+   "stem": "「こと」在「つまり、そういうことになる」里是什么意思？",
+   "opts": [
+    "也就是说（归纳）",
+    "不必",
+    "有过（经历）"
+   ],
+   "ans": 0,
+   "exp": "「ことになる」在此是归纳、下结论。"
+  },
+  {
+   "kind": "一词多面孔",
+   "tag": "词：こと",
+   "stem": "「こと」在「心配することはない」里是什么意思？",
+   "opts": [
+    "有过（经历）",
+    "不必（＝ことはない）",
+    "也就是说"
+   ],
+   "ans": 1,
+   "exp": "「〜ことはない」＝没必要、不必。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-3",
+   "stem": "「同じ場所にあるのに、近く見えたり遠く見えたりする」这句，中文该怎么落地？",
+   "opts": [
+    "既然…就",
+    "因为…所以",
+    "明明…却（逆接）"
+   ],
+   "ans": 2,
+   "exp": "「のに」＝逆接，是五-3 的最大采分点；译成因果直接丢 1 分。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-3",
+   "stem": "「外からの熱を遮ってくれるので、涼しく」这句，中文该怎么落地？",
+   "opts": [
+    "因为…（含受益），所以…",
+    "虽然…但是",
+    "如果…就"
+   ],
+   "ans": 0,
+   "exp": "「ので」因果＋「てくれる」受益：两层都要落地，只译“因为”会丢受益感。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-5",
+   "stem": "「つい敏感に感じてしまう」这句，中文该怎么落地？",
+   "opts": [
+    "让人…",
+    "不由得、忍不住…",
+    "…完了"
+   ],
+   "ans": 1,
+   "exp": "「てしまう」在此是“不由自主”，不是完了体；「させる」才是“让人”。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-4",
+   "stem": "「小さい子供でも覚えやすいものです」这句，中文该怎么落地？",
+   "opts": [
+    "…据说很容易记住",
+    "…是容易记住的东西",
+    "…本来就容易记住"
+   ],
+   "ans": 2,
+   "exp": "句末「ものです」＝本性、理所当然；“据说”是「そうです／らしい」。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-4",
+   "stem": "「色は心を左右する働きがあるということになります」这句，中文该怎么落地？",
+   "opts": [
+    "也就是说，…有…的作用",
+    "颜色据说有…的作用",
+    "颜色会变成…的作用"
+   ],
+   "ans": 0,
+   "exp": "「ということになる」＝归纳、下结论＝“也就是说”。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-4",
+   "stem": "「信号機は…巧みに利用したものだといえます」这句，中文该怎么落地？",
+   "opts": [
+    "红绿灯是利用…的东西",
+    "可以说，…正是巧妙利用了…",
+    "据说红绿灯利用了…"
+   ],
+   "ans": 1,
+   "exp": "「といえます」＝可以说，中文提句首；这是作者下判断，不是传闻。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-2",
+   "stem": "「早く冬休みが始まってほしいと思っています」这句，中文该怎么落地？",
+   "opts": [
+    "我希望寒假早点结束",
+    "我想让寒假早点开始",
+    "我盼着寒假早点开始"
+   ],
+   "ans": 2,
+   "exp": "「てほしい」＝希望事态发生，不是我让它发生；此句还要译出“一直”（思っている）。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-3",
+   "stem": "「この働きをうまく利用すれば、狭い部屋を広く見せることもできるので」这句，中文该怎么落地？",
+   "opts": [
+    "只要…就能…，所以…",
+    "如果…就…（不译ので）",
+    "虽然…但是…"
+   ],
+   "ans": 0,
+   "exp": "「ば…ので」＝条件＋因果叠加，两层都要译；只译条件会丢因果关系。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-4",
+   "stem": "「小さい子供でも覚えやすい」这句，中文该怎么落地？",
+   "opts": [
+    "小孩子也不",
+    "连小孩子都…",
+    "小孩子尚且如此"
+   ],
+   "ans": 1,
+   "exp": "「でも」＝极端例示“连…都”；“即使”需要让步后文。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-1",
+   "stem": "「日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした」这句，中文该怎么落地？",
+   "opts": [
+    "当…的时候是…",
+    "…的时候等，是大的分岔点",
+    "把两件事打包当话题：…都是大岔路口"
+   ],
+   "ans": 2,
+   "exp": "「などは」是打包、归纳成话题，不是“等等是”。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-1",
+   "stem": "「それぞれの分岐点において別の道を選択していたら、今日の私はない」这句，中文该怎么落地？",
+   "opts": [
+    "要是当时…就不会有今天的我了",
+    "如果…就没有今天的我",
+    "因为…所以没有今天的我"
+   ],
+   "ans": 0,
+   "exp": "反事实假设：中文需要“要是当时…就…了”的完整框架。"
+  },
+  {
+   "kind": "信号词公式",
+   "tag": "五-5",
+   "stem": "「混雑する時間帯には本を持ち歩かないようにしている」这句，中文该怎么落地？",
+   "opts": [
+    "…正在不…",
+    "…尽量地不…",
+    "像…一样不…"
+   ],
+   "ans": 1,
+   "exp": "「ようにしている」＝有意保持某种做法，不是比喻的“像…一样”。"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-1",
+   "stem": "下面哪一句是 5 分的满分译文？",
+   "opts": [
+    "年龄重叠的现在，回顾自己的过去一看，人生正是分岔点的轨迹啊，我重新强烈地感到。",
+    "上了年纪的今天，回顾自己的过去，我再次强烈地感到，人生真是由一个个岔路口组成的轨迹。",
+    "如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。"
+   ],
+   "ans": 2,
+   "exp": "满分：如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。（语气、逻辑、中文感都在 → 5/5）；合格：上了年纪的今天，回顾自己的过去，我再次强烈地感到，人生真是由一个个岔路口组成的轨迹。（通顺、信息全 → 4/5）；直译：年龄重叠的现在，回顾自己的过去一看，人生正是分岔点的轨迹啊，我重新强烈地感到。（词都对、句不像中文；「年龄重叠」「分岔点」露馅 → 约 2/5）"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-1",
+   "stem": "下面哪一句只是「照搬日语语序」的直译（约 2 分）？",
+   "opts": [
+    "有各种各样的分岔点，小分岔点的事情忘记了，但是认真苦恼的时候的事情想起来。",
+    "一生中岔路口无数，小的那些早已忘记，但当年为选择认真苦恼过的情形，我至今还记得。",
+    "人生中有过很多岔路口，小的那些已经忘了，但认真烦恼过的时刻我还记得。"
+   ],
+   "ans": 0,
+   "exp": "满分：一生中岔路口无数，小的那些早已忘记，但当年为选择认真苦恼过的情形，我至今还记得。（加了\"当年／情形\"，中文有画面 → 5/5）；合格：人生中有过很多岔路口，小的那些已经忘了，但认真烦恼过的时刻我还记得。（通顺、信息足 → 4/5）；直译：有各种各样的分岔点，小分岔点的事情忘记了，但是认真苦恼的时候的事情想起来。（三个\"的事情\"叠在一起，不像中文 → 2/5）　｜　提示：直译的特点是把日语的语序、被动态、抽象名词原样搬进中文。"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-1",
+   "stem": "下面哪一句是 5 分的满分译文？",
+   "opts": [
+    "选择日语学专业的时候，选择研究者道路的时候等，是大的分岔点。",
+    "当年选日语学专业、选走研究这条路，对我来说都是人生的大岔路口。",
+    "选择日语学专业、选择研究者道路，这些都是人生的大岔路口。"
+   ],
+   "ans": 1,
+   "exp": "满分：当年选日语学专业、选走研究这条路，对我来说都是人生的大岔路口。（加了\"当年／对我来说\"，自然 → 5/5）；合格：选择日语学专业、选择研究者道路，这些都是人生的大岔路口。（通顺 → 4/5）；直译：选择日语学专业的时候，选择研究者道路的时候等，是大的分岔点。（\"的时候等，是\"中文断裂 → 2/5）"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-1",
+   "stem": "下面哪一句只是「照搬日语语序」的直译（约 2 分）？",
+   "opts": [
+    "如果在每个岔路口都选了别的路，就没有今天的我。",
+    "要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。",
+    "在各个分岔点选择了别的道路的话，今天的我是不存在的。"
+   ],
+   "ans": 2,
+   "exp": "满分：要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。（反事实语气＋\"每一个\"＋中文收尾 → 5/5）；合格：如果在每个岔路口都选了别的路，就没有今天的我。（信息全、通顺 → 4.5/5）；直译：在各个分岔点选择了别的道路的话，今天的我是不存在的。（\"是不存在的\"太生硬 → 3/5）　｜　提示：直译的特点是把日语的语序、被动态、抽象名词原样搬进中文。"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-2",
+   "stem": "下面哪一句是 5 分的满分译文？",
+   "opts": [
+    "一闲下来，故乡就不由得浮现在眼前。",
+    "空闲的时候，我总会想起故乡。",
+    "在闲暇的时候，故乡被想起来。"
+   ],
+   "ans": 0,
+   "exp": "满分：一闲下来，故乡就不由得浮现在眼前。（补\"不由得\"＋\"浮现\"，自发感保住了 → 5/5）；合格：空闲的时候，我总会想起故乡。（转主动，正确 → 4/5）；直译：在闲暇的时候，故乡被想起来。（受身照搬＋\"被想起来\"不是中文 → 2/5）"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-2",
+   "stem": "下面哪一句只是「照搬日语语序」的直译（约 2 分）？",
+   "opts": [
+    "父母、同学、老师，每一个人都让我无比怀念。",
+    "父母也、同学也、老师也都很怀念。",
+    "父母、同学、老师，都让我怀念。"
+   ],
+   "ans": 1,
+   "exp": "满分：父母、同学、老师，每一个人都让我无比怀念。（加\"每一个人\"承接三重「も」 → 5/5）；合格：父母、同学、老师，都让我怀念。（主客关系对了 → 4.5/5）；直译：父母也、同学也、老师也都很怀念。（\"谁怀念？\"歧义，中文失败 → 2/5）　｜　提示：直译的特点是把日语的语序、被动态、抽象名词原样搬进中文。"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-2",
+   "stem": "下面哪一句是 5 分的满分译文？",
+   "opts": [
+    "我希望寒假早点开始。",
+    "早点寒假开始被希望着，我在想。",
+    "我天天盼着寒假早点开始。"
+   ],
+   "ans": 2,
+   "exp": "满分：我天天盼着寒假早点开始。（\"盼着\"对应「てほしい」，\"天天\"对应「思っている」的持续 → 5/5）；合格：我希望寒假早点开始。（正确但太平，少了\"盼\"的味道 → 3.5/5）；直译：早点寒假开始被希望着，我在想。（典型的机翻 → 1/5）"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-3",
+   "stem": "下面哪一句只是「照搬日语语序」的直译（约 2 分）？",
+   "opts": [
+    "话说回来，大家看着夜空中闪耀的霓虹灯，明明在同一个地方，因为红和黄看起来近，青和绿看起来远，所以觉得不可思议这样的经历有没有？",
+    "话说回来，大家有没有过这样的体会：望着夜空中闪烁的霓虹灯，明明都在同一个位置，红黄两色看着近，青绿两色看着远，心里直觉得不可思议？",
+    "大家有没有过这样的经历：看着夜空中的霓虹灯，明明在同一个位置，红的黄的看起来近，青的绿的看起来远，觉得很不可思议？"
+   ],
+   "ans": 0,
+   "exp": "满分：话说回来，大家有没有过这样的体会：望着夜空中闪烁的霓虹灯，明明都在同一个位置，红黄两色看着近，青绿两色看着远，心里直觉得不可思议？（\"体会／望着／看着近\"三处更贴中文 → 5/5）；合格：大家有没有过这样的经历：看着夜空中的霓虹灯，明明在同一个位置，红的黄的看起来近，青的绿的看起来远，觉得很不可思议？（主干提前，通顺 → 4/5）；直译：话说回来，大家看着夜空中闪耀的霓虹灯，明明在同一个地方，因为红和黄看起来近，青和绿看起来远，所以觉得不可思议这样的经历有没有？（读到最后才懂在问什么 → 2.5/5）　｜　提示：直译的特点是把日语的语序、被动态、抽象名词原样搬进中文。"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-3",
+   "stem": "下面哪一句是 5 分的满分译文？",
+   "opts": [
+    "这是因为，颜色里，根据色调和明亮的不同，有向前面跳出来看的颜色和向后面缩进去看的颜色。",
+    "这是因为，颜色会随色调与明暗的差异，分成两种：一种看上去向眼前突出（前进色），一种看上去向后退缩（后退色）。",
+    "这是因为颜色会因色调和明暗的不同，分成看起来向前突出的和看起来向后缩进的两种。"
+   ],
+   "ans": 1,
+   "exp": "满分：这是因为，颜色会随色调与明暗的差异，分成两种：一种看上去向眼前突出（前进色），一种看上去向后退缩（后退色）。（拆句＋术语 → 5/5）；合格：这是因为颜色会因色调和明暗的不同，分成看起来向前突出的和看起来向后缩进的两种。（通顺、信息全 → 4/5）；直译：这是因为，颜色里，根据色调和明亮的不同，有向前面跳出来看的颜色和向后面缩进去看的颜色。（\"跳出来看\"\"缩进去看\"生硬 → 3/5）"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-3",
+   "stem": "下面哪一句只是「照搬日语语序」的直译（约 2 分）？",
+   "opts": [
+    "如果善加利用这种作用，甚至可以让窄房间显得比实际宽敞，所以建筑设计师们在配色上想了很多办法。",
+    "只要善加利用这一特性，甚至能让狭小的房间看起来比实际更宽敞——正因如此，建筑设计师们才在配色上费尽心思、各显其能。",
+    "如果巧妙利用这个作用，狭窄的房间比实际宽地给看这件事也能做，所以建筑设计师等，在颜色的组合方法上各种凝聚功夫。"
+   ],
+   "ans": 2,
+   "exp": "满分：只要善加利用这一特性，甚至能让狭小的房间看起来比实际更宽敞——正因如此，建筑设计师们才在配色上费尽心思、各显其能。（因果用破折号挑明，结尾两个四字词 → 5/5）；合格：如果善加利用这种作用，甚至可以让窄房间显得比实际宽敞，所以建筑设计师们在配色上想了很多办法。（信息全、通顺 → 4/5）；直译：如果巧妙利用这个作用，狭窄的房间比实际宽地给看这件事也能做，所以建筑设计师等，在颜色的组合方法上各种凝聚功夫。（三处硬伤（给看／比实际宽地／凝聚功夫） → 2/5）　｜　提示：直译的特点是把日语的语序、被动态、抽象名词原样搬进中文。"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-4",
+   "stem": "下面哪一句是 5 分的满分译文？",
+   "opts": [
+    "然而，红灯表示\"停\"、黄灯表示\"注意\"、绿灯（青灯）表示\"行\"——这套含义全世界都一样，而且连小孩子都记得住。",
+    "然而，红绿灯的红灯表示\"停\"、黄灯表示\"注意\"、绿灯表示\"行\"，这是全世界通用的，连小孩子都很容易记住。",
+    "然而，信号机的红表示\"停止\"、黄表示\"注意\"、绿（青）表示\"前进\"的意思这件事，是万国共通，而且是小孩子也容易记住的东西。"
+   ],
+   "ans": 0,
+   "exp": "满分：然而，红灯表示\"停\"、黄灯表示\"注意\"、绿灯（青灯）表示\"行\"——这套含义全世界都一样，而且连小孩子都记得住。（破折号收拢三个引号＋\"连…都\" → 5/5）；合格：然而，红绿灯的红灯表示\"停\"、黄灯表示\"注意\"、绿灯表示\"行\"，这是全世界通用的，连小孩子都很容易记住。（通顺、信息全 → 4.5/5）；直译：然而，信号机的红表示\"停止\"、黄表示\"注意\"、绿（青）表示\"前进\"的意思这件事，是万国共通，而且是小孩子也容易记住的东西。（尾巴太日语 → 3/5）"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-4",
+   "stem": "下面哪一句只是「照搬日语语序」的直译（约 2 分）？",
+   "opts": [
+    "我们看到颜色，心里就会生出各种各样的感受。",
+    "我们，对看到的颜色持有各种各样的感觉。",
+    "我们看到颜色，会产生各种感受。"
+   ],
+   "ans": 1,
+   "exp": "满分：我们看到颜色，心里就会生出各种各样的感受。（补\"心里\"、用\"生出\" → 5/5）；合格：我们看到颜色，会产生各种感受。（通顺 → 4.5/5）；直译：我们，对看到的颜色持有各种各样的感觉。（\"持有感觉\"不像中文 → 3.5/5）　｜　提示：直译的特点是把日语的语序、被动态、抽象名词原样搬进中文。"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-4",
+   "stem": "下面哪一句是 5 分的满分译文？",
+   "opts": [
+    "反过来说，颜色，有左右我们的心的作用这件事会变成。",
+    "反过来说，也就是说，颜色具有左右我们心理的作用。",
+    "反过来说就是——颜色具有左右我们情绪的作用。"
+   ],
+   "ans": 2,
+   "exp": "满分：反过来说就是——颜色具有左右我们情绪的作用。（\"反过来说就是\"一气呵成 → 5/5）；合格：反过来说，也就是说，颜色具有左右我们心理的作用。（正确 → 4.5/5）；直译：反过来说，颜色，有左右我们的心的作用这件事会变成。（\"会变成\"错译 → 2/5）"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-4",
+   "stem": "下面哪一句只是「照搬日语语序」的直译（约 2 分）？",
+   "opts": [
+    "十字路口的信号机，像这样，把颜色对人间的心开始工作的这一点，巧妙地利用了的东西可以说。",
+    "可以说，十字路口的红绿灯，正是这样巧妙地利用了\"颜色能对人的心理起作用\"这一点。",
+    "十字路口的红绿灯，就是这样巧妙地利用了颜色会对人的心理起作用这一点。"
+   ],
+   "ans": 0,
+   "exp": "满分：可以说，十字路口的红绿灯，正是这样巧妙地利用了\"颜色能对人的心理起作用\"这一点。（\"可以说\"提前＋引号保留原句 → 5/5）；合格：十字路口的红绿灯，就是这样巧妙地利用了颜色会对人的心理起作用这一点。（正确、通顺 → 4/5）；直译：十字路口的信号机，像这样，把颜色对人间的心开始工作的这一点，巧妙地利用了的东西可以说。（三处硬伤 → 1.5/5）　｜　提示：直译的特点是把日语的语序、被动态、抽象名词原样搬进中文。"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-5",
+   "stem": "下面哪一句是 5 分的满分译文？",
+   "opts": [
+    "我是漫画家，所以对人的一点点动作和微小的姿势有好奇心。",
+    "我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。",
+    "我是漫画家，所以对人的细小动作和细微举止抱有好奇心。"
+   ],
+   "ans": 1,
+   "exp": "满分：我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。（\"不经意的\"\"总抱着\"更像随笔 → 5/5）；合格：我是漫画家，所以对人的细小动作和细微举止抱有好奇心。（正确、通顺 → 4.5/5）；直译：我是漫画家，所以对人的一点点动作和微小的姿势有好奇心。（\"一点点动作\"\"姿势\"两处不准 → 3/5）"
+  },
+  {
+   "kind": "满分择优",
+   "tag": "五-5",
+   "stem": "下面哪一句只是「照搬日语语序」的直译（约 2 分）？",
+   "opts": [
+    "所以我在国外一出错，马上就能比一般人更敏感地察觉到当地人对我的反应。",
+    "所以我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。",
+    "所以我一旦在国外失败，马上，那个国家的人们给我看的反应，比人更敏感地不由得感到好像。"
+   ],
+   "ans": 2,
+   "exp": "满分：所以我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。（てしまう＝不由自主；ようだ收在\"就会…\"的推测语气里 → 5/5）；合格：所以我在国外一出错，马上就能比一般人更敏感地察觉到当地人对我的反应。（信息全、通顺，但漏了「てしまう」和「ようだ」 → 3.5/5）；直译：所以我一旦在国外失败，马上，那个国家的人们给我看的反应，比人更敏感地不由得感到好像。（三处硬伤（给我看／比人／好像的位置） → 2/5）　｜　提示：直译的特点是把日语的语序、被动态、抽象名词原样搬进中文。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-1",
+   "stem": "如今年纪大了，回顾自己的过去，我再一次深切地感到：人生真的就是由一个个岔路口连成的轨迹啊。",
+   "opts": [
+    "年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。",
+    "いろいろな分岐点があり、小さな分岐点のことは忘れましたが、真剣に悩んだときのことを思い出します。",
+    "それぞれの分岐点において別の道を選択していたら、今日の私はないのです。"
+   ],
+   "ans": 0,
+   "exp": "原句：年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。　｜　口诀：「と」一落，先说内容再说\"感到\"；「まさに」＋感叹（なあ）＝\"真的就是……啊\"。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-1",
+   "stem": "一生中岔路口无数，小的那些早已忘记，但当年为选择认真苦恼过的情形，我至今还记得。",
+   "opts": [
+    "日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした。",
+    "いろいろな分岐点があり、小さな分岐点のことは忘れましたが、真剣に悩んだときのことを思い出します。",
+    "年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。"
+   ],
+   "ans": 1,
+   "exp": "原句：いろいろな分岐点があり、小さな分岐点のことは忘れましたが、真剣に悩んだときのことを思い出します。　｜　口诀：「小忘大记」——先把这组对比摆好，再填内容。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-1",
+   "stem": "当年选日语学专业、选走研究这条路，对我来说都是人生的大岔路口。",
+   "opts": [
+    "年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。",
+    "それぞれの分岐点において別の道を選択していたら、今日の私はないのです。",
+    "日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした。"
+   ],
+   "ans": 2,
+   "exp": "原句：日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした。　｜　口诀：「とき…などは」＝把例子打包当主语，中文用\"……这些，都是……\"。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-1",
+   "stem": "要是在每一个岔路口上我都选了另一条路，就不会有今天的我了。",
+   "opts": [
+    "それぞれの分岐点において別の道を選択していたら、今日の私はないのです。",
+    "日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした。",
+    "年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。"
+   ],
+   "ans": 0,
+   "exp": "原句：それぞれの分岐点において別の道を選択していたら、今日の私はないのです。　｜　口诀：「〜ていたら＋ない」＝反事实；中文必带\"要是…就不会…了\"。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-2",
+   "stem": "一闲下来，故乡就不由得浮现在眼前。",
+   "opts": [
+    "両親も、同級生も、先生もみんな懐かしいです。",
+    "暇な時には故郷が思い出されます。",
+    "早く冬休みが始まってほしいと思っています。"
+   ],
+   "ans": 1,
+   "exp": "原句：暇な時には故郷が思い出されます。　｜　口诀：自发受身＝\"不由得\"；主语从\"物\"换成\"我\"。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-2",
+   "stem": "父母、同学、老师，每一个人都让我无比怀念。",
+   "opts": [
+    "早く冬休みが始まってほしいと思っています。",
+    "暇な時には故郷が思い出されます。",
+    "両親も、同級生も、先生もみんな懐かしいです。"
+   ],
+   "ans": 2,
+   "exp": "原句：両親も、同級生も、先生もみんな懐かしいです。　｜　口诀：情感形容词的主语是\"对象\"，中文改成\"让人……\"。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-2",
+   "stem": "我天天盼着寒假早点开始。",
+   "opts": [
+    "早く冬休みが始まってほしいと思っています。",
+    "両親も、同級生も、先生もみんな懐かしいです。",
+    "暇な時には故郷が思い出されます。"
+   ],
+   "ans": 0,
+   "exp": "原句：早く冬休みが始まってほしいと思っています。　｜　口诀：「てほしい」＝盼／希望（事态）；「と思っている」＝一直这么想。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-3",
+   "stem": "话说回来，大家有没有过这样的体会：望着夜空中闪烁的霓虹灯，明明都在同一个位置，红黄两色看着近，青绿两色看着远，心里直觉得不可思议？",
+   "opts": [
+    "これは、色には、色合いや明るさの違いによって、手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです。",
+    "ところで、みなさんは、夜空に輝くネオンサインを見て、同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見えるので不思議に思ったというような経験はありませんか。",
+    "この働きをうまく利用すれば、狭い部屋を実際より広く見せるということもできるので、建築設計家などは、色の組み合わせ方にいろいろと工夫を凝らしています。"
+   ],
+   "ans": 1,
+   "exp": "原句：ところで、みなさんは、夜空に輝くネオンサインを見て、同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見えるので不思議に思ったというような経験はありませんか。　｜　口诀：长句先抓尾巴「経験はありませんか」，前面全用冒号倒出来；「のに」＝明明却。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-3",
+   "stem": "这是因为，颜色会随色调与明暗的差异，分成两种：一种看上去向眼前突出（前进色），一种看上去向后退缩（后退色）。",
+   "opts": [
+    "この働きをうまく利用すれば、狭い部屋を実際より広く見せるということもできるので、建築設計家などは、色の組み合わせ方にいろいろと工夫を凝らしています。",
+    "ところで、みなさんは、夜空に輝くネオンサインを見て、同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見えるので不思議に思ったというような経験はありませんか。",
+    "これは、色には、色合いや明るさの違いによって、手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです。"
+   ],
+   "ans": 2,
+   "exp": "原句：これは、色には、色合いや明るさの違いによって、手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです。　｜　口诀：「これは…ためです」＝这是因为；两个「と」＝两种，拆成\"一种…一种…\"。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-3",
+   "stem": "只要善加利用这一特性，甚至能让狭小的房间看起来比实际更宽敞——正因如此，建筑设计师们才在配色上费尽心思、各显其能。",
+   "opts": [
+    "この働きをうまく利用すれば、狭い部屋を実際より広く見せるということもできるので、建築設計家などは、色の組み合わせ方にいろいろと工夫を凝らしています。",
+    "これは、色には、色合いや明るさの違いによって、手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです。",
+    "ところで、みなさんは、夜空に輝くネオンサインを見て、同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見えるので不思議に思ったというような経験はありませんか。"
+   ],
+   "ans": 0,
+   "exp": "原句：この働きをうまく利用すれば、狭い部屋を実際より広く見せるということもできるので、建築設計家などは、色の組み合わせ方にいろいろと工夫を凝らしています。　｜　口诀：「見せる」＝使显得；「ば…ので」＝如果…所以…；主语提前。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-4",
+   "stem": "然而，红灯表示\"停\"、黄灯表示\"注意\"、绿灯（青灯）表示\"行\"——这套含义全世界都一样，而且连小孩子都记得住。",
+   "opts": [
+    "交差点の信号機は、このように、色が人間の心に働きかけるという点を、巧みに利用したものだといえます。",
+    "ところが、信号機の赤が「止まれ」、黄が「注意」、緑(青)が「進め」の意味を示すことは、万国共通ですし、小さい子供でも覚えやすいものです。",
+    "これはなぜでしょうか。"
+   ],
+   "ans": 1,
+   "exp": "原句：ところが、信号機の赤が「止まれ」、黄が「注意」、緑(青)が「進め」の意味を示すことは、万国共通ですし、小さい子供でも覚えやすいものです。　｜　口诀：三个引号原样搬；「でも」＝连…都；「ものです」＝本来就是。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-4",
+   "stem": "这是为什么呢？（可加\"这究竟是为什么呢？\"）",
+   "opts": [
+    "逆にいえば、色は、私たちの心を左右する働きがあるということになります。",
+    "私たちは、見た色に対してさまざまな感じを持ちます。",
+    "これはなぜでしょうか。"
+   ],
+   "ans": 2,
+   "exp": "原句：これはなぜでしょうか。　｜　口诀：设问句独立成句，问号不能省。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-4",
+   "stem": "我们看到颜色，心里就会生出各种各样的感受。",
+   "opts": [
+    "私たちは、見た色に対してさまざまな感じを持ちます。",
+    "これはなぜでしょうか。",
+    "ところが、信号機の赤が「止まれ」、黄が「注意」、緑(青)が「進め」の意味を示すことは、万国共通ですし、小さい子供でも覚えやすいものです。"
+   ],
+   "ans": 0,
+   "exp": "原句：私たちは、見た色に対してさまざまな感じを持ちます。　｜　口诀：「に対して」＝对…；「感じを持つ」＝生出感受。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-4",
+   "stem": "反过来说就是——颜色具有左右我们情绪的作用。",
+   "opts": [
+    "交差点の信号機は、このように、色が人間の心に働きかけるという点を、巧みに利用したものだといえます。",
+    "逆にいえば、色は、私たちの心を左右する働きがあるということになります。",
+    "私たちは、見た色に対してさまざまな感じを持ちます。"
+   ],
+   "ans": 1,
+   "exp": "原句：逆にいえば、色は、私たちの心を左右する働きがあるということになります。　｜　口诀：「ということになる」＝也就是说（放句首）。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-4",
+   "stem": "可以说，十字路口的红绿灯，正是这样巧妙地利用了\"颜色能对人的心理起作用\"这一点。",
+   "opts": [
+    "私たちは、見た色に対してさまざまな感じを持ちます。",
+    "これはなぜでしょうか。",
+    "交差点の信号機は、このように、色が人間の心に働きかけるという点を、巧みに利用したものだといえます。"
+   ],
+   "ans": 2,
+   "exp": "原句：交差点の信号機は、このように、色が人間の心に働きかけるという点を、巧みに利用したものだといえます。　｜　口诀：「働きかける」＝起作用；「という点」＝这一点；「といえます」＝可以说。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-5",
+   "stem": "我是一名漫画家，所以对别人那些不经意的动作、细微的举止，总抱着好奇心。",
+   "opts": [
+    "私はマンガ家なので、人のちょっとした動作や、わずかなしぐさに好奇心を持つ。",
+    "だから私が外国で失敗をすると、すぐ、その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ。",
+    "読書をする人、音楽を聴く人、居眠りをする人など、過ごし方はさまざまだ。"
+   ],
+   "ans": 0,
+   "exp": "原句：私はマンガ家なので、人のちょっとした動作や、わずかなしぐさに好奇心を持つ。　｜　口诀：「ちょっとした／わずかな」＝两个不同的中文词；「しぐさ」＝举止。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-5",
+   "stem": "所以我在国外一出错，马上就会不由自主地、比别人更敏感地察觉到当地人对我表现出的反应。",
+   "opts": [
+    "交差点の信号機は、このように、色が人間の心に働きかけるという点を、巧みに利用したものだといえます。",
+    "だから私が外国で失敗をすると、すぐ、その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ。",
+    "私はマンガ家なので、人のちょっとした動作や、わずかなしぐさに好奇心を持つ。"
+   ],
+   "ans": 1,
+   "exp": "原句：だから私が外国で失敗をすると、すぐ、その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ。　｜　口诀：見せる＝表现出；てしまう＝不由自主；ようだ＝就会（似乎）；一个\"我\"贯穿到底。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-6",
+   "stem": "在都市的电车里，很多人都用书或手机打发时间。",
+   "opts": [
+    "私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある。",
+    "ただ、混んだ電車では集中できないので、混雑する時間帯には本を持ち歩かないようにしている。",
+    "都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている。"
+   ],
+   "ans": 2,
+   "exp": "原句：都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-6",
+   "stem": "有读书的，有听音乐的，也有打瞌睡的——打发时间的方式各种各样。",
+   "opts": [
+    "読書をする人、音楽を聴く人、居眠りをする人など、過ごし方はさまざまだ。",
+    "都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている。",
+    "私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある。"
+   ],
+   "ans": 0,
+   "exp": "原句：読書をする人、音楽を聴く人、居眠りをする人など、過ごし方はさまざまだ。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-6",
+   "stem": "我在电车里看书时，有时在到站之前就能把一本书读完。",
+   "opts": [
+    "都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている。",
+    "私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある。",
+    "ただ、混んだ電車では集中できないので、混雑する時間帯には本を持ち歩かないようにしている。"
+   ],
+   "ans": 1,
+   "exp": "原句：私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある。"
+  },
+  {
+   "kind": "回译定位",
+   "tag": "五-6",
+   "stem": "不过，拥挤的电车里没法集中注意力，所以高峰时段我尽量不带书出门。",
+   "opts": [
+    "私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある。",
+    "都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている。",
+    "ただ、混んだ電車では集中できないので、混雑する時間帯には本を持ち歩かないようにしている。"
+   ],
+   "ans": 2,
+   "exp": "原句：ただ、混んだ電車では集中できないので、混雑する時間帯には本を持ち歩かないようにしている。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-1",
+   "stem": "年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。",
+   "opts": [
+    "私は強く感じます",
+    "（私は）好奇心を持つ",
+    "（私は）思い出します"
+   ],
+   "ans": 0,
+   "exp": "主干是「私は強く感じます」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-1",
+   "stem": "いろいろな分岐点があり、小さな分岐点のことは忘れましたが、真剣に悩んだときのことを思い出します。",
+   "opts": [
+    "私は強く感じます",
+    "（私は）思い出します",
+    "私たちは感じを持ちます"
+   ],
+   "ans": 1,
+   "exp": "主干是「（私は）思い出します」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-1",
+   "stem": "日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした。",
+   "opts": [
+    "信号機は…利用したものだといえます",
+    "色は…働きがあるということになります",
+    "〜ときなどは、大きな分岐点でした"
+   ],
+   "ans": 2,
+   "exp": "主干是「〜ときなどは、大きな分岐点でした」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-1",
+   "stem": "それぞれの分岐点において別の道を選択していたら、今日の私はないのです。",
+   "opts": [
+    "今日の私はないのです",
+    "私は強く感じます",
+    "経験はありませんか"
+   ],
+   "ans": 0,
+   "exp": "主干是「今日の私はないのです」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-2",
+   "stem": "暇な時には故郷が思い出されます。",
+   "opts": [
+    "私は強く感じます",
+    "故郷が思い出されます",
+    "（私は）好奇心を持つ"
+   ],
+   "ans": 1,
+   "exp": "主干是「故郷が思い出されます」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-2",
+   "stem": "両親も、同級生も、先生もみんな懐かしいです。",
+   "opts": [
+    "（私は）〜てほしいと思っています",
+    "〜ことは、万国共通ですし、覚えやすいものです",
+    "両親も、同級生も、先生もみんな懐かしいです"
+   ],
+   "ans": 2,
+   "exp": "主干是「両親も、同級生も、先生もみんな懐かしいです」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-2",
+   "stem": "早く冬休みが始まってほしいと思っています。",
+   "opts": [
+    "（私は）〜てほしいと思っています",
+    "色は…働きがあるということになります",
+    "両親も、同級生も、先生もみんな懐かしいです"
+   ],
+   "ans": 0,
+   "exp": "主干是「（私は）〜てほしいと思っています」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-3",
+   "stem": "ところで、みなさんは、夜空に輝くネオンサインを見て、同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見えるので不思議に思ったというような経験はありませんか。",
+   "opts": [
+    "私は強く感じます",
+    "経験はありませんか",
+    "（私は）好奇心を持つ"
+   ],
+   "ans": 1,
+   "exp": "主干是「経験はありませんか」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-3",
+   "stem": "これは、色には、色合いや明るさの違いによって、手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです。",
+   "opts": [
+    "経験はありませんか",
+    "私は強く感じます",
+    "これは…ためです"
+   ],
+   "ans": 2,
+   "exp": "主干是「これは…ためです」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-3",
+   "stem": "この働きをうまく利用すれば、狭い部屋を実際より広く見せるということもできるので、建築設計家などは、色の組み合わせ方にいろいろと工夫を凝らしています。",
+   "opts": [
+    "建築設計家は工夫を凝らしています",
+    "両親も、同級生も、先生もみんな懐かしいです",
+    "信号機は…利用したものだといえます"
+   ],
+   "ans": 0,
+   "exp": "主干是「建築設計家は工夫を凝らしています」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-4",
+   "stem": "ところが、信号機の赤が「止まれ」、黄が「注意」、緑(青)が「進め」の意味を示すことは、万国共通ですし、小さい子供でも覚えやすいものです。",
+   "opts": [
+    "〜ときなどは、大きな分岐点でした",
+    "〜ことは、万国共通ですし、覚えやすいものです",
+    "色は…働きがあるということになります"
+   ],
+   "ans": 1,
+   "exp": "主干是「〜ことは、万国共通ですし、覚えやすいものです」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-4",
+   "stem": "私たちは、見た色に対してさまざまな感じを持ちます。",
+   "opts": [
+    "経験はありませんか",
+    "（私は）好奇心を持つ",
+    "私たちは感じを持ちます"
+   ],
+   "ans": 2,
+   "exp": "主干是「私たちは感じを持ちます」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-4",
+   "stem": "逆にいえば、色は、私たちの心を左右する働きがあるということになります。",
+   "opts": [
+    "色は…働きがあるということになります",
+    "両親も、同級生も、先生もみんな懐かしいです",
+    "（私は）反応を感じてしまうようだ"
+   ],
+   "ans": 0,
+   "exp": "主干是「色は…働きがあるということになります」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-4",
+   "stem": "交差点の信号機は、このように、色が人間の心に働きかけるという点を、巧みに利用したものだといえます。",
+   "opts": [
+    "色は…働きがあるということになります",
+    "信号機は…利用したものだといえます",
+    "建築設計家は工夫を凝らしています"
+   ],
+   "ans": 1,
+   "exp": "主干是「信号機は…利用したものだといえます」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-5",
+   "stem": "私はマンガ家なので、人のちょっとした動作や、わずかなしぐさに好奇心を持つ。",
+   "opts": [
+    "今日の私はないのです",
+    "故郷が思い出されます",
+    "（私は）好奇心を持つ"
+   ],
+   "ans": 2,
+   "exp": "主干是「（私は）好奇心を持つ」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-5",
+   "stem": "だから私が外国で失敗をすると、すぐ、その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ。",
+   "opts": [
+    "（私は）反応を感じてしまうようだ",
+    "（私は）〜てほしいと思っています",
+    "信号機は…利用したものだといえます"
+   ],
+   "ans": 0,
+   "exp": "主干是「（私は）反応を感じてしまうようだ」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-6",
+   "stem": "都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている。",
+   "opts": [
+    "私は電車の中で本を読むと、｜目的地に着くまでに｜一冊の本を読み終えることもある",
+    "都会の電車の中では、｜多くの人が本や携帯電話で｜時間を過ごしている",
+    "ただ、混んだ電車では集中できないので、｜混雑する時間帯には｜本を持ち歩かないようにしている"
+   ],
+   "ans": 1,
+   "exp": "主干是「都会の電車の中では、｜多くの人が本や携帯電話で｜時間を過ごしている」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-6",
+   "stem": "読書をする人、音楽を聴く人、居眠りをする人など、過ごし方はさまざまだ。",
+   "opts": [
+    "両親も、同級生も、先生もみんな懐かしいです",
+    "〜ことは、万国共通ですし、覚えやすいものです",
+    "読書をする人、音楽を聴く人、居眠りをする人など、｜過ごし方はさまざまだ"
+   ],
+   "ans": 2,
+   "exp": "主干是「読書をする人、音楽を聴く人、居眠りをする人など、｜過ごし方はさまざまだ」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-6",
+   "stem": "私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある。",
+   "opts": [
+    "私は電車の中で本を読むと、｜目的地に着くまでに｜一冊の本を読み終えることもある",
+    "両親も、同級生も、先生もみんな懐かしいです",
+    "〜ことは、万国共通ですし、覚えやすいものです"
+   ],
+   "ans": 0,
+   "exp": "主干是「私は電車の中で本を読むと、｜目的地に着くまでに｜一冊の本を読み終えることもある」。先找谓语，其余成分都是挂在骨架上的肉。"
+  },
+  {
+   "kind": "主干识别",
+   "tag": "五-6",
+   "stem": "ただ、混んだ電車では集中できないので、混雑する時間帯には本を持ち歩かないようにしている。",
+   "opts": [
+    "両親も、同級生も、先生もみんな懐かしいです",
+    "ただ、混んだ電車では集中できないので、｜混雑する時間帯には｜本を持ち歩かないようにしている",
+    "都会の電車の中では、｜多くの人が本や携帯電話で｜時間を過ごしている"
+   ],
+   "ans": 1,
+   "exp": "主干是「ただ、混んだ電車では集中できないので、｜混雑する時間帯には｜本を持ち歩かないようにしている」。先找谓语，其余成分都是挂在骨架上的肉。"
+  }
+ ]
+}

@@ -404,6 +404,56 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
 @media print{.ap-legend,.ap-nav,.ap-filters,.apd,.apd-mask{display:none!important}.ap-text .asent{background:none!important;box-shadow:none!important}.apt{background:none!important;border-bottom:1px solid #999!important}}
 </style>
 
+<style id="mob-fix">
+/* ── 手机适配（由 scripts/mobile_fix.py 注入，勿手改，改脚本后重跑） ── */
+@media (max-width: 760px){
+  /* 1) 宽表格 → 卡片行：不再左右滑动 */
+  .tw{overflow-x:visible !important;border:0 !important;border-radius:0 !important;margin:10px 0 !important}
+  table,table[data-cards]{min-width:0 !important;max-width:100% !important;
+    display:block;width:100%;border-collapse:collapse}
+  table[data-cards] thead{display:none}
+  table[data-cards] tbody{display:block;width:100%}
+  table[data-cards] tr{display:block;width:100%;box-sizing:border-box;
+    border:1px solid var(--line,#e3e7f2);border-radius:12px;background:#fff;
+    padding:8px 10px;margin:0 0 8px 0}
+  table[data-cards] td{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px;
+    width:100% !important;box-sizing:border-box;border:0 !important;padding:2px 0 !important;
+    font-size:14.5px;line-height:1.7;text-align:left !important;white-space:normal !important}
+  table[data-cards] td[data-l]:not([data-l=""])::before{
+    content:attr(data-l);font-size:11px;font-weight:700;letter-spacing:.02em;
+    color:#98a1b6;padding-top:3px}
+  table[data-cards] td:first-child{display:block;font-weight:700;color:#2c3550;
+    font-size:15px;margin-bottom:2px}
+  table[data-cards] td:first-child::before{display:block;color:#b3bbd0;margin-bottom:1px;padding-top:0}
+
+  /* 2) 长串（URL / 代码 / 假名长词）允许断行，别把版心撑宽 */
+  body{overflow-wrap:anywhere}
+  code,pre,kbd,samp{white-space:pre-wrap !important;overflow-wrap:anywhere}
+  pre{max-width:100%;overflow-x:auto}
+
+  /* 3) 可点区域够大 + 正文字号适合拇指阅读 */
+  .p{margin:10px 0}
+  a.chip,.seek,.pill,.deep{min-height:0}
+  .seek{padding:2px 7px}
+  input,button,select,textarea{font-size:16px}   /* 避免 iOS 聚焦时自动放大 */
+  .topbar,.mob-modes{gap:6px}
+
+  /* 4) 侧栏抽屉化：默认不占位，点 ☰ 才出现 */
+  .sidebar{position:fixed !important;left:0;top:0;bottom:0;z-index:60;
+    transform:translateX(-100%);transition:transform .22s ease;
+    box-shadow:0 8px 40px rgba(16,24,48,.25)}
+  .sidebar.open{transform:none}
+  .nav-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+  /* 5) 正文两栏/粘性元素在窄屏一律单列 */
+  .cols,.grid2,.two-col{display:block !important}
+  .sticky{position:static !important}
+}
+@media (max-width: 420px){
+  table[data-cards] td{font-size:14px}
+  body{font-size:15px}
+}
+</style>
 </head>
 <body class="vf-mode-off">
 <div class="mask" id="mask"></div>
@@ -455,6 +505,7 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
       <a class="ov-btn" href="yakuchu.html">🈶 日译中心路 · 老师点名五段</a>
       <a class="ov-btn" href="kaochang.html">🖊 考场速写本 · 五题全答案（照抄版＋朗读）</a>
       <a class="ov-btn" href="final.html">🎯 最终卷 · 全解（速记／标准／深入 · 含老师口述译文）</a>
+      <a class="ov-btn" href="lessons.html">📚 12 节课 · 按复习课口径注解（考点深链）</a>
       <div class="side-tools">
         <button class="ov-btn" id="calBtn2">🗓 任意日期</button>
         <button class="ov-btn" id="searchBtn2">🔍 知识搜索</button>
