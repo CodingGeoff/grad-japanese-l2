@@ -117,6 +117,7 @@ bash scripts/deploy-netlify.sh      # 一条命令发到 Netlify（免费版即�
   - 自检项：`window.PLAN` 数据、音色清单、课文、考点、`voiceManifest`、`GJ_AUDIO_UI`（朗读控件是否已加载）、页面 `<audio>` 数量、音频 HEAD 可达性、Cache Storage、Service Worker、本地数据。只有带 `<meta name="gj-audio-ui">` / `gj-needs-plan` 的页面才检查对应项，避免单文件页误报。
 - **语法全书：点日文句子看满分译文**（`scripts/build-grammar-page.py` 后处理）：195 句每一句都变成可点块——日文句子点一下就展开「✅ 标准满分译文」（金色卡片），再点收起；`切块`/`心路` 原样保留，译文只是从原来的 `<li>` 挪进折叠面板，**内容一字不删**（打印时自动全部展开）。
   - 侧栏「满分译文自测：已看 n / 195 句」进度存 `gj_gm_seen`（一键修复不清理），另有「全部展开 / 全部收起 / 重置进度」三个按钮；深链 `grammar.html?gm=S12` 可直接展开某句。
+- **考点标注 · 圈点勾画：点句子看满分译文**（`docs/fullmark-translations.js`，由 `scripts/build-fullmark-translations.py` 从《标准满分日译中译文_纯中文.md》导出并校验 24/31/34/17/9/20/23/33 句与 `lessons.js` 逐篇对齐）：单篇标注页每句都带一个折叠的「✅ 标准满分译文」，点句子展开/再点收起；**点彩色划线或蓝色段落仍然是原来的详情抽屉**（不抢点击）；导航条「🈶 译文：开/关」可一键全展开（状态存 `gj_ap_tr`，一键修复不清），打印时译文自动全部显示。顺带「课文全文」页的中文译文也优先改用这套满分译文。
 - 一键重建：`bash scripts/rebuild-docs.sh`（生成 5 页 → 切音频 → 手机适配 → 注入 repair.js）。
 
 ## 📝 计划 / 待补

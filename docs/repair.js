@@ -22,7 +22,7 @@
 (function () {
   'use strict';
 
-  var REPAIR_VERSION = '2026-12-25c';       /* 注入脚本会读这一行来打 ?v= 版本号 */
+  var REPAIR_VERSION = '2026-12-25d';       /* 注入脚本会读这一行来打 ?v= 版本号 */
 
   /* ---------- 小工具 ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -103,6 +103,10 @@
       if (P.lessons) add('课文 PLAN.lessons', cnt(P.lessons) > 0, cnt(P.lessons) + ' 篇');
       if (P.examPts) add('考点 PLAN.examPts', cnt(P.examPts) > 0, cnt(P.examPts) + ' 处');
       if (P.voiceManifest) add('音频清单 voiceManifest', true, Object.keys(P.voiceManifest).length + ' 个版本');
+      if (P.fullmark) add('满分译文 PLAN.fullmark', cnt(P.fullmark) > 0,
+        Object.keys(P.fullmark).filter(function (k) { return k.indexOf('_') !== 0; }).length + ' 份 · ' +
+        Object.keys(P.fullmark).filter(function (k) { return k.indexOf('_') !== 0 && Array.isArray(P.fullmark[k]); })
+          .reduce(function (n, k) { return n + P.fullmark[k].length; }, 0) + ' 句');
     }
 
     /* 朗读 UI：只在本页「本来就有朗读」的页面上检查（页面 <meta name="gj-audio-ui" content="v1">） */

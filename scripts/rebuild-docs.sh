@@ -33,6 +33,10 @@ if [ ! -f docs/audio/clips/index.json ] || [ "${FORCE_CLIPS:-0}" = "1" ]; then
   run clips 'python3 scripts/clip_audio.py'
 fi
 
+# 满分译文数据（考点标注 / 课文全文 的「点句子看译文」用）
+echo -n '▶ fullmark '
+python3 scripts/build-fullmark-translations.py | tail -1
+
 # 最后一步：手机适配（幂等，可重复跑）
 echo -n '▶ mobile   '
 python3 scripts/mobile_fix.py docs/index.html docs/final.html docs/lessons.html \

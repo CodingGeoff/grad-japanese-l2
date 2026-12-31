@@ -77,7 +77,8 @@ body{font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Micro
 .nb.today{background:var(--accent);border-color:var(--accent);color:#fff}
 .nb.today:hover{background:#3f6af0;color:#fff}
 .nb.icon{padding:7px 10px;font-size:15.5px;line-height:1}
-.side-tools{display:flex;gap:8px}
+.side-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side-tools #repairBtn{grid-column:1/-1}
 .side-tools .ov-btn{margin-bottom:10px;padding:9px 11px;font-size:13px;justify-content:center;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cdd3e6}
 .side-tools .ov-btn:hover{background:rgba(79,124,255,.3);color:#fff}
 
@@ -560,6 +561,7 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
 <script src="data.js"></script>
 <script src="lessons.js"></script>
 <script src="lesson-translations.js"></script>
+<script src="fullmark-translations.js"></script>
 <script src="exam-points.js"></script>
 <script>
 (function(){
@@ -1092,6 +1094,9 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
                         ['ex','官方例题'],['ext','自编题（读解/课外段）'],['note','备注'],['duty','考务']];
   let apAnnotOn = true;
   try { apAnnotOn = localStorage.getItem('apAnnot') !== '0'; } catch(e){}
+  /* 考点标注：中文译文总开关（点句子也能单句切换）；状态存 gj_ap_tr，一键修复不清 */
+  let apTrOn = false;
+  try { apTrOn = localStorage.getItem('gj_ap_tr') === '1'; } catch(e){}
   function apApplyOn(){ document.body.classList.toggle('annot-off', !apAnnotOn); }
 
   /* plain-text 映射：跳过注音 rt 与变位装饰，建立 plain→html 下标 */
@@ -1292,12 +1297,19 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
     const segList=Object.values(segRanges);
     const wordAnns=mine.filter(x=>x.anchor && x.sent!=null && x.kind!=='seg')
       .map(x=>({id:x.id, sent:x.sent, anchor:x.anchor, kcls:AP_KCLS[x.kind]||'kg'}));
+    /* 满分译文：优先用《标准满分日译中译文》195 句（docs/fullmark-translations.js），
+       没有就退回 lessonTranslations 的中文，再没有就明说没有——不做无声失败。 */
+    const FM=(P.fullmark||{})[lid]||null;
+    const TRS=(P.lessonTranslations||{})[L.id]||[];
+    const cnOf=i=>(FM&&FM[i]) || (TRS[i]&&TRS[i].cn) || '';
     const html=L.sents.map((raw,i)=>{
       const sg=segList.find(g=>i>=g.s && i<g.s+g.n);
       const h=apWrap(raw, wordAnns.filter(a=>a.sent===i));
       const cls='asent'+(sg?' inseg':'');
       const aid=sg?` data-aid="${sg.ids.join(' ')}"`:'';
-      return `<div class="${cls}"${aid}>${h}</div>`;
+      const cn=cnOf(i);
+      const tr=`<div class="asent-tr" hidden><span class="asent-trtag">✅ 标准满分译文</span><span class="asent-trtxt">${escHtml(cn||'（这句暂无满分译文）')}</span></div>`;
+      return `<div class="${cls}"${aid} data-si="${i}">${h}${tr}</div>`;
     }).join('');
     const prev=k>0?LESSONS[k-1]:null, next=k<LESSONS.length-1?LESSONS[k+1]:null;
     c.innerHTML=`
@@ -1306,12 +1318,30 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
         ${prev?`<button class="ap-back" data-go="${escHtml(EXAM_ORDER[k-1])}">‹ ${escHtml(prev.title)}</button>`:''}
         ${next?`<button class="ap-back" data-go="${escHtml(EXAM_ORDER[k+1])}">${escHtml(next.title)} ›</button>`:''}
         <span class="ap-count">✒️ 本篇 ${mine.length} 处 · 荧光＝词｜红＝句型｜紫＝中译日｜蓝底＝翻译段</span>
-        <button class="lbtn" id="apToggle" style="margin-left:auto">${apAnnotOn?'🖍 高亮：开':'🖍 高亮：关'}</button>
+        <button class="lbtn" id="apTr" aria-pressed="${apTrOn?'true':'false'}">${apTrOn?'🈶 译文：开':'🈶 译文：关'}</button>
+        <button class="lbtn" id="apToggle">${apAnnotOn?'🖍 高亮：开':'🖍 高亮：关'}</button>
       </div>
       ${audioBlockHtml(L.id, L.audio)}
+      <div class="ap-hint">👆 点任意句子 → 看<span>标准满分译文</span>（再点收起）｜点彩色划线 / 蓝色段落 → 看考点与考题</div>
       <div class="ap-text">${html}</div>`;
     document.getElementById('apBack').onclick=()=>renderAnnot('texts');
-    bindLessonAudio(c, L.id);   /* 考点标注页也有朗读：与「课文全文」同一套音色/倍速 */
+    bindLessonAudio(c, L.id);
+    /* 点句子 → 展开/收起「标准满分译文」；点在划线/段落（data-aid）上仍然走详情抽屉 */
+    const setAllTr=on=>c.querySelectorAll('.asent-tr').forEach(d=>{ d.hidden=!on; d.parentElement.classList.toggle('tr-open', on); });
+    const trBtn=document.getElementById('apTr');
+    if(trBtn) trBtn.onclick=()=>{ apTrOn=!apTrOn;
+      try{localStorage.setItem('gj_ap_tr',apTrOn?'1':'0');}catch(e){}
+      trBtn.textContent=apTrOn?'🈶 译文：开':'🈶 译文：关';
+      trBtn.setAttribute('aria-pressed', apTrOn?'true':'false');
+      setAllTr(apTrOn); };
+    if(apTrOn) setAllTr(true);
+    c.querySelectorAll('.asent[data-si]').forEach(el=>{
+      el.addEventListener('click', e=>{
+        if(e.target.closest('[data-aid]')) return;      /* 划线 → 详情抽屉，不抢点击 */
+        const tr=el.querySelector('.asent-tr'); if(!tr) return;
+        tr.hidden=!tr.hidden; el.classList.toggle('tr-open', !tr.hidden);
+      });
+    });   /* 考点标注页也有朗读：与「课文全文」同一套音色/倍速 */
     c.querySelectorAll('[data-go]').forEach(b=>{ b.onclick=()=>renderAnnotText(b.dataset.go); });
     const tg=document.getElementById('apToggle');
     if(tg) tg.onclick=()=>{ apAnnotOn=!apAnnotOn; try{localStorage.setItem('apAnnot',apAnnotOn?'1':'0');}catch(e){}
@@ -1594,7 +1624,8 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
     document.getElementById('chips').innerHTML =
       `<span class="chip txt">${escHtml(l.unit)}</span><span class="chip new">${escHtml(l.cn)}</span>`;
     const translations=(P.lessonTranslations || {})[id] || [];
-    const rows = l.sents.map((s,i) => `<div class="sent"><span class="si">${String(i+1).padStart(2,'0')}</span><div class="sent-body"><div class="sent-jp">${s}</div><div class="sent-cn" hidden>${escHtml(translations[i]?.cn || '暂无译文')}</div></div></div>`).join('');
+    const fmTr=(P.fullmark||{})[id.replace(/^L0(\d)-R/,'$1-')]||null;   /* 标准满分译文（优先） */
+    const rows = l.sents.map((s,i) => `<div class="sent"><span class="si">${String(i+1).padStart(2,'0')}</span><div class="sent-body"><div class="sent-jp">${s}</div><div class="sent-cn" hidden>${escHtml((fmTr&&fmTr[i]) || translations[i]?.cn || '暂无译文')}</div></div></div>`).join('');
     c.innerHTML = `<div class="phase-banner phase-study">${escHtml(l.unit)} · ${escHtml(l.no)}</div>
       <button class="lesson-back" id="lessonBack">← 返回 8 篇课文一览</button>
       <div class="lesson-unit">${escHtml(l.unit)} · ${escHtml(l.no)}</div>
@@ -1749,6 +1780,6 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
   });
 })();
 </script>
-<script src="repair.js?v=2026-12-25c" defer></script>
+<script src="repair.js?v=2026-12-25d" defer></script>
 </body>
 </html>
