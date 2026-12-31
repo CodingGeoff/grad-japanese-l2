@@ -448,6 +448,17 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
   /* 5) 正文两栏/粘性元素在窄屏一律单列 */
   .cols,.grid2,.two-col{display:block !important}
   .sticky{position:static !important}
+
+  /* 6) 朗读条：音色独占一行、倍速一行横滑（不在窄屏折成三排） */
+  .lesson-audio,.ap-audio{flex-direction:column;align-items:stretch;gap:8px}
+  .la-main{width:100%}
+  .voice-row{flex-wrap:wrap;gap:6px}
+  .voice-sel{flex:1 1 100%;max-width:none}
+  .speed-group{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+    padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .speed-group::-webkit-scrollbar{display:none}
+  .speed-group .speed-btn{flex:0 0 auto}
+  .ap-audio{margin:10px 0 14px}
 }
 @media (max-width: 420px){
   table[data-cards] td{font-size:14px}
@@ -961,11 +972,33 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
       return true;
     }catch(e){ return false; }
   }
-  function wireLessonAudio(lessonId){
-    const audio=document.getElementById('lessonAudio'), sel=document.getElementById('voiceSel'),
-          speed=document.getElementById('lessonSpeed'), dl=document.getElementById('dlLink'),
-          note=document.getElementById('sysNote'), sysPlay=document.getElementById('sysPlay'),
-          sysStop=document.getElementById('sysStop');
+  /* 朗读播放器：一套 HTML + 一套绑定逻辑。
+     原来只服务「课文全文」的单页（靠固定 id）；现在改成按容器绑定（data-audio-*），
+     「考点标注」每一课也能各放一个，互不干扰。 */
+  const SYS_NOTE = 'ℹ 系统朗读用本机自带日语音色（iPhone／iPad：Kyōko・Otoya；Android：Google 日本語），随系统设置，不能下载文件。';
+  function audioBlockHtml(lessonId, src){
+    const s = src || voiceFile(getSavedVoice(), lessonId) || `audio/${lessonId}.mp3`;
+    return `<div class="lesson-audio ap-audio"><span style="font-size:13px;color:var(--muted);white-space:nowrap">🎧 朗读</span>
+        <div class="la-main">
+          <div class="voice-row">
+            <select class="voice-sel" data-audio-sel aria-label="选择音色"></select>
+            <div class="speed-group" data-audio-speed role="group" aria-label="播放速度"></div>
+            <button class="lbtn" data-audio-sysplay hidden>▶︎ 朗读</button>
+            <button class="lbtn" data-audio-sysstop hidden>⏹ 停止</button>
+            <a class="lbtn" data-audio-dl href="${escHtml(s)}" download>⬇ 下载</a>
+          </div>
+          <audio data-audio controls preload="none" src="${escHtml(src || ('audio/'+lessonId+'.mp3'))}"></audio>
+          <div class="sys-note" data-audio-note hidden>${SYS_NOTE}</div>
+        </div>
+      </div>`;
+  }
+  function bindLessonAudio(root, lessonId){
+    const scope = root || document;
+    const q = sel => scope.querySelector(sel);
+    const audio=q('[data-audio]')||q('#lessonAudio'), sel=q('[data-audio-sel]')||q('#voiceSel'),
+          speed=q('[data-audio-speed]')||q('#lessonSpeed'), dl=q('[data-audio-dl]')||q('#dlLink'),
+          note=q('[data-audio-note]')||q('#sysNote'), sysPlay=q('[data-audio-sysplay]')||q('#sysPlay'),
+          sysStop=q('[data-audio-sysstop]')||q('#sysStop');
     if(!audio || !sel) return;
     const voices=window.PLAN.voices||[];
     sel.innerHTML = voices.map(v=>{
@@ -1001,6 +1034,7 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
     audio.addEventListener('loadedmetadata', ()=>{ try{ audio.playbackRate = getRate(); }catch(e){} });
     applyVoice();
   }
+  function wireLessonAudio(lessonId){ bindLessonAudio(document, lessonId); }
   const daySpeakBlock = (id) => {
     if(!id || id<1 || id>24) return '';
     const f = 'D'+String(id).padStart(2,'0');
@@ -1263,8 +1297,10 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
         <span class="ap-count">✒️ 本篇 ${mine.length} 处 · 荧光＝词｜红＝句型｜紫＝中译日｜蓝底＝翻译段</span>
         <button class="lbtn" id="apToggle" style="margin-left:auto">${apAnnotOn?'🖍 高亮：开':'🖍 高亮：关'}</button>
       </div>
+      ${audioBlockHtml(L.id, L.audio)}
       <div class="ap-text">${html}</div>`;
     document.getElementById('apBack').onclick=()=>renderAnnot('texts');
+    bindLessonAudio(c, L.id);   /* 考点标注页也有朗读：与「课文全文」同一套音色/倍速 */
     c.querySelectorAll('[data-go]').forEach(b=>{ b.onclick=()=>renderAnnotText(b.dataset.go); });
     const tg=document.getElementById('apToggle');
     if(tg) tg.onclick=()=>{ apAnnotOn=!apAnnotOn; try{localStorage.setItem('apAnnot',apAnnotOn?'1':'0');}catch(e){}

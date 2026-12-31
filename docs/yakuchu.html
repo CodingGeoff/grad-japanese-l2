@@ -205,6 +205,17 @@ body.blind #main .bb.open,body.blind #main tr.open td:nth-child(2){filter:none;c
   /* 5) 正文两栏/粘性元素在窄屏一律单列 */
   .cols,.grid2,.two-col{display:block !important}
   .sticky{position:static !important}
+
+  /* 6) 朗读条：音色独占一行、倍速一行横滑（不在窄屏折成三排） */
+  .lesson-audio,.ap-audio{flex-direction:column;align-items:stretch;gap:8px}
+  .la-main{width:100%}
+  .voice-row{flex-wrap:wrap;gap:6px}
+  .voice-sel{flex:1 1 100%;max-width:none}
+  .speed-group{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;
+    padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .speed-group::-webkit-scrollbar{display:none}
+  .speed-group .speed-btn{flex:0 0 auto}
+  .ap-audio{margin:10px 0 14px}
 }
 @media (max-width: 420px){
   table[data-cards] td{font-size:14px}
