@@ -99,7 +99,6 @@ a{color:var(--accent);text-decoration:none}
 .gm-tr{margin:6px 0 8px;background:#fffaf0;border:1px solid #f0dcae;border-left:4px solid #d8a94a;
   border-radius:8px;padding:8px 12px;animation:gmIn .18s ease-out}
 @keyframes gmIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
-.gm-trtag{font-size:11.5px;font-weight:700;color:#97721f;margin-bottom:2px}
 .gm-trtxt{color:#1f2735;line-height:1.85}
 .gm-tools{margin:10px 0 4px;padding:9px 10px;border:1px solid #2c3a55;border-radius:10px;background:rgba(47,111,237,.1)}
 .gm-tools .cnt{font-size:12.3px;color:#cfdaf0;margin-bottom:6px}
@@ -222,8 +221,7 @@ def _mk_sent(m):
             f'<span class="gm-hint">点句子看满分译文</span></div>'
             f'<blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" '
             f'aria-label="展开这一句的满分译文">{jp}</blockquote>'
-            f'<div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div>'
-            f'<div class="gm-trtxt">{trtxt}</div></div>'
+            f'<div class="gm-tr" hidden><div class="gm-trtxt">{trtxt}</div></div>'
             f'<ul>{ul2}</ul></div>')
 body = SENT_BLOCK.sub(_mk_sent, body)
 print('可点句子块：', n_click)

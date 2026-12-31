@@ -258,6 +258,15 @@ body.vf-mode-chip .vf.tip-on::after,body.vf-mode-full .vf.tip-on::after{display:
 .lesson-src{font-size:12.5px;color:var(--muted);margin-top:6px}
 .lesson-back{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:4px 0;font-family:inherit}
 .lesson-back:hover{color:var(--accent)}
+/* 考点标注：点句子看满分译文（金色卡片，只放译文本身，不再加标签字） */
+.ap-text .asent{cursor:pointer;transition:background .15s}
+.ap-text .asent:hover{background:#f8fbff}
+.ap-text .asent.tr-open{background:#fbfcff}
+.asent-tr{margin:6px 0 5px;padding:7px 11px;background:#fffaf0;border:1px solid #f0dcae;
+  border-left:4px solid #d8a94a;border-radius:8px;font-size:13.8px;line-height:1.8;color:#1f2735;cursor:auto}
+.ap-hint{font-size:11.8px;color:#98a2b4;margin:8px 0 2px;line-height:1.6}
+.ap-hint span{color:#97721f;font-weight:700}
+@media print{.asent-tr[hidden]{display:block !important}.ap-hint{display:none}}
 .lesson-audio{display:flex;align-items:center;gap:10px;background:#f3f6ff;border:1px solid #dde7ff;border-radius:12px;padding:10px 12px;margin:12px 0}
 .lesson-audio audio{width:100%;height:40px}
 .la-main{flex:1;min-width:0}
@@ -1308,7 +1317,7 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
       const cls='asent'+(sg?' inseg':'');
       const aid=sg?` data-aid="${sg.ids.join(' ')}"`:'';
       const cn=cnOf(i);
-      const tr=`<div class="asent-tr" hidden><span class="asent-trtag">✅ 标准满分译文</span><span class="asent-trtxt">${escHtml(cn||'（这句暂无满分译文）')}</span></div>`;
+      const tr=`<div class="asent-tr" hidden><span class="asent-trtxt">${escHtml(cn||'（这句暂无满分译文）')}</span></div>`;
       return `<div class="${cls}"${aid} data-si="${i}">${h}${tr}</div>`;
     }).join('');
     const prev=k>0?LESSONS[k-1]:null, next=k<LESSONS.length-1?LESSONS[k+1]:null;
