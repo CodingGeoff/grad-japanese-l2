@@ -107,6 +107,18 @@ bash scripts/deploy-netlify.sh      # 一条命令发到 Netlify（免费版即�
 
 **2026-12-12 中译日（memob句）日文也全部注音**：中译日页面的母本句（「必背句 15 句」= 各课「表現と文型」第一句）此前仅在「课文精读」注音，中译日清单里的日语句裸奔无读音；现 `build_site.py` 的 `_load_lesson_ruby()` 除提取课文 sents 外，一并提取 `window.PLAN.memorize` 的 `ruby` 字段（自动 `strip_markers()` 去变位标记后整句替换，注入日句 ルビ），重新构建后 D02-D24 每日页与中译日答案区的日语句均已带注音。
 
+**2026-12-25 新增「🔧 高级 · 诊断与一键修复」＋ 语法页点句看满分译文**
+
+- **🔧 诊断与一键修复（全站 6 个页面都有）**：`docs/repair.js`，由 `scripts/inject_repair.py` 自动注入（版本号取自脚本里的 `REPAIR_VERSION`，页面标签写成 `repair.js?v=<版本>`）。
+  - 入口：左下角 🔧 浮动按钮；首页侧栏另有「🔧 诊断 · 一键修复」按钮（`#repairBtn`）。
+  - 自动版本比对：页面加载 1.2 秒后向服务器探一次 `repair.js` 的版本，**服务器版本 ≠ 本页加载的版本**就在顶部弹一条「🔄 服务器已有新版本 · 立即更新（保留我的设置）」——「明明说有新朗读 UI，我这儿还是旧的」就是这个原因。
+  - 一键修复做什么：清 **Cache Storage**、注销残留 **Service Worker**、清 **sessionStorage**，然后带 `?v=<时间戳>`（hash 保留，SPA 路由不丢）重新载入；**localStorage 里的一切设置与进度一个都不动**（`gj_voice` 音色、`gj_rate` 倍速、`apAnnot` 高亮开关、`finalMode/lessonMode/vfMode`、语法页 `gj_gm_seen` 已看进度…全部列入「保留」并在面板里可见）。
+  - 「🧨 彻底重置（含设置）」单独一个红色按钮 + 二次确认弹窗列出将被删的键，默认不用它。面板还有「📋 复制诊断信息」便于排障。
+  - 自检项：`window.PLAN` 数据、音色清单、课文、考点、`voiceManifest`、`GJ_AUDIO_UI`（朗读控件是否已加载）、页面 `<audio>` 数量、音频 HEAD 可达性、Cache Storage、Service Worker、本地数据。只有带 `<meta name="gj-audio-ui">` / `gj-needs-plan` 的页面才检查对应项，避免单文件页误报。
+- **语法全书：点日文句子看满分译文**（`scripts/build-grammar-page.py` 后处理）：195 句每一句都变成可点块——日文句子点一下就展开「✅ 标准满分译文」（金色卡片），再点收起；`切块`/`心路` 原样保留，译文只是从原来的 `<li>` 挪进折叠面板，**内容一字不删**（打印时自动全部展开）。
+  - 侧栏「满分译文自测：已看 n / 195 句」进度存 `gj_gm_seen`（一键修复不清理），另有「全部展开 / 全部收起 / 重置进度」三个按钮；深链 `grammar.html?gm=S12` 可直接展开某句。
+- 一键重建：`bash scripts/rebuild-docs.sh`（生成 5 页 → 切音频 → 手机适配 → 注入 repair.js）。
+
 ## 📝 计划 / 待补
 
 - [ ] 《日语泛读教程 2》

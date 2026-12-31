@@ -83,8 +83,37 @@ a{color:var(--accent);text-decoration:none}
   #main{margin-left:0;padding:18px 14px 70px;box-shadow:none}
   body{font-size:15px}
 }
+/* ── 逐句：点日文看满分译文 ── */
+.gm{margin:14px 0 20px;border:1px solid #e4eaf3;border-radius:12px;padding:10px 12px 4px;background:#fff}
+.gm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:12.3px;color:#6b7784}
+.gm-s{background:#eaf0ff;color:#2f6fed;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12px}
+.gm-l{font-weight:600;color:#4c5872}
+.gm-hint{color:#a9b3c1;font-size:11.8px}
+.gm.done .gm-hint{color:#2e8b57}
+.gm-jp{cursor:pointer;margin:6px 0 !important;background:#f5f8fb;border-left:3px solid #7fa6c8;border-radius:6px;
+  padding:9px 12px !important;transition:background .15s,border-color .15s;position:relative}
+.gm-jp:hover{background:#eaf2ff;border-left-color:var(--accent)}
+.gm-jp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gm-jp::after{content:'👆 点我看译文';position:absolute;right:9px;bottom:3px;font-size:11px;color:#b3c0d2}
+.gm.done .gm-jp::after{content:'✔ 已看译文';color:#7fae93}
+.gm-tr{margin:6px 0 8px;background:#fffaf0;border:1px solid #f0dcae;border-left:4px solid #d8a94a;
+  border-radius:8px;padding:8px 12px;animation:gmIn .18s ease-out}
+@keyframes gmIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.gm-trtag{font-size:11.5px;font-weight:700;color:#97721f;margin-bottom:2px}
+.gm-trtxt{color:#1f2735;line-height:1.85}
+.gm-tools{margin:10px 0 4px;padding:9px 10px;border:1px solid #2c3a55;border-radius:10px;background:rgba(47,111,237,.1)}
+.gm-tools .cnt{font-size:12.3px;color:#cfdaf0;margin-bottom:6px}
+.gm-tools .cnt b{color:#ffd479}
+.gm-tools .btns{display:flex;gap:6px;flex-wrap:wrap}
+.gm-tools button{border:1px solid #3b4b6d;background:#182238;color:#cdd9f0;border-radius:8px;
+  padding:6px 9px;font-size:12px;cursor:pointer;font-family:inherit}
+.gm-tools button:hover{border-color:var(--accent);color:#fff}
+@media (max-width:900px){
+  .gm-jp::after{position:static;display:block;text-align:right;margin-top:2px}
+}
 @media print{
   #side,.top{display:none} #main{margin:0;box-shadow:none;max-width:none;padding:0}
+  .gm-tr[hidden]{display:block !important}   /* 打印时译文一定要出来 */
   #main h2{page-break-after:avoid} #main table{page-break-inside:auto}
 }
 """
@@ -126,9 +155,78 @@ const obs = new IntersectionObserver(es=>{
 },{rootMargin:'-10% 0px -80% 0px'});
 document.querySelectorAll('#main h1,#main h2').forEach(h=>obs.observe(h));
 document.getElementById('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+/* ── 逐句：点日文句子 → 展开/收起「标准满分译文」（进度存本地，修复缓存时保留） ── */
+const GM_KEY = 'gj_gm_seen';
+let gmSeen = new Set();
+try{ gmSeen = new Set(JSON.parse(localStorage.getItem(GM_KEY)||'[]')); }catch(e){ gmSeen = new Set(); }
+const gmBoxes = [...document.querySelectorAll('.gm')];
+function gmSave(){ try{ localStorage.setItem(GM_KEY, JSON.stringify([...gmSeen])); }catch(e){} }
+function gmCount(){
+  const el = document.getElementById('gmSeen');
+  if(el) el.textContent = gmSeen.size + ' / ' + gmBoxes.length;
+}
+function gmApply(box, show, remember){
+  const tr = box.querySelector('.gm-tr'), jp = box.querySelector('.gm-jp');
+  if(!tr || !jp) return;
+  tr.hidden = !show;
+  box.classList.toggle('done', show);
+  jp.setAttribute('aria-expanded', show ? 'true' : 'false');
+  jp.setAttribute('aria-label', show ? '收起这一句的满分译文' : '展开这一句的满分译文');
+  if(remember){ if(show) gmSeen.add(box.dataset.key); else gmSeen.delete(box.dataset.key); gmSave(); gmCount(); }
+}
+gmBoxes.forEach(box=>{
+  const jp = box.querySelector('.gm-jp');
+  if(!jp) return;
+  const toggle = ()=>{ const tr = box.querySelector('.gm-tr'); gmApply(box, tr.hidden, true); };
+  jp.addEventListener('click', toggle);
+  jp.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggle(); } });
+  if(gmSeen.has(box.dataset.key)) gmApply(box, true, false);   /* 上次看过 → 自动展开 */
+});
+gmCount();
+document.getElementById('gmAll').onclick=()=>{ gmBoxes.forEach(b=>{ gmApply(b,true,false);
+  const tr=b.querySelector('.gm-tr'); if(tr) gmSeen.add(b.dataset.key); }); gmSave(); gmCount(); };
+document.getElementById('gmNone').onclick=()=>{ gmBoxes.forEach(b=>{ gmApply(b,false,false); gmSeen.delete(b.dataset.key); });
+  gmSave(); gmCount(); };
+document.getElementById('gmReset').onclick=()=>{ if(!confirm('清空「已看译文」进度？译文本身不会删除。')) return;
+  gmSeen.clear(); gmSave(); gmBoxes.forEach(b=>gmApply(b,false,false)); gmCount(); };
+/* 深链：grammar.html?gm=S12 → 滚到该句并展开（找不到就忽略） */
+const qgm = new URLSearchParams(location.search).get('gm');
+if(qgm){
+  const box = gmBoxes.find(b=>(b.dataset.key||'').toUpperCase().endsWith('#'+qgm.toUpperCase()));
+  if(box){ gmApply(box,true,true); box.scrollIntoView({block:'center'}); }
+}
 document.getElementById('printBtn').onclick=()=>window.print();
 """
 
+
+# ---- 逐句「点句子看满分译文」：把 <blockquote>日文</blockquote> + <li>译文</li>
+#      合成一个可点击的句子块（译文默认收起，做自测；内容一字不删，只是换个位置放） ----
+SENT_BLOCK = re.compile(
+    r'<p><strong>S(\d+)</strong>　（(.+?) 第 (\d+) 句）</p>\s*'
+    r'<blockquote>\s*<p>(.*?)</p>\s*</blockquote>\s*<ul>(.*?)</ul>', re.S)
+TR_LI = re.compile(r'<li><strong>译文</strong>：(.*?)</li>\s*', re.S)
+n_click = 0
+def _mk_sent(m):
+    global n_click
+    no, label, idx, jp, ul = m.group(1), m.group(2).strip(), m.group(3), m.group(4), m.group(5)
+    tr = TR_LI.search(ul)
+    if not tr:                                   # 没有译文就原样返回（不制造空面板）
+        return m.group(0)
+    trtxt = tr.group(1).strip()
+    ul2 = TR_LI.sub('', ul)                      # 译文从列表里挪走，其余（切块/心路）保留
+    n_click += 1
+    key = f'{label}#S{no}'
+    return (f'<div class="gm" data-key="{html.escape(key)}" data-lbl="{html.escape(label)} 第 {idx} 句">'
+            f'<div class="gm-h"><span class="gm-s">S{no}</span>'
+            f'<span class="gm-l">{html.escape(label)} 第 {idx} 句</span>'
+            f'<span class="gm-hint">点句子看满分译文</span></div>'
+            f'<blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" '
+            f'aria-label="展开这一句的满分译文">{jp}</blockquote>'
+            f'<div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div>'
+            f'<div class="gm-trtxt">{trtxt}</div></div>'
+            f'<ul>{ul2}</ul></div>')
+body = SENT_BLOCK.sub(_mk_sent, body)
+print('可点句子块：', n_click)
 
 def toc_html():
     out = []
@@ -151,6 +249,14 @@ page = f"""<!DOCTYPE html>
   <div class="sub">语法 50 点 ＋ 日译中 195 句 · 2026-12-31 期末<br>句号 S1–S34 按篇内编号</div>
   <input id="q" placeholder="搜索：のに / てしまう / S12">
   <div id="res"></div>
+  <div class="gm-tools">
+    <div class="cnt">满分译文自测：已看 <b id="gmSeen">0 / 195</b> 句</div>
+    <div class="btns">
+      <button id="gmAll">全部展开</button>
+      <button id="gmNone">全部收起</button>
+      <button id="gmReset">重置进度</button>
+    </div>
+  </div>
   <nav class="toc">
   {toc_html()}
   </nav>

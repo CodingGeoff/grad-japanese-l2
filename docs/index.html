@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="gj-audio-ui" content="v1">
+<meta name="gj-needs-plan" content="v1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
 <title>24天艾宾浩斯复习计划 · 每日学习</title>
@@ -520,6 +522,7 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
       <div class="side-tools">
         <button class="ov-btn" id="calBtn2">🗓 任意日期</button>
         <button class="ov-btn" id="searchBtn2">🔍 知识搜索</button>
+        <button class="ov-btn" id="repairBtn">🔧 诊断 · 一键修复</button>
       </div>
       <div id="dayList"></div>
     </div>
@@ -808,6 +811,13 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
   document.getElementById('searchBtn').onclick=()=>openModal('search');
   document.getElementById('calBtn2').onclick=()=>openModal('cal');
   document.getElementById('searchBtn2').onclick=()=>openModal('search');
+  /* 🔧 诊断/一键修复：交给 docs/repair.js 的高级面板；脚本没加载就退化成「带版本参数硬刷新」 */
+  const rpBtn=document.getElementById('repairBtn');
+  if(rpBtn) rpBtn.onclick=()=>{
+    if(window.GJ_REPAIR && GJ_REPAIR.open) return GJ_REPAIR.open();
+    const u=new URL(location.href); u.searchParams.set('v',Date.now().toString(36));
+    location.replace(u.toString());
+  };
 
   // ---- 日历（2026年12月，周一起始） ----
   function renderCal(){
@@ -1035,6 +1045,7 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
     applyVoice();
   }
   function wireLessonAudio(lessonId){ bindLessonAudio(document, lessonId); }
+  window.GJ_AUDIO_UI = 'v1';   /* 给 docs/repair.js 自检用：朗读 UI 已加载的标志 */
   const daySpeakBlock = (id) => {
     if(!id || id<1 || id>24) return '';
     const f = 'D'+String(id).padStart(2,'0');
@@ -1738,5 +1749,6 @@ body.annot-off .asent.inseg{background:none!important;box-shadow:none!important}
   });
 })();
 </script>
+<script src="repair.js?v=2026-12-25c" defer></script>
 </body>
 </html>

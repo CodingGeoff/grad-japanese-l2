@@ -38,6 +38,10 @@ echo -n '▶ mobile   '
 python3 scripts/mobile_fix.py docs/index.html docs/final.html docs/lessons.html \
         docs/kaochang.html docs/grammar.html docs/yakuchu.html | tail -6
 
+# 倒数第二步：挂上「🔧 高级 · 诊断与一键修复」（版本号取自 docs/repair.js）
+echo -n '▶ repair   '
+python3 scripts/inject_repair.py | tail -8
+
 echo
 echo "完成。本地预览： python3 -m http.server -d docs 8080"
 echo "上线：        git add -A && git commit -m 'rebuild docs' && git push"

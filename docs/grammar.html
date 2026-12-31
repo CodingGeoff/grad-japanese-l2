@@ -45,8 +45,37 @@ a{color:var(--accent);text-decoration:none}
   #main{margin-left:0;padding:18px 14px 70px;box-shadow:none}
   body{font-size:15px}
 }
+/* ── 逐句：点日文看满分译文 ── */
+.gm{margin:14px 0 20px;border:1px solid #e4eaf3;border-radius:12px;padding:10px 12px 4px;background:#fff}
+.gm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:12.3px;color:#6b7784}
+.gm-s{background:#eaf0ff;color:#2f6fed;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12px}
+.gm-l{font-weight:600;color:#4c5872}
+.gm-hint{color:#a9b3c1;font-size:11.8px}
+.gm.done .gm-hint{color:#2e8b57}
+.gm-jp{cursor:pointer;margin:6px 0 !important;background:#f5f8fb;border-left:3px solid #7fa6c8;border-radius:6px;
+  padding:9px 12px !important;transition:background .15s,border-color .15s;position:relative}
+.gm-jp:hover{background:#eaf2ff;border-left-color:var(--accent)}
+.gm-jp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gm-jp::after{content:'👆 点我看译文';position:absolute;right:9px;bottom:3px;font-size:11px;color:#b3c0d2}
+.gm.done .gm-jp::after{content:'✔ 已看译文';color:#7fae93}
+.gm-tr{margin:6px 0 8px;background:#fffaf0;border:1px solid #f0dcae;border-left:4px solid #d8a94a;
+  border-radius:8px;padding:8px 12px;animation:gmIn .18s ease-out}
+@keyframes gmIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.gm-trtag{font-size:11.5px;font-weight:700;color:#97721f;margin-bottom:2px}
+.gm-trtxt{color:#1f2735;line-height:1.85}
+.gm-tools{margin:10px 0 4px;padding:9px 10px;border:1px solid #2c3a55;border-radius:10px;background:rgba(47,111,237,.1)}
+.gm-tools .cnt{font-size:12.3px;color:#cfdaf0;margin-bottom:6px}
+.gm-tools .cnt b{color:#ffd479}
+.gm-tools .btns{display:flex;gap:6px;flex-wrap:wrap}
+.gm-tools button{border:1px solid #3b4b6d;background:#182238;color:#cdd9f0;border-radius:8px;
+  padding:6px 9px;font-size:12px;cursor:pointer;font-family:inherit}
+.gm-tools button:hover{border-color:var(--accent);color:#fff}
+@media (max-width:900px){
+  .gm-jp::after{position:static;display:block;text-align:right;margin-top:2px}
+}
 @media print{
   #side,.top{display:none} #main{margin:0;box-shadow:none;max-width:none;padding:0}
+  .gm-tr[hidden]{display:block !important}   /* 打印时译文一定要出来 */
   #main h2{page-break-after:avoid} #main table{page-break-inside:auto}
 }
 </style><style id="mob-fix">
@@ -116,6 +145,14 @@ a{color:var(--accent);text-decoration:none}
   <div class="sub">语法 50 点 ＋ 日译中 195 句 · 2026-12-31 期末<br>句号 S1–S34 按篇内编号</div>
   <input id="q" placeholder="搜索：のに / てしまう / S12">
   <div id="res"></div>
+  <div class="gm-tools">
+    <div class="cnt">满分译文自测：已看 <b id="gmSeen">0 / 195</b> 句</div>
+    <div class="btns">
+      <button id="gmAll">全部展开</button>
+      <button id="gmNone">全部收起</button>
+      <button id="gmReset">重置进度</button>
+    </div>
+  </div>
   <nav class="toc">
   <a class="l2" href="#_2">全书地图</a>
 <a class="l2" href="#_3">题型 → 章节 对应表（照这个表用书）</a>
@@ -5338,1806 +5375,831 @@ a{color:var(--accent);text-decoration:none}
 <strong>翻译难点</strong>：①抽象名词的处理（分岐点・軌跡・可能性）；②长句的主干定位；③反事实假设（〜ていたら）；④引用句（与謝野晶子）要保留引号。
 <strong>必背三句</strong>：第 8 句（それらのすべてが…道です）／第 13 句（気づかないような…結果となるのです）／第 17 句（それぞれの分岐点において…今日の私はないのです）。
 <strong>可能被选段</strong>：第 4 段（第 14–17 句）——prep 页码清单已标，五-1 原句命中。</p>
-<p><strong>S1</strong>　（1-1 第 1 句）</p>
-<blockquote>
-<p>若い皆さんの人生は、可能性に満ちています。</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="1-1#S1" data-lbl="1-1 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">1-1 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">若い皆さんの人生は、可能性に満ちています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">年轻的你们，人生充满了可能性。</div></div><ul>
 <li><strong>切块</strong>：若い皆さんの人生は｜可能性に満ちています</li>
 <li><strong>心路</strong>：主干在末尾「満ちています」：主语「人生は」+补语「可能性に」+谓语「満ちている」。日语的「に」在这里标记"充满的内容"，中文要把它提到谓语前变成"充满了可能性"——语序一动，句子就顺。</li>
-<li><strong>译文</strong>：年轻的你们，人生充满了可能性。</li>
-</ul>
-<p><strong>S2</strong>　（1-1 第 2 句）</p>
-<blockquote>
-<p>これまでの経歴は既定のことで、動かすことができません。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S2" data-lbl="1-1 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">1-1 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">これまでの経歴は既定のことで、動かすことができません。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">过去的经历已经是既成事实，无法改变。</div></div><ul>
 <li><strong>切块</strong>：これまでの経歴は｜既定のことで、｜動かすことができません</li>
 <li><strong>心路</strong>：前段「で」是中顿（并列/原因），后段是一个独立小句。主干两截：「経歴は既定のことだ」+「（それを）動かすことができない」。动词「動かす」的宾语被省略了，中文必须补出"（把它）改变"。</li>
-<li><strong>译文</strong>：过去的经历已经是既成事实，无法改变。</li>
-</ul>
-<p><strong>S3</strong>　（1-1 第 3 句）</p>
-<blockquote>
-<p>しかし、これから以後のことは、すべてが未定であり、可能性の中にあります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S3" data-lbl="1-1 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">1-1 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">しかし、これから以後のことは、すべてが未定であり、可能性の中にあります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">但从今往后的一切都还是未定的，存在于无限的可能性之中。</div></div><ul>
 <li><strong>切块</strong>：しかし｜これから以後のことは｜すべてが未定であり、｜可能性の中にあります</li>
 <li><strong>心路</strong>：「であり」是「である」的中顿形（=而且），把两个谓语并列：「すべてが未定」和「可能性の中にある」。中文用"都还是……、存在于……之中"两个分句承接。</li>
-<li><strong>译文</strong>：但从今往后的一切都还是未定的，存在于无限的可能性之中。</li>
-</ul>
-<p><strong>S4</strong>　（1-1 第 4 句）</p>
-<blockquote>
-<p>大学を卒業した後は、どうなるでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S4" data-lbl="1-1 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">1-1 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">大学を卒業した後は、どうなるでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">大学毕业之后会怎么样呢？</div></div><ul>
 <li><strong>切块</strong>：大学を卒業した後は｜どうなるでしょうか</li>
 <li><strong>心路</strong>：最典型的推测问句：<code>辞書形＋でしょうか</code>。中文不必译"吧"，直接"会怎么样呢？"；「後は」=「之后」，是话题不是时间状语从句。</li>
-<li><strong>译文</strong>：大学毕业之后会怎么样呢？</li>
-</ul>
-<p><strong>S5</strong>　（1-1 第 5 句）</p>
-<blockquote>
-<p>大学院に進学することになるでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S5" data-lbl="1-1 第 5 句"><div class="gm-h"><span class="gm-s">S5</span><span class="gm-l">1-1 第 5 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">大学院に進学することになるでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">是会去读研究生？</div></div><ul>
 <li><strong>切块</strong>：大学院に進学することになるでしょうか</li>
 <li><strong>心路</strong>：<code>〜ことになる</code>＝"（客观决定）会变成……"；这里配「でしょうか」，是列举人生的几种可能。中文用"是会去读研究生？"——保留"会"字，正好对应「ことになる」的"非自己意志决定"。</li>
-<li><strong>译文</strong>：是会去读研究生？</li>
-</ul>
-<p><strong>S6</strong>　（1-1 第 6 句）</p>
-<blockquote>
-<p>就職することになるでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S6" data-lbl="1-1 第 6 句"><div class="gm-h"><span class="gm-s">S6</span><span class="gm-l">1-1 第 6 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">就職することになるでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">还是会工作呢？</div></div><ul>
 <li><strong>切块</strong>：就職することになるでしょうか</li>
 <li><strong>心路</strong>：同上。「就職」＝就业，中文"还是会工作呢？"——"还是"来自上下文的并列，日语靠连续的「でしょうか」排比，不靠 か 或 それとも。</li>
-<li><strong>译文</strong>：还是会工作呢？</li>
-</ul>
-<p><strong>S7</strong>　（1-1 第 7 句）</p>
-<blockquote>
-<p>あるいは、日本に留学することになるでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S7" data-lbl="1-1 第 7 句"><div class="gm-h"><span class="gm-s">S7</span><span class="gm-l">1-1 第 7 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">あるいは、日本に留学することになるでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">或者，会去日本留学吗？</div></div><ul>
 <li><strong>切块</strong>：あるいは｜日本に留学することになるでしょうか</li>
 <li><strong>心路</strong>：「あるいは」=或者（书面），引出最后一种可能。三个「でしょうか」连排，是本文的修辞骨架：中文用"是……？还是……？或者……？"三级递进。</li>
-<li><strong>译文</strong>：或者，会去日本留学吗？</li>
-</ul>
-<p><strong>S8</strong>　（1-1 第 8 句）</p>
-<blockquote>
-<p>進学することにせよ、就職することにせよ、その中にはまた、いろいろな分野、専攻があり、さまざまな業種、会社があります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S8" data-lbl="1-1 第 8 句"><div class="gm-h"><span class="gm-s">S8</span><span class="gm-l">1-1 第 8 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">進学することにせよ、就職することにせよ、その中にはまた、いろいろな分野、専攻があり、さまざまな業種、会社があります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">无论是升学还是就业，其中又有各种各样的领域和专业方向，还有各式各样的行业和公司。</div></div><ul>
 <li><strong>切块</strong>：進学することにせよ、｜就職することにせよ、｜その中にはまた｜いろいろな分野、専攻があり、｜さまざまな業種、会社があります</li>
 <li><strong>心路</strong>：<code>〜にせよ〜にせよ</code>＝"无论是……还是……"，把前两种可能各打包一次，再用「その中には」转入新信息。主干是「分野・専攻があり、業種・会社があります」两个存在句并列。</li>
-<li><strong>译文</strong>：无论是升学还是就业，其中又有各种各样的领域和专业方向，还有各式各样的行业和公司。</li>
-</ul>
-<p><strong>S9</strong>　（1-1 第 9 句）</p>
-<blockquote>
-<p>それらのすべてが、皆さんが選択することのできる道です。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S9" data-lbl="1-1 第 9 句"><div class="gm-h"><span class="gm-s">S9</span><span class="gm-l">1-1 第 9 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">それらのすべてが、皆さんが選択することのできる道です。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这所有的一切，都是你们可以选择的道路。</div></div><ul>
 <li><strong>切块</strong>：それらのすべてが｜皆さんが選択することのできる道です</li>
 <li><strong>心路</strong>：主干「それらのすべてが……道です」（全部都是路）。定语「皆さんが選択することのできる」内部套了「ことのできる」＝"能够选择的"，中文前置"你们可以选择的"。</li>
-<li><strong>译文</strong>：这所有的一切，都是你们可以选择的道路。</li>
-</ul>
-<p><strong>S10</strong>　（1-1 第 10 句）</p>
-<blockquote>
-<p>人生は分岐点の連続です。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S10" data-lbl="1-1 第 10 句"><div class="gm-h"><span class="gm-s">S10</span><span class="gm-l">1-1 第 10 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">人生は分岐点の連続です。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">人生就是一连串的岔路口。</div></div><ul>
 <li><strong>切块</strong>：人生は｜分岐点の連続です</li>
 <li><strong>心路</strong>：判断句，一句话。翻译只需注意「連続」是名词"连续"，中文说"一连串"比"连续"更像人话。</li>
-<li><strong>译文</strong>：人生就是一连串的岔路口。</li>
-</ul>
-<p><strong>S11</strong>　（1-1 第 11 句）</p>
-<blockquote>
-<p>進学する大学を決めたり、大学を卒業して次の段階に進んだりするようなときは、自分でも気づく分岐点ですが、今現在においても何をするか、どこに行くかなどいろいろな可能性があり、私たちは常に分岐点に立っているのです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S11" data-lbl="1-1 第 11 句"><div class="gm-h"><span class="gm-s">S11</span><span class="gm-l">1-1 第 11 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">進学する大学を決めたり、大学を卒業して次の段階に進んだりするようなときは、自分でも気づく分岐点ですが、今現在においても何をするか、どこに行くかなどいろいろな可能性があり、私たちは常に分岐点に立っているのです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">决定考哪所大学、大学毕业进入下一阶段这样的时候，是我们自己也能意识到的人生岔路，但即使是此时此刻，我们也面临着要做什么、要去哪里等各种可能性，我们其实永远都站在岔路口上。</div></div><ul>
 <li><strong>切块</strong>：進学する大学を決めたり、｜大学を卒業して次の段階に進んだり｜するようなときは、｜自分でも気づく分岐点ですが、｜今現在においても何をするか、どこに行くかなど｜いろいろな可能性があり、｜私たちは常に分岐点に立っているのです</li>
 <li><strong>心路</strong>：全篇最长句，先抓最后的主干「私たちは常に分岐点に立っているのです」。往前：「〜たり〜たりするようなときは…分岐点ですが」是让步/转折的前半；「今現在においても…可能性があり」是理由；最后「のです」下结论。中文按"……的时候是岔路，但即使现在……也有各种可能，我们其实永远站在岔路口上"三层推进。</li>
-<li><strong>译文</strong>：决定考哪所大学、大学毕业进入下一阶段这样的时候，是我们自己也能意识到的人生岔路，但即使是此时此刻，我们也面临着要做什么、要去哪里等各种可能性，我们其实永远都站在岔路口上。</li>
-</ul>
-<p><strong>S12</strong>　（1-1 第 12 句）</p>
-<blockquote>
-<p>皆さんの入学した大学の中にも進むべき道はたくさんあります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S12" data-lbl="1-1 第 12 句"><div class="gm-h"><span class="gm-s">S12</span><span class="gm-l">1-1 第 12 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">皆さんの入学した大学の中にも進むべき道はたくさんあります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">即便是在你们已经考入的大学里，也有很多应该走的道路。</div></div><ul>
 <li><strong>切块</strong>：皆さんの入学した大学の中にも｜進むべき道はたくさんあります</li>
 <li><strong>心路</strong>：<code>〜の中にも</code>＝"在……之中也（有）"；<code>べき</code>＝应该走的。注意「進むべき道」是"该走的路"，不是"前进的路"。</li>
-<li><strong>译文</strong>：即便是在你们已经考入的大学里，也有很多应该走的道路。</li>
-</ul>
-<p><strong>S13</strong>　（1-1 第 13 句）</p>
-<blockquote>
-<p>そのたくさんの道が皆さんのこれからの可能性ということですが、皆さんは、その中から賢明な選択をしなくてはなりません。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S13" data-lbl="1-1 第 13 句"><div class="gm-h"><span class="gm-s">S13</span><span class="gm-l">1-1 第 13 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">そのたくさんの道が皆さんのこれからの可能性ということですが、皆さんは、その中から賢明な選択をしなくてはなりません。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这无数条道路就是你们未来的可能性，而你们必须从中做出明智的选择。</div></div><ul>
 <li><strong>切块</strong>：そのたくさんの道が皆さんのこれからの可能性ということですが、｜皆さんは、｜その中から｜賢明な選択をしなくてはなりません</li>
 <li><strong>心路</strong>：前半「〜ということですが」＝"虽说……是……"（承接）；后半才是主干「皆さんは選択をしなくてはなりません」。<code>その中から</code>＝从其中，中文必须译出"从中"。</li>
-<li><strong>译文</strong>：这无数条道路就是你们未来的可能性，而你们必须从中做出明智的选择。</li>
-</ul>
-<p><strong>S14</strong>　（1-1 第 14 句）</p>
-<blockquote>
-<p>気づかないような小さな選択の積み重ねが、たとえば、どういう授業科目を選択するか、どんな先生の指導を受けるか、どんな活動に参加するか、どんな友人と知り合いになるか、などの全てが、卒業時の結果となるのです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S14" data-lbl="1-1 第 14 句"><div class="gm-h"><span class="gm-s">S14</span><span class="gm-l">1-1 第 14 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">気づかないような小さな選択の積み重ねが、たとえば、どういう授業科目を選択するか、どんな先生の指導を受けるか、どんな活動に参加するか、どんな友人と知り合いになるか、などの全てが、卒業時の結果となるのです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">那些你根本意识不到的微小选择的积累——比如说选什么课、接受哪位老师的指导、参加什么活动、和什么样的人交朋友——所有这一切，最终都会累积成毕业时的结果。</div></div><ul>
 <li><strong>切块</strong>：気づかないような小さな選択の積み重ねが、｜たとえば、どういう授業科目を選択するか、どんな先生の指導を受けるか、どんな活動に参加するか、どんな友人と知り合いになるか、などの全てが、｜卒業時の結果となるのです</li>
 <li><strong>心路</strong>：主语是两个同位的长名词块（「積み重ねが」与「全てが」），谓语在最后「結果となる」。中间四个「〜か」是同位列举，中文用破折号或"——比如……——"括起来，避免句子散架。</li>
-<li><strong>译文</strong>：那些你根本意识不到的微小选择的积累——比如说选什么课、接受哪位老师的指导、参加什么活动、和什么样的人交朋友——所有这一切，最终都会累积成毕业时的结果。</li>
-</ul>
-<p><strong>S15</strong>　（1-1 第 15 句）</p>
-<blockquote>
-<p>年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S15" data-lbl="1-1 第 15 句"><div class="gm-h"><span class="gm-s">S15</span><span class="gm-l">1-1 第 15 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">年齢を重ねた今、自分の過去を振り返って見ますと、人生はまさに分岐点の軌跡であるなあと改めて強く感じます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">如今年纪大了，回顾自己的过去，我再一次深切地感受到：人生真的就是由一个个岔路口组成的轨迹啊。</div></div><ul>
 <li><strong>切块</strong>：年齢を重ねた今、｜自分の過去を振り返って見ますと、｜人生はまさに分岐点の軌跡であるなあと｜改めて強く感じます</li>
 <li><strong>心路</strong>：「振り返って見ますと」的「と」＝"一……就"；主干是「私は感じます」，宾语是引用内容「人生は…であるなあ」。中文要把"感到"前的内容先说完："回顾过去，我再一次深切地感到：人生真是……啊。"</li>
-<li><strong>译文</strong>：如今年纪大了，回顾自己的过去，我再一次深切地感受到：人生真的就是由一个个岔路口组成的轨迹啊。</li>
-</ul>
-<p><strong>S16</strong>　（1-1 第 16 句）</p>
-<blockquote>
-<p>いろいろな分岐点があり、小さな分岐点のことは忘れましたが、真剣に悩んだときのことを思い出します。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S16" data-lbl="1-1 第 16 句"><div class="gm-h"><span class="gm-s">S16</span><span class="gm-l">1-1 第 16 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">いろいろな分岐点があり、小さな分岐点のことは忘れましたが、真剣に悩んだときのことを思い出します。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">一生中有过无数岔路口，小的选择已经忘记了，但我依然还记得那些曾经认真烦恼过的时刻。</div></div><ul>
 <li><strong>切块</strong>：いろいろな分岐点があり、｜小さな分岐点のことは忘れましたが、｜真剣に悩んだときのことを思い出します</li>
 <li><strong>心路</strong>：三个中顿：有（很多岔路）／忘了（小的）／想起（认真烦恼时的）。日语靠「が」转折，中文用"虽然……但……"；「悩んだ」是过去式，译"曾经烦恼过的"。</li>
-<li><strong>译文</strong>：一生中有过无数岔路口，小的选择已经忘记了，但我依然还记得那些曾经认真烦恼过的时刻。</li>
-</ul>
-<p><strong>S17</strong>　（1-1 第 17 句）</p>
-<blockquote>
-<p>日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S17" data-lbl="1-1 第 17 句"><div class="gm-h"><span class="gm-s">S17</span><span class="gm-l">1-1 第 17 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">日本語学専攻を選択したとき、研究者の道を選んだときなどは、大きな分岐点でした。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">选择日语专业的时候、决定走学术研究道路的时候，这些都是我人生中重大的岔路口。</div></div><ul>
 <li><strong>切块</strong>：日本語学専攻を選択したとき、｜研究者の道を選んだときなどは、｜大きな分岐点でした</li>
 <li><strong>心路</strong>：主语是「〜ときなどは」这一串（"……的时候等等，是……"）。中文不能直译"……的时候是岔路"，要说"选择……的时候，都是大的岔路口"。</li>
-<li><strong>译文</strong>：选择日语专业的时候、决定走学术研究道路的时候，这些都是我人生中重大的岔路口。</li>
-</ul>
-<p><strong>S18</strong>　（1-1 第 18 句）</p>
-<blockquote>
-<p>それぞれの分岐点において別の道を選択していたら、今日の私はないのです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S18" data-lbl="1-1 第 18 句"><div class="gm-h"><span class="gm-s">S18</span><span class="gm-l">1-1 第 18 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">それぞれの分岐点において別の道を選択していたら、今日の私はないのです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">无论是在哪个岔路口，如果当时选了另一条路，都不会有今天的我。</div></div><ul>
 <li><strong>切块</strong>：それぞれの分岐点において｜別の道を選択していたら、｜今日の私はないのです</li>
 <li><strong>心路</strong>：反事实假设：<code>〜ていたら</code>（如果当时选了……）＋「今日の私はない」。中文必须用"如果当时……就不会有今天的我"，不能译成陈述句。</li>
-<li><strong>译文</strong>：无论是在哪个岔路口，如果当时选了另一条路，都不会有今天的我。</li>
-</ul>
-<p><strong>S19</strong>　（1-1 第 19 句）</p>
-<blockquote>
-<p>分岐点における選択肢の中には、家庭の事情や資金の関係などで不可能に近いものもあるでしょう。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S19" data-lbl="1-1 第 19 句"><div class="gm-h"><span class="gm-s">S19</span><span class="gm-l">1-1 第 19 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">分岐点における選択肢の中には、家庭の事情や資金の関係などで不可能に近いものもあるでしょう。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">在岔路口的众多选项中，确实会有一些因为家庭情况、资金条件等原因，几乎不可能实现的选项吧。</div></div><ul>
 <li><strong>切块</strong>：分岐点における選択肢の中には｜家庭の事情や資金の関係などで｜不可能に近いものもあるでしょう</li>
 <li><strong>心路</strong>：<code>〜における</code>＝在……的（书面定语）；<code>で</code>＝原因；<code>ものもあるでしょう</code>＝大概也有……的吧。中文"在岔路口的选项里，有些因为家庭情况、资金等原因几乎不可能实现吧"。</li>
-<li><strong>译文</strong>：在岔路口的众多选项中，确实会有一些因为家庭情况、资金条件等原因，几乎不可能实现的选项吧。</li>
-</ul>
-<p><strong>S20</strong>　（1-1 第 20 句）</p>
-<blockquote>
-<p>しかし、それをも可能にするのが若さです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S20" data-lbl="1-1 第 20 句"><div class="gm-h"><span class="gm-s">S20</span><span class="gm-l">1-1 第 20 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">しかし、それをも可能にするのが若さです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">但是，能够把这些“不可能”变成“可能”的，就是青春啊。</div></div><ul>
 <li><strong>切块</strong>：しかし、｜それをも可能にするのが｜若さです</li>
 <li><strong>心路</strong>：主语是「〜のが」结构：「それをも可能にするのが若さです」＝把那个也变成可能的，是青春。中文用"……的，就是青春"的对举句式，别把"若さ"提前。</li>
-<li><strong>译文</strong>：但是，能够把这些“不可能”变成“可能”的，就是青春啊。</li>
-</ul>
-<p><strong>S21</strong>　（1-1 第 21 句）</p>
-<blockquote>
-<p>青年期は一番元気の出るときであり、元気を出さなければならないときです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S21" data-lbl="1-1 第 21 句"><div class="gm-h"><span class="gm-s">S21</span><span class="gm-l">1-1 第 21 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">青年期は一番元気の出るときであり、元気を出さなければならないときです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">青年时期是人最有活力的时候，也是必须拿出干劲的时候。</div></div><ul>
 <li><strong>切块</strong>：青年期は｜一番元気の出るときであり、｜元気を出さなければならないときです</li>
 <li><strong>心路</strong>：「であり」并列两个判断：是……的时候，也是……的时候。<code>なくてはならない</code>在这里是"必须"，中文用"也是必须拿出干劲的时候"。</li>
-<li><strong>译文</strong>：青年时期是人最有活力的时候，也是必须拿出干劲的时候。</li>
-</ul>
-<p><strong>S22</strong>　（1-1 第 22 句）</p>
-<blockquote>
-<p>若さには、不可能を可能に変えさせてしまう力があります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S22" data-lbl="1-1 第 22 句"><div class="gm-h"><span class="gm-s">S22</span><span class="gm-l">1-1 第 22 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">若さには、不可能を可能に変えさせてしまう力があります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">青春拥有将不可能变为可能的力量。</div></div><ul>
 <li><strong>切块</strong>：若さには、｜不可能を可能に変えさせてしまう｜力があります</li>
 <li><strong>心路</strong>：主干「若さには力がある」；定语内部是「不可能を可能に変える」＋使役「させてしまう」＝"（让人）把不可能变成可能"。中文不必译出使役，译"拥有把不可能变为可能的力量"即可，但心里要明白主语其实是被青春推动的人。</li>
-<li><strong>译文</strong>：青春拥有将不可能变为可能的力量。</li>
-</ul>
-<p><strong>S23</strong>　（1-1 第 23 句）</p>
-<blockquote>
-<p>与謝野晶子は、「『若さ』の前に不可能もなければ陰影もない、それは一切を明るくする太陽である」と言っています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S23" data-lbl="1-1 第 23 句"><div class="gm-h"><span class="gm-s">S23</span><span class="gm-l">1-1 第 23 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">与謝野晶子は、「『若さ』の前に不可能もなければ陰影もない、それは一切を明るくする太陽である」と言っています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">与谢野晶子说过：“在‘青春’面前，既没有不可能，也没有阴影；青春是照亮一切的太阳。”</div></div><ul>
 <li><strong>切块</strong>：与謝野晶子は、｜「『若さ』の前に不可能もなければ陰影もない、それは一切を明るくする太陽である」と｜言っています</li>
 <li><strong>心路</strong>：主干极简：「与謝野晶子は…と言っています」。引号内是引用，逐块处理：「不可能もなければ陰影もない」＝既无不可能也无阴影；「一切を明るくする太陽」＝使一切变亮的太阳。</li>
-<li><strong>译文</strong>：与谢野晶子说过：“在‘青春’面前，既没有不可能，也没有阴影；青春是照亮一切的太阳。”</li>
-</ul>
-<p><strong>S24</strong>　（1-1 第 24 句）</p>
-<blockquote>
-<p>大きな目標に向かって果敢にチャレンジしてください。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-1#S24" data-lbl="1-1 第 24 句"><div class="gm-h"><span class="gm-s">S24</span><span class="gm-l">1-1 第 24 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">大きな目標に向かって果敢にチャレンジしてください。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">请朝着远大目标，勇敢地去挑战吧。</div></div><ul>
 <li><strong>切块</strong>：大きな目標に向かって｜果敢に｜チャレンジしてください</li>
 <li><strong>心路</strong>：请求句，<code>〜てください</code>。中文用"请……吧"。「果敢に」＝勇敢地、果断地。</li>
-<li><strong>译文</strong>：请朝着远大目标，勇敢地去挑战吧。</li>
-</ul>
+</ul></div>
 <hr />
 <h2 id="10-1-2-31">第 10 章 1-2 高校の恩師への手紙（31 句）</h2>
 <p><strong>文章性格</strong>：一封写给高中老师的手纸，报告近况＋表达感谢。前半是"新生活报告"，后半是"感谢与决心"。
 <strong>翻译难点</strong>：①书信格式（拝啓／敬具）要译成中文的书信套语；②授受动词的方向（ていただく＝承蒙老师给我；くださる＝老师赐予我）；③<code>ております</code>的谦让语气；④数字（200 万冊・1 万 6 千人）。
 <strong>必背三句</strong>：第 11 句（たり〜たりしております）／第 23 句（教えていただいて…いっぱいです）／第 25 句（お言葉を胸に…頑張ろうと思います）。
 <strong>可能被选段</strong>：第 20–25 句（P12，五-2 原句命中）。</p>
-<p><strong>S1</strong>　（1-2 第 1 句）</p>
-<blockquote>
-<p>趙先生</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="1-2#S1" data-lbl="1-2 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">1-2 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">趙先生</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">赵老师：</div></div><ul>
 <li><strong>切块</strong>：趙先生</li>
 <li><strong>心路</strong>：书信称呼，直接"赵老师"，后面中文习惯加冒号。</li>
-<li><strong>译文</strong>：赵老师：</li>
-</ul>
-<p><strong>S2</strong>　（1-2 第 2 句）</p>
-<blockquote>
-<p>拝啓　空高く、雲一つない爽やかな秋となりました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S2" data-lbl="1-2 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">1-2 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">拝啓　空高く、雲一つない爽やかな秋となりました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">敬启者：如今已是秋高气爽、万里无云的爽朗秋天。</div></div><ul>
 <li><strong>切块</strong>：拝啓｜空高く、雲一つない爽やかな秋となりました</li>
 <li><strong>心路</strong>：「拝啓」是书信开头的"敬启者"，日语书信固定格式（结尾配「敬具」）。后半是「〜となりました」＝"到了……（季节）"；「空高く」=天空高远，中文"秋高气爽、万里无云"。</li>
-<li><strong>译文</strong>：敬启者：如今已是秋高气爽、万里无云的爽朗秋天。</li>
-</ul>
-<p><strong>S3</strong>　（1-2 第 3 句）</p>
-<blockquote>
-<p>先生お変わりございませんか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S3" data-lbl="1-2 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">1-2 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">先生お変わりございませんか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">老师您一切安好吧？</div></div><ul>
 <li><strong>切块</strong>：先生お変わりございませんか</li>
 <li><strong>心路</strong>：<code>お変わりない</code>＝"别来无恙"，「ございませんか」是礼貌否定疑问。中文"老师您一切安好吧？"——不能译成"没有变化吗"。</li>
-<li><strong>译文</strong>：老师您一切安好吧？</li>
-</ul>
-<p><strong>S4</strong>　（1-2 第 4 句）</p>
-<blockquote>
-<p>念願の大学に入って、もうすぐ一か月になります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S4" data-lbl="1-2 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">1-2 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">念願の大学に入って、もうすぐ一か月になります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">进入我梦寐以求的大学，转眼就快一个月了。</div></div><ul>
 <li><strong>切块</strong>：念願の大学に入って、｜もうすぐ一か月になります</li>
 <li><strong>心路</strong>：<code>〜て</code>中顿＋<code>もうすぐ〜になる</code>＝"就要满一个月了"。中文"进入我梦寐以求的大学，转眼就快一个月了"——「念願の」译"梦寐以求的"。</li>
-<li><strong>译文</strong>：进入我梦寐以求的大学，转眼就快一个月了。</li>
-</ul>
-<p><strong>S5</strong>　（1-2 第 5 句）</p>
-<blockquote>
-<p>こちらの食事と寮生活にもだいぶ慣れてきました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S5" data-lbl="1-2 第 5 句"><div class="gm-h"><span class="gm-s">S5</span><span class="gm-l">1-2 第 5 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">こちらの食事と寮生活にもだいぶ慣れてきました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我已经基本习惯了这里的饮食和宿舍生活。</div></div><ul>
 <li><strong>切块</strong>：こちらの食事と寮生活にも｜だいぶ慣れてきました</li>
 <li><strong>心路</strong>：<code>慣れる</code>用「に」；<code>〜てきました</code>＝变化持续到现在（"渐渐……起来了"）。中文"我已经基本习惯了这里的饮食和宿舍生活"。</li>
-<li><strong>译文</strong>：我已经基本习惯了这里的饮食和宿舍生活。</li>
-</ul>
-<p><strong>S6</strong>　（1-2 第 6 句）</p>
-<blockquote>
-<p>大学の先生も優しく、先輩も親切で、同級生ともすぐ友達になって、毎日楽しく過ごしています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S6" data-lbl="1-2 第 6 句"><div class="gm-h"><span class="gm-s">S6</span><span class="gm-l">1-2 第 6 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">大学の先生も優しく、先輩も親切で、同級生ともすぐ友達になって、毎日楽しく過ごしています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">大学的老师都很和蔼，学长学姐也很亲切，很快就和同学们成了朋友，每天过得都很愉快。</div></div><ul>
 <li><strong>切块</strong>：大学の先生も優しく、先輩も親切で、同級生ともすぐ友達になって、｜毎日楽しく過ごしています</li>
 <li><strong>心路</strong>：四个中顿（も…も…も）＋主干「毎日楽しく過ごしています」。中文按"老师……、学长……、同学……，每天过得很愉快"顺序推进；「と」提示"和同学（成为朋友）"。</li>
-<li><strong>译文</strong>：大学的老师都很和蔼，学长学姐也很亲切，很快就和同学们成了朋友，每天过得都很愉快。</li>
-</ul>
-<p><strong>S7</strong>　（1-2 第 7 句）</p>
-<blockquote>
-<p>この大学はさすが百年余りの歴史を持つ大学で、図書館の蔵書は200万冊もあるそうです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S7" data-lbl="1-2 第 7 句"><div class="gm-h"><span class="gm-s">S7</span><span class="gm-l">1-2 第 7 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">この大学はさすが百年余りの歴史を持つ大学で、図書館の蔵書は200万冊もあるそうです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这所大学果然不愧是有着一百多年历史的名校，据说图书馆藏书多达200万册。</div></div><ul>
 <li><strong>切块</strong>：この大学はさすが百年余りの歴史を持つ大学で、｜図書館の蔵書は200万冊もあるそうです</li>
 <li><strong>心路</strong>：「さすが」＝果然不愧是；「〜そうです」＝据说（传闻），中文必须出现"据说"。「も」在这里是数量强调（竟然多达）。</li>
-<li><strong>译文</strong>：这所大学果然不愧是有着一百多年历史的名校，据说图书馆藏书多达200万册。</li>
-</ul>
-<p><strong>S8</strong>　（1-2 第 8 句）</p>
-<blockquote>
-<p>在学中の学部生、大学院生は合計1万6千人になります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S8" data-lbl="1-2 第 8 句"><div class="gm-h"><span class="gm-s">S8</span><span class="gm-l">1-2 第 8 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">在学中の学部生、大学院生は合計1万6千人になります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">在校的本科生和研究生加起来共有一万六千人。</div></div><ul>
 <li><strong>切块</strong>：在学中の学部生、大学院生は｜合計1万6千人になります</li>
 <li><strong>心路</strong>：「〜になります」＝达到（数字）。中文"在校的本科生和研究生加起来共有一万六千人"。数字一定译准，这是采分点。</li>
-<li><strong>译文</strong>：在校的本科生和研究生加起来共有一万六千人。</li>
-</ul>
-<p><strong>S9</strong>　（1-2 第 9 句）</p>
-<blockquote>
-<p>時々留学生も見かけます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S9" data-lbl="1-2 第 9 句"><div class="gm-h"><span class="gm-s">S9</span><span class="gm-l">1-2 第 9 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">時々留学生も見かけます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">偶尔也能看到留学生，</div></div><ul>
 <li><strong>切块</strong>：時々留学生も見かけます</li>
 <li><strong>心路</strong>：<code>見かける</code>＝看到、遇见。中文"偶尔也能看到留学生"；这句后面紧接下一句，中文可用逗号收尾。</li>
-<li><strong>译文</strong>：偶尔也能看到留学生，</li>
-</ul>
-<p><strong>S10</strong>　（1-2 第 10 句）</p>
-<blockquote>
-<p>特に日本人留学生が多いようです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S10" data-lbl="1-2 第 10 句"><div class="gm-h"><span class="gm-s">S10</span><span class="gm-l">1-2 第 10 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">特に日本人留学生が多いようです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">感觉日本留学生特别多。</div></div><ul>
 <li><strong>切块</strong>：特に｜日本人留学生が多いようです</li>
 <li><strong>心路</strong>：<code>〜ようです</code>＝似乎、好像（自己的观察推断）。中文"感觉日本留学生特别多"——"感觉"二字对应「ようだ」。</li>
-<li><strong>译文</strong>：感觉日本留学生特别多。</li>
-</ul>
-<p><strong>S11</strong>　（1-2 第 11 句）</p>
-<blockquote>
-<p>専攻科目の授業時間数が少ない代わりに、いろいろな選択科目があって、自分が興味を持っている分野を勉強できるようになりました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S11" data-lbl="1-2 第 11 句"><div class="gm-h"><span class="gm-s">S11</span><span class="gm-l">1-2 第 11 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">専攻科目の授業時間数が少ない代わりに、いろいろな選択科目があって、自分が興味を持っている分野を勉強できるようになりました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">专业课的课时虽然不多，但取而代之的是有各种选修课，让我能够学习自己感兴趣的领域。</div></div><ul>
 <li><strong>切块</strong>：専攻科目の授業時間数が少ない代わりに、｜いろいろな選択科目があって、｜自分が興味を持っている分野を勉強できるようになりました</li>
 <li><strong>心路</strong>：<code>代わりに</code>＝补偿性转折（课时少→但有选修课）；<code>〜ようになりました</code>＝变得能够……。中文用"虽然……但取代而来的是……，让我能够……"。</li>
-<li><strong>译文</strong>：专业课的课时虽然不多，但取而代之的是有各种选修课，让我能够学习自己感兴趣的领域。</li>
-</ul>
-<p><strong>S12</strong>　（1-2 第 12 句）</p>
-<blockquote>
-<p>そして、予想より自由時間が多く、閲覧室で読書したり、インターネットカフェで過ごしたりしております。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S12" data-lbl="1-2 第 12 句"><div class="gm-h"><span class="gm-s">S12</span><span class="gm-l">1-2 第 12 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">そして、予想より自由時間が多く、閲覧室で読書したり、インターネットカフェで過ごしたりしております。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">而且，自由时间比预想的要多，我要么在阅览室看书，要么去网吧打发时间。</div></div><ul>
 <li><strong>切块</strong>：そして、｜予想より自由時間が多く、｜閲覧室で読書したり、インターネットカフェで過ごしたりしております</li>
 <li><strong>心路</strong>：主干「自由時間が多く、…ております」。<code>〜たり〜たりしております</code>＝"要么……要么……"（列举＋自谦）。中文"自由时间比预想多，我要么在阅览室看书，要么去网吧打发时间"。</li>
-<li><strong>译文</strong>：而且，自由时间比预想的要多，我要么在阅览室看书，要么去网吧打发时间。</li>
-</ul>
-<p><strong>S13</strong>　（1-2 第 13 句）</p>
-<blockquote>
-<p>学生食堂の前の掲示板には、いつも様々な講座のポスターが貼ってあります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S13" data-lbl="1-2 第 13 句"><div class="gm-h"><span class="gm-s">S13</span><span class="gm-l">1-2 第 13 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">学生食堂の前の掲示板には、いつも様々な講座のポスターが貼ってあります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">学生食堂前的公告栏上，总是贴着各种讲座的海报。</div></div><ul>
 <li><strong>切块</strong>：学生食堂の前の掲示板には、｜いつも様々な講座のポスターが貼ってあります</li>
 <li><strong>心路</strong>：<code>〜てある</code>＝有意为之的结果状态（有人贴好、现在贴着）；主语用「が」。中文"总是贴着各种讲座的海报"——"贴着"就是「てある」。</li>
-<li><strong>译文</strong>：学生食堂前的公告栏上，总是贴着各种讲座的海报。</li>
-</ul>
-<p><strong>S14</strong>　（1-2 第 14 句）</p>
-<blockquote>
-<p>サークル活動も盛んです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S14" data-lbl="1-2 第 14 句"><div class="gm-h"><span class="gm-s">S14</span><span class="gm-l">1-2 第 14 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">サークル活動も盛んです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">社团活动也非常兴盛。</div></div><ul>
 <li><strong>切块</strong>：サークル活動も盛んです</li>
 <li><strong>心路</strong>：判断句。<code>盛ん</code>＝兴盛、活跃。中文"社团活动也非常兴盛"，也可"很活跃"。</li>
-<li><strong>译文</strong>：社团活动也非常兴盛。</li>
-</ul>
-<p><strong>S15</strong>　（1-2 第 15 句）</p>
-<blockquote>
-<p>一応書道部に入っています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S15" data-lbl="1-2 第 15 句"><div class="gm-h"><span class="gm-s">S15</span><span class="gm-l">1-2 第 15 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">一応書道部に入っています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我姑且加入了书法部。</div></div><ul>
 <li><strong>切块</strong>：一応｜書道部に入っています</li>
 <li><strong>心路</strong>：「一応」＝姑且、暂且（含"虽然不算投入"的语感）；<code>入っています</code>＝（持续）在部里。中文"我姑且加入了书法部"。</li>
-<li><strong>译文</strong>：我姑且加入了书法部。</li>
-</ul>
-<p><strong>S16</strong>　（1-2 第 16 句）</p>
-<blockquote>
-<p>日本語の授業は週に4時間あります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S16" data-lbl="1-2 第 16 句"><div class="gm-h"><span class="gm-s">S16</span><span class="gm-l">1-2 第 16 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">日本語の授業は週に4時間あります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">日语课每周有4个小时。</div></div><ul>
 <li><strong>切块</strong>：日本語の授業は｜週に4時間あります</li>
 <li><strong>心路</strong>：<code>週に＋数量</code>＝频率基准。中文"日语课每周有4个小时"——"每周"对应「週に」，不能译"一周里"。</li>
-<li><strong>译文</strong>：日语课每周有4个小时。</li>
-</ul>
-<p><strong>S17</strong>　（1-2 第 17 句）</p>
-<blockquote>
-<p>高校に比べて、学ぶべき単語の量が増えました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S17" data-lbl="1-2 第 17 句"><div class="gm-h"><span class="gm-s">S17</span><span class="gm-l">1-2 第 17 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">高校に比べて、学ぶべき単語の量が増えました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">和高中相比，需要学习的单词量增加了很多。</div></div><ul>
 <li><strong>切块</strong>：高校に比べて、｜学ぶべき単語の量が増えました</li>
 <li><strong>心路</strong>：<code>に比べて</code>＝和……相比；<code>べき</code>＝应该学的。中文"和高中相比，需要学习的单词量增加了"。</li>
-<li><strong>译文</strong>：和高中相比，需要学习的单词量增加了很多。</li>
-</ul>
-<p><strong>S18</strong>　（1-2 第 18 句）</p>
-<blockquote>
-<p>聞く練習も話す練習も多くなりました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S18" data-lbl="1-2 第 18 句"><div class="gm-h"><span class="gm-s">S18</span><span class="gm-l">1-2 第 18 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">聞く練習も話す練習も多くなりました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">听力练习和会话练习也变多了。</div></div><ul>
 <li><strong>切块</strong>：聞く練習も話す練習も｜多くなりました</li>
 <li><strong>心路</strong>：<code>も…も</code>＝……和……都。中文"听力练习和会话练习也变多了"。</li>
-<li><strong>译文</strong>：听力练习和会话练习也变多了。</li>
-</ul>
-<p><strong>S19</strong>　（1-2 第 19 句）</p>
-<blockquote>
-<p>先週、坂本という日本人留学生と知り合いました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S19" data-lbl="1-2 第 19 句"><div class="gm-h"><span class="gm-s">S19</span><span class="gm-l">1-2 第 19 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">先週、坂本という日本人留学生と知り合いました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">上周，我认识了一位叫坂本的日本留学生。</div></div><ul>
 <li><strong>切块</strong>：先週、｜坂本という日本人留学生と知り合いました</li>
 <li><strong>心路</strong>：<code>〜という＋人名</code>＝"名叫……的"；<code>知り合う</code>用「と」。中文"上周我认识了一位叫坂本的日本留学生"。</li>
-<li><strong>译文</strong>：上周，我认识了一位叫坂本的日本留学生。</li>
-</ul>
-<p><strong>S20</strong>　（1-2 第 20 句）</p>
-<blockquote>
-<p>初めて本当の日本人と日本語で会話ができて、とてもうれしかったです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S20" data-lbl="1-2 第 20 句"><div class="gm-h"><span class="gm-s">S20</span><span class="gm-l">1-2 第 20 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">初めて本当の日本人と日本語で会話ができて、とてもうれしかったです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">第一次真的和日本人用日语对话，我特别开心。</div></div><ul>
 <li><strong>切块</strong>：初めて本当の日本人と日本語で会話ができて、｜とてもうれしかったです</li>
 <li><strong>心路</strong>：「会話ができて」中顿（可能形＋て）；「〜で」＝用（日语）。中文"第一次真的和日本人用日语对话，我特别开心"。</li>
-<li><strong>译文</strong>：第一次真的和日本人用日语对话，我特别开心。</li>
-</ul>
-<p><strong>S21</strong>　（1-2 第 21 句）</p>
-<blockquote>
-<p>暇な時には故郷が思い出されます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S21" data-lbl="1-2 第 21 句"><div class="gm-h"><span class="gm-s">S21</span><span class="gm-l">1-2 第 21 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">暇な時には故郷が思い出されます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">空闲的时候总会想起故乡。</div></div><ul>
 <li><strong>切块</strong>：暇な時には｜故郷が思い出されます</li>
 <li><strong>心路</strong>：受身「思い出される」在这里是<strong>自发</strong>（不由得想起），不是"被想起"。中文"空闲的时候总会想起故乡"。</li>
-<li><strong>译文</strong>：空闲的时候总会想起故乡。</li>
-</ul>
-<p><strong>S22</strong>　（1-2 第 22 句）</p>
-<blockquote>
-<p>両親も、同級生も、先生もみんな懐かしいです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S22" data-lbl="1-2 第 22 句"><div class="gm-h"><span class="gm-s">S22</span><span class="gm-l">1-2 第 22 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">両親も、同級生も、先生もみんな懐かしいです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">父母、同学、老师，所有人都让我怀念。</div></div><ul>
 <li><strong>切块</strong>：両親も、同級生も、先生も｜みんな懐かしいです</li>
 <li><strong>心路</strong>：「懐かしい」＝令人怀念的。中文"父母、同学、老师，所有人都让我怀念"——主体是"让我"。</li>
-<li><strong>译文</strong>：父母、同学、老师，所有人都让我怀念。</li>
-</ul>
-<p><strong>S23</strong>　（1-2 第 23 句）</p>
-<blockquote>
-<p>早く冬休みが始まってほしいと思っています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S23" data-lbl="1-2 第 23 句"><div class="gm-h"><span class="gm-s">S23</span><span class="gm-l">1-2 第 23 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">早く冬休みが始まってほしいと思っています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我特别希望寒假能快点开始。</div></div><ul>
 <li><strong>切块</strong>：早く冬休みが始まってほしいと｜思っています</li>
 <li><strong>心路</strong>：<code>〜てほしい</code>＝希望（别人/某事）……；<code>と思っています</code>＝一直这么盼着。中文"我特别希望寒假能快点开始"。</li>
-<li><strong>译文</strong>：我特别希望寒假能快点开始。</li>
-</ul>
-<p><strong>S24</strong>　（1-2 第 24 句）</p>
-<blockquote>
-<p>特に先生には3年間ずっと日本語を教えていただいて、今の私の勉学の基礎を作っていただいたことを思い、感謝の気持ちでいっぱいです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S24" data-lbl="1-2 第 24 句"><div class="gm-h"><span class="gm-s">S24</span><span class="gm-l">1-2 第 24 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">特に先生には3年間ずっと日本語を教えていただいて、今の私の勉学の基礎を作っていただいたことを思い、感謝の気持ちでいっぱいです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">特别是想到老师您整整三年教我日语，为我现在的学习打下了基础，我心中充满了感激。</div></div><ul>
 <li><strong>切块</strong>：特に先生には3年間ずっと日本語を教えていただいて、｜今の私の勉学の基礎を作っていただいたことを思い、｜感謝の気持ちでいっぱいです</li>
 <li><strong>心路</strong>：主干「感謝の気持ちでいっぱいです」；前面两个「ていただいた」都是"承蒙老师……"。「〜を思い」＝想到……。中文"特别是想到老师您整整三年教我日语、为我现在的学习打下基础，我心中充满感激"。</li>
-<li><strong>译文</strong>：特别是想到老师您整整三年教我日语，为我现在的学习打下了基础，我心中充满了感激。</li>
-</ul>
-<p><strong>S25</strong>　（1-2 第 25 句）</p>
-<blockquote>
-<p>高校の卒業式の時、先生が贈ってくださったお言葉を、改めてかみしめています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S25" data-lbl="1-2 第 25 句"><div class="gm-h"><span class="gm-s">S25</span><span class="gm-l">1-2 第 25 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">高校の卒業式の時、先生が贈ってくださったお言葉を、改めてかみしめています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">高中毕业典礼时老师您赠送给我的话语，现在我再一次深刻体会到了其中的分量。</div></div><ul>
 <li><strong>切块</strong>：高校の卒業式の時、先生が贈ってくださったお言葉を、｜改めてかみしめています</li>
 <li><strong>心路</strong>：<code>くださった</code>＝（长辈）赐予我；<code>かみしめる</code>＝细细体会。中文"高中毕业典礼时老师您赠给我的话，现在我再一次深切体会"。</li>
-<li><strong>译文</strong>：高中毕业典礼时老师您赠送给我的话语，现在我再一次深刻体会到了其中的分量。</li>
-</ul>
-<p><strong>S26</strong>　（1-2 第 26 句）</p>
-<blockquote>
-<p>大学では、先生のお言葉を胸に、より高い目標を目指して頑張ろうと思います。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S26" data-lbl="1-2 第 26 句"><div class="gm-h"><span class="gm-s">S26</span><span class="gm-l">1-2 第 26 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">大学では、先生のお言葉を胸に、より高い目標を目指して頑張ろうと思います。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">在大学里，我会把老师您的话牢记在心，朝着更高的目标努力奋斗。</div></div><ul>
 <li><strong>切块</strong>：大学では、｜先生のお言葉を胸に、｜より高い目標を目指して頑張ろうと思います</li>
 <li><strong>心路</strong>：<code>を胸に</code>＝把……记在心里；<code>〜を目指して</code>＝以……为目标；<code>頑張ろうと思う</code>＝意向形＋想。中文"我会把老师的话牢记在心，朝着更高的目标努力"。</li>
-<li><strong>译文</strong>：在大学里，我会把老师您的话牢记在心，朝着更高的目标努力奋斗。</li>
-</ul>
-<p><strong>S27</strong>　（1-2 第 27 句）</p>
-<blockquote>
-<p>またお便りをいたします。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S27" data-lbl="1-2 第 27 句"><div class="gm-h"><span class="gm-s">S27</span><span class="gm-l">1-2 第 27 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">またお便りをいたします。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我还会再给您写信的。</div></div><ul>
 <li><strong>切块</strong>：またお便りをいたします</li>
 <li><strong>心路</strong>：<code>お〜いたす</code>＝谦让。中文"我还会再给您写信的"。</li>
-<li><strong>译文</strong>：我还会再给您写信的。</li>
-</ul>
-<p><strong>S28</strong>　（1-2 第 28 句）</p>
-<blockquote>
-<p>先生、どうかお元気でお過ごしください。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S28" data-lbl="1-2 第 28 句"><div class="gm-h"><span class="gm-s">S28</span><span class="gm-l">1-2 第 28 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">先生、どうかお元気でお過ごしください。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">老师，请您一定多多保重身体。</div></div><ul>
 <li><strong>切块</strong>：先生、どうかお元気でお過ごしください</li>
 <li><strong>心路</strong>：<code>どうか</code>＝请务必；<code>お〜ください</code>＝尊敬请求。中文"老师，请您一定多多保重身体"。</li>
-<li><strong>译文</strong>：老师，请您一定多多保重身体。</li>
-</ul>
-<p><strong>S29</strong>　（1-2 第 29 句）</p>
-<blockquote>
-<p>敬具</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S29" data-lbl="1-2 第 29 句"><div class="gm-h"><span class="gm-s">S29</span><span class="gm-l">1-2 第 29 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">敬具</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">谨上</div></div><ul>
 <li><strong>切块</strong>：敬具</li>
 <li><strong>心路</strong>：书信结尾套语，中文"谨上"（与开头「拝啓」配对）。</li>
-<li><strong>译文</strong>：谨上</li>
-</ul>
-<p><strong>S30</strong>　（1-2 第 30 句）</p>
-<blockquote>
-<p>孫敏</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S30" data-lbl="1-2 第 30 句"><div class="gm-h"><span class="gm-s">S30</span><span class="gm-l">1-2 第 30 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">孫敏</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">孙敏</div></div><ul>
 <li><strong>切块</strong>：孫敏</li>
 <li><strong>心路</strong>：署名，"孙敏"。</li>
-<li><strong>译文</strong>：孙敏</li>
-</ul>
-<p><strong>S31</strong>　（1-2 第 31 句）</p>
-<blockquote>
-<p>2002年9月20日</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-2#S31" data-lbl="1-2 第 31 句"><div class="gm-h"><span class="gm-s">S31</span><span class="gm-l">1-2 第 31 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">2002年9月20日</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">2002年9月20日</div></div><ul>
 <li><strong>切块</strong>：2002年9月20日</li>
 <li><strong>心路</strong>：日期，"2002年9月20日"。</li>
-<li><strong>译文</strong>：2002年9月20日</li>
-</ul>
+</ul></div>
 <hr />
 <h2 id="11-1-3-34">第 11 章 1-3 日本からのメール（34 句）</h2>
 <p><strong>文章性格</strong>：日本大学生写给中国日语学习者的邮件，自我介绍＋日常＋交友请求。
 <strong>翻译难点</strong>：①省略多（主语几乎全不出现）；②口语与书面混合（ぼく・〜ている）；③<code>〜たらと思っています</code>的愿望；④<code>〜のは…からです</code>的分裂句。
 <strong>必背三句</strong>：第 18 句（仕送りに頼っていますが…稼がなければなりません）／第 27 句（留学できたらと思っています）／第 28 句（送ったのは…友達になりたいと思ったからです）。
 <strong>可能被选段</strong>：第 17–22 句（打工与学业，采分点密集）。</p>
-<p><strong>S1</strong>　（1-3 第 1 句）</p>
-<blockquote>
-<p>日本語を勉強しているみなさんへ</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="1-3#S1" data-lbl="1-3 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">1-3 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">日本語を勉強しているみなさんへ</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">致学习日语的各位：</div></div><ul>
 <li><strong>切块</strong>：日本語を勉強しているみなさんへ</li>
 <li><strong>心路</strong>：<code>〜へ</code>＝致……（信件开头）。中文"致学习日语的各位："。</li>
-<li><strong>译文</strong>：致学习日语的各位：</li>
-</ul>
-<p><strong>S2</strong>　（1-3 第 2 句）</p>
-<blockquote>
-<p>はじめまして。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S2" data-lbl="1-3 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">1-3 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">はじめまして。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">初次见面，</div></div><ul>
 <li><strong>切块</strong>：はじめまして</li>
 <li><strong>心路</strong>：寒暄套语，"初次见面"。</li>
-<li><strong>译文</strong>：初次见面，</li>
-</ul>
-<p><strong>S3</strong>　（1-3 第 3 句）</p>
-<blockquote>
-<p>ぼくは清水和夫といいます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S3" data-lbl="1-3 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">1-3 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ぼくは清水和夫といいます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我叫清水和夫。</div></div><ul>
 <li><strong>切块</strong>：ぼくは清水和夫といいます</li>
 <li><strong>心路</strong>：<code>〜といいます</code>＝我叫……。中文"我叫清水和夫"。</li>
-<li><strong>译文</strong>：我叫清水和夫。</li>
-</ul>
-<p><strong>S4</strong>　（1-3 第 4 句）</p>
-<blockquote>
-<p>東京にある私立大学の二年生です。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S4" data-lbl="1-3 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">1-3 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">東京にある私立大学の二年生です。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我是东京一所私立大学的大二学生。</div></div><ul>
 <li><strong>切块</strong>：東京にある私立大学の二年生です</li>
 <li><strong>心路</strong>：定语「東京にある」修饰大学。中文"我是东京一所私立大学的大二学生"。</li>
-<li><strong>译文</strong>：我是东京一所私立大学的大二学生。</li>
-</ul>
-<p><strong>S5</strong>　（1-3 第 5 句）</p>
-<blockquote>
-<p>出身地は四国で、家族は両親と二つ年下の妹です。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S5" data-lbl="1-3 第 5 句"><div class="gm-h"><span class="gm-s">S5</span><span class="gm-l">1-3 第 5 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">出身地は四国で、家族は両親と二つ年下の妹です。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">出身地是四国，家人有父母和比我小两岁的妹妹。</div></div><ul>
 <li><strong>切块</strong>：出身地は四国で、｜家族は両親と二つ年下の妹です</li>
 <li><strong>心路</strong>：「で」中顿。<code>二つ年下</code>＝小两岁。中文"出身地是四国，家人有父母和比我小两岁的妹妹"。</li>
-<li><strong>译文</strong>：出身地是四国，家人有父母和比我小两岁的妹妹。</li>
-</ul>
-<p><strong>S6</strong>　（1-3 第 6 句）</p>
-<blockquote>
-<p>専攻は経営学ですが、選択で中国語を勉強しています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S6" data-lbl="1-3 第 6 句"><div class="gm-h"><span class="gm-s">S6</span><span class="gm-l">1-3 第 6 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">専攻は経営学ですが、選択で中国語を勉強しています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我的专业是经营学，但作为选修课在学习中文。</div></div><ul>
 <li><strong>切块</strong>：専攻は経営学ですが、｜選択で中国語を勉強しています</li>
 <li><strong>心路</strong>：「が」＝转折/铺垫；<code>選択で</code>＝作为选修。中文"专业是经营学，但作为选修在学中文"。</li>
-<li><strong>译文</strong>：我的专业是经营学，但作为选修课在学习中文。</li>
-</ul>
-<p><strong>S7</strong>　（1-3 第 7 句）</p>
-<blockquote>
-<p>高校時代、修学旅行で中国を訪れました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S7" data-lbl="1-3 第 7 句"><div class="gm-h"><span class="gm-s">S7</span><span class="gm-l">1-3 第 7 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">高校時代、修学旅行で中国を訪れました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">高中的时候，我参加修学旅行去过中国。</div></div><ul>
 <li><strong>切块</strong>：高校時代、修学旅行で中国を訪れました</li>
 <li><strong>心路</strong>：<code>で</code>＝手段/契机（修学旅行）。中文"高中时我参加修学旅行去过中国"。</li>
-<li><strong>译文</strong>：高中的时候，我参加修学旅行去过中国。</li>
-</ul>
-<p><strong>S8</strong>　（1-3 第 8 句）</p>
-<blockquote>
-<p>漢字の国——中国にとても興味があります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S8" data-lbl="1-3 第 8 句"><div class="gm-h"><span class="gm-s">S8</span><span class="gm-l">1-3 第 8 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">漢字の国——中国にとても興味があります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">对汉字的国度——中国非常感兴趣。</div></div><ul>
 <li><strong>切块</strong>：漢字の国——中国に｜とても興味があります</li>
 <li><strong>心路</strong>：<code>〜に興味がある</code>＝对……有兴趣；破折号是同位说明。中文"对汉字的国度——中国非常感兴趣"。</li>
-<li><strong>译文</strong>：对汉字的国度——中国非常感兴趣。</li>
-</ul>
-<p><strong>S9</strong>　（1-3 第 9 句）</p>
-<blockquote>
-<p>中国の映画と歌も大好きです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S9" data-lbl="1-3 第 9 句"><div class="gm-h"><span class="gm-s">S9</span><span class="gm-l">1-3 第 9 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">中国の映画と歌も大好きです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">中国电影和歌曲我也非常喜欢。</div></div><ul>
 <li><strong>切块</strong>：中国の映画と歌も大好きです</li>
 <li><strong>心路</strong>：<code>大好き</code>＝非常喜欢。中文"中国电影和歌我也非常喜欢"。</li>
-<li><strong>译文</strong>：中国电影和歌曲我也非常喜欢。</li>
-</ul>
-<p><strong>S10</strong>　（1-3 第 10 句）</p>
-<blockquote>
-<p>ぼくは姜文と王菲のファンです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S10" data-lbl="1-3 第 10 句"><div class="gm-h"><span class="gm-s">S10</span><span class="gm-l">1-3 第 10 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ぼくは姜文と王菲のファンです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我是姜文和王菲的粉丝。</div></div><ul>
 <li><strong>切块</strong>：ぼくは姜文と王菲のファンです</li>
 <li><strong>心路</strong>：<code>のファン</code>＝……的粉丝。中文"我是姜文和王菲的粉丝"。</li>
-<li><strong>译文</strong>：我是姜文和王菲的粉丝。</li>
-</ul>
-<p><strong>S11</strong>　（1-3 第 11 句）</p>
-<blockquote>
-<p>中国語の勉強を始めてから、映画のせりふや歌詞が少し分かるようになりました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S11" data-lbl="1-3 第 11 句"><div class="gm-h"><span class="gm-s">S11</span><span class="gm-l">1-3 第 11 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">中国語の勉強を始めてから、映画のせりふや歌詞が少し分かるようになりました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">开始学习中文之后，电影台词和歌词我慢慢能听懂一点了。</div></div><ul>
 <li><strong>切块</strong>：中国語の勉強を始めてから、｜映画のせりふや歌詞が少し分かるようになりました</li>
 <li><strong>心路</strong>：<code>〜てから</code>＝自从……之后；<code>〜ようになる</code>＝变得能……。中文"开始学中文之后，电影台词和歌词我慢慢能懂一点了"。</li>
-<li><strong>译文</strong>：开始学习中文之后，电影台词和歌词我慢慢能听懂一点了。</li>
-</ul>
-<p><strong>S12</strong>　（1-3 第 12 句）</p>
-<blockquote>
-<p>新宿駅の近くに、中国語の歌が歌えるカラオケボックスがあります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S12" data-lbl="1-3 第 12 句"><div class="gm-h"><span class="gm-s">S12</span><span class="gm-l">1-3 第 12 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">新宿駅の近くに、中国語の歌が歌えるカラオケボックスがあります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">在新宿站附近，有可以唱中文歌的KTV。</div></div><ul>
 <li><strong>切块</strong>：新宿駅の近くに、｜中国語の歌が歌えるカラオケボックスがあります</li>
 <li><strong>心路</strong>：存在句「〜に〜がある」；定语「中国語の歌が歌える」＝能唱中文歌的。中文"新宿站附近有可以唱中文歌的KTV"。</li>
-<li><strong>译文</strong>：在新宿站附近，有可以唱中文歌的KTV。</li>
-</ul>
-<p><strong>S13</strong>　（1-3 第 13 句）</p>
-<blockquote>
-<p>時々歌いに行きます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S13" data-lbl="1-3 第 13 句"><div class="gm-h"><span class="gm-s">S13</span><span class="gm-l">1-3 第 13 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">時々歌いに行きます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我时常去唱歌。</div></div><ul>
 <li><strong>切块</strong>：時々歌いに行きます</li>
 <li><strong>心路</strong>：<code>〜に行く</code>＝去做……（目的）。中文"我时常去唱歌"。</li>
-<li><strong>译文</strong>：我时常去唱歌。</li>
-</ul>
-<p><strong>S14</strong>　（1-3 第 14 句）</p>
-<blockquote>
-<p>秋の学園祭では、中国の歌を歌おうと思っています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S14" data-lbl="1-3 第 14 句"><div class="gm-h"><span class="gm-s">S14</span><span class="gm-l">1-3 第 14 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">秋の学園祭では、中国の歌を歌おうと思っています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我准备在秋天的校园文化节上唱中文歌。</div></div><ul>
 <li><strong>切块</strong>：秋の学園祭では、｜中国の歌を歌おうと思っています</li>
 <li><strong>心路</strong>：<code>意向形＋と思っている</code>＝打算（已定）。中文"我准备在秋天的校园文化节上唱中文歌"。</li>
-<li><strong>译文</strong>：我准备在秋天的校园文化节上唱中文歌。</li>
-</ul>
-<p><strong>S15</strong>　（1-3 第 15 句）</p>
-<blockquote>
-<p>ぼくの趣味はサッカーです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S15" data-lbl="1-3 第 15 句"><div class="gm-h"><span class="gm-s">S15</span><span class="gm-l">1-3 第 15 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ぼくの趣味はサッカーです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我的爱好是足球。</div></div><ul>
 <li><strong>切块</strong>：ぼくの趣味はサッカーです</li>
 <li><strong>心路</strong>：判断句。中文"我的爱好是足球"。</li>
-<li><strong>译文</strong>：我的爱好是足球。</li>
-</ul>
-<p><strong>S16</strong>　（1-3 第 16 句）</p>
-<blockquote>
-<p>大学のサッカー部に入っています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S16" data-lbl="1-3 第 16 句"><div class="gm-h"><span class="gm-s">S16</span><span class="gm-l">1-3 第 16 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">大学のサッカー部に入っています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我加入了大学足球部。</div></div><ul>
 <li><strong>切块</strong>：大学のサッカー部に入っています</li>
 <li><strong>心路</strong>：<code>入っている</code>＝（持续）在部里。中文"我加入了大学足球部"。</li>
-<li><strong>译文</strong>：我加入了大学足球部。</li>
-</ul>
-<p><strong>S17</strong>　（1-3 第 17 句）</p>
-<blockquote>
-<p>ポジションはゴールキーパーです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S17" data-lbl="1-3 第 17 句"><div class="gm-h"><span class="gm-s">S17</span><span class="gm-l">1-3 第 17 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ポジションはゴールキーパーです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我的位置是守门员。</div></div><ul>
 <li><strong>切块</strong>：ポジションはゴールキーパーです</li>
 <li><strong>心路</strong>：<code>ポジション</code>＝位置。中文"位置是守门员"。</li>
-<li><strong>译文</strong>：我的位置是守门员。</li>
-</ul>
-<p><strong>S18</strong>　（1-3 第 18 句）</p>
-<blockquote>
-<p>勉強の傍ら、アルバイトをしています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S18" data-lbl="1-3 第 18 句"><div class="gm-h"><span class="gm-s">S18</span><span class="gm-l">1-3 第 18 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">勉強の傍ら、アルバイトをしています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">学习之余我也在打工。</div></div><ul>
 <li><strong>切块</strong>：勉強の傍ら、｜アルバイトをしています</li>
 <li><strong>心路</strong>：<code>の傍ら</code>＝在……之余（兼顾）。中文"学习之余我也在打工"。</li>
-<li><strong>译文</strong>：学习之余我也在打工。</li>
-</ul>
-<p><strong>S19</strong>　（1-3 第 19 句）</p>
-<blockquote>
-<p>私立大学は学費が高いので、アパートの部屋代と食費は親の仕送りに頼っていますが、小遣いは自分で稼がなければなりません。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S19" data-lbl="1-3 第 19 句"><div class="gm-h"><span class="gm-s">S19</span><span class="gm-l">1-3 第 19 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">私立大学は学費が高いので、アパートの部屋代と食費は親の仕送りに頼っていますが、小遣いは自分で稼がなければなりません。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">因为私立大学学费很高，房租和伙食费靠父母寄来的生活费，但零花钱必须自己赚。</div></div><ul>
 <li><strong>切块</strong>：私立大学は学費が高いので、｜アパートの部屋代と食費は親の仕送りに頼っていますが、｜小遣いは自分で稼がなければなりません</li>
 <li><strong>心路</strong>：三段：原因（ので）／现状（に頼っている）／义务（が＋なければならない）。「仕送り」＝家里寄来的生活费；「小遣い」＝零花钱。中文按"因为……；……靠……，但……必须自己赚"。</li>
-<li><strong>译文</strong>：因为私立大学学费很高，房租和伙食费靠父母寄来的生活费，但零花钱必须自己赚。</li>
-</ul>
-<p><strong>S20</strong>　（1-3 第 20 句）</p>
-<blockquote>
-<p>今週から秋の学期が始まりました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S20" data-lbl="1-3 第 20 句"><div class="gm-h"><span class="gm-s">S20</span><span class="gm-l">1-3 第 20 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">今週から秋の学期が始まりました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">从这周开始秋季学期开学了。</div></div><ul>
 <li><strong>切块</strong>：今週から秋の学期が始まりました</li>
 <li><strong>心路</strong>：<code>から</code>＝从……开始。中文"从这周开始秋季学期开学了"。</li>
-<li><strong>译文</strong>：从这周开始秋季学期开学了。</li>
-</ul>
-<p><strong>S21</strong>　（1-3 第 21 句）</p>
-<blockquote>
-<p>講義はそれほど負担ではありません。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S21" data-lbl="1-3 第 21 句"><div class="gm-h"><span class="gm-s">S21</span><span class="gm-l">1-3 第 21 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">講義はそれほど負担ではありません。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">课程负担不算太重。</div></div><ul>
 <li><strong>切块</strong>：講義はそれほど負担ではありません</li>
 <li><strong>心路</strong>：<code>それほど〜ない</code>＝并不那么……。中文"课程负担不算太重"。</li>
-<li><strong>译文</strong>：课程负担不算太重。</li>
-</ul>
-<p><strong>S22</strong>　（1-3 第 22 句）</p>
-<blockquote>
-<p>しかし、演習は二つとっており、来月に発表が回ってくるので、今からその準備をしなければなりません。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S22" data-lbl="1-3 第 22 句"><div class="gm-h"><span class="gm-s">S22</span><span class="gm-l">1-3 第 22 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">しかし、演習は二つとっており、来月に発表が回ってくるので、今からその準備をしなければなりません。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">但是我选了两门研讨课，下个月就轮到我发表了，所以从现在开始必须准备了。</div></div><ul>
 <li><strong>切块</strong>：しかし、｜演習は二つとっており、｜来月に発表が回ってくるので、｜今からその準備をしなければなりません</li>
 <li><strong>心路</strong>：「とっており」＝选着（两门，ており中顿）；<code>回ってくる</code>＝轮到（我）；<code>ので</code>＝原因。中文"但我选了两门研讨课，下个月就轮到我发表，所以现在就得准备"。</li>
-<li><strong>译文</strong>：但是我选了两门研讨课，下个月就轮到我发表了，所以从现在开始必须准备了。</li>
-</ul>
-<p><strong>S23</strong>　（1-3 第 23 句）</p>
-<blockquote>
-<p>図書館で資料を調べるほか、関係の店へ実地調査に行く計画です。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S23" data-lbl="1-3 第 23 句"><div class="gm-h"><span class="gm-s">S23</span><span class="gm-l">1-3 第 23 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">図書館で資料を調べるほか、関係の店へ実地調査に行く計画です。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">除了在图书馆查资料，我还计划去相关店铺做实地调查。</div></div><ul>
 <li><strong>切块</strong>：図書館で資料を調べるほか、｜関係の店へ実地調査に行く計画です</li>
 <li><strong>心路</strong>：<code>〜ほか</code>＝除……之外；<code>計画です</code>＝计划。中文"除了在图书馆查资料，我还计划去相关店铺实地调查"。</li>
-<li><strong>译文</strong>：除了在图书馆查资料，我还计划去相关店铺做实地调查。</li>
-</ul>
-<p><strong>S24</strong>　（1-3 第 24 句）</p>
-<blockquote>
-<p>今年の初めに、妹が大学を受験しました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S24" data-lbl="1-3 第 24 句"><div class="gm-h"><span class="gm-s">S24</span><span class="gm-l">1-3 第 24 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">今年の初めに、妹が大学を受験しました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">今年年初，妹妹参加了大学入学考试。</div></div><ul>
 <li><strong>切块</strong>：今年の初めに、｜妹が大学を受験しました</li>
 <li><strong>心路</strong>：<code>受験する</code>＝参加考试。中文"今年年初，妹妹参加了大学入学考试"。</li>
-<li><strong>译文</strong>：今年年初，妹妹参加了大学入学考试。</li>
-</ul>
-<p><strong>S25</strong>　（1-3 第 25 句）</p>
-<blockquote>
-<p>四校受けて、最後の一校にやっと合格しました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S25" data-lbl="1-3 第 25 句"><div class="gm-h"><span class="gm-s">S25</span><span class="gm-l">1-3 第 25 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">四校受けて、最後の一校にやっと合格しました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">报了四所学校，最后终于考上了一所。</div></div><ul>
 <li><strong>切块</strong>：四校受けて、｜最後の一校にやっと合格しました</li>
 <li><strong>心路</strong>：<code>四校</code>＝四所学校；<code>やっと</code>＋<code>に合格</code>＝终于考上了（某校）。中文"报了四所，最后终于考上了一所"。</li>
-<li><strong>译文</strong>：报了四所学校，最后终于考上了一所。</li>
-</ul>
-<p><strong>S26</strong>　（1-3 第 26 句）</p>
-<blockquote>
-<p>中国の大学受験はどうでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S26" data-lbl="1-3 第 26 句"><div class="gm-h"><span class="gm-s">S26</span><span class="gm-l">1-3 第 26 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">中国の大学受験はどうでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">中国的高考是什么样的呢？</div></div><ul>
 <li><strong>切块</strong>：中国の大学受験はどうでしょうか</li>
 <li><strong>心路</strong>：礼貌疑问。中文"中国的高考是什么样的呢？"。</li>
-<li><strong>译文</strong>：中国的高考是什么样的呢？</li>
-</ul>
-<p><strong>S27</strong>　（1-3 第 27 句）</p>
-<blockquote>
-<p>勉強は忙しいでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S27" data-lbl="1-3 第 27 句"><div class="gm-h"><span class="gm-s">S27</span><span class="gm-l">1-3 第 27 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">勉強は忙しいでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">学习很忙吧？</div></div><ul>
 <li><strong>切块</strong>：勉強は忙しいでしょうか</li>
 <li><strong>心路</strong>：同上。中文"学习很忙吧？"。</li>
-<li><strong>译文</strong>：学习很忙吧？</li>
-</ul>
-<p><strong>S28</strong>　（1-3 第 28 句）</p>
-<blockquote>
-<p>ぼくは将来、貿易関係の会社に就職したいので、いつか中国の大学に留学できたらと思っています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S28" data-lbl="1-3 第 28 句"><div class="gm-h"><span class="gm-s">S28</span><span class="gm-l">1-3 第 28 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ぼくは将来、貿易関係の会社に就職したいので、いつか中国の大学に留学できたらと思っています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我将来想去贸易相关的公司工作，所以想什么时候能去中国的大学留学就好了。</div></div><ul>
 <li><strong>切块</strong>：ぼくは将来、貿易関係の会社に就職したいので、｜いつか中国の大学に留学できたらと｜思っています</li>
 <li><strong>心路</strong>：前段原因（たい→表愿望）；后段 <code>〜たらと思っている</code>＝希望有一天能……。「できたら」是可能形＋たら。中文"我将来想去贸易相关公司工作，所以希望什么时候能去中国的大学留学"。</li>
-<li><strong>译文</strong>：我将来想去贸易相关的公司工作，所以想什么时候能去中国的大学留学就好了。</li>
-</ul>
-<p><strong>S29</strong>　（1-3 第 29 句）</p>
-<blockquote>
-<p>今日メールを送ったのは、日本語を勉強している中国の大学生と、友達になりたいと思ったからです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S29" data-lbl="1-3 第 29 句"><div class="gm-h"><span class="gm-s">S29</span><span class="gm-l">1-3 第 29 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">今日メールを送ったのは、日本語を勉強している中国の大学生と、友達になりたいと思ったからです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">今天我发这封邮件，是因为想和学习日语的中国大学生成为朋友。</div></div><ul>
 <li><strong>切块</strong>：今日メールを送ったのは、｜日本語を勉強している中国の大学生と、友達になりたいと｜思ったからです</li>
 <li><strong>心路</strong>：<code>〜のは…からです</code>＝之所以……是因为……。中文"今天我发这封邮件，是因为想和学习日语的中国大学生成为朋友"。</li>
-<li><strong>译文</strong>：今天我发这封邮件，是因为想和学习日语的中国大学生成为朋友。</li>
-</ul>
-<p><strong>S30</strong>　（1-3 第 30 句）</p>
-<blockquote>
-<p>ぼくにメールをください。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S30" data-lbl="1-3 第 30 句"><div class="gm-h"><span class="gm-s">S30</span><span class="gm-l">1-3 第 30 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ぼくにメールをください。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">请给我发邮件吧，</div></div><ul>
 <li><strong>切块</strong>：ぼくにメールをください</li>
 <li><strong>心路</strong>：<code>〜をください</code>＝请给我……。中文"请给我发邮件"。</li>
-<li><strong>译文</strong>：请给我发邮件吧，</li>
-</ul>
-<p><strong>S31</strong>　（1-3 第 31 句）</p>
-<blockquote>
-<p>必ず返事をします。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S31" data-lbl="1-3 第 31 句"><div class="gm-h"><span class="gm-s">S31</span><span class="gm-l">1-3 第 31 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">必ず返事をします。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我一定会回复的。</div></div><ul>
 <li><strong>切块</strong>：必ず返事をします</li>
 <li><strong>心路</strong>：<code>必ず</code>＝一定。中文"我一定会回复的"。</li>
-<li><strong>译文</strong>：我一定会回复的。</li>
-</ul>
-<p><strong>S32</strong>　（1-3 第 32 句）</p>
-<blockquote>
-<p>メル友になれたらとてもうれしいです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S32" data-lbl="1-3 第 32 句"><div class="gm-h"><span class="gm-s">S32</span><span class="gm-l">1-3 第 32 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">メル友になれたらとてもうれしいです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">如果能成为笔友我会非常开心。</div></div><ul>
 <li><strong>切块</strong>：メル友になれたら｜とてもうれしいです</li>
 <li><strong>心路</strong>：<code>メル友</code>＝邮件笔友；<code>なれたら</code>＝如果能成为。中文"如果能成为笔友我会非常开心"。</li>
-<li><strong>译文</strong>：如果能成为笔友我会非常开心。</li>
-</ul>
-<p><strong>S33</strong>　（1-3 第 33 句）</p>
-<blockquote>
-<p>10月25日</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S33" data-lbl="1-3 第 33 句"><div class="gm-h"><span class="gm-s">S33</span><span class="gm-l">1-3 第 33 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">10月25日</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">10月25日</div></div><ul>
 <li><strong>切块</strong>：10月25日</li>
 <li><strong>心路</strong>：日期，"10月25日"。</li>
-<li><strong>译文</strong>：10月25日</li>
-</ul>
-<p><strong>S34</strong>　（1-3 第 34 句）</p>
-<blockquote>
-<p>清水和夫</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="1-3#S34" data-lbl="1-3 第 34 句"><div class="gm-h"><span class="gm-s">S34</span><span class="gm-l">1-3 第 34 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">清水和夫</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">清水和夫</div></div><ul>
 <li><strong>切块</strong>：清水和夫</li>
 <li><strong>心路</strong>：署名，"清水和夫"。</li>
-<li><strong>译文</strong>：清水和夫</li>
-</ul>
+</ul></div>
 <hr />
 <h2 id="12-2-1-17">第 12 章 2-1 衣服と色（17 句）</h2>
 <p><strong>文章性格</strong>：说明文。从"衣服的功能"讲到"颜色的功能"，结构是"总—分—总"。
 <strong>翻译难点</strong>：①<code>感じさせる</code>使役（让人感到）②<code>見える／見せる</code>自他对照 ③<code>のに役立つ</code>（有助于）④<code>くすむ</code>这类颜色词。
 <strong>必背三句</strong>：第 0 句（防いだり…守ったりするためでした）／第 5 句（保つのに役立つのです）／第 14 句（体が大きく見え…小さく見せます）。
 <strong>可能被选段</strong>：第 4–5 句（心理与物理两层效果）。</p>
-<p><strong>S1</strong>　（2-1 第 1 句）</p>
-<blockquote>
-<p>私たち人間が衣服を身に着けるのは、もともと暑さ、寒さを防いだり、けがや人目から身を守ったりするためでした。</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="2-1#S1" data-lbl="2-1 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">2-1 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">私たち人間が衣服を身に着けるのは、もともと暑さ、寒さを防いだり、けがや人目から身を守ったりするためでした。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我们人类穿衣服，本来是为了防暑御寒，以及保护身体不受伤、不被旁人目光直接打量。</div></div><ul>
 <li><strong>切块</strong>：私たち人間が衣服を身に着けるのは、｜もともと｜暑さ、寒さを防いだり、けがや人目から身を守ったりするためでした</li>
 <li><strong>心路</strong>：<code>〜のは…ためでした</code>＝……是为了……（分裂句，把理由拎出来）。中文"我们人类穿衣服，本来就是为了防暑御寒、保护身体不受伤、不被旁人目光打量"。注意「人目から身を守る」＝保护身体不受旁人视线（直接打量）。</li>
-<li><strong>译文</strong>：我们人类穿衣服，本来是为了防暑御寒，以及保护身体不受伤、不被旁人目光直接打量。</li>
-</ul>
-<p><strong>S2</strong>　（2-1 第 2 句）</p>
-<blockquote>
-<p>しかし、今では、身を飾るという働きも、たいへん重要になっています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S2" data-lbl="2-1 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">2-1 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">しかし、今では、身を飾るという働きも、たいへん重要になっています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">但到了今天，装饰自身这一功能也变得非常重要。</div></div><ul>
 <li><strong>切块</strong>：しかし、今では、｜身を飾るという働きも、｜たいへん重要になっています</li>
 <li><strong>心路</strong>：<code>今では</code>＝到了现在；<code>という働き</code>＝所谓的……功能。中文"但到了今天，装饰自身这一功能也变得非常重要"。</li>
-<li><strong>译文</strong>：但到了今天，装饰自身这一功能也变得非常重要。</li>
-</ul>
-<p><strong>S3</strong>　（2-1 第 3 句）</p>
-<blockquote>
-<p>では、これらの衣服の働きの中で、色はどのような働きを果たしているのでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S3" data-lbl="2-1 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">2-1 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">では、これらの衣服の働きの中で、色はどのような働きを果たしているのでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">那么，在衣服的这些功能中，颜色究竟发挥着什么样的作用呢？</div></div><ul>
 <li><strong>切块</strong>：では、｜これらの衣服の働きの中で、｜色はどのような働きを果たしているのでしょうか</li>
 <li><strong>心路</strong>：<code>の中で</code>＝在……之中（范围）；<code>役割を果たす</code>的变体「働きを果たす」＝发挥作用。中文"那么，在衣服的这些功能中，颜色究竟起什么作用呢"。</li>
-<li><strong>译文</strong>：那么，在衣服的这些功能中，颜色究竟发挥着什么样的作用呢？</li>
-</ul>
-<p><strong>S4</strong>　（2-1 第 4 句）</p>
-<blockquote>
-<p>私たちは、夏になると、白や明るい色の衣服を着、反対に冬には黒っぽい色の衣服を着ます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S4" data-lbl="2-1 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">2-1 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">私たちは、夏になると、白や明るい色の衣服を着、反対に冬には黒っぽい色の衣服を着ます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我们一到夏天就穿白色和明亮颜色的衣服，到了冬天则穿深色偏黑的衣服。</div></div><ul>
 <li><strong>切块</strong>：私たちは、夏になると、白や明るい色の衣服を着、｜反対に冬には黒っぽい色の衣服を着ます</li>
 <li><strong>心路</strong>：<code>〜と</code>＝一到……就（恒常）；「着、」是ます形词干中顿（＝着て）。中文"我们一到夏天就穿白色和亮色衣服，相反冬天穿偏黑的衣服"。</li>
-<li><strong>译文</strong>：我们一到夏天就穿白色和明亮颜色的衣服，到了冬天则穿深色偏黑的衣服。</li>
-</ul>
-<p><strong>S5</strong>　（2-1 第 5 句）</p>
-<blockquote>
-<p>これは、明るい色が涼しさ・さわやかさを感じさせ、黒っぽい色が暖かさや落ち着きを感じさせるという感じの上からの効果と、実際に、白や明るい色が暑さを防ぎ、黒っぽい色が寒さを防ぐという効果があるためです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S5" data-lbl="2-1 第 5 句"><div class="gm-h"><span class="gm-s">S5</span><span class="gm-l">2-1 第 5 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">これは、明るい色が涼しさ・さわやかさを感じさせ、黒っぽい色が暖かさや落ち着きを感じさせるという感じの上からの効果と、実際に、白や明るい色が暑さを防ぎ、黒っぽい色が寒さを防ぐという効果があるためです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这一方面是因为明色给人凉爽清爽的感觉、深色给人温暖沉稳的感觉，是心理感觉层面的效果；另一方面也是因为实际上白色和明亮颜色确实能防暑，深色确实能御寒。</div></div><ul>
 <li><strong>切块</strong>：これは、明るい色が涼しさ・さわやかさを感じさせ、｜黒っぽい色が暖かさや落ち着きを感じさせるという感じの上からの効果と、｜実際に、白や明るい色が暑さを防ぎ、黒っぽい色が寒さを防ぐという効果があるためです</li>
 <li><strong>心路</strong>：巨型解释句，主干是「これは…ためです」。里面并列两大理由：①感觉层面的效果（「感じさせる」使役＝"让人感到"）②实际效果。中文按"这一方面是因为……；另一方面也是因为……"两层译。</li>
-<li><strong>译文</strong>：这一方面是因为明色给人凉爽清爽的感觉、深色给人温暖沉稳的感觉，是心理感觉层面的效果；另一方面也是因为实际上白色和明亮颜色确实能防暑，深色确实能御寒。</li>
-</ul>
-<p><strong>S6</strong>　（2-1 第 6 句）</p>
-<blockquote>
-<p>つまり、白や明るい色の衣服は、外からの熱を遮ってくれるので、着ていて涼しく、反対に、黒っぽい色の衣服は、熱を吸いやすく、外の熱を取り入れるので、暖かさを保つのに役立つのです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S6" data-lbl="2-1 第 6 句"><div class="gm-h"><span class="gm-s">S6</span><span class="gm-l">2-1 第 6 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">つまり、白や明るい色の衣服は、外からの熱を遮ってくれるので、着ていて涼しく、反対に、黒っぽい色の衣服は、熱を吸いやすく、外の熱を取り入れるので、暖かさを保つのに役立つのです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">也就是说，白和明亮颜色的衣服能为我们遮挡来自外部的热量，穿起来凉爽；反之，深色衣服容易吸收热量，把外界热量吸收进来，有助于保暖。</div></div><ul>
 <li><strong>切块</strong>：つまり、白や明るい色の衣服は、外からの熱を遮ってくれるので、着ていて涼しく、｜反対に、黒っぽい色の衣服は、熱を吸いやすく、外の熱を取り入れるので、暖かさを保つのに役立つのです</li>
 <li><strong>心路</strong>：对照结构：白/亮色（遮热→凉爽） vs 深色（吸热→保暖）。<code>てくれる</code>＝（为我们）遮挡；<code>やすい</code>＝容易；<code>のに役立つ</code>＝有助于。中文"也就是说……；反之……"。</li>
-<li><strong>译文</strong>：也就是说，白和明亮颜色的衣服能为我们遮挡来自外部的热量，穿起来凉爽；反之，深色衣服容易吸收热量，把外界热量吸收进来，有助于保暖。</li>
-</ul>
-<p><strong>S7</strong>　（2-1 第 7 句）</p>
-<blockquote>
-<p>次に、身を飾るという衣服の働きの中では、色の役割は一層重要になってきます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S7" data-lbl="2-1 第 7 句"><div class="gm-h"><span class="gm-s">S7</span><span class="gm-l">2-1 第 7 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">次に、身を飾るという衣服の働きの中では、色の役割は一層重要になってきます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">接下来，在装饰身体这一衣服功能中，颜色的作用就更加重要了。</div></div><ul>
 <li><strong>切块</strong>：次に、｜身を飾るという衣服の働きの中では、｜色の役割は一層重要になってきます</li>
 <li><strong>心路</strong>：<code>次に</code>＝接下来；<code>一層</code>＝更加。中文"接下来，在装饰身体这一功能中，颜色的作用就更加重要了"。</li>
-<li><strong>译文</strong>：接下来，在装饰身体这一衣服功能中，颜色的作用就更加重要了。</li>
-</ul>
-<p><strong>S8</strong>　（2-1 第 8 句）</p>
-<blockquote>
-<p>人は、それぞれに肌の色、髪の毛の色などが違います。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S8" data-lbl="2-1 第 8 句"><div class="gm-h"><span class="gm-s">S8</span><span class="gm-l">2-1 第 8 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">人は、それぞれに肌の色、髪の毛の色などが違います。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">每个人的肤色、发色都各不相同。</div></div><ul>
 <li><strong>切块</strong>：人は、｜それぞれに肌の色、髪の毛の色などが違います</li>
 <li><strong>心路</strong>：<code>それぞれに</code>＝各自、分别。中文"每个人的肤色、发色都各不相同"。</li>
-<li><strong>译文</strong>：每个人的肤色、发色都各不相同。</li>
-</ul>
-<p><strong>S9</strong>　（2-1 第 9 句）</p>
-<blockquote>
-<p>また、体格も、背の高い人、低い人、やせた人、太った人といろいろです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S9" data-lbl="2-1 第 9 句"><div class="gm-h"><span class="gm-s">S9</span><span class="gm-l">2-1 第 9 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">また、体格も、背の高い人、低い人、やせた人、太った人といろいろです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">身材方面，也有个子高、个子矮、瘦、胖等各种类型。</div></div><ul>
 <li><strong>切块</strong>：また、体格も、｜背の高い人、低い人、やせた人、太った人と｜いろいろです</li>
 <li><strong>心路</strong>：列举＋<code>いろいろです</code>。中文"身材方面也有个子高、矮、瘦、胖等各种类型"。</li>
-<li><strong>译文</strong>：身材方面，也有个子高、个子矮、瘦、胖等各种类型。</li>
-</ul>
-<p><strong>S10</strong>　（2-1 第 10 句）</p>
-<blockquote>
-<p>そこで、それぞれの体の特徴を知って、それに適した色の衣服を選ぶことが大切になります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S10" data-lbl="2-1 第 10 句"><div class="gm-h"><span class="gm-s">S10</span><span class="gm-l">2-1 第 10 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">そこで、それぞれの体の特徴を知って、それに適した色の衣服を選ぶことが大切になります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">因此，了解自己的身体特征，选择适合自己的衣服颜色，就变得非常重要。</div></div><ul>
 <li><strong>切块</strong>：そこで、｜それぞれの体の特徴を知って、｜それに適した色の衣服を選ぶことが大切になります</li>
 <li><strong>心路</strong>：<code>そこで</code>＝因此；<code>に適した</code>＝适合……的；<code>ことが大切になる</code>＝变得重要。中文"因此，了解自己的身体特征、选择适合的衣服颜色就变得很重要"。</li>
-<li><strong>译文</strong>：因此，了解自己的身体特征，选择适合自己的衣服颜色，就变得非常重要。</li>
-</ul>
-<p><strong>S11</strong>　（2-1 第 11 句）</p>
-<blockquote>
-<p>例えば、肌の色の黒っぽい人が明るい色の衣服を着ると、一層黒っぽく見え、逆に色の白い人が暗い色の衣服を着ると、一段と白くなったように見えます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S11" data-lbl="2-1 第 11 句"><div class="gm-h"><span class="gm-s">S11</span><span class="gm-l">2-1 第 11 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">例えば、肌の色の黒っぽい人が明るい色の衣服を着ると、一層黒っぽく見え、逆に色の白い人が暗い色の衣服を着ると、一段と白くなったように見えます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">例如，肤色偏黑的人如果穿亮色衣服，会显得肤色更黑；反之肤色白的人如果穿深色衣服，会看起来更加白皙。</div></div><ul>
 <li><strong>切块</strong>：例えば、肌の色の黒っぽい人が明るい色の衣服を着ると、一層黒っぽく見え、｜逆に色の白い人が暗い色の衣服を着ると、一段と白くなったように見えます</li>
 <li><strong>心路</strong>：两组「〜と…見える」对照。<code>見える</code>＝显得；<code>一段と</code>＝更加。中文"比如肤色偏黑的人穿亮色会显得更黑；反之肤色白的人穿深色会显得更白"。</li>
-<li><strong>译文</strong>：例如，肤色偏黑的人如果穿亮色衣服，会显得肤色更黑；反之肤色白的人如果穿深色衣服，会看起来更加白皙。</li>
-</ul>
-<p><strong>S12</strong>　（2-1 第 12 句）</p>
-<blockquote>
-<p>肌の色のくすんだ人が鮮やかな色を身に着けると、ますます肌の色がくすんで、さえない感じになります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S12" data-lbl="2-1 第 12 句"><div class="gm-h"><span class="gm-s">S12</span><span class="gm-l">2-1 第 12 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">肌の色のくすんだ人が鮮やかな色を身に着けると、ますます肌の色がくすんで、さえない感じになります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">肤色暗沉发黄的人如果穿鲜艳的颜色，会让肤色显得愈发暗沉，给人没精神、不清爽的感觉。</div></div><ul>
 <li><strong>切块</strong>：肌の色のくすんだ人が鮮やかな色を身に着けると、｜ますます肌の色がくすんで、さえない感じになります</li>
 <li><strong>心路</strong>：<code>くすむ</code>＝暗沉；<code>さえない</code>＝没精神、不起眼。中文"肤色暗沉的人穿鲜艳颜色，会让肤色更暗沉，显得没精神"。</li>
-<li><strong>译文</strong>：肤色暗沉发黄的人如果穿鲜艳的颜色，会让肤色显得愈发暗沉，给人没精神、不清爽的感觉。</li>
-</ul>
-<p><strong>S13</strong>　（2-1 第 13 句）</p>
-<blockquote>
-<p>これは、明るい色と暗い色、くすんだ色と鮮やかな色とを並べて見たとき、両方の色は、その違いが強められて見えるという性質から来ています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S13" data-lbl="2-1 第 13 句"><div class="gm-h"><span class="gm-s">S13</span><span class="gm-l">2-1 第 13 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">これは、明るい色と暗い色、くすんだ色と鮮やかな色とを並べて見たとき、両方の色は、その違いが強められて見えるという性質から来ています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这是因为当亮色和暗色、暗沉色和鲜艳色放在一起看时，两种颜色的差异会被视觉强化，这是颜色本身的性质。</div></div><ul>
 <li><strong>切块</strong>：これは、明るい色と暗い色、くすんだ色と鮮やかな色とを並べて見たとき、｜両方の色は、その違いが強められて見えるという性質から来ています</li>
 <li><strong>心路</strong>：<code>〜から来ている</code>＝源自……；<code>強められて見える</code>＝显得被强化（受身＋て見える）。中文"这是因为把亮色与暗色、暗沉色与鲜艳色放在一起看时，两者的差异会被视觉强化——这来自颜色本身的性质"。</li>
-<li><strong>译文</strong>：这是因为当亮色和暗色、暗沉色和鲜艳色放在一起看时，两种颜色的差异会被视觉强化，这是颜色本身的性质。</li>
-</ul>
-<p><strong>S14</strong>　（2-1 第 14 句）</p>
-<blockquote>
-<p>また、色には、明るさの違いによって、膨らんで見える色と、縮んで見える色とがあります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S14" data-lbl="2-1 第 14 句"><div class="gm-h"><span class="gm-s">S14</span><span class="gm-l">2-1 第 14 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">また、色には、明るさの違いによって、膨らんで見える色と、縮んで見える色とがあります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">另外，根据明度不同，颜色还分为看起来显膨胀的颜色和看起来显收缩的颜色。</div></div><ul>
 <li><strong>切块</strong>：また、色には、明るさの違いによって、｜膨らんで見える色と、縮んで見える色とがあります</li>
 <li><strong>心路</strong>：<code>によって</code>＝根据；<code>膨らんで見える／縮んで見える</code>＝显膨胀／显收缩。中文"另外，根据明度不同，颜色有显膨胀和显收缩两种"。</li>
-<li><strong>译文</strong>：另外，根据明度不同，颜色还分为看起来显膨胀的颜色和看起来显收缩的颜色。</li>
-</ul>
-<p><strong>S15</strong>　（2-1 第 15 句）</p>
-<blockquote>
-<p>普通、白・ピンク・クリーム色などの明るい色の衣服を着ると、体が大きく見え、黒・こげ茶色・チョコレート色などの暗い色の衣服は、体を小さく見せます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S15" data-lbl="2-1 第 15 句"><div class="gm-h"><span class="gm-s">S15</span><span class="gm-l">2-1 第 15 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">普通、白・ピンク・クリーム色などの明るい色の衣服を着ると、体が大きく見え、黒・こげ茶色・チョコレート色などの暗い色の衣服は、体を小さく見せます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">一般来说，穿白、粉、奶油色等明亮颜色的衣服，会显得身材丰满；而黑、深棕、巧克力色等深色衣服，会让身材看起来纤细显瘦。</div></div><ul>
 <li><strong>切块</strong>：普通、白・ピンク・クリーム色などの明るい色の衣服を着ると、体が大きく見え、｜黒・こげ茶色・チョコレート色などの暗い色の衣服は、体を小さく見せます</li>
 <li><strong>心路</strong>：前半「が＋見える」（自动），后半「を＋見せる」（他动）——<strong>一句里自他对照</strong>。中文"穿亮色会显得身材丰满；深色衣服则让身材看起来纤细"。</li>
-<li><strong>译文</strong>：一般来说，穿白、粉、奶油色等明亮颜色的衣服，会显得身材丰满；而黑、深棕、巧克力色等深色衣服，会让身材看起来纤细显瘦。</li>
-</ul>
-<p><strong>S16</strong>　（2-1 第 16 句）</p>
-<blockquote>
-<p>このように、色は人々にいろいろな感じを与え、生活に役立っているのです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S16" data-lbl="2-1 第 16 句"><div class="gm-h"><span class="gm-s">S16</span><span class="gm-l">2-1 第 16 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">このように、色は人々にいろいろな感じを与え、生活に役立っているのです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">如上所述，颜色给人们带来各种各样的感受，在生活中发挥着重要作用。</div></div><ul>
 <li><strong>切块</strong>：このように、｜色は人々にいろいろな感じを与え、｜生活に役立っているのです</li>
 <li><strong>心路</strong>：<code>このように</code>＝如上所述；<code>に役立つ</code>＝对……有用。中文"如上所述，颜色给人各种感受，在生活中发挥作用"。</li>
-<li><strong>译文</strong>：如上所述，颜色给人们带来各种各样的感受，在生活中发挥着重要作用。</li>
-</ul>
-<p><strong>S17</strong>　（2-1 第 17 句）</p>
-<blockquote>
-<p>色を上手に利用して、私たちの暮らしをいっそう楽しく、豊かなものにしていきたいものです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-1#S17" data-lbl="2-1 第 17 句"><div class="gm-h"><span class="gm-s">S17</span><span class="gm-l">2-1 第 17 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">色を上手に利用して、私たちの暮らしをいっそう楽しく、豊かなものにしていきたいものです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我们应该巧妙地利用颜色，让我们的生活变得更加快乐、丰富。</div></div><ul>
 <li><strong>切块</strong>：色を上手に利用して、｜私たちの暮らしをいっそう楽しく、豊かなものにしていきたいものです</li>
 <li><strong>心路</strong>：<code>〜たいものです</code>＝（我们）希望……（书面愿望）；<code>を〜にしていく</code>＝使……变得……。中文"我们应该巧妙利用颜色，让生活变得更快乐、更丰富"。</li>
-<li><strong>译文</strong>：我们应该巧妙地利用颜色，让我们的生活变得更加快乐、丰富。</li>
-</ul>
+</ul></div>
 <hr />
 <h2 id="13-2-2-9">第 13 章 2-2 部屋と色（9 句）</h2>
 <p><strong>文章性格</strong>：说明文，句子长、逻辑链完整（用途→配色→心理效果→前进色/后退色→设计应用）。
 <strong>翻译难点</strong>：①<code>のに</code>逆接（同じ場所にあるのに）②<code>ば</code>（利用すれば）③<code>によって</code>（根据）④<code>見せる</code>（使显得）。短短 9 句，<strong>含 3 个正卷语法点</strong>，是"性价比最高"的一篇。
 <strong>必背三句</strong>：第 4 句（使われると…でしょう）／第 6 句（同じ場所にあるのに）／第 8 句（利用すれば…工夫を凝らしています）。
 <strong>可能被选段</strong>：第 6–8 句（P16，五-3 原句命中）。</p>
-<p><strong>S1</strong>　（2-2 第 1 句）</p>
-<blockquote>
-<p>普通、一軒の家の中は、幾つかの部屋に区切られていて、それぞれ居間や寝室・食堂・勉強部屋などと、用途が大体決まっています。</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="2-2#S1" data-lbl="2-2 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">2-2 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">普通、一軒の家の中は、幾つかの部屋に区切られていて、それぞれ居間や寝室・食堂・勉強部屋などと、用途が大体決まっています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">一般来说，一栋房子里面会分成几个房间，分别作为客厅、卧室、餐厅、书房等，用途基本是固定的。</div></div><ul>
 <li><strong>切块</strong>：普通、一軒の家の中は、幾つかの部屋に区切られていて、｜それぞれ居間や寝室・食堂・勉強部屋などと、｜用途が大体決まっています</li>
 <li><strong>心路</strong>：<code>区切られていて</code>＝被分隔成（受身＋て中顿）；<code>〜などと</code>＝诸如……之类。主干「用途が大体決まっています」。中文"一般来说，一栋房子里会分成几个房间，分别作为客厅、卧室、餐厅、书房等，用途基本是固定的"。</li>
-<li><strong>译文</strong>：一般来说，一栋房子里面会分成几个房间，分别作为客厅、卧室、餐厅、书房等，用途基本是固定的。</li>
-</ul>
-<p><strong>S2</strong>　（2-2 第 2 句）</p>
-<blockquote>
-<p>最近では、これらの用途の違いによって、部屋の壁やふすま・家具などの色を使い分けることが考えられるようになりました。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-2#S2" data-lbl="2-2 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">2-2 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">最近では、これらの用途の違いによって、部屋の壁やふすま・家具などの色を使い分けることが考えられるようになりました。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">近来，人们开始考虑根据用途的不同，分别选择房间墙壁、隔扇、家具等的颜色。</div></div><ul>
 <li><strong>切块</strong>：最近では、｜これらの用途の違いによって、｜部屋の壁やふすま・家具などの色を｜使い分けることが考えられるようになりました</li>
 <li><strong>心路</strong>：<code>によって</code>＝根据；<code>考えられるようになる</code>＝开始有人考虑（可能/受身形＋ようになる）。中文"近来，人们开始考虑根据用途的不同，分别选用墙壁、隔扇、家具的颜色"。</li>
-<li><strong>译文</strong>：近来，人们开始考虑根据用途的不同，分别选择房间墙壁、隔扇、家具等的颜色。</li>
-</ul>
-<p><strong>S3</strong>　（2-2 第 3 句）</p>
-<blockquote>
-<p>つまり、色の働きを生かして、その部屋をより住みよくしようというわけです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-2#S3" data-lbl="2-2 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">2-2 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">つまり、色の働きを生かして、その部屋をより住みよくしようというわけです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">也就是说，这是为了发挥颜色的作用，让房间住起来更舒适。</div></div><ul>
 <li><strong>切块</strong>：つまり、｜色の働きを生かして、｜その部屋をより住みよくしようというわけです</li>
 <li><strong>心路</strong>：<code>生かす</code>＝发挥（作用）；<code>〜ようというわけです</code>＝也就是说要……。中文"也就是说，是要发挥颜色的作用，让房间住起来更舒适"。</li>
-<li><strong>译文</strong>：也就是说，这是为了发挥颜色的作用，让房间住起来更舒适。</li>
-</ul>
-<p><strong>S4</strong>　（2-2 第 4 句）</p>
-<blockquote>
-<p>例えば、居間は、家族が集まって楽しく過ごす場所ですから、それにふさわしく、クリーム色・肌色などを使って、明るくて落ち着きのある感じを出すようにします。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-2#S4" data-lbl="2-2 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">2-2 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">例えば、居間は、家族が集まって楽しく過ごす場所ですから、それにふさわしく、クリーム色・肌色などを使って、明るくて落ち着きのある感じを出すようにします。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">例如，客厅是家人聚在一起愉快度过时光的场所，所以要与之相称，使用奶油色、肤色（浅米色）等，营造出明亮稳重的氛围。</div></div><ul>
 <li><strong>切块</strong>：例えば、居間は、家族が集まって楽しく過ごす場所ですから、｜それにふさわしく、クリーム色・肌色などを使って、｜明るくて落ち着きのある感じを出すようにします</li>
 <li><strong>心路</strong>：<code>ですから</code>＝因为；<code>ふさわしく</code>＝与之相称；<code>〜ようにする</code>＝（有意）做到。中文"例如客厅是家人聚在一起愉快度过的地方，所以要与之相称，用奶油色、肤色等营造明亮稳重的感觉"。</li>
-<li><strong>译文</strong>：例如，客厅是家人聚在一起愉快度过时光的场所，所以要与之相称，使用奶油色、肤色（浅米色）等，营造出明亮稳重的氛围。</li>
-</ul>
-<p><strong>S5</strong>　（2-2 第 5 句）</p>
-<blockquote>
-<p>もし、暗い色が使われると湿っぽくなり、反対に明るすぎる色が使われると、落ち着きのない部屋になるでしょう。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-2#S5" data-lbl="2-2 第 5 句"><div class="gm-h"><span class="gm-s">S5</span><span class="gm-l">2-2 第 5 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">もし、暗い色が使われると湿っぽくなり、反対に明るすぎる色が使われると、落ち着きのない部屋になるでしょう。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">如果使用暗色，就会显得阴郁沉闷；反之如果用过亮的颜色，房间就会令人心神不宁、不够稳重。</div></div><ul>
 <li><strong>切块</strong>：もし、暗い色が使われると湿っぽくなり、｜反対に明るすぎる色が使われると、｜落ち着きのない部屋になるでしょう</li>
 <li><strong>心路</strong>：<code>もし…と</code>＝如果……就（假定＋自然结果）；<code>湿っぽい</code>＝潮乎乎的、阴郁；<code>落ち着きのない</code>＝不安稳的。中文"如果用暗色就会显得阴郁沉闷；反之用过亮的颜色，房间就会显得不沉稳吧"。</li>
-<li><strong>译文</strong>：如果使用暗色，就会显得阴郁沉闷；反之如果用过亮的颜色，房间就会令人心神不宁、不够稳重。</li>
-</ul>
-<p><strong>S6</strong>　（2-2 第 6 句）</p>
-<blockquote>
-<p>勉強部屋などには、明るくて静かさを感じさせるような薄い緑や青が、子供部屋には、気持ちを快活にさせるようなピンクや明るい黄色などが適しています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-2#S6" data-lbl="2-2 第 6 句"><div class="gm-h"><span class="gm-s">S6</span><span class="gm-l">2-2 第 6 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">勉強部屋などには、明るくて静かさを感じさせるような薄い緑や青が、子供部屋には、気持ちを快活にさせるようなピンクや明るい黄色などが適しています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">对于书房，适合使用让人感觉明亮安静的浅绿色、浅蓝色；对于儿童房，则适合让人心情活泼明快的粉色、亮黄色等颜色。</div></div><ul>
 <li><strong>切块</strong>：勉強部屋などには、明るくて静かさを感じさせるような薄い緑や青が、｜子供部屋には、気持ちを快活にさせるようなピンクや明るい黄色などが｜適しています</li>
 <li><strong>心路</strong>：两个并列的「〜には…が適しています」。<code>感じさせる／させる</code>＝让人感到／让人变得（使役）。中文"书房适合让人感到明亮安静的浅绿、浅蓝；儿童房则适合让人心情活泼的粉色、亮黄"。</li>
-<li><strong>译文</strong>：对于书房，适合使用让人感觉明亮安静的浅绿色、浅蓝色；对于儿童房，则适合让人心情活泼明快的粉色、亮黄色等颜色。</li>
-</ul>
-<p><strong>S7</strong>　（2-2 第 7 句）</p>
-<blockquote>
-<p>ところで、みなさんは、夜空に輝くネオンサインを見て、同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見えるので不思議に思ったというような経験はありませんか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-2#S7" data-lbl="2-2 第 7 句"><div class="gm-h"><span class="gm-s">S7</span><span class="gm-l">2-2 第 7 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ところで、みなさんは、夜空に輝くネオンサインを見て、同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見えるので不思議に思ったというような経験はありませんか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">话说回来，大家有没有过这样的经历：看着夜空中闪烁的霓虹灯，明明在同一个位置，红色、黄色看起来近，青色、绿色看起来远，觉得不可思议？</div></div><ul>
 <li><strong>切块</strong>：ところで、みなさんは、夜空に輝くネオンサインを見て、｜同じ場所にあるのに、赤や黄は近く見え、青や緑は遠く見えるので不思議に思ったというような経験はありませんか</li>
 <li><strong>心路</strong>：<code>〜のに</code>＝<strong>逆接</strong>（明明在一个地方却……）；<code>見える</code>＝显得；<code>〜というような経験はありませんか</code>＝有没有过这样的经历。中文"话说回来，大家看着夜空中的霓虹灯，明明在同一个位置，红黄看着近、青绿看着远，有没有觉得不可思议过？"</li>
-<li><strong>译文</strong>：话说回来，大家有没有过这样的经历：看着夜空中闪烁的霓虹灯，明明在同一个位置，红色、黄色看起来近，青色、绿色看起来远，觉得不可思议？</li>
-</ul>
-<p><strong>S8</strong>　（2-2 第 8 句）</p>
-<blockquote>
-<p>これは、色には、色合いや明るさの違いによって、手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-2#S8" data-lbl="2-2 第 8 句"><div class="gm-h"><span class="gm-s">S8</span><span class="gm-l">2-2 第 8 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">これは、色には、色合いや明るさの違いによって、手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这是因为根据色调和明度不同，颜色中有一种看起来向眼前突出的“前进色”，还有一种看起来向后退的“后退色”。</div></div><ul>
 <li><strong>切块</strong>：これは、色には、色合いや明るさの違いによって、｜手前の方へ飛び出して見える色と、後ろの方へ引っ込んで見える色とがあるためです</li>
 <li><strong>心路</strong>：<code>これは…ためです</code>＝这是因为……；<code>飛び出して見える／引っ込んで見える</code>＝显得向前突出／向后缩进。中文"这是因为颜色会因色调、明暗不同，而有向前突出和向后缩进两种"。</li>
-<li><strong>译文</strong>：这是因为根据色调和明度不同，颜色中有一种看起来向眼前突出的“前进色”，还有一种看起来向后退的“后退色”。</li>
-</ul>
-<p><strong>S9</strong>　（2-2 第 9 句）</p>
-<blockquote>
-<p>この働きをうまく利用すれば、狭い部屋を実際より広く見せるということもできるので、建築設計家などは、色の組み合わせ方にいろいろと工夫を凝らしています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-2#S9" data-lbl="2-2 第 9 句"><div class="gm-h"><span class="gm-s">S9</span><span class="gm-l">2-2 第 9 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">この働きをうまく利用すれば、狭い部屋を実際より広く見せるということもできるので、建築設計家などは、色の組み合わせ方にいろいろと工夫を凝らしています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">如果巧妙利用颜色的这个特性，甚至可以让狭窄的房间看起来比实际更宽敞，因此建筑设计师们在颜色搭配上想各种办法、下各种功夫。</div></div><ul>
 <li><strong>切块</strong>：この働きをうまく利用すれば、｜狭い部屋を実際より広く見せるということもできるので、｜建築設計家などは、色の組み合わせ方に｜いろいろと工夫を凝らしています</li>
 <li><strong>心路</strong>：<code>利用すれば</code>＝如果善加利用（ば）；<code>見せる</code>＝使显得（他动）；<code>工夫を凝らす</code>＝下功夫。中文"如果善加利用，甚至能让窄房间显得比实际宽敞，所以建筑设计师们在配色上想尽办法"。</li>
-<li><strong>译文</strong>：如果巧妙利用颜色的这个特性，甚至可以让狭窄的房间看起来比实际更宽敞，因此建筑设计师们在颜色搭配上想各种办法、下各种功夫。</li>
-</ul>
+</ul></div>
 <hr />
 <h2 id="14-2-3-20">第 14 章 2-3 信号と色（20 句）</h2>
 <p><strong>文章性格</strong>：说明文，问答式推进（为什么用三色→为什么能远看→为什么全世界通用）。
 <strong>翻译难点</strong>：①受身连用（表されている・使われている・見分けられる）②<code>という点</code>③<code>〜といわれています</code>（据说）④<code>ですし</code>并列理由。
 <strong>必背三句</strong>：第 5 句（見分けられなければなりません）／第 6 句（五倍から十倍以上…といわれています）／第 19 句（働きかけるという点を…といえます）。
 <strong>可能被选段</strong>：第 12–19 句（P26，五-4 原句命中）。</p>
-<p><strong>S1</strong>　（2-3 第 1 句）</p>
-<blockquote>
-<p>道路には、たくさんの標識があります。</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="2-3#S1" data-lbl="2-3 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">2-3 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">道路には、たくさんの標識があります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">道路上有很多标识。</div></div><ul>
 <li><strong>切块</strong>：道路には、｜たくさんの標識があります</li>
 <li><strong>心路</strong>：存在句。中文"道路上有很多标识"。</li>
-<li><strong>译文</strong>：道路上有很多标识。</li>
-</ul>
-<p><strong>S2</strong>　（2-3 第 2 句）</p>
-<blockquote>
-<p>場所や道順を示したもの、自動車や歩行者のための注意事項を示したものなど、いろいろな役目を果たしています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S2" data-lbl="2-3 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">2-3 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">場所や道順を示したもの、自動車や歩行者のための注意事項を示したものなど、いろいろな役目を果たしています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">指示地点、路线的，为汽车和行人提示注意事项的，发挥着各种各样的作用。</div></div><ul>
 <li><strong>切块</strong>：場所や道順を示したもの、｜自動車や歩行者のための注意事項を示したものなど、｜いろいろな役目を果たしています</li>
 <li><strong>心路</strong>：主语是「〜もの、〜ものなど」（指示地点路线的、提示注意事项的……），谓语在最后「役目を果たしています」。中文"指示地点路线的、告示汽车行人注意事项的，发挥着各种作用"。</li>
-<li><strong>译文</strong>：指示地点、路线的，为汽车和行人提示注意事项的，发挥着各种各样的作用。</li>
-</ul>
-<p><strong>S3</strong>　（2-3 第 3 句）</p>
-<blockquote>
-<p>中でも重要なのは、交差点などにある信号機で、人々の安全を守るためになくてはならないものです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S3" data-lbl="2-3 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">2-3 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">中でも重要なのは、交差点などにある信号機で、人々の安全を守るためになくてはならないものです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">其中最重要的就是十字路口等地的红绿灯，是保护人们安全所不可或缺的设施。</div></div><ul>
 <li><strong>切块</strong>：中でも重要なのは、交差点などにある信号機で、｜人々の安全を守るために｜なくてはならないものです</li>
 <li><strong>心路</strong>：<code>中でも</code>＝其中尤其；<code>〜なくてはならない</code>＝不可或缺。中文"其中最重要的是十字路口的红绿灯，是守护人们安全不可缺少的东西"。</li>
-<li><strong>译文</strong>：其中最重要的就是十字路口等地的红绿灯，是保护人们安全所不可或缺的设施。</li>
-</ul>
-<p><strong>S4</strong>　（2-3 第 4 句）</p>
-<blockquote>
-<p>ところで、他の標識は絵や文字などで表されているのに、信号機には赤・黄・緑(青)の色が使われています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S4" data-lbl="2-3 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">2-3 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ところで、他の標識は絵や文字などで表されているのに、信号機には赤・黄・緑(青)の色が使われています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">然而，其他标识都是用图案或文字表示，红绿灯却使用红、黄、绿（蓝/青）三种颜色。</div></div><ul>
 <li><strong>切块</strong>：ところで、他の標識は絵や文字などで表されているのに、｜信号機には赤・黄・緑(青)の色が使われています</li>
 <li><strong>心路</strong>：又一个 <code>のに</code><strong>逆接</strong>：明明其他标识用图案文字，红绿灯却用颜色。中文"然而，其他标识都用图案、文字表示，红绿灯却用了红、黄、绿三种颜色"。</li>
-<li><strong>译文</strong>：然而，其他标识都是用图案或文字表示，红绿灯却使用红、黄、绿（蓝/青）三种颜色。</li>
-</ul>
-<p><strong>S5</strong>　（2-3 第 5 句）</p>
-<blockquote>
-<p>なぜ、この三色が使われるのでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S5" data-lbl="2-3 第 5 句"><div class="gm-h"><span class="gm-s">S5</span><span class="gm-l">2-3 第 5 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">なぜ、この三色が使われるのでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">为什么会用这三种颜色呢？</div></div><ul>
 <li><strong>切块</strong>：なぜ、この三色が使われるのでしょうか</li>
 <li><strong>心路</strong>：<code>使われる</code>＝被使用（受身）；<code>なぜ…のでしょうか</code>＝为什么……呢。中文"为什么会用这三种颜色呢"。</li>
-<li><strong>译文</strong>：为什么会用这三种颜色呢？</li>
-</ul>
-<p><strong>S6</strong>　（2-3 第 6 句）</p>
-<blockquote>
-<p>まず、信号機は、他の標識と違って、遠くから早く見分けられなければなりません。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S6" data-lbl="2-3 第 6 句"><div class="gm-h"><span class="gm-s">S6</span><span class="gm-l">2-3 第 6 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">まず、信号機は、他の標識と違って、遠くから早く見分けられなければなりません。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">首先，红绿灯和其他标识不同，必须能从很远的地方立刻辨认出来。</div></div><ul>
 <li><strong>切块</strong>：まず、信号機は、他の標識と違って、｜遠くから早く見分けられなければなりません</li>
 <li><strong>心路</strong>：<code>と違って</code>＝与……不同；<code>見分けられる</code>＝能辨认（可能）；<code>なければならない</code>＝必须。中文"首先，红绿灯与其他标识不同，必须能从很远的地方立刻辨认出来"。</li>
-<li><strong>译文</strong>：首先，红绿灯和其他标识不同，必须能从很远的地方立刻辨认出来。</li>
-</ul>
-<p><strong>S7</strong>　（2-3 第 7 句）</p>
-<blockquote>
-<p>そして、同じ大きさの標識なら、色は、絵や文字に比べて、五倍から十倍以上も遠くから見分けがつくといわれています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S7" data-lbl="2-3 第 7 句"><div class="gm-h"><span class="gm-s">S7</span><span class="gm-l">2-3 第 7 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">そして、同じ大きさの標識なら、色は、絵や文字に比べて、五倍から十倍以上も遠くから見分けがつくといわれています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">而且，据说同样大小的标识，颜色比图案和文字远五到十倍就能被辨认出来。</div></div><ul>
 <li><strong>切块</strong>：そして、同じ大きさの標識なら、｜色は、絵や文字に比べて、五倍から十倍以上も遠くから見分けがつくといわれています</li>
 <li><strong>心路</strong>：<code>〜なら</code>＝如果是（承接）；<code>に比べて</code>＝与……相比；<code>も</code>数量强调；<code>といわれている</code>＝据说。中文"而且，同样是大小的标识，据说颜色比图案文字在五到十倍以上的远处就能辨认"。</li>
-<li><strong>译文</strong>：而且，据说同样大小的标识，颜色比图案和文字远五到十倍就能被辨认出来。</li>
-</ul>
-<p><strong>S8</strong>　（2-3 第 8 句）</p>
-<blockquote>
-<p>さらに、色の中でも、背景の色を黒にした場合、黄・だいだいが、最も遠くから見分けられる色です。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S8" data-lbl="2-3 第 8 句"><div class="gm-h"><span class="gm-s">S8</span><span class="gm-l">2-3 第 8 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">さらに、色の中でも、背景の色を黒にした場合、黄・だいだいが、最も遠くから見分けられる色です。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">再者，在颜色中，如果背景是黑色，黄色、橙色是从最远就能辨认出来的颜色。</div></div><ul>
 <li><strong>切块</strong>：さらに、色の中でも、背景の色を黒にした場合、｜黄・だいだいが、最も遠くから見分けられる色です</li>
 <li><strong>心路</strong>：<code>〜にした場合</code>＝如果设为……的情况；<code>最も</code>＝最。中文"再者，在颜色中，如果背景是黑色，黄色、橙色是从最远处就能辨认的颜色"。</li>
-<li><strong>译文</strong>：再者，在颜色中，如果背景是黑色，黄色、橙色是从最远就能辨认出来的颜色。</li>
-</ul>
-<p><strong>S9</strong>　（2-3 第 9 句）</p>
-<blockquote>
-<p>また、赤や緑は、青や紫などよりもよく目立ち、注意を引き付ける色です。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S9" data-lbl="2-3 第 9 句"><div class="gm-h"><span class="gm-s">S9</span><span class="gm-l">2-3 第 9 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">また、赤や緑は、青や紫などよりもよく目立ち、注意を引き付ける色です。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">另外，红色和绿色比蓝色、紫色更醒目，是更容易吸引注意力的颜色。</div></div><ul>
 <li><strong>切块</strong>：また、赤や緑は、青や紫などよりもよく目立ち、｜注意を引き付ける色です</li>
 <li><strong>心路</strong>：<code>よりも</code>＝比；<code>目立つ</code>＝显眼；<code>注意を引き付ける</code>＝吸引注意。中文"另外，红绿比蓝紫更醒目，是容易吸引注意的颜色"。</li>
-<li><strong>译文</strong>：另外，红色和绿色比蓝色、紫色更醒目，是更容易吸引注意力的颜色。</li>
-</ul>
-<p><strong>S10</strong>　（2-3 第 10 句）</p>
-<blockquote>
-<p>ですから、これらの色は、信号機ばかりでなく、他の標識にもよく使われています。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S10" data-lbl="2-3 第 10 句"><div class="gm-h"><span class="gm-s">S10</span><span class="gm-l">2-3 第 10 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ですから、これらの色は、信号機ばかりでなく、他の標識にもよく使われています。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">因此这些颜色不仅用于信号灯，在其他标识中也经常被使用。</div></div><ul>
 <li><strong>切块</strong>：ですから、これらの色は、信号機ばかりでなく、他の標識にもよく使われています</li>
 <li><strong>心路</strong>：<code>ばかりでなく</code>＝不仅……而且。中文"因此这些颜色不仅用在信号灯上，也常用在其他标识中"。</li>
-<li><strong>译文</strong>：因此这些颜色不仅用于信号灯，在其他标识中也经常被使用。</li>
-</ul>
-<p><strong>S11</strong>　（2-3 第 11 句）</p>
-<blockquote>
-<p>次に、色は、絵や文字のように、それだけでは何の意味も表しません。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S11" data-lbl="2-3 第 11 句"><div class="gm-h"><span class="gm-s">S11</span><span class="gm-l">2-3 第 11 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">次に、色は、絵や文字のように、それだけでは何の意味も表しません。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">其次，颜色不像图案和文字，单靠颜色本身不表示任何含义。</div></div><ul>
 <li><strong>切块</strong>：次に、色は、絵や文字のように、それだけでは何の意味も表しません</li>
 <li><strong>心路</strong>：<code>のように</code>＝像……那样；<code>それだけでは</code>＝单靠它；<code>何の…も…ない</code>＝全面否定。中文"其次，颜色不像图案文字，单靠颜色本身不表示任何含义"。</li>
-<li><strong>译文</strong>：其次，颜色不像图案和文字，单靠颜色本身不表示任何含义。</li>
-</ul>
-<p><strong>S12</strong>　（2-3 第 12 句）</p>
-<blockquote>
-<p>色を標識に使うとすれば、その色がどのような意味を示すのかが、誰にでも理解できるものでなければなりません。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S12" data-lbl="2-3 第 12 句"><div class="gm-h"><span class="gm-s">S12</span><span class="gm-l">2-3 第 12 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">色を標識に使うとすれば、その色がどのような意味を示すのかが、誰にでも理解できるものでなければなりません。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">如果要把颜色用于标识，那么颜色表示什么含义，必须是任何人都能理解的。</div></div><ul>
 <li><strong>切块</strong>：色を標識に使うとすれば、｜その色がどのような意味を示すのかが、誰にでも理解できるものでなければなりません</li>
 <li><strong>心路</strong>：<code>〜とすれば</code>＝如果假定；<code>誰にでも</code>＝无论谁；<code>ものでなければならない</code>＝必须是……的东西。中文"如果要把颜色用作标识，那么它表示什么意思，就必须是任何人都能理解的"。</li>
-<li><strong>译文</strong>：如果要把颜色用于标识，那么颜色表示什么含义，必须是任何人都能理解的。</li>
-</ul>
-<p><strong>S13</strong>　（2-3 第 13 句）</p>
-<blockquote>
-<p>ところが、信号機の赤が「止まれ」、黄が「注意」、緑(青)が「進め」の意味を示すことは、万国共通ですし、小さい子供でも覚えやすいものです。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S13" data-lbl="2-3 第 13 句"><div class="gm-h"><span class="gm-s">S13</span><span class="gm-l">2-3 第 13 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ところが、信号機の赤が「止まれ」、黄が「注意」、緑(青)が「進め」の意味を示すことは、万国共通ですし、小さい子供でも覚えやすいものです。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">然而，红绿灯红色表示“停”、黄色表示“注意”、绿色表示“前进”，这是世界共通的，连小孩子都很容易记住。</div></div><ul>
 <li><strong>切块</strong>：ところが、信号機の赤が「止まれ」、黄が「注意」、緑(青)が「進め」の意味を示すことは、｜万国共通ですし、｜小さい子供でも覚えやすいものです</li>
 <li><strong>心路</strong>：<code>ところが</code>＝然而（转折）；<code>ですし</code>＝并列理由；<code>でも</code>＝连……都；<code>やすい</code>＝容易。中文"然而，红灯表示停、黄灯表示注意、绿灯表示前进，这是世界共通的，连小孩都容易记住"。</li>
-<li><strong>译文</strong>：然而，红绿灯红色表示“停”、黄色表示“注意”、绿色表示“前进”，这是世界共通的，连小孩子都很容易记住。</li>
-</ul>
-<p><strong>S14</strong>　（2-3 第 14 句）</p>
-<blockquote>
-<p>これはなぜでしょうか。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S14" data-lbl="2-3 第 14 句"><div class="gm-h"><span class="gm-s">S14</span><span class="gm-l">2-3 第 14 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">これはなぜでしょうか。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这是为什么呢？</div></div><ul>
 <li><strong>切块</strong>：これはなぜでしょうか</li>
 <li><strong>心路</strong>：短问句。中文"这是为什么呢"。</li>
-<li><strong>译文</strong>：这是为什么呢？</li>
-</ul>
-<p><strong>S15</strong>　（2-3 第 15 句）</p>
-<blockquote>
-<p>私たちは、見た色に対してさまざまな感じを持ちます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S15" data-lbl="2-3 第 15 句"><div class="gm-h"><span class="gm-s">S15</span><span class="gm-l">2-3 第 15 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">私たちは、見た色に対してさまざまな感じを持ちます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我们看到颜色时会产生各种感受。</div></div><ul>
 <li><strong>切块</strong>：私たちは、見た色に対して｜さまざまな感じを持ちます</li>
 <li><strong>心路</strong>：<code>に対して</code>＝对……（对象）。中文"我们看到颜色会产生各种感受"。</li>
-<li><strong>译文</strong>：我们看到颜色时会产生各种感受。</li>
-</ul>
-<p><strong>S16</strong>　（2-3 第 16 句）</p>
-<blockquote>
-<p>逆にいえば、色は、私たちの心を左右する働きがあるということになります。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S16" data-lbl="2-3 第 16 句"><div class="gm-h"><span class="gm-s">S16</span><span class="gm-l">2-3 第 16 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">逆にいえば、色は、私たちの心を左右する働きがあるということになります。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">反过来说，颜色具有左右我们情绪心理的特性。</div></div><ul>
 <li><strong>切块</strong>：逆にいえば、｜色は、私たちの心を左右する働きがあるということになります</li>
 <li><strong>心路</strong>：<code>逆にいえば</code>＝反过来说；<code>〜ということになる</code>＝也就是说（归纳）。中文"反过来说，也就是说颜色具有左右我们心理的作用"。</li>
-<li><strong>译文</strong>：反过来说，颜色具有左右我们情绪心理的特性。</li>
-</ul>
-<p><strong>S17</strong>　（2-3 第 17 句）</p>
-<blockquote>
-<p>特に赤や緑からは、この働きを強く受けます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S17" data-lbl="2-3 第 17 句"><div class="gm-h"><span class="gm-s">S17</span><span class="gm-l">2-3 第 17 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">特に赤や緑からは、この働きを強く受けます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">尤其是红色和绿色，这种心理作用非常强烈。</div></div><ul>
 <li><strong>切块</strong>：特に赤や緑からは、この働きを強く受けます</li>
 <li><strong>心路</strong>：<code>から</code>＝从……（来源）。中文"尤其是红绿两色，这种作用特别强烈"。</li>
-<li><strong>译文</strong>：尤其是红色和绿色，这种心理作用非常强烈。</li>
-</ul>
-<p><strong>S18</strong>　（2-3 第 18 句）</p>
-<blockquote>
-<p>例えば、赤を見ると気持ちがいらだったり、危険を感じたりします。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S18" data-lbl="2-3 第 18 句"><div class="gm-h"><span class="gm-s">S18</span><span class="gm-l">2-3 第 18 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">例えば、赤を見ると気持ちがいらだったり、危険を感じたりします。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">比如看到红色，人就会情绪紧张、感觉危险。</div></div><ul>
 <li><strong>切块</strong>：例えば、赤を見ると気持ちがいらだったり、危険を感じたりします</li>
 <li><strong>心路</strong>：<code>〜と</code>＝一看到就；<code>たり〜たり</code>＝列举。中文"比如看到红色，人就会烦躁、感到危险"。</li>
-<li><strong>译文</strong>：比如看到红色，人就会情绪紧张、感觉危险。</li>
-</ul>
-<p><strong>S19</strong>　（2-3 第 19 句）</p>
-<blockquote>
-<p>緑を見れば、反対に気持ちが落ち着き、安らぎを覚えます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S19" data-lbl="2-3 第 19 句"><div class="gm-h"><span class="gm-s">S19</span><span class="gm-l">2-3 第 19 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">緑を見れば、反対に気持ちが落ち着き、安らぎを覚えます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">看到绿色，相反心情就会平静，感到安稳宁静。</div></div><ul>
 <li><strong>切块</strong>：緑を見れば、反対に気持ちが落ち着き、安らぎを覚えます</li>
 <li><strong>心路</strong>：<code>見れば</code>＝一看到（ば）；<code>安らぎを覚える</code>＝感到安宁。中文"看到绿色，相反心情就会平静，感到安宁"。</li>
-<li><strong>译文</strong>：看到绿色，相反心情就会平静，感到安稳宁静。</li>
-</ul>
-<p><strong>S20</strong>　（2-3 第 20 句）</p>
-<blockquote>
-<p>交差点の信号機は、このように、色が人間の心に働きかけるという点を、巧みに利用したものだといえます。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="2-3#S20" data-lbl="2-3 第 20 句"><div class="gm-h"><span class="gm-s">S20</span><span class="gm-l">2-3 第 20 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">交差点の信号機は、このように、色が人間の心に働きかけるという点を、巧みに利用したものだといえます。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">十字路口的信号灯，可以说正是巧妙利用了颜色对人心理发生作用这一特性。</div></div><ul>
 <li><strong>切块</strong>：交差点の信号機は、このように、｜色が人間の心に働きかけるという点を、巧みに利用したものだといえます</li>
 <li><strong>心路</strong>：<code>働きかける</code>＝对……起作用；<code>という点</code>＝这一点；<code>といえる</code>＝可以说。中文"十字路口的红绿灯，可以说正是巧妙利用了颜色对人心理起作用这一点"。</li>
-<li><strong>译文</strong>：十字路口的信号灯，可以说正是巧妙利用了颜色对人心理发生作用这一特性。</li>
-</ul>
+</ul></div>
 <hr />
 <h2 id="15-3-1-23">第 15 章 3-1 習慣とマナー（23 句）</h2>
 <p><strong>文章性格</strong>：随笔（だ・である体）。作者是漫画家，用"我在国外出丑"的具体经验讲各国礼仪差异。
 <strong>翻译难点</strong>：①惯用句密集（ヒザを組む・音を立てる・顔をする・手をかける）②<code>てしまう</code>（不由自主）③<code>だろう／まい</code>推量 ④<code>てはかなわない</code>（受不了）。
 <strong>必背三句</strong>：第 1 句（見せる反応を…感じてしまう）／第 17 句（着たままである）／第 20 句（知っていればすむことなのに…てはかなわない）。
 <strong>可能被选段</strong>：第 0–2 句（P29 第 1 段，五-5 原句命中）。</p>
-<p><strong>S1</strong>　（3-1 第 1 句）</p>
-<blockquote>
-<p>私はマンガ家なので、人のちょっとした動作や、わずかなしぐさに好奇心を持つ。</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="3-1#S1" data-lbl="3-1 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">3-1 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">私はマンガ家なので、人のちょっとした動作や、わずかなしぐさに好奇心を持つ。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我是一名漫画家，所以对人们不经意的动作、细微的举止抱有好奇心。</div></div><ul>
 <li><strong>切块</strong>：私はマンガ家なので、｜人のちょっとした動作や、わずかなしぐさに｜好奇心を持つ</li>
 <li><strong>心路</strong>：<code>なので</code>＝因为（名词谓语的因果）；<code>ちょっとした</code>＝不经意的、小小的；<code>に好奇心を持つ</code>＝对……抱有好奇。中文"我是漫画家，所以对人不经意的动作、细微的举止抱有好奇心"。</li>
-<li><strong>译文</strong>：我是一名漫画家，所以对人们不经意的动作、细微的举止抱有好奇心。</li>
-</ul>
-<p><strong>S2</strong>　（3-1 第 2 句）</p>
-<blockquote>
-<p>だから私が外国で失敗をすると、すぐ、その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S2" data-lbl="3-1 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">3-1 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">だから私が外国で失敗をすると、すぐ、その国の人びとが私に見せる反応を、人よりも敏感に感じてしまうようだ。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">所以我在国外做出失礼行为时，总是能立刻敏锐地察觉到当地人对我的反应，比一般人更敏感。</div></div><ul>
 <li><strong>切块</strong>：だから私が外国で失敗をすると、すぐ、｜その国の人びとが私に見せる反応を、｜人よりも敏感に感じてしまうようだ</li>
 <li><strong>心路</strong>：<code>〜と</code>＝一……就；<code>見せる反応</code>＝（向我）表现出的反应；<code>感じてしまう</code>＝不由得感到；<code>ようだ</code>＝似乎。中文"所以我在国外一出错，马上就能比别人更敏感地察觉到当地人对我的反应"。</li>
-<li><strong>译文</strong>：所以我在国外做出失礼行为时，总是能立刻敏锐地察觉到当地人对我的反应，比一般人更敏感。</li>
-</ul>
-<p><strong>S3</strong>　（3-1 第 3 句）</p>
-<blockquote>
-<p>たとえば、私たち日本人がスープをズルズル音を立てて飲んでいるのを見て、欧米人や中国人がイヤな顔をしたのを何度も見たことがある。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S3" data-lbl="3-1 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">3-1 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">たとえば、私たち日本人がスープをズルズル音を立てて飲んでいるのを見て、欧米人や中国人がイヤな顔をしたのを何度も見たことがある。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">比如，我多次看到过，我们日本人吸溜吸溜出声喝汤时，欧美人甚至中国人都会露出不快的表情。</div></div><ul>
 <li><strong>切块</strong>：たとえば、私たち日本人がスープをズルズル音を立てて飲んでいるのを見て、｜欧米人や中国人がイヤな顔をしたのを｜何度も見たことがある</li>
 <li><strong>心路</strong>：<code>〜のを見て</code>＝看到……（の＝名词化）；<code>何度も</code>＝好几次；<code>〜たことがある</code>＝有过……经历。中文"比如，我多次见过：我们日本人吸溜着喝汤时，欧美人和中国人露出不快的表情"。</li>
-<li><strong>译文</strong>：比如，我多次看到过，我们日本人吸溜吸溜出声喝汤时，欧美人甚至中国人都会露出不快的表情。</li>
-</ul>
-<p><strong>S4</strong>　（3-1 第 4 句）</p>
-<blockquote>
-<p>日本人は昔、タタミの上に座って、低いおぜん（テーブル）で食べていたので、食器が口から遠かった。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S4" data-lbl="3-1 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">3-1 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">日本人は昔、タタミの上に座って、低いおぜん（テーブル）で食べていたので、食器が口から遠かった。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">日本人过去坐在榻榻米上，在矮脚食案前吃饭，餐具离嘴比较远。</div></div><ul>
 <li><strong>切块</strong>：日本人は昔、タタミの上に座って、低いおぜん（テーブル）で食べていたので、｜食器が口から遠かった</li>
 <li><strong>心路</strong>：<code>ので</code>＝原因；<code>おぜん</code>＝矮脚食案。中文"日本人过去坐在榻榻米上、在矮桌边吃饭，餐具离嘴比较远"。</li>
-<li><strong>译文</strong>：日本人过去坐在榻榻米上，在矮脚食案前吃饭，餐具离嘴比较远。</li>
-</ul>
-<p><strong>S5</strong>　（3-1 第 5 句）</p>
-<blockquote>
-<p>それで、おわんも口もとへ持ってきて、吸う習慣がついた。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S5" data-lbl="3-1 第 5 句"><div class="gm-h"><span class="gm-s">S5</span><span class="gm-l">3-1 第 5 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">それで、おわんも口もとへ持ってきて、吸う習慣がついた。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">所以自然养成了把碗端到嘴边、吸着喝的习惯。</div></div><ul>
 <li><strong>切块</strong>：それで、おわんも口もとへ持ってきて、｜吸う習慣がついた</li>
 <li><strong>心路</strong>：<code>それで</code>＝因此；<code>習慣がつく</code>＝养成习惯（自动词）。中文"所以自然养成了把碗端到嘴边、吸着喝的习惯"。</li>
-<li><strong>译文</strong>：所以自然养成了把碗端到嘴边、吸着喝的习惯。</li>
-</ul>
-<p><strong>S6</strong>　（3-1 第 6 句）</p>
-<blockquote>
-<p>だから、スプーンからもすするようにして飲み、音が立ってしまう。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S6" data-lbl="3-1 第 6 句"><div class="gm-h"><span class="gm-s">S6</span><span class="gm-l">3-1 第 6 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">だから、スプーンからもすするようにして飲み、音が立ってしまう。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">所以用勺子喝的时候也习惯性地啜饮，就会发出声音。</div></div><ul>
 <li><strong>切块</strong>：だから、スプーンからもすするようにして飲み、｜音が立ってしまう</li>
 <li><strong>心路</strong>：<code>すする</code>＝啜饮；<code>音が立つ</code>＝发出声响；<code>てしまう</code>＝不由自主。中文"所以连用勺子喝时也习惯性地啜，就会发出声音"。</li>
-<li><strong>译文</strong>：所以用勺子喝的时候也习惯性地啜饮，就会发出声音。</li>
-</ul>
-<p><strong>S7</strong>　（3-1 第 7 句）</p>
-<blockquote>
-<p>これは、どっちのほうが文化が高いとか、低いとかいうことではなく、その国々の習慣やマナーが違うだけのことである。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S7" data-lbl="3-1 第 7 句"><div class="gm-h"><span class="gm-s">S7</span><span class="gm-l">3-1 第 7 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">これは、どっちのほうが文化が高いとか、低いとかいうことではなく、その国々の習慣やマナーが違うだけのことである。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这根本不是哪一方文化更文明、哪一方更落后的问题，仅仅只是各国的习惯和礼仪不同罢了。</div></div><ul>
 <li><strong>切块</strong>：これは、どっちのほうが文化が高いとか、低いとかいうことではなく、｜その国々の習慣やマナーが違うだけのことである</li>
 <li><strong>心路</strong>：<code>〜とか〜とか</code>＝……啦……啦；<code>ではなく</code>＝不是……而是；<code>だけのこと</code>＝只不过是。中文"这不是哪一方文化高低的问题，只是各国的习惯和礼仪不同而已"。</li>
-<li><strong>译文</strong>：这根本不是哪一方文化更文明、哪一方更落后的问题，仅仅只是各国的习惯和礼仪不同罢了。</li>
-</ul>
-<p><strong>S8</strong>　（3-1 第 8 句）</p>
-<blockquote>
-<p>日本人がイスとテーブルの食事をするようになったのは1960年ごろからのことで、まだ、しつけがなく、ヒザを組んで食べる者もいる。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S8" data-lbl="3-1 第 8 句"><div class="gm-h"><span class="gm-s">S8</span><span class="gm-l">3-1 第 8 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">日本人がイスとテーブルの食事をするようになったのは1960年ごろからのことで、まだ、しつけがなく、ヒザを組んで食べる者もいる。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">日本人开始在桌椅前吃饭是1960年代才开始的事，至今依然有人教养不够，跷着二郎腿吃饭，</div></div><ul>
 <li><strong>切块</strong>：日本人がイスとテーブルの食事をするようになったのは1960年ごろからのことで、｜まだ、しつけがなく、｜ヒザを組んで食べる者もいる</li>
 <li><strong>心路</strong>：<code>〜ようになったのは…からのこと</code>＝开始……是……时候的事；<code>しつけ</code>＝教养；<code>ヒザを組む</code>＝跷二郎腿。中文"日本人开始在桌椅上吃饭是1960年前后的事，还有人没教养，跷着腿吃饭"。</li>
-<li><strong>译文</strong>：日本人开始在桌椅前吃饭是1960年代才开始的事，至今依然有人教养不够，跷着二郎腿吃饭，</li>
-</ul>
-<p><strong>S9</strong>　（3-1 第 9 句）</p>
-<blockquote>
-<p>外国人はイヤな顔をするだろう。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S9" data-lbl="3-1 第 9 句"><div class="gm-h"><span class="gm-s">S9</span><span class="gm-l">3-1 第 9 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">外国人はイヤな顔をするだろう。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">外国人看了肯定会皱眉头。</div></div><ul>
 <li><strong>切块</strong>：外国人はイヤな顔をするだろう</li>
 <li><strong>心路</strong>：<code>だろう</code>＝推量。中文"外国人看了会皱眉头吧"。</li>
-<li><strong>译文</strong>：外国人看了肯定会皱眉头。</li>
-</ul>
-<p><strong>S10</strong>　（3-1 第 10 句）</p>
-<blockquote>
-<p>韓国の女性は座るとき、片ひざを立てる。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S10" data-lbl="3-1 第 10 句"><div class="gm-h"><span class="gm-s">S10</span><span class="gm-l">3-1 第 10 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">韓国の女性は座るとき、片ひざを立てる。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">韩国女性坐下时会单膝立起，</div></div><ul>
 <li><strong>切块</strong>：韓国の女性は座るとき、片ひざを立てる</li>
 <li><strong>心路</strong>：<code>〜とき</code>＝……的时候。中文"韩国女性坐下时会立起一条腿（单膝立起）"。</li>
-<li><strong>译文</strong>：韩国女性坐下时会单膝立起，</li>
-</ul>
-<p><strong>S11</strong>　（3-1 第 11 句）</p>
-<blockquote>
-<p>私はとても美しいと思うが、両ひざをそろえて座る習慣の日本女性は、イヤな顔をするだろうし、韓国女性は正座がいいとは思うまい。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S11" data-lbl="3-1 第 11 句"><div class="gm-h"><span class="gm-s">S11</span><span class="gm-l">3-1 第 11 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">私はとても美しいと思うが、両ひざをそろえて座る習慣の日本女性は、イヤな顔をするだろうし、韓国女性は正座がいいとは思うまい。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我觉得非常优美，但习惯双膝并拢端坐的日本女性大概会看不惯；而韩国女性也不会觉得端正跪坐好看。</div></div><ul>
 <li><strong>切块</strong>：私はとても美しいと思うが、｜両ひざをそろえて座る習慣の日本女性は、イヤな顔をするだろうし、｜韓国女性は正座がいいとは思うまい</li>
 <li><strong>心路</strong>：<code>だろうし</code>＝并列推测理由；<code>まい</code>＝否定推量（大概不会）。中文"我觉得很美，但习惯双膝并拢坐的日本女性大概会看不惯；韩国女性大概也不会觉得跪坐好"。</li>
-<li><strong>译文</strong>：我觉得非常优美，但习惯双膝并拢端坐的日本女性大概会看不惯；而韩国女性也不会觉得端正跪坐好看。</li>
-</ul>
-<p><strong>S12</strong>　（3-1 第 12 句）</p>
-<blockquote>
-<p>日本などアジアの多くでは、道路の上でしゃがんだりするが、欧米人は犬の排便の姿を思うらしく、イヤな顔をするようだ。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S12" data-lbl="3-1 第 12 句"><div class="gm-h"><span class="gm-s">S12</span><span class="gm-l">3-1 第 12 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">日本などアジアの多くでは、道路の上でしゃがんだりするが、欧米人は犬の排便の姿を思うらしく、イヤな顔をするようだ。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">在日本等很多亚洲国家，人们会在路边蹲着，但欧美人觉得那姿势像狗排泄，看起来很不舒服。</div></div><ul>
 <li><strong>切块</strong>：日本などアジアの多くでは、道路の上でしゃがんだりするが、｜欧米人は犬の排便の姿を思うらしく、イヤな顔をするようだ</li>
 <li><strong>心路</strong>：<code>らしく</code>＝似乎（客观推断）；<code>ようだ</code>＝好像。中文"在日本等许多亚洲国家人们会蹲在路边，但欧美人似乎觉得那像狗排便的姿势，会露出不快"。</li>
-<li><strong>译文</strong>：在日本等很多亚洲国家，人们会在路边蹲着，但欧美人觉得那姿势像狗排泄，看起来很不舒服。</li>
-</ul>
-<p><strong>S13</strong>　（3-1 第 13 句）</p>
-<blockquote>
-<p>日本人は子供の頭に手をかけて「かわいいねえ」などと言うが、外国人のほとんどは、イヤな顔をする。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S13" data-lbl="3-1 第 13 句"><div class="gm-h"><span class="gm-s">S13</span><span class="gm-l">3-1 第 13 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">日本人は子供の頭に手をかけて「かわいいねえ」などと言うが、外国人のほとんどは、イヤな顔をする。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">日本人会摸着小孩头说“真可爱啊”，但在外国人看来大部分都非常讨厌这个动作。</div></div><ul>
 <li><strong>切块</strong>：日本人は子供の頭に手をかけて「かわいいねえ」などと言うが、｜外国人のほとんどは、イヤな顔をする</li>
 <li><strong>心路</strong>：<code>手をかける</code>＝把手放上去；<code>ほとんど</code>＝大部分。中文"日本人会把手放在孩子头上说'真可爱啊'，但大多数外国人会不高兴"。</li>
-<li><strong>译文</strong>：日本人会摸着小孩头说“真可爱啊”，但在外国人看来大部分都非常讨厌这个动作。</li>
-</ul>
-<p><strong>S14</strong>　（3-1 第 14 句）</p>
-<blockquote>
-<p>回教の国ぐにの人に豚肉やお酒をすすめたり、左手で握手をしたり、物を渡したりすれば、イヤな顔をされる。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S14" data-lbl="3-1 第 14 句"><div class="gm-h"><span class="gm-s">S14</span><span class="gm-l">3-1 第 14 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">回教の国ぐにの人に豚肉やお酒をすすめたり、左手で握手をしたり、物を渡したりすれば、イヤな顔をされる。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">如果对伊斯兰国家的人劝猪肉酒、用左手握手、递东西，会被人面露厌弃。</div></div><ul>
 <li><strong>切块</strong>：回教の国ぐにの人に豚肉やお酒をすすめたり、左手で握手をしたり、物を渡したりすれば、｜イヤな顔をされる</li>
 <li><strong>心路</strong>：<code>たり〜たりすれば</code>＝如果做……之类的事；<code>される</code>＝被人（不快地对待）。中文"如果向伊斯兰国家的人劝猪肉酒、用左手握手、递东西，就会招人厌弃"。</li>
-<li><strong>译文</strong>：如果对伊斯兰国家的人劝猪肉酒、用左手握手、递东西，会被人面露厌弃。</li>
-</ul>
-<p><strong>S15</strong>　（3-1 第 15 句）</p>
-<blockquote>
-<p>もちろん、食事も右手でつまんで食べる。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S15" data-lbl="3-1 第 15 句"><div class="gm-h"><span class="gm-s">S15</span><span class="gm-l">3-1 第 15 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">もちろん、食事も右手でつまんで食べる。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">当然吃饭也用右手抓食。</div></div><ul>
 <li><strong>切块</strong>：もちろん、食事も右手でつまんで食べる</li>
 <li><strong>心路</strong>：<code>つまむ</code>＝捏、抓着吃。中文"当然吃饭也用右手抓食"。</li>
-<li><strong>译文</strong>：当然吃饭也用右手抓食。</li>
-</ul>
-<p><strong>S16</strong>　（3-1 第 16 句）</p>
-<blockquote>
-<p>しかし、共同の大皿から自分の小皿にとり分けるための共同のスプーンだけは左手で持つ。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S16" data-lbl="3-1 第 16 句"><div class="gm-h"><span class="gm-s">S16</span><span class="gm-l">3-1 第 16 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">しかし、共同の大皿から自分の小皿にとり分けるための共同のスプーンだけは左手で持つ。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">但是，只有从公用大盘往自己小盘分菜的公用勺子是用左手拿的。</div></div><ul>
 <li><strong>切块</strong>：しかし、共同の大皿から自分の小皿にとり分けるための共同のスプーンだけは｜左手で持つ</li>
 <li><strong>心路</strong>：长定语「〜ための共同のスプーン」。中文"但只有从公盘分菜到小盘用的公勺是用左手拿"。</li>
-<li><strong>译文</strong>：但是，只有从公用大盘往自己小盘分菜的公用勺子是用左手拿的。</li>
-</ul>
-<p><strong>S17</strong>　（3-1 第 17 句）</p>
-<blockquote>
-<p>間違えて、ベタベタの右手で持つとイヤな顔をされる。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S17" data-lbl="3-1 第 17 句"><div class="gm-h"><span class="gm-s">S17</span><span class="gm-l">3-1 第 17 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">間違えて、ベタベタの右手で持つとイヤな顔をされる。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">搞错了用沾了食物黏糊糊的右手去拿，就会被人讨厌。</div></div><ul>
 <li><strong>切块</strong>：間違えて、ベタベタの右手で持つと｜イヤな顔をされる</li>
 <li><strong>心路</strong>：<code>間違えて</code>＝搞错了；<code>ベタベタ</code>＝黏糊糊。中文"要是搞错用黏糊糊的右手去拿，就会招人不快"。</li>
-<li><strong>译文</strong>：搞错了用沾了食物黏糊糊的右手去拿，就会被人讨厌。</li>
-</ul>
-<p><strong>S18</strong>　（3-1 第 18 句）</p>
-<blockquote>
-<p>欧米では、イヤな訪問客には「コートを脱いで下さい」と言わないから、テレビドラマに出てくる刑事コロンボはいつも着たままである。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S18" data-lbl="3-1 第 18 句"><div class="gm-h"><span class="gm-s">S18</span><span class="gm-l">3-1 第 18 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">欧米では、イヤな訪問客には「コートを脱いで下さい」と言わないから、テレビドラマに出てくる刑事コロンボはいつも着たままである。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">在欧美，如果是不受欢迎的访客，主人不会说“请把外套脱了”，所以电视剧里神探可伦坡去嫌疑人家总是穿着外套不脱。</div></div><ul>
 <li><strong>切块</strong>：欧米では、イヤな訪問客には「コートを脱いで下さい」と言わないから、｜テレビドラマに出てくる刑事コロンボは｜いつも着たままである</li>
 <li><strong>心路</strong>：<code>から</code>＝因为；<code>着たまま</code>＝穿着不脱（状态保持）。中文"在欧美，对不受欢迎的客人不会说'请脱外套'，所以电视剧里的可伦坡刑警总是穿着外套不脱"。</li>
-<li><strong>译文</strong>：在欧美，如果是不受欢迎的访客，主人不会说“请把外套脱了”，所以电视剧里神探可伦坡去嫌疑人家总是穿着外套不脱。</li>
-</ul>
-<p><strong>S19</strong>　（3-1 第 19 句）</p>
-<blockquote>
-<p>日本の家庭を訪ねるときは、玄関の外でコートを脱いで中へ入る。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S19" data-lbl="3-1 第 19 句"><div class="gm-h"><span class="gm-s">S19</span><span class="gm-l">3-1 第 19 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">日本の家庭を訪ねるときは、玄関の外でコートを脱いで中へ入る。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">拜访日本家庭时，要在玄关门外脱掉外套再进门。</div></div><ul>
 <li><strong>切块</strong>：日本の家庭を訪ねるときは、玄関の外でコートを脱いで中へ入る</li>
 <li><strong>心路</strong>：<code>〜ときは</code>＝……的时候要。中文"拜访日本人家时，要在玄关外脱掉外套再进屋"。</li>
-<li><strong>译文</strong>：拜访日本家庭时，要在玄关门外脱掉外套再进门。</li>
-</ul>
-<p><strong>S20</strong>　（3-1 第 20 句）</p>
-<blockquote>
-<p>中まで着て入れば、イヤな顔をされる。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S20" data-lbl="3-1 第 20 句"><div class="gm-h"><span class="gm-s">S20</span><span class="gm-l">3-1 第 20 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">中まで着て入れば、イヤな顔をされる。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">穿着外套直接进屋是不礼貌的，会让人不快。</div></div><ul>
 <li><strong>切块</strong>：中まで着て入れば、イヤな顔をされる</li>
 <li><strong>心路</strong>：<code>着て入れば</code>＝如果穿着进去（ば）。中文"要是穿着外套进屋，就会招人不满"。</li>
-<li><strong>译文</strong>：穿着外套直接进屋是不礼貌的，会让人不快。</li>
-</ul>
-<p><strong>S21</strong>　（3-1 第 21 句）</p>
-<blockquote>
-<p>知っていればすむことなのに、知らないために嫌われたり、憎まれてはかなわない。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S21" data-lbl="3-1 第 21 句"><div class="gm-h"><span class="gm-s">S21</span><span class="gm-l">3-1 第 21 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">知っていればすむことなのに、知らないために嫌われたり、憎まれてはかなわない。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">明明提前了解就能避免的事，就因为不知道而遭人讨厌甚至憎恨，那真是太不值得了。</div></div><ul>
 <li><strong>切块</strong>：知っていればすむことなのに、｜知らないために嫌われたり、憎まれてはかなわない</li>
 <li><strong>心路</strong>：<code>ばすむ</code>＝只要知道就够了；<code>のに</code>＝明明是（逆接）；<code>ために</code>＝因为；<code>てはかなわない</code>＝……的话实在受不了。中文"明明是事先知道就能解决的事，却因为不知道而被人讨厌甚至憎恨，那真是太划不来了"。</li>
-<li><strong>译文</strong>：明明提前了解就能避免的事，就因为不知道而遭人讨厌甚至憎恨，那真是太不值得了。</li>
-</ul>
-<p><strong>S22</strong>　（3-1 第 22 句）</p>
-<blockquote>
-<p>私は前にカラーの絵と短い文で「ドタンバのマナー」（新潮文庫）をかいたが、今こそ在日外国人のお役に立つよう、各国語訳を出してほしいと思っている。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S22" data-lbl="3-1 第 22 句"><div class="gm-h"><span class="gm-s">S22</span><span class="gm-l">3-1 第 22 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">私は前にカラーの絵と短い文で「ドタンバのマナー」（新潮文庫）をかいたが、今こそ在日外国人のお役に立つよう、各国語訳を出してほしいと思っている。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我之前已经用彩色插画和短文写了《ドタンバのマナー》（新潮文库）一书，现在我希望为了帮助在日外国人，这本书能推出各国语言译本。</div></div><ul>
 <li><strong>切块</strong>：私は前にカラーの絵と短い文で「ドタンバのマナー」（新潮文庫）をかいたが、｜今こそ在日外国人のお役に立つよう、各国語訳を出してほしいと思っている</li>
 <li><strong>心路</strong>：<code>今こそ</code>＝正是现在；<code>お役に立つよう</code>＝为的是能帮上忙；<code>てほしい</code>＝希望。中文"我以前用彩图加短文写了《临时抱佛脚礼仪》（新潮文库），现在正希望它能出各国语言版，好帮到在日外国人"。</li>
-<li><strong>译文</strong>：我之前已经用彩色插画和短文写了《ドタンバのマナー》（新潮文库）一书，现在我希望为了帮助在日外国人，这本书能推出各国语言译本。</li>
-</ul>
-<p><strong>S23</strong>　（3-1 第 23 句）</p>
-<blockquote>
-<p>また、いつの日か、「世界中の習慣とマナー」も、マンガでかきたいと思っている。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-1#S23" data-lbl="3-1 第 23 句"><div class="gm-h"><span class="gm-s">S23</span><span class="gm-l">3-1 第 23 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">また、いつの日か、「世界中の習慣とマナー」も、マンガでかきたいと思っている。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">另外我还希望将来有一天，能把《世界的习惯与礼仪》也画成漫画。</div></div><ul>
 <li><strong>切块</strong>：また、いつの日か、「世界中の習慣とマナー」も、マンガでかきたいと思っている</li>
 <li><strong>心路</strong>：<code>いつの日か</code>＝总有一天；<code>かきたい</code>＝想画（書く）。中文"另外，我希望总有一天也能把《世界的习惯与礼仪》画成漫画"。</li>
-<li><strong>译文</strong>：另外我还希望将来有一天，能把《世界的习惯与礼仪》也画成漫画。</li>
-</ul>
+</ul></div>
 <hr />
 <h2 id="16-3-2-33">第 16 章 3-2 透明な殻（33 句）</h2>
 <p><strong>文章性格</strong>：随笔（文学性最强）。写电车里"各自封闭在透明外壳里"的现代人。
 <strong>翻译难点</strong>：①大量短句与省略（尤其第 2–5 句跨句成义）②文語表现（あたかも〜がごとし）③<code>いくた</code>・<code>がごとし</code>・<code>息苦しい</code>等书面词 ④第 23、32 句的长句。
 <strong>必背三句</strong>：第 5 句（あたかも…がごとし）／第 13–14 句（見えない障壁／透明な殻）／第 32 句（人目にあまる…何とかしたい）。
 <strong>可能被选段</strong>：第 13–17 句（透明な殻的核心段）。</p>
-<p><strong>S1</strong>　（3-2 第 1 句）</p>
-<blockquote>
-<p>昼前の東京・山手線の電車。</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="3-2#S1" data-lbl="3-2 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">3-2 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">昼前の東京・山手線の電車。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">午前的东京，山手线的电车上。</div></div><ul>
 <li><strong>切块</strong>：昼前の東京・山手線の電車</li>
 <li><strong>心路</strong>：名词短语作"场景框"，没有谓语。中文补一个"上"："上午的东京，山手线电车上"。</li>
-<li><strong>译文</strong>：午前的东京，山手线的电车上。</li>
-</ul>
-<p><strong>S2</strong>　（3-2 第 2 句）</p>
-<blockquote>
-<p>座席はほぼいっぱいで、立っている人がちらほら。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S2" data-lbl="3-2 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">3-2 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">座席はほぼいっぱいで、立っている人がちらほら。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">座位几乎坐满了，站着的乘客稀稀落落。</div></div><ul>
 <li><strong>切块</strong>：座席はほぼいっぱいで、立っている人がちらほら</li>
 <li><strong>心路</strong>：<code>で</code>中顿；<code>ちらほら</code>＝稀稀落落、三三两两。中文"座位几乎坐满了，站着的人零零星星"。</li>
-<li><strong>译文</strong>：座位几乎坐满了，站着的乘客稀稀落落。</li>
-</ul>
-<p><strong>S3</strong>　（3-2 第 3 句）</p>
-<blockquote>
-<p>と、私の斜め前の席に座っている若い女性が、</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S3" data-lbl="3-2 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">3-2 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">と、私の斜め前の席に座っている若い女性が、</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">这时，坐在我斜前方座位的一位年轻女性——</div></div><ul>
 <li><strong>切块</strong>：と、私の斜め前の席に座っている若い女性が、</li>
 <li><strong>心路</strong>：<code>と</code>在这里是<strong>接续词</strong>"这时、于是"（不是条件）；句尾「が、」是未完中顿，故意留半句。中文"这时，坐在我斜前方座位的一个年轻女性——"（保留破折号）。</li>
-<li><strong>译文</strong>：这时，坐在我斜前方座位的一位年轻女性——</li>
-</ul>
-<p><strong>S4</strong>　（3-2 第 4 句）</p>
-<blockquote>
-<p>コンビニの袋から弁当と缶入りのお茶を取り出し、</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S4" data-lbl="3-2 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">3-2 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">コンビニの袋から弁当と缶入りのお茶を取り出し、</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">从便利店的袋子里拿出便当和罐装茶，</div></div><ul>
 <li><strong>切块</strong>：コンビニの袋から弁当と缶入りのお茶を取り出し、</li>
 <li><strong>心路</strong>：动词连用形中顿（取り出し＝取り出して）；主语仍是上一句的女性。中文"从便利店袋子里拿出便当和罐装茶，"。</li>
-<li><strong>译文</strong>：从便利店的袋子里拿出便当和罐装茶，</li>
-</ul>
-<p><strong>S5</strong>　（3-2 第 5 句）</p>
-<blockquote>
-<p>悠々と食べ始めた。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S5" data-lbl="3-2 第 5 句"><div class="gm-h"><span class="gm-s">S5</span><span class="gm-l">3-2 第 5 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">悠々と食べ始めた。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">悠然自得地吃了起来。</div></div><ul>
 <li><strong>切块</strong>：悠々と食べ始めた</li>
 <li><strong>心路</strong>：<code>悠々と</code>＝悠然自得；<code>〜始める</code>＝开始……。这是第 2 句的主句落地："（她）悠然自得地吃了起来"。</li>
-<li><strong>译文</strong>：悠然自得地吃了起来。</li>
-</ul>
-<p><strong>S6</strong>　（3-2 第 6 句）</p>
-<blockquote>
-<p>あたかも自宅の茶の間にいるがごとし。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S6" data-lbl="3-2 第 6 句"><div class="gm-h"><span class="gm-s">S6</span><span class="gm-l">3-2 第 6 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">あたかも自宅の茶の間にいるがごとし。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">那副样子简直就像在自己家的起居室里一样。</div></div><ul>
 <li><strong>切块</strong>：あたかも自宅の茶の間にいるがごとし</li>
 <li><strong>心路</strong>：<code>あたかも〜がごとし</code>＝宛如……（文語，＝〜のようだ）。中文"简直就像待在自己家的起居室里一样"。</li>
-<li><strong>译文</strong>：那副样子简直就像在自己家的起居室里一样。</li>
-</ul>
-<p><strong>S7</strong>　（3-2 第 7 句）</p>
-<blockquote>
-<p>車内で化粧する女性は、珍しくはない。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S7" data-lbl="3-2 第 7 句"><div class="gm-h"><span class="gm-s">S7</span><span class="gm-l">3-2 第 7 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">車内で化粧する女性は、珍しくはない。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">在电车上化妆的女性并不稀奇。</div></div><ul>
 <li><strong>切块</strong>：車内で化粧する女性は、珍しくはない</li>
 <li><strong>心路</strong>：<code>珍しくはない</code>＝并不稀奇（は＝对比强调）。中文"在电车上化妆的女性并不稀奇"。</li>
-<li><strong>译文</strong>：在电车上化妆的女性并不稀奇。</li>
-</ul>
-<p><strong>S8</strong>　（3-2 第 8 句）</p>
-<blockquote>
-<p>若い層に取り組む人気がある。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S8" data-lbl="3-2 第 8 句"><div class="gm-h"><span class="gm-s">S8</span><span class="gm-l">3-2 第 8 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">若い層に取り組む人気がある。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">（这种做法）在年轻人群中很有市场。</div></div><ul>
 <li><strong>切块</strong>：若い層に取り組む人気がある</li>
 <li><strong>心路</strong>：<code>〜に人気がある</code>＝在……中有人气；<code>取り組む</code>原义"致力于"，此处指"（对这种做法）投入"。中文"（这种做法）在年轻人中很有市场"。</li>
-<li><strong>译文</strong>：（这种做法）在年轻人群中很有市场。</li>
-</ul>
-<p><strong>S9</strong>　（3-2 第 9 句）</p>
-<blockquote>
-<p>なかには、ひざの化粧バッグを開けて、一から本格的に取り組む人もいる。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S9" data-lbl="3-2 第 9 句"><div class="gm-h"><span class="gm-s">S9</span><span class="gm-l">3-2 第 9 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">なかには、ひざの化粧バッグを開けて、一から本格的に取り組む人もいる。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">其中还有人打开膝上的化妆包，从零开始全套化妆。</div></div><ul>
 <li><strong>切块</strong>：なかには、ひざの化粧バッグを開けて、一から本格的に取り組む人もいる</li>
 <li><strong>心路</strong>：<code>なかには…もいる</code>＝其中也有人……；<code>一から</code>＝从零开始（全套）。中文"其中还有人打开膝上的化妆包，从零开始正经化全套妆"。</li>
-<li><strong>译文</strong>：其中还有人打开膝上的化妆包，从零开始全套化妆。</li>
-</ul>
-<p><strong>S10</strong>　（3-2 第 10 句）</p>
-<blockquote>
-<p>他の人の目など、まったく気にしていない。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S10" data-lbl="3-2 第 10 句"><div class="gm-h"><span class="gm-s">S10</span><span class="gm-l">3-2 第 10 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">他の人の目など、まったく気にしていない。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">她们完全不在意别人的目光。</div></div><ul>
 <li><strong>切块</strong>：他の人の目など、まったく気にしていない</li>
 <li><strong>心路</strong>：<code>など</code>＝之类（轻蔑）；<code>まったく〜ない</code>＝完全不。中文"对别人的目光之类，她们完全不在意"。</li>
-<li><strong>译文</strong>：她们完全不在意别人的目光。</li>
-</ul>
-<p><strong>S11</strong>　（3-2 第 11 句）</p>
-<blockquote>
-<p>下校時の電車で、身をくねらせて、制服の上着を脱ぎ替える女子高生を見た同僚もいる。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S11" data-lbl="3-2 第 11 句"><div class="gm-h"><span class="gm-s">S11</span><span class="gm-l">3-2 第 11 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">下校時の電車で、身をくねらせて、制服の上着を脱ぎ替える女子高生を見た同僚もいる。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我也有同事见过：放学时的电车上，扭着身子把制服外套脱下来换掉的女高中生。</div></div><ul>
 <li><strong>切块</strong>：下校時の電車で、身をくねらせて、制服の上着を脱ぎ替える女子高生を見た同僚もいる</li>
 <li><strong>心路</strong>：<code>くねらせる</code>＝扭（身子）；<code>脱ぎ替える</code>＝脱换；主干「同僚もいる」，定语是「〜女子高生を見た」。中文"也有同事见过：放学电车上扭着身子把制服外套脱换下来的女高中生"。</li>
-<li><strong>译文</strong>：我也有同事见过：放学时的电车上，扭着身子把制服外套脱下来换掉的女高中生。</li>
-</ul>
-<p><strong>S12</strong>　（3-2 第 12 句）</p>
-<blockquote>
-<p>「昔は駅のトイレがこの種の更衣室だったものだが」と彼の妙な嘆息。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S12" data-lbl="3-2 第 12 句"><div class="gm-h"><span class="gm-s">S12</span><span class="gm-l">3-2 第 12 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">「昔は駅のトイレがこの種の更衣室だったものだが」と彼の妙な嘆息。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">“以前车站厕所就是她们这种更衣室啊“——他莫名地感叹了一句。</div></div><ul>
 <li><strong>切块</strong>：「昔は駅のトイレがこの種の更衣室だったものだが」と彼の妙な嘆息</li>
 <li><strong>心路</strong>：<code>〜ものだが</code>＝（过去）是这样的啊（怀旧＋感叹）；<code>と</code>引用；<code>嘆息</code>＝叹息。中文"'以前车站厕所就是这种更衣室啊'——他莫名地感叹道"。</li>
-<li><strong>译文</strong>：“以前车站厕所就是她们这种更衣室啊“——他莫名地感叹了一句。</li>
-</ul>
-<p><strong>S13</strong>　（3-2 第 13 句）</p>
-<blockquote>
-<p>むろん、男性にもいくたの例がある。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S13" data-lbl="3-2 第 13 句"><div class="gm-h"><span class="gm-s">S13</span><span class="gm-l">3-2 第 13 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">むろん、男性にもいくたの例がある。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">当然，男性也有不少这样的例子。</div></div><ul>
 <li><strong>切块</strong>：むろん、男性にもいくたの例がある</li>
 <li><strong>心路</strong>：<code>むろん</code>＝当然；<code>いくた</code>＝不少（几多）。中文"当然，男性也有不少这样的例子"。</li>
-<li><strong>译文</strong>：当然，男性也有不少这样的例子。</li>
-</ul>
-<p><strong>S14</strong>　（3-2 第 14 句）</p>
-<blockquote>
-<p>彼らは自分の周りに見えない障壁を張り巡らせている。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S14" data-lbl="3-2 第 14 句"><div class="gm-h"><span class="gm-s">S14</span><span class="gm-l">3-2 第 14 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">彼らは自分の周りに見えない障壁を張り巡らせている。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">他们在自己周围张起一道看不见的屏障。</div></div><ul>
 <li><strong>切块</strong>：彼らは自分の周りに見えない障壁を張り巡らせている</li>
 <li><strong>心路</strong>：<code>張り巡らせる</code>＝四处张设；<code>見えない</code>＝看不见的。中文"他们在自己周围张起一道看不见的屏障"。</li>
-<li><strong>译文</strong>：他们在自己周围张起一道看不见的屏障。</li>
-</ul>
-<p><strong>S15</strong>　（3-2 第 15 句）</p>
-<blockquote>
-<p>透明な殻の中に一人ひとりが閉じこもり、外の世界との接触を絶っている。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S15" data-lbl="3-2 第 15 句"><div class="gm-h"><span class="gm-s">S15</span><span class="gm-l">3-2 第 15 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">透明な殻の中に一人ひとりが閉じこもり、外の世界との接触を絶っている。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">每个人都闭锁在透明的外壳里，切断了与外部世界的接触。</div></div><ul>
 <li><strong>切块</strong>：透明な殻の中に一人ひとりが閉じこもり、外の世界との接触を絶っている</li>
 <li><strong>心路</strong>：<code>閉じこもる</code>＝闭门不出、缩在里面；<code>絶つ</code>＝断绝。中文"每个人都缩在透明的外壳里，断绝了与外部世界的接触"。</li>
-<li><strong>译文</strong>：每个人都闭锁在透明的外壳里，切断了与外部世界的接触。</li>
-</ul>
-<p><strong>S16</strong>　（3-2 第 16 句）</p>
-<blockquote>
-<p>座った彼もしくは彼女の前に、かりに疲れた老人が立っても、</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S16" data-lbl="3-2 第 16 句"><div class="gm-h"><span class="gm-s">S16</span><span class="gm-l">3-2 第 16 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">座った彼もしくは彼女の前に、かりに疲れた老人が立っても、</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">就算在坐着的他或她面前站着疲惫的老人，</div></div><ul>
 <li><strong>切块</strong>：座った彼もしくは彼女の前に、かりに疲れた老人が立っても、</li>
 <li><strong>心路</strong>：<code>もしくは</code>＝或者；<code>かりに〜ても</code>＝即使……也。这句与下句连读，中文"即使有疲惫的老人站在坐着的他或她面前，"。</li>
-<li><strong>译文</strong>：就算在坐着的他或她面前站着疲惫的老人，</li>
-</ul>
-<p><strong>S17</strong>　（3-2 第 17 句）</p>
-<blockquote>
-<p>彼らの目には映らない。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S17" data-lbl="3-2 第 17 句"><div class="gm-h"><span class="gm-s">S17</span><span class="gm-l">3-2 第 17 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">彼らの目には映らない。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">他们也视若无睹。</div></div><ul>
 <li><strong>切块</strong>：彼らの目には映らない</li>
 <li><strong>心路</strong>：<code>目に映る</code>＝映入眼帘；<code>は</code>对比。中文"也不会进入他们的视野"。</li>
-<li><strong>译文</strong>：他们也视若无睹。</li>
-</ul>
-<p><strong>S18</strong>　（3-2 第 18 句）</p>
-<blockquote>
-<p>だから、席も譲らない。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S18" data-lbl="3-2 第 18 句"><div class="gm-h"><span class="gm-s">S18</span><span class="gm-l">3-2 第 18 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">だから、席も譲らない。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">所以他们连座位也不让。</div></div><ul>
 <li><strong>切块</strong>：だから、席も譲らない</li>
 <li><strong>心路</strong>：<code>も</code>＝连（座位）也。中文"所以他们连座位都不让"。</li>
-<li><strong>译文</strong>：所以他们连座位也不让。</li>
-</ul>
-<p><strong>S19</strong>　（3-2 第 19 句）</p>
-<blockquote>
-<p>電車内で携帯電話をかけていた若い女性が、中年男に殴られた。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S19" data-lbl="3-2 第 19 句"><div class="gm-h"><span class="gm-s">S19</span><span class="gm-l">3-2 第 19 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">電車内で携帯電話をかけていた若い女性が、中年男に殴られた。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">电车上一位正在打手机的年轻女性，被一个中年男人打了。</div></div><ul>
 <li><strong>切块</strong>：電車内で携帯電話をかけていた若い女性が、中年男に殴られた</li>
 <li><strong>心路</strong>：受身「殴られる」，施事用「に」。中文"电车上正在打手机的年轻女性被一个中年男人打了"。</li>
-<li><strong>译文</strong>：电车上一位正在打手机的年轻女性，被一个中年男人打了。</li>
-</ul>
-<p><strong>S20</strong>　（3-2 第 20 句）</p>
-<blockquote>
-<p>うるさくて気に障ったのだという。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S20" data-lbl="3-2 第 20 句"><div class="gm-h"><span class="gm-s">S20</span><span class="gm-l">3-2 第 20 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">うるさくて気に障ったのだという。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">据说（男人）嫌她太吵、惹烦了。</div></div><ul>
 <li><strong>切块</strong>：うるさくて気に障ったのだという</li>
 <li><strong>心路</strong>：<code>うるさい</code>＝吵；<code>気に障る</code>＝碍耳、惹恼；<code>〜のだという</code>＝据说是……。中文"据说是因为太吵、惹恼了他"。</li>
-<li><strong>译文</strong>：据说（男人）嫌她太吵、惹烦了。</li>
-</ul>
-<p><strong>S21</strong>　（3-2 第 21 句）</p>
-<blockquote>
-<p>ほかの乗客が止めに入り、男は警察に突き出された。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S21" data-lbl="3-2 第 21 句"><div class="gm-h"><span class="gm-s">S21</span><span class="gm-l">3-2 第 21 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ほかの乗客が止めに入り、男は警察に突き出された。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">其他乘客上前劝阻，男人被扭送到了警察那里。</div></div><ul>
 <li><strong>切块</strong>：ほかの乗客が止めに入り、男は警察に突き出された</li>
 <li><strong>心路</strong>：<code>止めに入る</code>＝上前劝阻；<code>突き出す</code>＝扭送；受身。中文"其他乘客上前制止，男人被扭送到警察那里"。</li>
-<li><strong>译文</strong>：其他乘客上前劝阻，男人被扭送到了警察那里。</li>
-</ul>
-<p><strong>S22</strong>　（3-2 第 22 句）</p>
-<blockquote>
-<p>少々酒を飲んでいた。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S22" data-lbl="3-2 第 22 句"><div class="gm-h"><span class="gm-s">S22</span><span class="gm-l">3-2 第 22 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">少々酒を飲んでいた。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">（他）稍微喝了点酒。</div></div><ul>
 <li><strong>切块</strong>：少々酒を飲んでいた</li>
 <li><strong>心路</strong>：<code>少々</code>＝稍微；<code>ていた</code>＝（当时）处于……状态。中文"（他）当时喝了点酒"。</li>
-<li><strong>译文</strong>：（他）稍微喝了点酒。</li>
-</ul>
-<p><strong>S23</strong>　（3-2 第 23 句）</p>
-<blockquote>
-<p>最近そんな事件があった。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S23" data-lbl="3-2 第 23 句"><div class="gm-h"><span class="gm-s">S23</span><span class="gm-l">3-2 第 23 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">最近そんな事件があった。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">最近发生了这样的事。</div></div><ul>
 <li><strong>切块</strong>：最近そんな事件があった</li>
 <li><strong>心路</strong>：<code>そんな</code>＝那样的。中文"最近发生过这样的事"。</li>
-<li><strong>译文</strong>：最近发生了这样的事。</li>
-</ul>
-<p><strong>S24</strong>　（3-2 第 24 句）</p>
-<blockquote>
-<p>男がとがめを受けるのは当然だが、傍若無人な携帯電話族が増えている（この例はともかく）のも事実だ。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S24" data-lbl="3-2 第 24 句"><div class="gm-h"><span class="gm-s">S24</span><span class="gm-l">3-2 第 24 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">男がとがめを受けるのは当然だが、傍若無人な携帯電話族が増えている（この例はともかく）のも事実だ。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">男人受到处罚是理所当然的，但旁若无人的手机族越来越多也是事实（这个暴力例子姑且不论）。</div></div><ul>
 <li><strong>切块</strong>：男がとがめを受けるのは当然だが、｜傍若無人な携帯電話族が増えている（この例はともかく）のも事実だ</li>
 <li><strong>心路</strong>：<code>とがめを受ける</code>＝受责备/处罚；<code>〜のは当然だ</code>＝是理所当然的；<code>ともかく</code>＝姑且不论；<code>のも事実だ</code>＝也是事实。中文"男人受责备理所当然，但旁若无人的手机族越来越多（这个例子姑且不论）也是事实"。</li>
-<li><strong>译文</strong>：男人受到处罚是理所当然的，但旁若无人的手机族越来越多也是事实（这个暴力例子姑且不论）。</li>
-</ul>
-<p><strong>S25</strong>　（3-2 第 25 句）</p>
-<blockquote>
-<p>彼らの多くは殻の中の自分の声は周りには漏れない、と錯覚している。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S25" data-lbl="3-2 第 25 句"><div class="gm-h"><span class="gm-s">S25</span><span class="gm-l">3-2 第 25 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">彼らの多くは殻の中の自分の声は周りには漏れない、と錯覚している。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">他们大多数人错以为自己在壳里说话的声音不会传到外面。</div></div><ul>
 <li><strong>切块</strong>：彼らの多くは｜殻の中の自分の声は周りには漏れない、と錯覚している</li>
 <li><strong>心路</strong>：引用「〜と錯覚している」，引用内部是「声は漏れない」。中文"他们大多错以为壳里自己的声音不会漏到外面"。</li>
-<li><strong>译文</strong>：他们大多数人错以为自己在壳里说话的声音不会传到外面。</li>
-</ul>
-<p><strong>S26</strong>　（3-2 第 26 句）</p>
-<blockquote>
-<p>この間まで、日本には以下のことばが存在したように思う。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S26" data-lbl="3-2 第 26 句"><div class="gm-h"><span class="gm-s">S26</span><span class="gm-l">3-2 第 26 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">この間まで、日本には以下のことばが存在したように思う。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">直到不久前，我觉得日本还有下面这些说法。</div></div><ul>
 <li><strong>切块</strong>：この間まで、日本には以下のことばが存在したように思う</li>
 <li><strong>心路</strong>：<code>この間まで</code>＝直到不久前；<code>ように思う</code>＝我觉得好像。中文"我觉得直到不久前，日本还存在下面这些说法"。</li>
-<li><strong>译文</strong>：直到不久前，我觉得日本还有下面这些说法。</li>
-</ul>
-<p><strong>S27</strong>　（3-2 第 27 句）</p>
-<blockquote>
-<p>（人目がうるさい。人目を忍ぶ。人目をはばかる。人目を盗む……）。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S27" data-lbl="3-2 第 27 句"><div class="gm-h"><span class="gm-s">S27</span><span class="gm-l">3-2 第 27 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">（人目がうるさい。人目を忍ぶ。人目をはばかる。人目を盗む……）。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">（人言可畏。避人耳目。顾忌旁人眼光。偷偷摸摸……）。</div></div><ul>
 <li><strong>切块</strong>：（人目がうるさい。人目を忍ぶ。人目をはばかる。人目を盗む……）</li>
 <li><strong>心路</strong>：四个惯用句连排，助词各不相同（が／を／を／を）。中文"（人言可畏。避人耳目。顾忌旁人眼光。偷偷摸摸……）"。</li>
-<li><strong>译文</strong>：（人言可畏。避人耳目。顾忌旁人眼光。偷偷摸摸……）。</li>
-</ul>
-<p><strong>S28</strong>　（3-2 第 28 句）</p>
-<blockquote>
-<p>そして、人目を引いたり、人目に立ったり、人目についたりすることは、</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S28" data-lbl="3-2 第 28 句"><div class="gm-h"><span class="gm-s">S28</span><span class="gm-l">3-2 第 28 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">そして、人目を引いたり、人目に立ったり、人目についたりすることは、</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">而且，引人注目、显眼惹眼、被人看见这些行为，</div></div><ul>
 <li><strong>切块</strong>：そして、人目を引いたり、人目に立ったり、人目についたりすることは、</li>
 <li><strong>心路</strong>：<code>たり〜たり</code>列举＋句尾「は、」引出下句。中文"而且，引人注目、显眼、被人看见这些事，"。</li>
-<li><strong>译文</strong>：而且，引人注目、显眼惹眼、被人看见这些行为，</li>
-</ul>
-<p><strong>S29</strong>　（3-2 第 29 句）</p>
-<blockquote>
-<p>人目がうるさいから、と戒める風があった。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S29" data-lbl="3-2 第 29 句"><div class="gm-h"><span class="gm-s">S29</span><span class="gm-l">3-2 第 29 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">人目がうるさいから、と戒める風があった。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">（过去）有一种风气告诫说：那会招来闲话的。</div></div><ul>
 <li><strong>切块</strong>：人目がうるさいから、と戒める風があった</li>
 <li><strong>心路</strong>：<code>〜から、と戒める</code>＝劝诫说"因为……"；<code>風があった</code>＝曾有一种风气。中文"过去有一种风气，告诫说'那会招来闲话的'"。</li>
-<li><strong>译文</strong>：（过去）有一种风气告诫说：那会招来闲话的。</li>
-</ul>
-<p><strong>S30</strong>　（3-2 第 30 句）</p>
-<blockquote>
-<p>人目ばかりを気にしなければならない社会は、</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S30" data-lbl="3-2 第 30 句"><div class="gm-h"><span class="gm-s">S30</span><span class="gm-l">3-2 第 30 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">人目ばかりを気にしなければならない社会は、</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">一个必须时时在意别人眼光的社会，</div></div><ul>
 <li><strong>切块</strong>：人目ばかりを気にしなければならない社会は、</li>
 <li><strong>心路</strong>：<code>ばかり</code>＝净、一味；<code>なければならない</code>＝不得不。中文"一个不得不时时在意别人目光的社会，"。</li>
-<li><strong>译文</strong>：一个必须时时在意别人眼光的社会，</li>
-</ul>
-<p><strong>S31</strong>　（3-2 第 31 句）</p>
-<blockquote>
-<p>むろん息苦しい。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S31" data-lbl="3-2 第 31 句"><div class="gm-h"><span class="gm-s">S31</span><span class="gm-l">3-2 第 31 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">むろん息苦しい。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">当然让人喘不过气。</div></div><ul>
 <li><strong>切块</strong>：むろん息苦しい</li>
 <li><strong>心路</strong>：<code>息苦しい</code>＝令人窒息。中文"当然让人喘不过气"。</li>
-<li><strong>译文</strong>：当然让人喘不过气。</li>
-</ul>
-<p><strong>S32</strong>　（3-2 第 32 句）</p>
-<blockquote>
-<p>といって、</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S32" data-lbl="3-2 第 32 句"><div class="gm-h"><span class="gm-s">S32</span><span class="gm-l">3-2 第 32 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">といって、</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">话虽如此，</div></div><ul>
 <li><strong>切块</strong>：といって、</li>
 <li><strong>心路</strong>：接续词"话虽如此"，单独成句，与下句连读。中文"话虽如此，"。</li>
-<li><strong>译文</strong>：话虽如此，</li>
-</ul>
-<p><strong>S33</strong>　（3-2 第 33 句）</p>
-<blockquote>
-<p>人目にあまる振る舞いが横行する世の中も、もう少し何とかしたいと思う。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="3-2#S33" data-lbl="3-2 第 33 句"><div class="gm-h"><span class="gm-s">S33</span><span class="gm-l">3-2 第 33 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">人目にあまる振る舞いが横行する世の中も、もう少し何とかしたいと思う。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">对于旁若无人的行为横行的社会，我也想多少做点什么改善一下。</div></div><ul>
 <li><strong>切块</strong>：人目にあまる振る舞いが横行する世の中も、｜もう少し何とかしたいと思う</li>
 <li><strong>心路</strong>：<code>人目にあまる</code>＝太不像话、旁若无人；<code>横行する</code>＝横行；<code>何とかしたい</code>＝想设法改善。中文"对那种旁若无人行为横行的世道，我也想多少做点什么"。</li>
-<li><strong>译文</strong>：对于旁若无人的行为横行的社会，我也想多少做点什么改善一下。</li>
-</ul>
+</ul></div>
 <hr />
 <h2 id="17-6">第 17 章 课外段（五-6）与"没见过的段"怎么办</h2>
 <h3 id="171">17.1 课外段逐句示范</h3>
-<p><strong>S1</strong>　（课外段 第 1 句）</p>
-<blockquote>
-<p>都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている。</p>
-</blockquote>
-<ul>
+<div class="gm" data-key="课外段#S1" data-lbl="课外段 第 1 句"><div class="gm-h"><span class="gm-s">S1</span><span class="gm-l">课外段 第 1 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">都会の電車の中では、多くの人が本や携帯電話で時間を過ごしている。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">在都市的电车里，很多人都用书或手机打发时间。</div></div><ul>
 <li><strong>切块</strong>：都会の電車の中では、｜多くの人が本や携帯電話で時間を過ごしている</li>
 <li><strong>心路</strong>：<code>では</code>＝在……（场所范围）；<code>で</code>＝用（手段）。中文"在都市的电车里，很多人都用书或手机打发时间"。</li>
-<li><strong>译文</strong>：在都市的电车里，很多人都用书或手机打发时间。</li>
-</ul>
-<p><strong>S2</strong>　（课外段 第 2 句）</p>
-<blockquote>
-<p>読書をする人、音楽を聴く人、居眠りをする人など、過ごし方はさまざまだ。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="课外段#S2" data-lbl="课外段 第 2 句"><div class="gm-h"><span class="gm-s">S2</span><span class="gm-l">课外段 第 2 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">読書をする人、音楽を聴く人、居眠りをする人など、過ごし方はさまざまだ。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">有读书的、有听音乐的、有打瞌睡的，方式各种各样。</div></div><ul>
 <li><strong>切块</strong>：読書をする人、音楽を聴く人、居眠りをする人など、｜過ごし方はさまざまだ</li>
 <li><strong>心路</strong>：三个并列名词短语＋<code>など</code>，主语是「過ごし方は」。中文"有读书的、听音乐的、打瞌睡的，方式各种各样"。</li>
-<li><strong>译文</strong>：有读书的、有听音乐的、有打瞌睡的，方式各种各样。</li>
-</ul>
-<p><strong>S3</strong>　（课外段 第 3 句）</p>
-<blockquote>
-<p>私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="课外段#S3" data-lbl="课外段 第 3 句"><div class="gm-h"><span class="gm-s">S3</span><span class="gm-l">课外段 第 3 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">私は電車の中で本を読むと、目的地に着くまでに一冊の本を読み終えることもある。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">我在电车上看书时，有时到站之前就能读完一整本书。</div></div><ul>
 <li><strong>切块</strong>：私は電車の中で本を読むと、｜目的地に着くまでに｜一冊の本を読み終えることもある</li>
 <li><strong>心路</strong>：<code>〜と</code>＝一……就（此处是"每当……的时候就会"的恒常）；<code>〜までに</code>＝在……之前；<code>〜こともある</code>＝有时也会。中文"我在电车上看书时，有时到站前就能读完一整本书"。</li>
-<li><strong>译文</strong>：我在电车上看书时，有时到站之前就能读完一整本书。</li>
-</ul>
-<p><strong>S4</strong>　（课外段 第 4 句）</p>
-<blockquote>
-<p>ただ、混んだ電車では集中できないので、混雑する時間帯には本を持ち歩かないようにしている。</p>
-</blockquote>
-<ul>
+</ul></div>
+<div class="gm" data-key="课外段#S4" data-lbl="课外段 第 4 句"><div class="gm-h"><span class="gm-s">S4</span><span class="gm-l">课外段 第 4 句</span><span class="gm-hint">点句子看满分译文</span></div><blockquote class="gm-jp" role="button" tabindex="0" aria-expanded="false" aria-label="展开这一句的满分译文">ただ、混んだ電車では集中できないので、混雑する時間帯には本を持ち歩かないようにしている。</blockquote><div class="gm-tr" hidden><div class="gm-trtag">✅ 标准满分译文</div><div class="gm-trtxt">不过，拥挤的电车里无法集中注意力，所以我有意不在高峰时段带书出门。</div></div><ul>
 <li><strong>切块</strong>：ただ、混んだ電車では集中できないので、｜混雑する時間帯には｜本を持ち歩かないようにしている</li>
 <li><strong>心路</strong>：<code>ただ</code>＝不过；<code>ので</code>＝原因；<code>〜ようにしている</code>＝有意保持某种做法。中文"不过，拥挤的电车里无法集中，所以我尽量不在高峰时段带书出门"。</li>
-<li><strong>译文</strong>：不过，拥挤的电车里无法集中注意力，所以我有意不在高峰时段带书出门。</li>
-</ul>
+</ul></div>
 <h3 id="172-4-2">17.2 课外段的通用流程（4 步，2 分钟）</h3>
 <ol>
 <li><strong>先通读一遍</strong>，只为了判断"文体"（说明文／随笔／书信）与"时态"（现在／过去）。</li>
@@ -7335,6 +6397,47 @@ const obs = new IntersectionObserver(es=>{
 },{rootMargin:'-10% 0px -80% 0px'});
 document.querySelectorAll('#main h1,#main h2').forEach(h=>obs.observe(h));
 document.getElementById('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+/* ── 逐句：点日文句子 → 展开/收起「标准满分译文」（进度存本地，修复缓存时保留） ── */
+const GM_KEY = 'gj_gm_seen';
+let gmSeen = new Set();
+try{ gmSeen = new Set(JSON.parse(localStorage.getItem(GM_KEY)||'[]')); }catch(e){ gmSeen = new Set(); }
+const gmBoxes = [...document.querySelectorAll('.gm')];
+function gmSave(){ try{ localStorage.setItem(GM_KEY, JSON.stringify([...gmSeen])); }catch(e){} }
+function gmCount(){
+  const el = document.getElementById('gmSeen');
+  if(el) el.textContent = gmSeen.size + ' / ' + gmBoxes.length;
+}
+function gmApply(box, show, remember){
+  const tr = box.querySelector('.gm-tr'), jp = box.querySelector('.gm-jp');
+  if(!tr || !jp) return;
+  tr.hidden = !show;
+  box.classList.toggle('done', show);
+  jp.setAttribute('aria-expanded', show ? 'true' : 'false');
+  jp.setAttribute('aria-label', show ? '收起这一句的满分译文' : '展开这一句的满分译文');
+  if(remember){ if(show) gmSeen.add(box.dataset.key); else gmSeen.delete(box.dataset.key); gmSave(); gmCount(); }
+}
+gmBoxes.forEach(box=>{
+  const jp = box.querySelector('.gm-jp');
+  if(!jp) return;
+  const toggle = ()=>{ const tr = box.querySelector('.gm-tr'); gmApply(box, tr.hidden, true); };
+  jp.addEventListener('click', toggle);
+  jp.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggle(); } });
+  if(gmSeen.has(box.dataset.key)) gmApply(box, true, false);   /* 上次看过 → 自动展开 */
+});
+gmCount();
+document.getElementById('gmAll').onclick=()=>{ gmBoxes.forEach(b=>{ gmApply(b,true,false);
+  const tr=b.querySelector('.gm-tr'); if(tr) gmSeen.add(b.dataset.key); }); gmSave(); gmCount(); };
+document.getElementById('gmNone').onclick=()=>{ gmBoxes.forEach(b=>{ gmApply(b,false,false); gmSeen.delete(b.dataset.key); });
+  gmSave(); gmCount(); };
+document.getElementById('gmReset').onclick=()=>{ if(!confirm('清空「已看译文」进度？译文本身不会删除。')) return;
+  gmSeen.clear(); gmSave(); gmBoxes.forEach(b=>gmApply(b,false,false)); gmCount(); };
+/* 深链：grammar.html?gm=S12 → 滚到该句并展开（找不到就忽略） */
+const qgm = new URLSearchParams(location.search).get('gm');
+if(qgm){
+  const box = gmBoxes.find(b=>(b.dataset.key||'').toUpperCase().endsWith('#'+qgm.toUpperCase()));
+  if(box){ gmApply(box,true,true); box.scrollIntoView({block:'center'}); }
+}
 document.getElementById('printBtn').onclick=()=>window.print();
 </script>
+<script src="repair.js?v=2026-12-25c" defer></script>
 </body></html>
